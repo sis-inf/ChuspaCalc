@@ -1,4 +1,3 @@
-
 import csv
 
 from PySide6.QtGui import QFontDatabase, QGuiApplication
@@ -34,9 +33,8 @@ class DialogoPreviewExportacion(QDialog):
         self._visor = QPlainTextEdit(self)
         self._visor.setReadOnly(True)
         self._visor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
-        self._visor.setFont(
-            QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
-        )
+        fuente = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+        self._visor.setFont(fuente)
 
         # Preparar la vista previa sin impedir que se abra el diálogo.
         try:
@@ -118,9 +116,8 @@ class DialogoPreviewExportacion(QDialog):
     def _actualizar_visor(self) -> None:
         """Actualiza el contenido y el texto del botón de alternancia."""
         self._visor.setPlainText(self._texto_visible())
-        self._btn_alternar.setText(
-            "Ver preliminar" if self._vista_cruda else "Ver crudo"
-        )
+        texto_boton = "Ver preliminar" if self._vista_cruda else "Ver crudo"
+        self._btn_alternar.setText(texto_boton)
 
     def _mostrar_error(self, titulo: str, mensaje: str) -> None:
         """Muestra un mensaje descriptivo cuando ocurre un error."""
@@ -144,25 +141,18 @@ class DialogoPreviewExportacion(QDialog):
 
         columnas = max(len(fila) for fila in filas)
         filas = [fila + [""] * (columnas - len(fila)) for fila in filas]
-        anchos = [
-            max(len(fila[i]) for fila in filas)
-            for i in range(columnas)
-        ]
+        anchos = [max(len(fila[i]) for fila in filas) for i in range(columnas)]
 
-        return "\n".join(
-            " | ".join(
-                celda.ljust(ancho)
-                for celda, ancho in zip(fila, anchos)
-            ).rstrip()
-            for fila in filas
-        )
+        def formatear(fila: list[str]) -> str:
+            celdas = (celda.ljust(ancho) for celda, ancho in zip(fila, anchos))
+            return " | ".join(celdas).rstrip()
+
+        return "\n".join(formatear(fila) for fila in filas)
 
     @staticmethod
     def _leer_markdown(lineas: list[str]) -> list[list[str]]:
         """Lee una tabla Markdown; devuelve [] si las líneas no lo son."""
-        if not lineas or not all(
-            linea.strip().startswith("|") for linea in lineas
-        ):
+        if not lineas or not all(linea.strip().startswith("|") for linea in lineas):
             return []
 
         filas = []
@@ -171,10 +161,7 @@ class DialogoPreviewExportacion(QDialog):
             linea = linea.strip()[1:].removesuffix("|")
             celdas = [celda.strip() for celda in linea.split("|")]
 
-            es_separador = all(
-                celda and set(celda) <= set("-: ")
-                for celda in celdas
-            )
+            es_separador = all(celda and set(celda) <= set("-: ") for celda in celdas)
 
             if not es_separador:
                 filas.append(celdas)
@@ -198,12 +185,7 @@ class DialogoPreviewExportacion(QDialog):
 
             columnas = len(filas[0])
 
-            if columnas > 1 and all(
-                len(fila) == columnas for fila in filas
-            ):
-                return [
-                    [celda.strip() for celda in fila]
-                    for fila in filas
-                ]
+            if columnas > 1 and all(len(fila) == columnas for fila in filas):
+                return [[celda.strip() for celda in fila] for fila in filas]
 
         return []
