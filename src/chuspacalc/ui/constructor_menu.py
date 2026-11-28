@@ -3,6 +3,8 @@ Constructor dinámico de menú para ChuspaCalc.
 Conecta el registry de herramientas con los menús de la ventana principal.
 """
 
+from collections.abc import Callable
+
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMenu, QMessageBox
 
@@ -52,12 +54,22 @@ def construir_menu(
                 f"No se pudo seleccionar la herramienta:\n{error}",
             )
         except Exception:
+            mensaje = "Ocurrió un error al abrir la herramienta. Intente nuevamente."
             QMessageBox.critical(
                 ventana,
                 "Error al seleccionar herramienta",
-                "Ocurrió un error al abrir la herramienta. "
-                "Intente nuevamente.",
+                mensaje,
             )
+
+    def crear_slot(clase: type[Herramienta]) -> Callable[[bool], None]:
+        """
+        Crea el slot de una acción enlazado a su clase de herramienta.
+        """
+
+        def al_activar(checked: bool = False) -> None:
+            ejecutar_seleccion(clase)
+
+        return al_activar
 
     # Crear un submenú para cada carrera que tenga herramientas.
     for carrera, herramientas in herramientas_por_carrera.items():
@@ -71,9 +83,7 @@ def construir_menu(
 
             # Capturar la clase actual para evitar problemas con el cierre
             # de variables dentro de las funciones lambda.
-            accion.triggered.connect(
-                lambda checked=False, c=clase: ejecutar_seleccion(c)
-            )
+            accion.triggered.connect(crear_slot(clase))
 
             submenu.addAction(accion)
 
@@ -86,8 +96,6 @@ def construir_menu(
         for clase in todas:
             accion = QAction(clase.nombre, ventana)
 
-            accion.triggered.connect(
-                lambda checked=False, c=clase: ejecutar_seleccion(c)
-            )
+            accion.triggered.connect(crear_slot(clase))
 
             menu_herramientas.addAction(accion)
