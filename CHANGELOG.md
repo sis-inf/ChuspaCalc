@@ -98,6 +98,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(fisica): validar parametros con ErrorValidacion y agregar tipado en presion_hidrostatica (#1974)
 - refactor(matematicas): validar datos con ErrorValidacion y agregar tipado en estadisticas (#2001)
 - refactor(plantilla_exportacion): validación de formato, campos e incluir_pasos mediante ErrorValidacion, actualización atómica que solo modifica opciones válidas y anotaciones de tipo completas (#1927).
+- chore(dialogo_preview_exportacion): el diálogo se abre aunque falle la vista previa, los errores al generarla, alternar o copiar se muestran en un aviso, los botones pasan a ser atributos y se aplica Black (#2038).
 
 ### Security
 - security(evaluators): sustitución de evaluación dinámica insegura por evaluadores matemáticos y lógicos con listas blancas y límites de complejidad
