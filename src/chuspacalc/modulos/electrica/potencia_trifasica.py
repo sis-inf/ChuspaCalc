@@ -1,4 +1,31 @@
 import math
+from numbers import Real
+
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
+
+
+def _como_real(nombre: str, valor: object) -> float:
+    """Valida que el valor sea un número real y lo convierte a float.
+
+    Args:
+        nombre: Nombre del parámetro, usado en el mensaje de error.
+        valor: Valor recibido.
+
+    Returns:
+        El valor convertido a float.
+
+    Raises:
+        ErrorValidacion: Si el valor es booleano, no es un número real o
+            es demasiado grande para representarse como float.
+    """
+    if isinstance(valor, bool) or not isinstance(valor, Real):
+        mensaje = f"{nombre} debe ser un número real, se recibió: {valor!r}"
+        raise ErrorValidacion(mensaje)
+
+    try:
+        return float(valor)
+    except OverflowError as error:
+        raise ErrorValidacion(f"{nombre} excede el rango numérico") from error
 
 
 def calcular_potencia_trifasica(
@@ -38,19 +65,26 @@ def calcular_potencia_trifasica(
         }
 
     Raises:
-        ValueError: Si los parámetros no son válidos
+        ErrorValidacion: Si algún parámetro numérico no es un número real,
+            es NaN, infinito o está fuera de dominio, o si la conexión no es
+            válida.
+            ErrorValidacion hereda de ValueError.
     """
+    voltaje_linea = _como_real("voltaje_linea", voltaje_linea)
+    corriente_linea = _como_real("corriente_linea", corriente_linea)
+    factor_potencia = _como_real("factor_potencia", factor_potencia)
+
     if not math.isfinite(voltaje_linea) or voltaje_linea <= 0:
-        raise ValueError("voltaje_linea debe ser mayor que 0 y finito")
+        raise ErrorValidacion("voltaje_linea debe ser mayor que 0 y finito")
 
     if not math.isfinite(corriente_linea) or corriente_linea <= 0:
-        raise ValueError("corriente_linea debe ser mayor que 0 y finita")
+        raise ErrorValidacion("corriente_linea debe ser mayor que 0 y finita")
 
     if not math.isfinite(factor_potencia) or not 0 <= factor_potencia <= 1:
-        raise ValueError("factor_potencia debe estar entre 0 y 1 y ser finito")
+        raise ErrorValidacion("factor_potencia debe estar entre 0 y 1 y ser finito")
 
     if conexion not in ("estrella", "triangulo"):
-        raise ValueError("conexion debe ser 'estrella' o 'triangulo'")
+        raise ErrorValidacion("conexion debe ser 'estrella' o 'triangulo'")
 
     # Calcular el ángulo de fase φ a partir del factor de potencia
     angulo_fase = math.acos(factor_potencia)
