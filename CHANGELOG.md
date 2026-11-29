@@ -110,6 +110,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(potencia_trifasica): validación de tipos numéricos, NaN, infinitos y rangos mediante ErrorValidacion; los tipos inválidos ya no lanzan TypeError (#1966).
 - refactor(karnaugh): validación de tipos de entrada, número de variables y valores de la tabla de verdad mediante ErrorValidacion, conservando los mensajes existentes (#2030).
 - refactor(reactancia_capacitiva): las entradas inválidas, no finitas o fuera de dominio lanzan ErrorValidacion (antes TypeError o ValueError) y se agregan anotaciones de tipo completas (#1970).
+- chore(constructor_menu): el menú se limpia antes de reconstruirse para no duplicar acciones y los errores al seleccionar una herramienta se muestran en un cuadro de diálogo; se aplica Black (#2035).
 
 ### Security
 - security(evaluators): sustitución de evaluación dinámica insegura por evaluadores matemáticos y lógicos con listas blancas y límites de complejidad
