@@ -20,7 +20,8 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ## [Unreleased]
 
 ### Fixed
-- fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos
+- fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos (#2026)
+- fix(tabla_ascii): mensajes de validación descriptivos para códigos vacíos, no enteros o fuera del rango 0 a 127
 
 ### Added
 - feat(conversor_longitud): agregado módulo de conversión de longitud
@@ -32,13 +33,19 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- refactor(linear_solver): solve_linear_2x2 rechaza con ErrorValidacion valores no numéricos, bool y determinantes o resultados no finitos (#1929).
 - refactor(herramienta_columna_pandeo): la herramienta valida los campos con ErrorValidacion y rechaza cero, NaN e infinito antes de calcular (#1942).
 - refactor(divisor_tension): entradas positivas y finitas mediante ErrorValidacion, tipos completos y cálculo estable en valores extremos (#1957).
+- refactor(electricidad): validación mediante ErrorValidacion (reemplaza TypeError y ValueError), control de desbordamiento y anotaciones de tipo completas en potencia_electrica (#1969).
+- refactor(resistencia_paralelo): validación de lista, tipos numéricos, NaN, infinitos y límites de dominio mediante ErrorValidacion y anotaciones de tipo completas (#1971).
 - refactor(circuitos_rc_rl): validación de parámetros numéricos mediante ErrorValidacion y anotaciones de tipo completas (#1955).
 - refactor(momento_flector): las entradas inválidas de calcular_momento_max y calcular_momento_maximo lanzan ErrorValidacion; se añade regresión de ambos contratos (#1945).
 - refactor(volumen_excavacion): validación de dimensiones finitas y positivas mediante ErrorValidacion y anotaciones de tipo completas (#1951).
+- refactor(electricidad): validación mediante ErrorValidacion (reemplaza TypeError y ValueError) y anotaciones de tipo completas en electricidad/divisor_tension (#1968).
 - refactor(electrica): validación defensiva y anotaciones de tipo completas en herramienta_circuitos_rc_rl (#1958).
 - refactor(terreno): validación de áreas no negativas y longitud positiva mediante ErrorValidacion y anotaciones de tipo completas (#1949).
+- refactor(geometria): validación numérica y anotaciones de tipo en centroide_triangulo (#1977).
+- refactor(geometria): validación de dimensiones finitas y positivas mediante ErrorValidacion y anotaciones de tipo completas en calculo_area (#1976).
 - chore(utils): documentación y anotaciones de tipos en logging_config (#2048).
 - refactor(ley_ohm): validación de tipos numéricos, NaN, infinitos y desbordamiento de resultados mediante ErrorValidacion y anotaciones de tipo completas (#1964).
 - chore(changelog): actualización de módulos documentados en desarrollo
@@ -47,11 +54,13 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(matrix): validación de matrices nulas o irregulares y escalares no finitos en operaciones matriciales (#1930).
 - refactor(typing): corrección de anotaciones, valores opcionales, parámetros y retornos para validar el paquete con mypy
 - refactor(resolucion_triangulos): validación de lados y ángulos finitos mediante ErrorValidacion y tipos de retorno completos (#1986).
+- refactor(herramienta_resolucion_triangulos): validación de entradas numéricas y finitas, lados positivos y ángulos interiores válidos mediante ErrorValidacion, con anotaciones de tipo completas y pruebas de interfaz ampliadas (#1983).
 - refactor(packaging): consolidación del namespace `chuspacalc` manteniendo el shim de compatibilidad `escuadra`
 - refactor(geometria): validación de dimensiones numéricas, control de desbordamientos mediante ErrorValidacion y anotaciones de tipo completas en volumen (#1988).
 - refactor(coordenadas): validación de coordenadas finitas, radio polar y límites numéricos mediante ErrorValidacion (#1978).
 - chore(dependencies): incorporación de `pytest-qt` a las dependencias de desarrollo utilizadas por la suite y CI
 - chore(quality): normalización selectiva del código y las pruebas para Ruff y Black
+- fix(correccion_fp): validación numérica y tipos completos, con cálculo estable para factores de potencia pequeños, cercanos y operaciones intermedias subnormales (#1956).
 - chore(ui): captura segura de errores y comentarios descriptivos en `progress` (#2042)
 - chore(ui): normalización de señales y captura segura de errores en `ventana_principal` (#2043)
 - refactor(csv_parser): validación de rutas y opciones de lectura, con detección de CSV malformado y compatibilidad con Latin-1 (#1923).
@@ -60,6 +69,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - chore(ui): normalización de señales y slots y captura segura de errores en `widget_herramienta` (#2044)
 - test(chuspacalc): migrar imports históricos a chuspacalc en test_correccion_fp.py (#1873)
 - refactor(transformaciones): validación de parámetros numéricos finitos, detección de resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1987).
+- refactor(herramienta_transformaciones): validación de parámetros numéricos finitos y rangos permitidos, captura de ErrorValidacion en la interfaz y rechazo de resultados no finitos con anotaciones de tipo completas (#1984).
 - refactor(exportador_markdown): validación de entradas nulas, tipos y dimensiones de tablas mediante ErrorValidacion, conservando el escape de celdas (#1926).
 - chore(ui): normalización de señales y captura segura de errores en `dialogo_acerca_de` (#2036)
 - chore(ui): normalización de señales y captura segura de errores en `cargador_herramienta`, mostrando un widget informativo cuando falla la carga de una herramienta (#2034)
@@ -69,6 +79,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - chore(ui): normalización de señales y captura segura de errores en `dialogo_comparar_historial` (#2037)
 - refactor(geometria): validar parámetros numéricos y tipado en diagonal_rectangulo (#1979).
 - refactor(conversor_angulo): validación de valor y unidades mediante ErrorValidacion, rechazo de booleanos, texto y valores no finitos, detección de resultados desbordados y anotaciones de tipo completas (#1991).
+- fix(numeros_complejos): división estable de operandos finitos extremos, conservando por separado cada componente representable y las validaciones existentes (#2009).
 - refactor(conversor_longitud): validación de valor y unidades mediante ErrorValidacion, rechazo de booleanos, texto y valores no finitos, y TypedDict preciso para el retorno (#1993).
 - refactor(conversor_temperatura): validación de tipos numéricos, NaN e infinitos mediante ErrorValidacion y anotaciones de tipo completas (#1997).
 - refactor(matematicas): validar parámetros numéricos y tipado en conversor_energia (#1992).
@@ -84,17 +95,30 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(punto_equilibrio): validación de costos y precios mediante ErrorValidacion, rechazo de booleanos, texto y valores no finitos, detección de márgenes y resultados desbordados, y anotaciones de tipo completas (#1989).
 - refactor(herramienta_conversion_unidades): validación de valores, categorías y unidades mediante ErrorValidacion, rechazo de booleanos, texto y valores no finitos, cero absoluto, detección de resultados desbordados y anotaciones de tipo completas (#2004).
 - refactor(sistemas_lineales): validación de parámetros numéricos finitos, captura de errores de cálculo mediante ErrorValidacion y anotaciones de tipo completas en la herramienta de sistemas lineales (#2007).
+- refactor(exportador_json): validación de tipos de entrada y de la ruta, detección de datos no serializables sin dejar archivos a medias y propagación de ErrorValidacion con anotaciones de tipo completas (#1924).
 - refactor(numeros_primos): es_numero_primo lanza ErrorValidacion ante valores no enteros, booleanos, NaN o infinitos y completa sus anotaciones de tipo (#2010).
 - refactor(progresion_aritmetica): validación de posición, operandos y resultado finitos mediante ErrorValidacion y tipos de retorno completos (#2012).
 - fix(trigonometria): rechazo de booleanos mediante ErrorValidacion en seno, coseno, tangente y arcofunciones, con prueba de regresión (#2013).
 - refactor(numeros_complejos): validación de operandos complejos finitos, control de desbordes y divisiones por cero mediante ErrorValidacion y anotaciones de tipo completas en el módulo de números complejos (#2006).
 - refactor(financiera): validación de parámetros numéricos finitos, control de desbordes y divisiones por cero mediante ErrorValidacion y anotaciones de tipo completas en el módulo de matemática financiera (#2002).
+- refactor(reacciones_carga_distribuida): validación de tipos numéricos, NaN, infinitos y resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1946).
 - refactor(esfuerzo_axial): validación de fuerza y área finitas mediante ErrorValidacion y anotaciones de tipo completas (#1941).
 - refactor(reacciones_viga): validación de carga y longitud positivas mediante ErrorValidacion y anotaciones de tipo completas (#1947).
 - refactor(combinacion_cargas): validación de cargas, factores y viento finitos mediante ErrorValidacion y anotaciones de tipo completas (#1938).
 - refactor(potencia): validación de tipos numéricos, NaN, infinitos y desbordamiento de resultados mediante ErrorValidacion y anotaciones de tipo completas (#1965).
 - refactor(mecanica): calcular_densidad lanza ErrorValidacion ante datos inválidos o un resultado no finito y agrega type hints (#2014).
 - refactor(topografia): calcular_desnivel lanza ErrorValidacion ante datos inválidos o un resultado no finito y agrega type hints (#2032).
+- refactor(fisica): validar parametros con ErrorValidacion y agregar tipado en energia_cinetica (#1973)
+- refactor(fisica): validar parametros con ErrorValidacion y agregar tipado en presion_hidrostatica (#1974)
+- refactor(matematicas): validar datos con ErrorValidacion y agregar tipado en estadisticas (#2001)
+- refactor(plantilla_exportacion): validación de formato, campos e incluir_pasos mediante ErrorValidacion, actualización atómica que solo modifica opciones válidas y anotaciones de tipo completas (#1927).
+- refactor(columna_pandeo): errores de entrada y dominio de `calcular_carga_critica_euler` mediante ErrorValidacion, con rechazo de booleanos, texto, valores no finitos y enteros desbordados (#1937).
+- refactor(potencia_trifasica): validación de tipos numéricos, NaN, infinitos y rangos mediante ErrorValidacion; los tipos inválidos ya no lanzan TypeError (#1966).
+- refactor(karnaugh): validación de tipos de entrada, número de variables y valores de la tabla de verdad mediante ErrorValidacion, conservando los mensajes existentes (#2030).
+- refactor(reactancia_capacitiva): las entradas inválidas, no finitas o fuera de dominio lanzan ErrorValidacion (antes TypeError o ValueError) y se agregan anotaciones de tipo completas (#1970).
+- chore(constructor_menu): el menú se limpia antes de reconstruirse para no duplicar acciones y los errores al seleccionar una herramienta se muestran en un cuadro de diálogo; se aplica Black (#2035).
+- chore(dialogo_preview_exportacion): el diálogo se abre aunque falle la vista previa, los errores al generarla, alternar o copiar se muestran en un aviso, los botones pasan a ser atributos y se aplica Black (#2038).
+- refactor(transformadores): validación de voltajes y potencia positivos mediante ErrorValidacion y anotaciones de tipo completas (#1967).
 
 ### Security
 - security(evaluators): sustitución de evaluación dinámica insegura por evaluadores matemáticos y lógicos con listas blancas y límites de complejidad
