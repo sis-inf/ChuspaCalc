@@ -42,6 +42,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(electrica): validación defensiva y anotaciones de tipo completas en herramienta_circuitos_rc_rl (#1958).
 - refactor(terreno): validación de áreas no negativas y longitud positiva mediante ErrorValidacion y anotaciones de tipo completas (#1949).
 - refactor(geometria): validación numérica y anotaciones de tipo en centroide_triangulo (#1977).
+- refactor(geometria): validación de dimensiones finitas y positivas mediante ErrorValidacion y anotaciones de tipo completas en calculo_area (#1976).
 - chore(utils): documentación y anotaciones de tipos en logging_config (#2048).
 - refactor(ley_ohm): validación de tipos numéricos, NaN, infinitos y desbordamiento de resultados mediante ErrorValidacion y anotaciones de tipo completas (#1964).
 - chore(changelog): actualización de módulos documentados en desarrollo
