@@ -114,6 +114,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(reactancia_capacitiva): las entradas inválidas, no finitas o fuera de dominio lanzan ErrorValidacion (antes TypeError o ValueError) y se agregan anotaciones de tipo completas (#1970).
 - chore(constructor_menu): el menú se limpia antes de reconstruirse para no duplicar acciones y los errores al seleccionar una herramienta se muestran en un cuadro de diálogo; se aplica Black (#2035).
 - chore(dialogo_preview_exportacion): el diálogo se abre aunque falle la vista previa, los errores al generarla, alternar o copiar se muestran en un aviso, los botones pasan a ser atributos y se aplica Black (#2038).
+- refactor(transformadores): validación de voltajes y potencia positivos mediante ErrorValidacion y anotaciones de tipo completas (#1967).
 
 ### Security
 - security(evaluators): sustitución de evaluación dinámica insegura por evaluadores matemáticos y lógicos con listas blancas y límites de complejidad
