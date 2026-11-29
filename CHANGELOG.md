@@ -35,6 +35,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(linear_solver): solve_linear_2x2 rechaza con ErrorValidacion valores no numéricos, bool y determinantes o resultados no finitos (#1929).
 - refactor(herramienta_columna_pandeo): la herramienta valida los campos con ErrorValidacion y rechaza cero, NaN e infinito antes de calcular (#1942).
 - refactor(divisor_tension): entradas positivas y finitas mediante ErrorValidacion, tipos completos y cálculo estable en valores extremos (#1957).
+- refactor(electricidad): validación mediante ErrorValidacion (reemplaza TypeError y ValueError), control de desbordamiento y anotaciones de tipo completas en potencia_electrica (#1969).
 - refactor(resistencia_paralelo): validación de lista, tipos numéricos, NaN, infinitos y límites de dominio mediante ErrorValidacion y anotaciones de tipo completas (#1971).
 - refactor(circuitos_rc_rl): validación de parámetros numéricos mediante ErrorValidacion y anotaciones de tipo completas (#1955).
 - refactor(momento_flector): las entradas inválidas de calcular_momento_max y calcular_momento_maximo lanzan ErrorValidacion; se añade regresión de ambos contratos (#1945).
