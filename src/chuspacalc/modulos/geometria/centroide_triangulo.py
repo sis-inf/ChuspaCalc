@@ -4,7 +4,10 @@ from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 
 Punto = tuple[int | float, int | float] | list[int | float]
 
-def calcular_centroide_triangulo(p1: Punto, p2: Punto, p3: Punto) -> tuple[float, float]:
+
+def calcular_centroide_triangulo(
+    p1: Punto, p2: Punto, p3: Punto
+) -> tuple[float, float]:
     """
 
     Calcula las coordenadas del centroide de un triángulo.
