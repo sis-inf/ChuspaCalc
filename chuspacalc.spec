@@ -23,7 +23,6 @@ modulos_estudiantiles = [
 
 hiddenimports = (
     collect_submodules("chuspacalc.modulos")
-    + collect_submodules("escuadra.modulos")
     + [
         "PySide6.QtCore",
         "PySide6.QtGui",
