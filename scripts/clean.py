@@ -24,6 +24,9 @@ DIRECTORIOS_EN_CUALQUIER_NIVEL = frozenset(
 )
 # Directorios que solo se eliminan en la raíz del repositorio.
 DIRECTORIOS_EN_RAIZ = frozenset({"htmlcov", "build", "dist"})
+# Dentro de estos destinos tampoco se admiten carpetas de código ni de pruebas.
+# No se aplica a las cachés, que pueden reproducir los nombres de los paquetes.
+PROTEGIDOS_EN_SALIDAS = frozenset({"src", "tests"})
 EXTENSION_PERMITIDA = ".pyc"
 # Directorios en los que nunca se entra.
 DIRECTORIOS_PROTEGIDOS = frozenset({".git", ".venv", "venv", "env", "node_modules"})
@@ -52,16 +55,18 @@ def es_enlace(ruta: Path) -> bool:
     )
 
 
-def _validar_destino(ruta: Path, raiz: Path) -> None:
+def _validar_destino(ruta: Path, raiz: Path, protegidos: frozenset[str]) -> None:
     """
     Comprueba que un destino y todo su contenido se puedan borrar.
 
     Args:
-        ruta: Destino candidato.
+        ruta: Destino candidato o elemento contenido en él.
         raiz: Raíz resuelta del repositorio.
+        protegidos: Nombres que no pueden aparecer dentro del destino.
 
     Raises:
-        DestinoInseguroError: Si hay un enlace o la ruta sale del repositorio.
+        DestinoInseguroError: Si hay un enlace, un elemento protegido, un
+            entorno virtual o la ruta sale del repositorio.
     """
     if es_enlace(ruta):
         raise DestinoInseguroError(f"{ruta} es un enlace o una unión")
@@ -70,9 +75,14 @@ def _validar_destino(ruta: Path, raiz: Path) -> None:
     if resuelta != ruta or raiz not in resuelta.parents:
         raise DestinoInseguroError(f"{ruta} apunta fuera de su ubicación esperada")
 
+    if ruta.name.lower() in protegidos:
+        raise DestinoInseguroError(f"{ruta} está protegido")
+
     if ruta.is_dir():
+        if (ruta / "pyvenv.cfg").exists():
+            raise DestinoInseguroError(f"{ruta} es un entorno virtual")
         for hijo in ruta.iterdir():
-            _validar_destino(hijo, raiz)
+            _validar_destino(hijo, raiz, protegidos)
 
 
 def buscar_destinos(raiz: Path) -> list[Path]:
@@ -97,7 +107,7 @@ def buscar_destinos(raiz: Path) -> list[Path]:
         actual = pendientes.pop()
         for ruta in actual.iterdir():
             nombre = ruta.name
-            if nombre in DIRECTORIOS_PROTEGIDOS:
+            if nombre.lower() in DIRECTORIOS_PROTEGIDOS:
                 continue
 
             es_directorio_permitido = nombre in DIRECTORIOS_EN_CUALQUIER_NIVEL or (
@@ -106,7 +116,10 @@ def buscar_destinos(raiz: Path) -> list[Path]:
             es_archivo_permitido = ruta.suffix == EXTENSION_PERMITIDA
 
             if es_directorio_permitido or es_archivo_permitido:
-                _validar_destino(ruta, raiz)
+                protegidos = DIRECTORIOS_PROTEGIDOS
+                if nombre in DIRECTORIOS_EN_RAIZ:
+                    protegidos = protegidos | PROTEGIDOS_EN_SALIDAS
+                _validar_destino(ruta, raiz, protegidos)
                 tipo_correcto = (
                     ruta.is_dir() if es_directorio_permitido else ruta.is_file()
                 )

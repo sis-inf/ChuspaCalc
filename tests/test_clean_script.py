@@ -76,6 +76,39 @@ def test_no_entra_en_directorios_protegidos(repo, protegido):
     assert archivo.exists()
 
 
+@pytest.mark.parametrize(
+    "relativa",
+    [
+        "build/.git/HEAD",
+        "build/a/b/.git",
+        "dist/.venv/lib/x.py",
+        "htmlcov/venv/x",
+        ".mypy_cache/env/x",
+        "src/pkg/__pycache__/node_modules/x",
+        "dist/.GIT/HEAD",
+        "build/src/codigo.py",
+        "dist/a/tests/test_x.py",
+        "build/mi_entorno/pyvenv.cfg",
+        "dist/pyvenv.cfg",
+    ],
+)
+def test_aborta_si_un_destino_contiene_algo_protegido(repo, relativa):
+    protegido = _crear(repo / relativa)
+    antes = _contenido(repo)
+
+    with pytest.raises(clean.DestinoInseguroError):
+        clean.limpiar(repo)
+
+    assert protegido.exists()
+    assert _contenido(repo) == antes
+
+
+def test_cache_puede_reproducir_nombres_de_paquetes(repo):
+    _crear(repo / ".mypy_cache" / "3.12" / "tests" / "t.json")
+    clean.limpiar(repo)
+    assert not (repo / ".mypy_cache").exists()
+
+
 def test_no_toca_entorno_virtual_con_otro_nombre(repo):
     _crear(repo / "mi_entorno" / "pyvenv.cfg")
     archivo = _crear(repo / "mi_entorno" / "x.pyc")
