@@ -143,3 +143,8 @@ def test_acepta_fraction_como_numero_real():
     resultado = calcular_potencia_trifasica(400, 10, Fraction(4, 5))
 
     assert resultado["potencia_activa"] == pytest.approx(5542.562584220407)
+
+
+def test_resultado_no_finito_lanza_error_validacion():
+    with pytest.raises(ErrorValidacion, match="finito"):
+        calcular_potencia_trifasica(1e308, 1e308, 0.8)

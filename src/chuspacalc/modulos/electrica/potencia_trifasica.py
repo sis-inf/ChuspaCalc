@@ -67,7 +67,8 @@ def calcular_potencia_trifasica(
     Raises:
         ErrorValidacion: Si algún parámetro numérico no es un número real,
             es NaN, infinito o está fuera de dominio, o si la conexión no es
-            válida.
+            válida, o si alguna potencia calculada no es finita (por
+            desbordamiento).
             ErrorValidacion hereda de ValueError.
     """
     voltaje_linea = _como_real("voltaje_linea", voltaje_linea)
@@ -95,6 +96,11 @@ def calcular_potencia_trifasica(
     potencia_aparente = raiz_3 * voltaje_linea * corriente_linea
     potencia_activa = potencia_aparente * factor_potencia
     potencia_reactiva = potencia_aparente * math.sin(angulo_fase)
+
+    potencias = (potencia_activa, potencia_reactiva, potencia_aparente)
+    if not all(math.isfinite(valor) for valor in potencias):
+        mensaje = "el resultado debe ser finito: los valores exceden el rango numérico"
+        raise ErrorValidacion(mensaje)
 
     return {
         "potencia_activa": float(potencia_activa),
