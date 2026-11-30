@@ -20,6 +20,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ## [Unreleased]
 
 ### Fixed
+- fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos (#2026)
 - fix(tabla_ascii): mensajes de validación descriptivos para códigos vacíos, no enteros o fuera del rango 0 a 127
 
 ### Added
