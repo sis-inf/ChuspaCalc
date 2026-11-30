@@ -23,7 +23,6 @@ modulos_estudiantiles = [
 
 hiddenimports = (
     collect_submodules("chuspacalc.modulos")
-    + collect_submodules("escuadra.modulos")
     + [
         "PySide6.QtCore",
         "PySide6.QtGui",
@@ -65,7 +64,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="ChuspaCalc",
+    name="chuspacalc",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
