@@ -24,7 +24,9 @@ def _validar_numeros(numeros: Sequence[float], nombre: str) -> list[float]:
         ErrorValidacion: Si la entrada no es una secuencia válida,
             está vacía o contiene valores no numéricos o no finitos.
     """
-    if not isinstance(numeros, Sequence) or isinstance(numeros, (str, bytes, bytearray)):
+    if not isinstance(numeros, Sequence) or isinstance(
+        numeros, (str, bytes, bytearray)
+    ):
         raise ErrorValidacion(f"'{nombre}' debe ser una lista o tupla de números.")
 
     if len(numeros) == 0:
