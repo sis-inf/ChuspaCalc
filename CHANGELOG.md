@@ -20,6 +20,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ## [Unreleased]
 
 ### Fixed
+- fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos (#2026)
 - fix(tabla_ascii): mensajes de validación descriptivos para códigos vacíos, no enteros o fuera del rango 0 a 127
 
 ### Added
@@ -33,6 +34,8 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 
 ### Changed
 - refactor(stats): validación de secuencias numéricas, rechazo de entradas inválidas y valores no finitos, y manejo de casos límite en las funciones estadísticas (#1932).
+- chore(core): documentar y tipar componentes en registry (#1921)
+- chore(dev): objetivos de calidad del Makefile alineados con CI y limpieza portátil y segura con `scripts/clean.py` (#1899)
 - refactor(linear_solver): solve_linear_2x2 rechaza con ErrorValidacion valores no numéricos, bool y determinantes o resultados no finitos (#1929).
 - refactor(herramienta_columna_pandeo): la herramienta valida los campos con ErrorValidacion y rechaza cero, NaN e infinito antes de calcular (#1942).
 - refactor(divisor_tension): entradas positivas y finitas mediante ErrorValidacion, tipos completos y cálculo estable en valores extremos (#1957).
@@ -69,6 +72,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - chore(ui): normalización de señales y slots y captura segura de errores en `widget_herramienta` (#2044)
 - test(chuspacalc): migrar imports históricos a chuspacalc en test_correccion_fp.py (#1873)
 - refactor(transformaciones): validación de parámetros numéricos finitos, detección de resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1987).
+- refactor(exportador_latex): validación de mapeos, claves, valores, resultados y fórmulas mediante ErrorValidacion, rechazo de valores nulos, booleanos y números no finitos, y anotaciones de tipo completas (#1925).
 - refactor(herramienta_transformaciones): validación de parámetros numéricos finitos y rangos permitidos, captura de ErrorValidacion en la interfaz y rechazo de resultados no finitos con anotaciones de tipo completas (#1984).
 - refactor(exportador_markdown): validación de entradas nulas, tipos y dimensiones de tablas mediante ErrorValidacion, conservando el escape de celdas (#1926).
 - chore(ui): normalización de señales y captura segura de errores en `dialogo_acerca_de` (#2036)
