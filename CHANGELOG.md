@@ -33,6 +33,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- refactor(stats): validación de secuencias numéricas, rechazo de entradas inválidas y valores no finitos, y manejo de casos límite en las funciones estadísticas (#1932).
 - chore(core): documentar y tipar componentes en registry (#1921)
 - chore(dev): objetivos de calidad del Makefile alineados con CI y limpieza portátil y segura con `scripts/clean.py` (#1899)
 - refactor(linear_solver): solve_linear_2x2 rechaza con ErrorValidacion valores no numéricos, bool y determinantes o resultados no finitos (#1929).
