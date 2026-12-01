@@ -34,6 +34,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 
 ### Changed
 - fix(diseno_vial): validar entradas y resultados de la herramienta con ErrorValidacion, completar tipos y mostrar errores descriptivos en la interfaz (#1944).
+- refactor(area_seccion): validación de parámetros numéricos finitos y positivos, control de desbordamientos mediante ErrorValidacion y anotaciones de tipo completas (#1935).
 - chore(core): documentar y tipar componentes en registry (#1921)
 - chore(dev): objetivos de calidad del Makefile alineados con CI y limpieza portátil y segura con `scripts/clean.py` (#1899)
 - refactor(linear_solver): solve_linear_2x2 rechaza con ErrorValidacion valores no numéricos, bool y determinantes o resultados no finitos (#1929).
