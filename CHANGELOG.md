@@ -71,6 +71,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - chore(ui): normalización de señales y slots y captura segura de errores en `widget_herramienta` (#2044)
 - test(chuspacalc): migrar imports históricos a chuspacalc en test_correccion_fp.py (#1873)
 - refactor(transformaciones): validación de parámetros numéricos finitos, detección de resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1987).
+- refactor(exportador_latex): validación de mapeos, claves, valores, resultados y fórmulas mediante ErrorValidacion, rechazo de valores nulos, booleanos y números no finitos, y anotaciones de tipo completas (#1925).
 - refactor(herramienta_transformaciones): validación de parámetros numéricos finitos y rangos permitidos, captura de ErrorValidacion en la interfaz y rechazo de resultados no finitos con anotaciones de tipo completas (#1984).
 - refactor(exportador_markdown): validación de entradas nulas, tipos y dimensiones de tablas mediante ErrorValidacion, conservando el escape de celdas (#1926).
 - chore(ui): normalización de señales y captura segura de errores en `dialogo_acerca_de` (#2036)
