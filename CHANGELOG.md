@@ -43,6 +43,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(resistencia_paralelo): validación de lista, tipos numéricos, NaN, infinitos y límites de dominio mediante ErrorValidacion y anotaciones de tipo completas (#1971).
 - refactor(herramienta_combinacion_cargas): la herramienta valida las cargas con ErrorValidacion y muestra el error en la etiqueta del resultado en lugar de dejar escapar la excepción (#1943).
 - refactor(diseno_vial): validación de valores finitos y resultados con ErrorValidacion; ErrorDisenoVial pasa a ser ErrorValidacion (#1940).
+- refactor(deflexion_viga): calcular_deflexion_max valida reales finitos con ErrorValidacion y rechaza bool, texto, NaN e infinito (#1939).
 - refactor(circuitos_rc_rl): validación de parámetros numéricos mediante ErrorValidacion y anotaciones de tipo completas (#1955).
 - refactor(momento_flector): las entradas inválidas de calcular_momento_max y calcular_momento_maximo lanzan ErrorValidacion; se añade regresión de ambos contratos (#1945).
 - refactor(volumen_excavacion): validación de dimensiones finitas y positivas mediante ErrorValidacion y anotaciones de tipo completas (#1951).
