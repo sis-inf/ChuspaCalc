@@ -1,0 +1,1168 @@
+{
+  "version": "1.0.0",
+  "nombre": "casos_benchmark_calculo",
+  "descripcion": "Casos de referencia para verificar la precisión de las herramientas de ChuspaCalc y servir de entrada a scripts de benchmark. Los valores esperados se calcularon de forma independiente con aritmética exacta (fracciones y decimales de 60 dígitos), no a partir de la salida de chuspacalc.",
+  "esquema": {
+    "version": "Versión semántica del esquema y del contenido de este archivo.",
+    "regla_de_comparacion": "Un valor numérico obtenido coincide con el esperado si abs(obtenido - esperado) <= max(tolerancia.absoluta, tolerancia.relativa * abs(esperado)). Si tolerancia es null, la comparación es por igualdad exacta (cadenas, enteros, booleanos y errores).",
+    "casos[].id": "Identificador único: prefijo de la carrera + número (CIV, ELE, GEO, MAT, SIS).",
+    "casos[].carrera": "civil | electrica | geometria | matematicas | sistemas (carpeta de chuspacalc.modulos).",
+    "casos[].herramienta": "Nombre del módulo de la herramienta dentro de su carrera.",
+    "casos[].modulo": "Ruta importable del módulo.",
+    "casos[].funcion": "Nombre de la función pública que se invoca.",
+    "casos[].categoria": "normal = caso típico | borde = valor límite o caso especial válido | error = entrada inválida que debe lanzar una excepción.",
+    "casos[].descripcion": "Qué verifica el caso.",
+    "casos[].entradas": "Argumentos con nombre (kwargs) con los que se invoca la función. Una magnitud omitida equivale a None.",
+    "casos[].esperado": "Valor que debe devolver la función. Si es un objeto, solo se comparan las claves listadas (las demás, como las unidades, se ignoran). Si es {\"error\": \"Tipo\"}, la función debe lanzar una excepción de ese tipo.",
+    "casos[].tolerancia": "null o {absoluta, relativa}. Se aplica a todos los campos numéricos de esperado.",
+    "casos[].formula": "Fórmula o razonamiento con el que se obtuvo el valor esperado (opcional)."
+  },
+  "tolerancias_de_referencia": {
+    "general": {
+      "absoluta": 1e-09,
+      "relativa": 1e-09
+    },
+    "salida_redondeada_4_decimales": {
+      "absoluta": 5e-05,
+      "relativa": 0.0
+    },
+    "exacta": null
+  },
+  "resumen": {
+    "civil": 12,
+    "electrica": 10,
+    "geometria": 11,
+    "matematicas": 11,
+    "sistemas": 15,
+    "total": 59
+  },
+  "casos": [
+    {
+      "id": "CIV-01",
+      "carrera": "civil",
+      "herramienta": "esfuerzo_axial",
+      "modulo": "chuspacalc.modulos.civil.esfuerzo_axial",
+      "funcion": "calcular_esfuerzo_axial",
+      "categoria": "normal",
+      "descripcion": "Esfuerzo normal en tracción",
+      "entradas": {
+        "fuerza": 50000,
+        "area": 0.002
+      },
+      "esperado": 25000000.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "sigma = F / A  (Pa)"
+    },
+    {
+      "id": "CIV-02",
+      "carrera": "civil",
+      "herramienta": "momento_flector",
+      "modulo": "chuspacalc.modulos.civil.momento_flector",
+      "funcion": "calcular_momento_max",
+      "categoria": "normal",
+      "descripcion": "Viga simplemente apoyada con carga puntual central",
+      "entradas": {
+        "longitud": 6,
+        "carga": 10,
+        "tipo_carga": "puntual_central"
+      },
+      "esperado": {
+        "momento_max": 15.0,
+        "posicion": 3.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "Mmax = P*L/4  (kN·m)"
+    },
+    {
+      "id": "CIV-03",
+      "carrera": "civil",
+      "herramienta": "momento_flector",
+      "modulo": "chuspacalc.modulos.civil.momento_flector",
+      "funcion": "calcular_momento_max",
+      "categoria": "normal",
+      "descripcion": "Viga simplemente apoyada con carga distribuida",
+      "entradas": {
+        "longitud": 6,
+        "carga": 10,
+        "tipo_carga": "distribuida"
+      },
+      "esperado": {
+        "momento_max": 45.0,
+        "posicion": 3.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "Mmax = w*L^2/8  (kN·m)"
+    },
+    {
+      "id": "CIV-04",
+      "carrera": "civil",
+      "herramienta": "deflexion_viga",
+      "modulo": "chuspacalc.modulos.civil.deflexion_viga",
+      "funcion": "calcular_deflexion_max",
+      "categoria": "normal",
+      "descripcion": "Deflexión máxima con carga puntual central (resultado en mm)",
+      "entradas": {
+        "longitud": 4,
+        "carga": 10,
+        "modulo_elasticidad": 200000000.0,
+        "inercia": 8e-05,
+        "tipo_carga": "puntual_central"
+      },
+      "esperado": {
+        "deflexion_max": 0.8333333333333334,
+        "posicion": 2.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "delta = P*L^3/(48*E*I)*1000  (mm)"
+    },
+    {
+      "id": "CIV-05",
+      "carrera": "civil",
+      "herramienta": "deflexion_viga",
+      "modulo": "chuspacalc.modulos.civil.deflexion_viga",
+      "funcion": "calcular_deflexion_max",
+      "categoria": "normal",
+      "descripcion": "Deflexión máxima con carga distribuida (resultado en mm)",
+      "entradas": {
+        "longitud": 4,
+        "carga": 10,
+        "modulo_elasticidad": 200000000.0,
+        "inercia": 8e-05,
+        "tipo_carga": "distribuida"
+      },
+      "esperado": {
+        "deflexion_max": 2.0833333333333335,
+        "posicion": 2.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "delta = 5*w*L^4/(384*E*I)*1000  (mm)"
+    },
+    {
+      "id": "CIV-06",
+      "carrera": "civil",
+      "herramienta": "area_seccion",
+      "modulo": "chuspacalc.modulos.civil.area_seccion",
+      "funcion": "area_circular_hueca",
+      "categoria": "normal",
+      "descripcion": "Área de una corona circular",
+      "entradas": {
+        "radio_ext": 5,
+        "radio_int": 3
+      },
+      "esperado": 50.26548245743669,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "A = pi*(Re^2 - Ri^2) = 16*pi"
+    },
+    {
+      "id": "CIV-07",
+      "carrera": "civil",
+      "herramienta": "area_seccion",
+      "modulo": "chuspacalc.modulos.civil.area_seccion",
+      "funcion": "momento_inercia_rectangular",
+      "categoria": "normal",
+      "descripcion": "Inercia de una sección rectangular respecto a su eje centroidal",
+      "entradas": {
+        "base": 0.3,
+        "altura": 0.5
+      },
+      "esperado": 0.003125,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "I = b*h^3/12  (m^4)"
+    },
+    {
+      "id": "CIV-08",
+      "carrera": "civil",
+      "herramienta": "area_seccion",
+      "modulo": "chuspacalc.modulos.civil.area_seccion",
+      "funcion": "radio_giro",
+      "categoria": "normal",
+      "descripcion": "Radio de giro de la sección rectangular 0.3 x 0.5 m",
+      "entradas": {
+        "inercia": 0.003125,
+        "area": 0.15
+      },
+      "esperado": 0.14433756729740643,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "r = sqrt(I/A)"
+    },
+    {
+      "id": "CIV-09",
+      "carrera": "civil",
+      "herramienta": "esfuerzo_axial",
+      "modulo": "chuspacalc.modulos.civil.esfuerzo_axial",
+      "funcion": "calcular_esfuerzo_axial",
+      "categoria": "borde",
+      "descripcion": "Compresión: la fuerza negativa da esfuerzo negativo",
+      "entradas": {
+        "fuerza": -50000,
+        "area": 0.002
+      },
+      "esperado": -25000000.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "sigma = F / A"
+    },
+    {
+      "id": "CIV-10",
+      "carrera": "civil",
+      "herramienta": "esfuerzo_axial",
+      "modulo": "chuspacalc.modulos.civil.esfuerzo_axial",
+      "funcion": "calcular_esfuerzo_axial",
+      "categoria": "error",
+      "descripcion": "Área igual a cero",
+      "entradas": {
+        "fuerza": 50000,
+        "area": 0
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "CIV-11",
+      "carrera": "civil",
+      "herramienta": "deflexion_viga",
+      "modulo": "chuspacalc.modulos.civil.deflexion_viga",
+      "funcion": "calcular_deflexion_max",
+      "categoria": "error",
+      "descripcion": "Longitud de viga igual a cero",
+      "entradas": {
+        "longitud": 0,
+        "carga": 10,
+        "modulo_elasticidad": 200000000.0,
+        "inercia": 8e-05
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "CIV-12",
+      "carrera": "civil",
+      "herramienta": "area_seccion",
+      "modulo": "chuspacalc.modulos.civil.area_seccion",
+      "funcion": "area_circular_hueca",
+      "categoria": "error",
+      "descripcion": "Radio interior mayor que el exterior",
+      "entradas": {
+        "radio_ext": 3,
+        "radio_int": 5
+      },
+      "esperado": {
+        "error": "ValueError"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "ELE-01",
+      "carrera": "electrica",
+      "herramienta": "ley_ohm",
+      "modulo": "chuspacalc.modulos.electrica.ley_ohm",
+      "funcion": "calcular_ohm",
+      "categoria": "normal",
+      "descripcion": "Corriente a partir de V y R",
+      "entradas": {
+        "voltaje": 12,
+        "resistencia": 4
+      },
+      "esperado": {
+        "corriente": 3.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "I = V / R  (A)"
+    },
+    {
+      "id": "ELE-02",
+      "carrera": "electrica",
+      "herramienta": "ley_ohm",
+      "modulo": "chuspacalc.modulos.electrica.ley_ohm",
+      "funcion": "calcular_ohm",
+      "categoria": "normal",
+      "descripcion": "Voltaje a partir de I y R",
+      "entradas": {
+        "corriente": 0.5,
+        "resistencia": 220
+      },
+      "esperado": {
+        "voltaje": 110.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "V = I * R  (V)"
+    },
+    {
+      "id": "ELE-03",
+      "carrera": "electrica",
+      "herramienta": "potencia",
+      "modulo": "chuspacalc.modulos.electrica.potencia",
+      "funcion": "potencia_vi",
+      "categoria": "normal",
+      "descripcion": "Potencia a partir de V e I",
+      "entradas": {
+        "voltaje": 12,
+        "corriente": 2
+      },
+      "esperado": 24.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "P = V * I  (W)"
+    },
+    {
+      "id": "ELE-04",
+      "carrera": "electrica",
+      "herramienta": "divisor_tension",
+      "modulo": "chuspacalc.modulos.electrica.divisor_tension",
+      "funcion": "calcular_tension_salida",
+      "categoria": "normal",
+      "descripcion": "Divisor de tensión resistivo",
+      "entradas": {
+        "v_entrada": 12,
+        "r1": 1000,
+        "r2": 2000
+      },
+      "esperado": {
+        "v_salida": 8.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "Vout = Vin*R2/(R1+R2)  (V)"
+    },
+    {
+      "id": "ELE-05",
+      "carrera": "electrica",
+      "herramienta": "caida_tension",
+      "modulo": "chuspacalc.modulos.electrica.caida_tension",
+      "funcion": "calcular_caida",
+      "categoria": "normal",
+      "descripcion": "Caída de tensión monofásica en cobre (100 m, 15 A, 4 mm²)",
+      "entradas": {
+        "longitud": 100,
+        "corriente": 15,
+        "seccion": 4,
+        "material": "cobre"
+      },
+      "esperado": {
+        "caida_v": 12.9,
+        "porcentaje": 5.863636363636363,
+        "admisible": false
+      },
+      "tolerancia": {
+        "absoluta": 5e-05,
+        "relativa": 0.0
+      },
+      "formula": "DV = 2*rho*L*I/S con rho(cobre)=0.0172 ohm·mm²/m; porcentaje = DV/220*100 (la función lo redondea a 4 decimales)"
+    },
+    {
+      "id": "ELE-06",
+      "carrera": "electrica",
+      "herramienta": "caida_tension",
+      "modulo": "chuspacalc.modulos.electrica.caida_tension",
+      "funcion": "calcular_caida",
+      "categoria": "normal",
+      "descripcion": "Caída de tensión en aluminio dentro del límite admisible (<= 3 %)",
+      "entradas": {
+        "longitud": 50,
+        "corriente": 10,
+        "seccion": 6,
+        "material": "aluminio"
+      },
+      "esperado": {
+        "caida_v": 4.7,
+        "porcentaje": 2.1363636363636362,
+        "admisible": true
+      },
+      "tolerancia": {
+        "absoluta": 5e-05,
+        "relativa": 0.0
+      },
+      "formula": "DV = 2*rho*L*I/S con rho(aluminio)=0.0282 ohm·mm²/m; admisible si porcentaje <= 3"
+    },
+    {
+      "id": "ELE-07",
+      "carrera": "electrica",
+      "herramienta": "caida_tension",
+      "modulo": "chuspacalc.modulos.electrica.caida_tension",
+      "funcion": "calcular_caida",
+      "categoria": "borde",
+      "descripcion": "Factor de potencia 0.8 reduce la caída",
+      "entradas": {
+        "longitud": 100,
+        "corriente": 15,
+        "seccion": 4,
+        "material": "cobre",
+        "factor_potencia": 0.8
+      },
+      "esperado": {
+        "caida_v": 10.32,
+        "porcentaje": 4.6909090909090905,
+        "admisible": false
+      },
+      "tolerancia": {
+        "absoluta": 5e-05,
+        "relativa": 0.0
+      },
+      "formula": "DV = 2*rho*L*I*cos(phi)/S"
+    },
+    {
+      "id": "ELE-08",
+      "carrera": "electrica",
+      "herramienta": "ley_ohm",
+      "modulo": "chuspacalc.modulos.electrica.ley_ohm",
+      "funcion": "calcular_ohm",
+      "categoria": "error",
+      "descripcion": "Resistencia igual a cero",
+      "entradas": {
+        "voltaje": 12,
+        "resistencia": 0
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "ELE-09",
+      "carrera": "electrica",
+      "herramienta": "ley_ohm",
+      "modulo": "chuspacalc.modulos.electrica.ley_ohm",
+      "funcion": "calcular_ohm",
+      "categoria": "error",
+      "descripcion": "Se proporcionan las tres magnitudes",
+      "entradas": {
+        "voltaje": 12,
+        "corriente": 2,
+        "resistencia": 6
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "ELE-10",
+      "carrera": "electrica",
+      "herramienta": "caida_tension",
+      "modulo": "chuspacalc.modulos.electrica.caida_tension",
+      "funcion": "calcular_caida",
+      "categoria": "error",
+      "descripcion": "Material no reconocido",
+      "entradas": {
+        "longitud": 100,
+        "corriente": 15,
+        "seccion": 4,
+        "material": "oro"
+      },
+      "esperado": {
+        "error": "ValueError"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "GEO-01",
+      "carrera": "geometria",
+      "herramienta": "perimetro",
+      "modulo": "chuspacalc.modulos.geometria.perimetro",
+      "funcion": "perimetro_circulo",
+      "categoria": "normal",
+      "descripcion": "Circunferencia de radio 1",
+      "entradas": {
+        "radio": 1
+      },
+      "esperado": 6.283185307179586,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "P = 2*pi*r"
+    },
+    {
+      "id": "GEO-02",
+      "carrera": "geometria",
+      "herramienta": "volumen",
+      "modulo": "chuspacalc.modulos.geometria.volumen",
+      "funcion": "volumen_esfera",
+      "categoria": "normal",
+      "descripcion": "Volumen de una esfera de radio 3",
+      "entradas": {
+        "radio": 3
+      },
+      "esperado": 113.09733552923255,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "V = (4/3)*pi*r^3 = 36*pi"
+    },
+    {
+      "id": "GEO-03",
+      "carrera": "geometria",
+      "herramienta": "volumen",
+      "modulo": "chuspacalc.modulos.geometria.volumen",
+      "funcion": "volumen_cilindro",
+      "categoria": "normal",
+      "descripcion": "Volumen de un cilindro r=2, h=5",
+      "entradas": {
+        "radio": 2,
+        "altura": 5
+      },
+      "esperado": 62.83185307179586,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "V = pi*r^2*h = 20*pi"
+    },
+    {
+      "id": "GEO-04",
+      "carrera": "geometria",
+      "herramienta": "volumen",
+      "modulo": "chuspacalc.modulos.geometria.volumen",
+      "funcion": "volumen_cono",
+      "categoria": "normal",
+      "descripcion": "Volumen de un cono r=3, h=4",
+      "entradas": {
+        "radio": 3,
+        "altura": 4
+      },
+      "esperado": 37.69911184307752,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "V = pi*r^2*h/3 = 12*pi"
+    },
+    {
+      "id": "GEO-05",
+      "carrera": "geometria",
+      "herramienta": "area_rombo",
+      "modulo": "chuspacalc.modulos.geometria.area_rombo",
+      "funcion": "calcular_area_rombo",
+      "categoria": "normal",
+      "descripcion": "Área de un rombo con diagonales 10 y 6",
+      "entradas": {
+        "diagonal_mayor": 10,
+        "diagonal_menor": 6
+      },
+      "esperado": 30.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "A = D*d/2"
+    },
+    {
+      "id": "GEO-06",
+      "carrera": "geometria",
+      "herramienta": "diagonal_rectangulo",
+      "modulo": "chuspacalc.modulos.geometria.diagonal_rectangulo",
+      "funcion": "calcular_diagonal_rectangulo",
+      "categoria": "normal",
+      "descripcion": "Diagonal de un rectángulo 3 x 4 (terna pitagórica)",
+      "entradas": {
+        "base": 3,
+        "altura": 4
+      },
+      "esperado": 5.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "d = sqrt(b^2 + h^2) = 5"
+    },
+    {
+      "id": "GEO-07",
+      "carrera": "geometria",
+      "herramienta": "perimetro",
+      "modulo": "chuspacalc.modulos.geometria.perimetro",
+      "funcion": "perimetro_triangulo",
+      "categoria": "normal",
+      "descripcion": "Perímetro del triángulo 3-4-5",
+      "entradas": {
+        "a": 3,
+        "b": 4,
+        "c": 5
+      },
+      "esperado": 12,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "P = a + b + c"
+    },
+    {
+      "id": "GEO-08",
+      "carrera": "geometria",
+      "herramienta": "volumen",
+      "modulo": "chuspacalc.modulos.geometria.volumen",
+      "funcion": "volumen_cubo",
+      "categoria": "error",
+      "descripcion": "Lado igual a cero",
+      "entradas": {
+        "lado": 0
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "GEO-09",
+      "carrera": "geometria",
+      "herramienta": "area_rombo",
+      "modulo": "chuspacalc.modulos.geometria.area_rombo",
+      "funcion": "calcular_area_rombo",
+      "categoria": "error",
+      "descripcion": "Diagonal mayor menor que la menor",
+      "entradas": {
+        "diagonal_mayor": 6,
+        "diagonal_menor": 10
+      },
+      "esperado": {
+        "error": "ValueError"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "GEO-10",
+      "carrera": "geometria",
+      "herramienta": "perimetro",
+      "modulo": "chuspacalc.modulos.geometria.perimetro",
+      "funcion": "perimetro_triangulo",
+      "categoria": "error",
+      "descripcion": "Lados que violan la desigualdad triangular",
+      "entradas": {
+        "a": 1,
+        "b": 2,
+        "c": 10
+      },
+      "esperado": {
+        "error": "ValueError"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "GEO-11",
+      "carrera": "geometria",
+      "herramienta": "diagonal_rectangulo",
+      "modulo": "chuspacalc.modulos.geometria.diagonal_rectangulo",
+      "funcion": "calcular_diagonal_rectangulo",
+      "categoria": "error",
+      "descripcion": "Base igual a cero",
+      "entradas": {
+        "base": 0,
+        "altura": 4
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "MAT-01",
+      "carrera": "matematicas",
+      "herramienta": "conversor_temperatura",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_temperatura",
+      "funcion": "celsius_a_fahrenheit",
+      "categoria": "normal",
+      "descripcion": "Punto de ebullición del agua",
+      "entradas": {
+        "c": 100
+      },
+      "esperado": 212.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "F = C*9/5 + 32"
+    },
+    {
+      "id": "MAT-02",
+      "carrera": "matematicas",
+      "herramienta": "conversor_temperatura",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_temperatura",
+      "funcion": "celsius_a_fahrenheit",
+      "categoria": "borde",
+      "descripcion": "-40 °C coincide con -40 °F",
+      "entradas": {
+        "c": -40
+      },
+      "esperado": -40.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "F = C*9/5 + 32"
+    },
+    {
+      "id": "MAT-03",
+      "carrera": "matematicas",
+      "herramienta": "conversor_temperatura",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_temperatura",
+      "funcion": "celsius_a_fahrenheit",
+      "categoria": "borde",
+      "descripcion": "Cero absoluto: el valor decimal exacto no es representable en binario, por eso se usa tolerancia",
+      "entradas": {
+        "c": -273.15
+      },
+      "esperado": -459.67,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "F = C*9/5 + 32 = -459.67"
+    },
+    {
+      "id": "MAT-04",
+      "carrera": "matematicas",
+      "herramienta": "conversor_temperatura",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_temperatura",
+      "funcion": "celsius_a_fahrenheit",
+      "categoria": "error",
+      "descripcion": "Temperatura bajo el cero absoluto",
+      "entradas": {
+        "c": -300
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "MAT-05",
+      "carrera": "matematicas",
+      "herramienta": "conversor_temperatura",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_temperatura",
+      "funcion": "celsius_a_kelvin",
+      "categoria": "normal",
+      "descripcion": "Punto de congelación del agua",
+      "entradas": {
+        "c": 0
+      },
+      "esperado": 273.15,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "K = C + 273.15"
+    },
+    {
+      "id": "MAT-06",
+      "carrera": "matematicas",
+      "herramienta": "discriminante",
+      "modulo": "chuspacalc.modulos.matematicas.discriminante",
+      "funcion": "calcular_discriminante",
+      "categoria": "normal",
+      "descripcion": "Dos raíces reales distintas",
+      "entradas": {
+        "a": 1,
+        "b": -3,
+        "c": 2
+      },
+      "esperado": 1,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "D = b^2 - 4ac"
+    },
+    {
+      "id": "MAT-07",
+      "carrera": "matematicas",
+      "herramienta": "discriminante",
+      "modulo": "chuspacalc.modulos.matematicas.discriminante",
+      "funcion": "calcular_discriminante",
+      "categoria": "borde",
+      "descripcion": "Raíz doble (D = 0)",
+      "entradas": {
+        "a": 1,
+        "b": 2,
+        "c": 1
+      },
+      "esperado": 0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "D = b^2 - 4ac"
+    },
+    {
+      "id": "MAT-08",
+      "carrera": "matematicas",
+      "herramienta": "discriminante",
+      "modulo": "chuspacalc.modulos.matematicas.discriminante",
+      "funcion": "calcular_discriminante",
+      "categoria": "error",
+      "descripcion": "Coeficiente principal igual a cero",
+      "entradas": {
+        "a": 0,
+        "b": 1,
+        "c": 1
+      },
+      "esperado": {
+        "error": "ValueError"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "MAT-09",
+      "carrera": "matematicas",
+      "herramienta": "conversor_angulo",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_angulo",
+      "funcion": "convertir_angulo",
+      "categoria": "normal",
+      "descripcion": "180 grados en radianes",
+      "entradas": {
+        "valor": 180,
+        "unidad_origen": "grados",
+        "unidad_destino": "radianes"
+      },
+      "esperado": 3.141592653589793,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "rad = grados*pi/180"
+    },
+    {
+      "id": "MAT-10",
+      "carrera": "matematicas",
+      "herramienta": "conversor_angulo",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_angulo",
+      "funcion": "convertir_angulo",
+      "categoria": "normal",
+      "descripcion": "90 grados en gradianes",
+      "entradas": {
+        "valor": 90,
+        "unidad_origen": "grados",
+        "unidad_destino": "gradianes"
+      },
+      "esperado": 100.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "grad = grados*400/360"
+    },
+    {
+      "id": "MAT-11",
+      "carrera": "matematicas",
+      "herramienta": "conversor_longitud",
+      "modulo": "chuspacalc.modulos.matematicas.conversor_longitud",
+      "funcion": "convertir",
+      "categoria": "normal",
+      "descripcion": "2.5 km en metros",
+      "entradas": {
+        "valor": 2.5,
+        "de_unidad": "km",
+        "a_unidad": "m"
+      },
+      "esperado": {
+        "valor_convertido": 2500.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      },
+      "formula": "m = km*1000"
+    },
+    {
+      "id": "SIS-01",
+      "carrera": "sistemas",
+      "herramienta": "conversor_bases",
+      "modulo": "chuspacalc.modulos.sistemas.conversor_bases",
+      "funcion": "convertir",
+      "categoria": "normal",
+      "descripcion": "255 decimal a binario",
+      "entradas": {
+        "numero": "255",
+        "base_origen": 10,
+        "base_destino": 2
+      },
+      "esperado": {
+        "resultado": "11111111"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-02",
+      "carrera": "sistemas",
+      "herramienta": "conversor_bases",
+      "modulo": "chuspacalc.modulos.sistemas.conversor_bases",
+      "funcion": "convertir",
+      "categoria": "normal",
+      "descripcion": "FF hexadecimal a decimal",
+      "entradas": {
+        "numero": "FF",
+        "base_origen": 16,
+        "base_destino": 10
+      },
+      "esperado": {
+        "resultado": "255"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-03",
+      "carrera": "sistemas",
+      "herramienta": "conversor_bases",
+      "modulo": "chuspacalc.modulos.sistemas.conversor_bases",
+      "funcion": "convertir",
+      "categoria": "borde",
+      "descripcion": "Cero en cualquier base",
+      "entradas": {
+        "numero": "0",
+        "base_origen": 10,
+        "base_destino": 2
+      },
+      "esperado": {
+        "resultado": "0"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-04",
+      "carrera": "sistemas",
+      "herramienta": "conversor_bases",
+      "modulo": "chuspacalc.modulos.sistemas.conversor_bases",
+      "funcion": "convertir",
+      "categoria": "error",
+      "descripcion": "Dígito inválido para la base de origen",
+      "entradas": {
+        "numero": "2",
+        "base_origen": 2,
+        "base_destino": 10
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-05",
+      "carrera": "sistemas",
+      "herramienta": "complemento_a_2",
+      "modulo": "chuspacalc.modulos.sistemas.complemento_a_2",
+      "funcion": "decimal_a_complemento",
+      "categoria": "normal",
+      "descripcion": "-5 en 8 bits",
+      "entradas": {
+        "numero": -5,
+        "bits": 8
+      },
+      "esperado": "11111011",
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-06",
+      "carrera": "sistemas",
+      "herramienta": "complemento_a_2",
+      "modulo": "chuspacalc.modulos.sistemas.complemento_a_2",
+      "funcion": "decimal_a_complemento",
+      "categoria": "borde",
+      "descripcion": "Mínimo representable en 8 bits",
+      "entradas": {
+        "numero": -128,
+        "bits": 8
+      },
+      "esperado": "10000000",
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-07",
+      "carrera": "sistemas",
+      "herramienta": "complemento_a_2",
+      "modulo": "chuspacalc.modulos.sistemas.complemento_a_2",
+      "funcion": "decimal_a_complemento",
+      "categoria": "error",
+      "descripcion": "128 no cabe en 8 bits con signo",
+      "entradas": {
+        "numero": 128,
+        "bits": 8
+      },
+      "esperado": {
+        "error": "ErrorValidacion"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-08",
+      "carrera": "sistemas",
+      "herramienta": "complemento_a_2",
+      "modulo": "chuspacalc.modulos.sistemas.complemento_a_2",
+      "funcion": "complemento_a_decimal",
+      "categoria": "normal",
+      "descripcion": "11111011 en 8 bits",
+      "entradas": {
+        "binario": "11111011",
+        "bits": 8
+      },
+      "esperado": -5,
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-09",
+      "carrera": "sistemas",
+      "herramienta": "codigo_paridad",
+      "modulo": "chuspacalc.modulos.sistemas.codigo_paridad",
+      "funcion": "calcular_bit_paridad",
+      "categoria": "normal",
+      "descripcion": "Paridad par de 1011001 (cuatro unos)",
+      "entradas": {
+        "datos_binarios": "1011001",
+        "tipo": "par"
+      },
+      "esperado": 0,
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-10",
+      "carrera": "sistemas",
+      "herramienta": "codigo_paridad",
+      "modulo": "chuspacalc.modulos.sistemas.codigo_paridad",
+      "funcion": "calcular_bit_paridad",
+      "categoria": "normal",
+      "descripcion": "Paridad impar de 1011001 (cuatro unos)",
+      "entradas": {
+        "datos_binarios": "1011001",
+        "tipo": "impar"
+      },
+      "esperado": 1,
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-11",
+      "carrera": "sistemas",
+      "herramienta": "codigo_paridad",
+      "modulo": "chuspacalc.modulos.sistemas.codigo_paridad",
+      "funcion": "verificar_paridad",
+      "categoria": "normal",
+      "descripcion": "10110010 cumple paridad par",
+      "entradas": {
+        "datos_con_paridad": "10110010",
+        "tipo": "par"
+      },
+      "esperado": true,
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-12",
+      "carrera": "sistemas",
+      "herramienta": "calculadora_subred",
+      "modulo": "chuspacalc.modulos.sistemas.calculadora_subred",
+      "funcion": "calcular_subred",
+      "categoria": "normal",
+      "descripcion": "Subred 192.168.1.10/24",
+      "entradas": {
+        "ip": "192.168.1.10",
+        "prefijo_cidr": 24
+      },
+      "esperado": {
+        "red": "192.168.1.0",
+        "broadcast": "192.168.1.255",
+        "mascara": "255.255.255.0",
+        "primer_host": "192.168.1.1",
+        "ultimo_host": "192.168.1.254",
+        "total_hosts": 254
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-13",
+      "carrera": "sistemas",
+      "herramienta": "calculadora_subred",
+      "modulo": "chuspacalc.modulos.sistemas.calculadora_subred",
+      "funcion": "calcular_subred",
+      "categoria": "borde",
+      "descripcion": "Subred mínima con hosts: /30 (2 hosts)",
+      "entradas": {
+        "ip": "192.168.1.10",
+        "prefijo_cidr": 30
+      },
+      "esperado": {
+        "red": "192.168.1.8",
+        "broadcast": "192.168.1.11",
+        "mascara": "255.255.255.252",
+        "primer_host": "192.168.1.9",
+        "ultimo_host": "192.168.1.10",
+        "total_hosts": 2
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-14",
+      "carrera": "sistemas",
+      "herramienta": "calculadora_subred",
+      "modulo": "chuspacalc.modulos.sistemas.calculadora_subred",
+      "funcion": "calcular_subred",
+      "categoria": "borde",
+      "descripcion": "Prefijo /32: un solo equipo, sin hosts utilizables",
+      "entradas": {
+        "ip": "10.0.0.1",
+        "prefijo_cidr": 32
+      },
+      "esperado": {
+        "red": "10.0.0.1",
+        "broadcast": "10.0.0.1",
+        "mascara": "255.255.255.255",
+        "primer_host": "N/A",
+        "ultimo_host": "N/A",
+        "total_hosts": 0
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "SIS-15",
+      "carrera": "sistemas",
+      "herramienta": "calculadora_subred",
+      "modulo": "chuspacalc.modulos.sistemas.calculadora_subred",
+      "funcion": "calcular_subred",
+      "categoria": "error",
+      "descripcion": "Prefijo CIDR fuera de rango",
+      "entradas": {
+        "ip": "10.0.0.1",
+        "prefijo_cidr": 33
+      },
+      "esperado": {
+        "error": "ErrorCIDR"
+      },
+      "tolerancia": null
+    }
+  ]
+}
