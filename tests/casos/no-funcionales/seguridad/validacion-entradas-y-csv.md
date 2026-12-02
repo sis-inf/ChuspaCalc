@@ -103,8 +103,6 @@ python -m chuspacalc.api.servidor_local
 
 ### CALC-SEC-05
 
-### CALC-SEC-05
-
 - **Tipo:** Inválido
 - **Escenario:** Celdas CSV que comiencen con caracteres de fórmula.
 - **Datos de entrada concretos:**
