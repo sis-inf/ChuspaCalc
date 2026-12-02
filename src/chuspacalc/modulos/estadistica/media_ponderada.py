@@ -1,6 +1,7 @@
 """
 Calculadora de la media ponderada de un conjunto de valores.
 """
+
 from fractions import Fraction
 import math
 
@@ -50,7 +51,7 @@ def calcular_media_ponderada(valores, pesos):
             valores_exactos.append(Fraction(valor))
         except OverflowError as error:
             raise ValueError("Los valores deben ser finitos.") from error
-        
+
     pesos_exactos = []
     for peso in pesos:
         if isinstance(peso, bool) or not isinstance(peso, (int, float)):
@@ -80,7 +81,6 @@ def calcular_media_ponderada(valores, pesos):
             Fraction(0),
         )
         resultado = float(suma_ponderada / suma_pesos)
-        
     except OverflowError as error:
         raise ValueError("El resultado está fuera del rango permitido.") from error
 
