@@ -103,24 +103,30 @@ python -m chuspacalc.api.servidor_local
 
 ### CALC-SEC-05
 
+### CALC-SEC-05
+
 - **Tipo:** Inválido
 - **Escenario:** Celdas CSV que comiencen con caracteres de fórmula.
 - **Datos de entrada concretos:**
   ```csv
   nombre,valor
-  prueba_igual,=1+1
-  prueba_mas,+SUM(1,1)
-  prueba_menos,-1+2
-  prueba_arroba,@SUM(1,1)
+  prueba_igual,"=1+1"
+  prueba_mas,"+SUM(1,1)"
+  prueba_menos,"-1+2"
+  prueba_arroba,"@SUM(1,1)"
   ```
 - **Pasos de ejecución numerados:**
-  1. Guarde los datos en `formula-csv.csv`.
+  1. Guarde los datos anteriores en `formula-csv.csv` sin modificar los valores ni eliminar las comillas dobles de las celdas con comas.
   2. Ejecute:
      ```bash
      python -c "from chuspacalc.io.csv_parser import parse_csv; print(parse_csv('formula-csv.csv'))"
      ```
-  3. Exporte o visualice los valores importados.
-- **Resultado esperado verificable:** `csv_parser` preserva o rechaza el contenido de forma controlada y no ejecuta fórmulas. Los valores exactos deben aparecer visibles como texto o aparecer un rechazo documentado.
+  3. Registre si el parser devuelve las cuatro fórmulas como texto, rechaza alguna fila o presenta otro comportamiento.
+  4. Exporte o visualice los valores importados mediante el flujo normal de CSV de la aplicación.
+  5. Abra el archivo exportado en un editor de texto y en una hoja de cálculo compatible.
+  6. Compare el carácter inicial, el texto exacto y el tipo de dato observado con los valores originales.
+  7. Capture la salida de consola, el contenido del archivo exportado y la vista de la hoja de cálculo.
+- **Resultado esperado verificable:** `csv_parser` reconoce las filas como dos campos válidos y preserva o rechaza el contenido de forma controlada, sin ejecutar fórmulas. En el flujo de exportación/uso de CSV, los valores deben aparecer visibles como texto sin ejecución ni modificación. Cualquier ejecución, transformación silenciosa o pérdida de valores debe registrarse como posible defecto en el resultado real y abrirse un issue de bug si se confirma.
 
 ### CALC-SEC-06
 
