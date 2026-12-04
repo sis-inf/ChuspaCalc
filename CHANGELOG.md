@@ -33,6 +33,8 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- fix(diseno_vial): validar entradas y resultados de la herramienta con ErrorValidacion, completar tipos y mostrar errores descriptivos en la interfaz (#1944).
+- refactor(area_seccion): validación de parámetros numéricos finitos y positivos, control de desbordamientos mediante ErrorValidacion y anotaciones de tipo completas (#1935).
 - chore(core): documentar y tipar componentes en registry (#1921)
 - chore(dev): objetivos de calidad del Makefile alineados con CI y limpieza portátil y segura con `scripts/clean.py` (#1899)
 - refactor(linear_solver): solve_linear_2x2 rechaza con ErrorValidacion valores no numéricos, bool y determinantes o resultados no finitos (#1929).
@@ -40,6 +42,9 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(divisor_tension): entradas positivas y finitas mediante ErrorValidacion, tipos completos y cálculo estable en valores extremos (#1957).
 - refactor(electricidad): validación mediante ErrorValidacion (reemplaza TypeError y ValueError), control de desbordamiento y anotaciones de tipo completas en potencia_electrica (#1969).
 - refactor(resistencia_paralelo): validación de lista, tipos numéricos, NaN, infinitos y límites de dominio mediante ErrorValidacion y anotaciones de tipo completas (#1971).
+- refactor(herramienta_combinacion_cargas): la herramienta valida las cargas con ErrorValidacion y muestra el error en la etiqueta del resultado en lugar de dejar escapar la excepción (#1943).
+- refactor(diseno_vial): validación de valores finitos y resultados con ErrorValidacion; ErrorDisenoVial pasa a ser ErrorValidacion (#1940).
+- refactor(deflexion_viga): calcular_deflexion_max valida reales finitos con ErrorValidacion y rechaza bool, texto, NaN e infinito (#1939).
 - refactor(circuitos_rc_rl): validación de parámetros numéricos mediante ErrorValidacion y anotaciones de tipo completas (#1955).
 - refactor(momento_flector): las entradas inválidas de calcular_momento_max y calcular_momento_maximo lanzan ErrorValidacion; se añade regresión de ambos contratos (#1945).
 - refactor(volumen_excavacion): validación de dimensiones finitas y positivas mediante ErrorValidacion y anotaciones de tipo completas (#1951).
@@ -71,6 +76,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - chore(ui): normalización de señales y slots y captura segura de errores en `widget_herramienta` (#2044)
 - test(chuspacalc): migrar imports históricos a chuspacalc en test_correccion_fp.py (#1873)
 - refactor(transformaciones): validación de parámetros numéricos finitos, detección de resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1987).
+- refactor(exportador_latex): validación de mapeos, claves, valores, resultados y fórmulas mediante ErrorValidacion, rechazo de valores nulos, booleanos y números no finitos, y anotaciones de tipo completas (#1925).
 - refactor(herramienta_transformaciones): validación de parámetros numéricos finitos y rangos permitidos, captura de ErrorValidacion en la interfaz y rechazo de resultados no finitos con anotaciones de tipo completas (#1984).
 - refactor(exportador_markdown): validación de entradas nulas, tipos y dimensiones de tablas mediante ErrorValidacion, conservando el escape de celdas (#1926).
 - chore(ui): normalización de señales y captura segura de errores en `dialogo_acerca_de` (#2036)

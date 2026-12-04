@@ -44,8 +44,14 @@ def calcular_mediana(datos):
     if cantidad % 2 == 1:
         return valores_ordenados[medio]
 
+    inferior = valores_ordenados[medio - 1]
+    superior = valores_ordenados[medio]
+
     try:
-        mediana = (valores_ordenados[medio - 1] + valores_ordenados[medio]) / 2
+        mediana = (inferior + superior) / 2
+
+        if not math.isfinite(mediana):
+            mediana = inferior / 2 + superior / 2
     except OverflowError as error:
         raise ValueError("No se pudo calcular una mediana finita.") from error
 
