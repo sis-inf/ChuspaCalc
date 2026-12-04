@@ -134,7 +134,14 @@ class HerramientaConversionUnidades(Herramienta):
         self.resultado_output.clear()
         self.error_label.setText("")
 
-        if categoria in self.CATEGORIAS:
+        if categoria == "Temperatura":
+            unidades = ["°C", "°F", "K"]
+            self.de_unidad_combo.addItems(unidades)
+            self.a_unidad_combo.addItems(unidades)
+            self.de_unidad_combo.setCurrentIndex(0)
+            self.a_unidad_combo.setCurrentIndex(1)
+
+        elif categoria in self.CATEGORIAS:
             unidades = list(self.CATEGORIAS[categoria].keys())
             self.de_unidad_combo.addItems(unidades)
             self.a_unidad_combo.addItems(unidades)
