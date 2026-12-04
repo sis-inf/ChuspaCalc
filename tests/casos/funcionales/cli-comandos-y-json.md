@@ -22,6 +22,15 @@
 - Cálculos internos de cada herramienta (cubiertos por pruebas unitarias).
 - Autocompletado de shell (`argcomplete`) y rendimiento.
 
+**Nota sobre "tipos inválidos":** la CLI actual no tiene argumentos tipados.
+`src/chuspacalc/cli.py` no usa `type=` en ningún `add_argument`, el único valor
+(`--carrera`) se recibe siempre como texto, y los subcomandos de herramientas no
+aceptan parámetros. Por eso un caso de "valor de tipo incorrecto" (por ejemplo
+un número donde se espera texto) no es aplicable: cualquier valor llega como
+cadena y repetiría CALC-CLI-09. El comportamiento equivalente (argumento
+no admitido) se documenta en CALC-CLI-16 y CALC-CLI-23. La validación de tipos
+de cada herramienta queda cubierta por sus pruebas unitarias.
+
 **Convención:** el *Resultado esperado* describe el comportamiento observado en
 `dev` al planificar. Si el ejecutor detecta una desviación, o si considera que
 el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
@@ -323,6 +332,21 @@ el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
   `{'suma': 5}`, sin la estructura `herramienta`/`parametros`/`resultado` (no es
   JSON válido por las comillas simples). Código de salida **0**.
 
+### CALC-CLI-23
+- **Tipo:** Inválido
+- **Escenario:** Documentar que la CLI no valida tipos: un valor numérico para
+  `--carrera` se trata como texto, igual que cualquier otro valor inexistente.
+- **Datos de entrada:** `python -m chuspacalc listar --carrera 123`
+- **Pasos:**
+  1. Ejecutar el comando.
+  2. Comparar la salida con CALC-CLI-09.
+  3. Ejecutar `echo $?`.
+- **Resultado esperado:** `No se encontraron herramientas para la carrera
+  '123'.` seguido de `Carreras disponibles: civil, electrica, geometria,
+  matematicas, sistemas`. Código de salida **0**. No se produce ningún error de
+  tipo porque la CLI no tiene argumentos tipados (no hay `type=` en `cli.py`);
+  este caso solo documenta ese comportamiento y no sustituye a CALC-CLI-09.
+
 ## 4. Plantilla de registro de resultados
 
 Copiar esta tabla en `tests/reportes/ejecucion-cli-comandos-y-json.md`:
@@ -351,3 +375,4 @@ Copiar esta tabla en `tests/reportes/ejecucion-cli-comandos-y-json.md`:
 | CALC-CLI-20 | | | | |
 | CALC-CLI-21 | | | | |
 | CALC-CLI-22 | | | | |
+| CALC-CLI-23 | | | | |
