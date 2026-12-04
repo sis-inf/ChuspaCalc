@@ -188,8 +188,10 @@ el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
 
 ### CALC-CLI-14
 - **Tipo:** Válido
-- **Escenario:** Ejecutar una herramienta con `--json` (flag global antes del
-  subcomando).
+- **Escenario:** Herramienta no disponible con `--json` (flag global antes del
+  subcomando). Este caso NO verifica un JSON válido: ejercita el camino de
+  herramienta no disponible. La verificación de JSON válido está en
+  CALC-CLI-21.
 - **Datos de entrada:** `python -m chuspacalc --json "Ley de Ohm"`
 - **Pasos:**
   1. Ejecutar el comando.
@@ -201,8 +203,8 @@ el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
 
 ### CALC-CLI-15
 - **Tipo:** Válido
-- **Escenario:** Ejecutar otra herramienta (Conversión de bases) con y sin
-  `--json`.
+- **Escenario:** Herramienta no disponible (Conversión de bases) con y sin
+  `--json`. Este caso NO verifica un JSON válido; ver CALC-CLI-21.
 - **Datos de entrada:** `python -m chuspacalc "Conversión de bases"` y
   `python -m chuspacalc --json "Conversión de bases"`
 - **Pasos:**
@@ -264,6 +266,63 @@ el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
   salida **1**. Es un defecto probable: el ejecutor debe confirmarlo y abrir un
   bug si persiste.
 
+### CALC-CLI-21
+- **Tipo:** Válido
+- **Escenario:** Salida `--json` válida del serializador de la CLI. En `dev` ninguna
+  herramienta es ejecutable desde la CLI (ver CALC-CLI-13 y CALC-CLI-14), por lo
+  que se ejercita `ejecutar_herramienta` de `src/chuspacalc/cli.py` con un módulo
+  simulado, que es la vía equivalente que usa el serializador real.
+- **Datos de entrada:** el script de más abajo (herramienta simulada `Demo`,
+  parámetros `a=2`, `b=3`, `json=True`).
+- **Pasos:**
+  1. Con el entorno activo, ejecutar:
+     ```bash
+     python - << 'EOF'
+     import argparse, sys, types
+     from unittest.mock import patch
+     import chuspacalc.cli as cli
+
+     mod = types.ModuleType("chuspacalc.modulos.Demo")
+     mod.ejecutar = lambda **kw: {"suma": kw["a"] + kw["b"]}
+     sys.modules["chuspacalc.modulos.Demo"] = mod
+
+     args = argparse.Namespace(herramienta="Demo", json=True, a=2, b=3)
+     with patch.object(cli, "obtener_modulos_disponibles", return_value={"Demo"}):
+         cli.ejecutar_herramienta(args)
+     EOF
+     ```
+  2. Copiar la salida y validarla con un parser JSON (por ejemplo
+     `python -m json.tool`).
+  3. Ejecutar `echo $?`.
+- **Resultado esperado:** se imprime un JSON válido, con indentación de 2
+  espacios, con esta estructura exacta:
+  ```json
+  {
+    "herramienta": "Demo",
+    "parametros": {
+      "a": 2,
+      "b": 3
+    },
+    "resultado": {
+      "suma": 5
+    }
+  }
+  ```
+  Las claves de primer nivel son `herramienta`, `parametros` y `resultado`;
+  `parametros` no incluye `herramienta` ni `json`. Código de salida **0**.
+
+### CALC-CLI-22
+- **Tipo:** Borde
+- **Escenario:** Mismo script de CALC-CLI-21 pero sin `--json` (`json=False`).
+- **Datos de entrada:** el script de CALC-CLI-21 cambiando `json=True` por
+  `json=False`.
+- **Pasos:**
+  1. Ejecutar el script modificado.
+  2. Ejecutar `echo $?`.
+- **Resultado esperado:** se imprime el diccionario de Python tal cual,
+  `{'suma': 5}`, sin la estructura `herramienta`/`parametros`/`resultado` (no es
+  JSON válido por las comillas simples). Código de salida **0**.
+
 ## 4. Plantilla de registro de resultados
 
 Copiar esta tabla en `tests/reportes/ejecucion-cli-comandos-y-json.md`:
@@ -290,3 +349,5 @@ Copiar esta tabla en `tests/reportes/ejecucion-cli-comandos-y-json.md`:
 | CALC-CLI-18 | | | | |
 | CALC-CLI-19 | | | | |
 | CALC-CLI-20 | | | | |
+| CALC-CLI-21 | | | | |
+| CALC-CLI-22 | | | | |
