@@ -62,23 +62,25 @@ Se identificaron importaciones del namespace histórico en:
 
 - `tests/modulos/test_columna_pandeo.py`
 - `tests/modulos/test_deflexion_viga.py`
-- `tests/modulos/test_conversor_presion.py`
-- `tests/modulos/test_carga_distribuida.py`
 - `tests/modulos/test_electrica_monofasica_no_finitos.py`
 
-También se identificó `tests/modulos/test_modulos_estudiantiles_integrados.py`, que comprueba que una importación mediante `escuadra.modulos...` y otra mediante `chuspacalc.modulos...` resuelvan al mismo objeto de módulo.
+Las pruebas anteriores importan módulos mediante `escuadra` y son consumidoras del alias histórico. Deben migrarse o conservarse como pruebas específicas de compatibilidad mientras la política de deprecación esté vigente.
 
-Las pruebas que importan `escuadra` son consumidoras del alias y deben migrarse o conservarse como pruebas específicas de compatibilidad mientras la política de deprecación esté vigente.
+También se identificó `tests/modulos/test_modulos_estudiantiles_integrados.py`. Esta prueba importa los módulos estudiantiles mediante `chuspacalc.modulos` y comprueba sus resultados y validaciones. Además, verifica que las importaciones mediante `escuadra.modulos` y `chuspacalc.modulos` resuelvan al mismo objeto de módulo.
+
+Las pruebas `tests/modulos/test_conversor_presion.py` y `tests/modulos/test_carga_distribuida.py` utilizan el namespace canónico `chuspacalc` y, por tanto, no se consideran consumidoras del alias histórico.
 
 ### 3.5. Compilación: `chuspacalc.spec`
 
 El archivo de PyInstaller:
 
 - Incluye rutas físicas de módulos situados bajo `src/escuadra/modulos/`.
-- Añade `collect_submodules("escuadra.modulos")` a los `hiddenimports`.
+- Utiliza `collect_submodules("chuspacalc.modulos")` en `hiddenimports`.
 - Incluye los módulos estudiantiles históricos como datos de la aplicación empaquetada.
 
-No basta con cambiar los imports Python: también deben actualizarse las rutas de datos y los imports ocultos utilizados por PyInstaller.
+Aunque los imports ocultos utilizan el namespace canónico `chuspacalc`, todavía existen rutas de datos que apuntan a `src/escuadra/modulos/`.
+
+No basta con cambiar los imports Python: también deben actualizarse las rutas de datos utilizadas por PyInstaller.
 
 ### 3.6. Script de compilación: `build_app.py`
 
@@ -94,8 +96,8 @@ Esto mantiene `escuadra.spec` como nombre alternativo histórico. Antes de retir
 
 1. **Imports rotos:** pruebas, scripts, extensiones o consumidores externos que importen `escuadra.*` podrían fallar con `ModuleNotFoundError`.
 2. **Módulos estudiantiles inaccesibles:** los módulos que todavía viven en `src/escuadra/modulos/` dejarían de estar disponibles si se elimina el directorio sin trasladarlos.
-3. **Pruebas fallidas:** las pruebas que importan el namespace histórico y la prueba específica del alias dejarían de pasar.
-4. **Empaquetado incompleto:** PyInstaller podría no encontrar archivos de datos o imports ocultos que actualmente apuntan a `src/escuadra/`.
+3. **Pruebas fallidas:** las pruebas que importan el namespace histórico y la comprobación de compatibilidad del alias dejarían de pasar.
+4. **Empaquetado incompleto:** PyInstaller podría no encontrar archivos de datos o rutas que actualmente apuntan a `src/escuadra/`.
 5. **Instalación inconsistente:** mantener `escuadra*` en setuptools después de retirar el paquete, o eliminarlo antes de migrar sus consumidores, dejaría una configuración incoherente.
 6. **Compatibilidad externa desconocida:** usuarios o scripts externos al repositorio podrían seguir utilizando el namespace antiguo.
 
@@ -127,7 +129,7 @@ Cuando los módulos hayan sido trasladados:
 
 - Eliminar de `src/chuspacalc/modulos/__init__.py` la extensión de ruta hacia `src/escuadra/modulos`.
 - Actualizar `chuspacalc.spec` para utilizar las nuevas rutas físicas.
-- Revisar `hiddenimports` y retirar `collect_submodules("escuadra.modulos")` únicamente cuando ya no sea necesario.
+- Revisar los `hiddenimports` reales de `chuspacalc.spec` y mantener el descubrimiento de módulos mediante `collect_submodules("chuspacalc.modulos")`, actualizándolo solo si cambia la ubicación de los módulos.
 - Revisar `build_app.py` y retirar `escuadra.spec` como alternativa cuando el flujo oficial utilice exclusivamente `chuspacalc.spec`.
 - Actualizar `pyproject.toml` para dejar de descubrir `escuadra*` cuando el alias ya no forme parte de la distribución.
 
