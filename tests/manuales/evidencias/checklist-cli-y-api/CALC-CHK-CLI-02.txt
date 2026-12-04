@@ -1,0 +1,9 @@
+# CALC-CHK-CLI-02 - ayuda de una herramienta
+# Comando: python -m chuspacalc Calculadora científica --help
+# Fecha: 2026-12-03 23:45:21
+----- salida -----
+usage: chuspacalc Calculadora científica [-h]
+
+options:
+  -h, --help  show this help message and exit
+----- codigo de salida: 0 -----

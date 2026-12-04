@@ -1,0 +1,7 @@
+# CALC-CHK-CLI-06 - carrera inexistente
+# Comando: python -m chuspacalc listar --carrera carrera-inexistente
+# Fecha: 2026-12-03 23:45:25
+----- salida -----
+No se encontraron herramientas para la carrera 'carrera-inexistente'.
+Carreras disponibles: civil, electrica, geometria, matematicas, sistemas
+----- codigo de salida: 0 -----

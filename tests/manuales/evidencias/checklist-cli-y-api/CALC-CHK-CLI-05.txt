@@ -1,0 +1,13 @@
+# CALC-CHK-CLI-05 - listar --carrera sistemas
+# Comando: python -m chuspacalc listar --carrera sistemas
+# Fecha: 2026-12-03 23:45:24
+----- salida -----
+
+Ingeniería de Sistemas e Informática
+────────────────────────────────────
+  Complemento a 2                Convierte entre decimal con signo y representación en complemento a 2.
+  Conversión de bases            Convierte un número entre decimal, binario, octal y hexadecimal.
+  Mapas de Karnaugh              Genera mapas de Karnaugh y realiza simplificaciones básicas de expresiones booleanas.
+  Tabla ASCII                    Convierte caracteres a código ASCII y lista rangos de la tabla estándar.
+  Tablas de verdad               Genera la tabla de verdad de una expresión booleana con hasta 4 variables.
+----- codigo de salida: 0 -----
