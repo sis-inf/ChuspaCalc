@@ -33,6 +33,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- refactor(conversor_presion): convertir_presion lanza ErrorValidacion en lugar de ValueError, rechaza tipos no numéricos, bool y enteros desbordados, y añade anotaciones de tipo completas (#1996).
 - refactor(discriminante): calcular_discriminante lanza ErrorValidacion en lugar de TypeError y ValueError y añade anotaciones de tipo completas (#1999).
 - refactor(conversor_masa): convertir_masa lanza ErrorValidacion en lugar de ValueError, rechaza tipos no numéricos, bool y enteros desbordados, y añade anotaciones de tipo completas (#1995).
 - fix(diseno_vial): validar entradas y resultados de la herramienta con ErrorValidacion, completar tipos y mostrar errores descriptivos en la interfaz (#1944).
