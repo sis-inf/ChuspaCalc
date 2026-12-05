@@ -33,6 +33,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- fix(circuito_serie_paralelo): validar resistencias y capacitancias con ErrorValidacion, completar tipos y conservar equivalentes representables sin desbordar los inversos intermedios (#1954).
 - refactor(herramienta_codigo_paridad): el adaptador devuelve un resultado tipado de cinco claves y propaga ErrorValidacion del motor (#2024).
 - refactor(conversor_presion): convertir_presion lanza ErrorValidacion en lugar de ValueError, rechaza tipos no numéricos, bool y enteros desbordados, y añade anotaciones de tipo completas (#1996).
 - refactor(discriminante): calcular_discriminante lanza ErrorValidacion en lugar de TypeError y ValueError y añade anotaciones de tipo completas (#1999).
