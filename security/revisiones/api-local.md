@@ -1,283 +1,329 @@
-# Revisión de seguridad del servidor HTTP local
+# Revisión de seguridad del servidor HTTP local (`servidor_local.py`)
 
-## 1. Objetivo
+## 1. Objetivo y resumen
 
-Auditar `src/chuspacalc/api/servidor_local.py`, el servidor HTTP que expone `POST /calcular/<herramienta>`, para documentar riesgos de seguridad y disponibilidad: límite del cuerpo de la solicitud (`Content-Length`), tiempos de espera, validación del nombre de herramienta, binding de red y cabeceras de respuesta.
+Auditar `src/chuspacalc/api/servidor_local.py` en cuanto a: límite de `Content-Length`, tiempo de espera (timeout), validación del nombre de herramienta en la URL, enlace de red (binding) en `localhost` y cabeceras HTTP de respuesta. Para cada hallazgo se indica el riesgo, cómo acotarlo y una prueba negativa con `curl` que sirve para verificar la corrección futura.
 
-La revisión responde a cuatro preguntas:
+**Resumen:** el servidor no pone ningún límite al tamaño del cuerpo ni al tiempo de espera, y atiende una sola conexión a la vez. Con eso, un único cliente (un proceso local o una página web abierta en el navegador) puede dejar el servidor sin responder, o hacerle consumir cientos de megabytes de memoria con un cuerpo de 100 MB. Además, varias entradas mal formadas provocan excepciones sin capturar que cierran la conexión sin respuesta. Por ahora el impacto está acotado porque el servidor aún no ejecuta herramientas (`resultado` es siempre `null`), pero los problemas de disponibilidad ya son explotables hoy y los de validación crecerán en cuanto se conecte el registro de herramientas.
 
-- ¿Un cliente puede agotar la memoria del proceso o dejarlo sin atender a otros clientes?
-- ¿Qué ocurre ante entradas mal formadas?
-- ¿Qué valida el servidor del nombre de la herramienta y del origen de la solicitud?
-- ¿En qué interfaz escucha y qué cabeceras devuelve?
-
-## 2. Alcance
-
-| Elemento | Valor |
-|---|---|
-| Archivo auditado | `src/chuspacalc/api/servidor_local.py` (95 líneas) |
-| Versión del archivo | Último cambio en el commit `23d683c` (`chore: agregar docstrings y type hints en servidor_local - Closes #1911`), sobre `dev` |
-| Fecha | 5 de diciembre de 2026 |
-| Entorno de pruebas | Windows, Python 3.12.16, `curl` desde Git Bash |
-| Método | Revisión estática del código y pruebas manuales con `curl` contra una instancia local (`python -m chuspacalc.api.servidor_local`) |
-
-La revisión no modificó ningún archivo del proyecto. Las citas de línea (`L45`, `L50-51`, etc.) corresponden a la versión indicada. Los comandos para reproducirla están en las secciones 7 y 8.
-
-Documentos relacionados que ya existen en el repositorio:
-
-- `docs/usuario/07-servidor-http-local/README.md` (manual de usuario del servidor).
-- `docs/arquitectura/propuesta-pwa-o-web-chuspacalc.md`, línea 27: describe el servidor como "sin autenticación" y "no envía cabeceras CORS", escuchando en `localhost`.
-- `tests/casos/funcionales/api-servidor-local.md` (plan de pruebas manuales).
-- `tests/automatizados/integration/test_servidor_local_http.py` (pruebas automatizadas de integración).
-
-## 3. Resumen de hallazgos
-
-La severidad considera que el servidor se inicia manualmente y escucha solo en `localhost`, pero que cualquier proceso local, o una página web abierta en el navegador del usuario, puede enviarle solicitudes.
-
-| ID | Severidad | Hallazgo | Líneas |
+| ID | Hallazgo | Riesgo | Líneas |
 |---|---|---|---|
-| H-01 | Alta | `Content-Length` sin límite máximo: el cuerpo completo se lee en memoria | L50-51 |
-| H-02 | Alta | Sin timeout y con servidor de un solo hilo: una conexión lenta bloquea a las demás | L17, L88 |
-| H-03 | Media | Excepciones no capturadas: la conexión se cierra sin respuesta HTTP | L50, L54, L67, L69 |
-| H-04 | Media | Nombre de herramienta sin validar y reflejado en la respuesta | L45, L57 |
-| H-05 | Media | No se valida `Content-Type`, `Origin` ni `Host` | L45-54 |
-| H-06 | Baja | Cabeceras de respuesta mínimas y que revelan la versión de Python | L64-66 |
-| H-07 | Informativa | Binding en `localhost` por defecto, pero el parámetro `host` acepta cualquier valor | L74, L88 |
+| S-01 | Sin límite máximo de `Content-Length` (agotamiento de memoria) | Alto | 50-51 |
+| S-02 | Sin timeout y servidor de un solo hilo (un cliente lento bloquea a todos) | Alto | 17, 51, 88 |
+| S-03 | `Content-Length` inválido o negativo sin validar | Medio | 50-51 |
+| S-04 | Excepciones sin capturar (JSON profundo, entero enorme, bytes no UTF-8) | Medio | 54, 69 |
+| S-05 | Nombre de herramienta sin validar y reflejado en la respuesta | Bajo (hoy), Medio al conectar el registro | 45, 57 |
+| S-06 | Binding configurable sin restricción; sin validación de `Host`, `Origin` ni `Content-Type` | Medio | 74, 88, 50-54 |
+| S-07 | Cabeceras de respuesta incompletas y banner con la versión de Python | Bajo | 64-67, 46-47, 70-71 |
 
-## 4. Hallazgos detallados
+**Escala de riesgo:** *Alto* (se puede dejar el servicio sin respuesta con una sola petición), *Medio* (falla o exposición que requiere condiciones adicionales o crece con el desarrollo), *Bajo* (endurecimiento recomendado).
 
-### 4.1. H-01: `Content-Length` sin límite máximo
+## 2. Alcance y método
 
-```python
-50:        longitud = int(self.headers.get("Content-Length", 0))
-51:        datos = self.rfile.read(longitud)
-```
+Se revisó el archivo `src/chuspacalc/api/servidor_local.py` de la rama `dev` (commit `62ddb99`, 95 líneas). No se modificó ningún archivo del repositorio.
 
-El tamaño del cuerpo lo decide el cliente. El servidor lee `longitud` bytes completos en memoria (L51) sin compararlos con ningún máximo. Después los decodifica (L54), los convierte en estructuras Python con `json.loads` (L54) y vuelve a serializarlos con `json.dumps` (L62), porque la respuesta repite los parámetros recibidos (L58). Por tanto, el consumo de memoria durante una solicitud es un múltiplo del tamaño declarado. En esta revisión no se midió ese factor.
+El método fue doble:
 
-La línea 50 tampoco valida el valor: acepta números negativos. Con `Content-Length: -1`, `rfile.read(-1)` lee hasta que el cliente cierra la conexión (prueba 5 de la sección 7).
+- **Revisión estática** del código, citando las líneas del archivo.
+- **Pruebas dinámicas** contra una instancia local iniciada con `python -m chuspacalc.api.servidor_local` (Python 3.13.18, Linux, 8 GB de RAM). Los resultados indicados como "medido" salen de esas ejecuciones.
 
-**Impacto:** un cliente puede hacer que el proceso consuma memoria de forma arbitraria hasta agotarla o ser terminado por el sistema.
+**Fuera de alcance:** la correctitud de los cálculos (el servidor aún no invoca las herramientas), HTTPS y autenticación, y la interfaz gráfica. El plan funcional del servidor está en `tests/casos/funcionales/api-servidor-local.md`.
 
-### 4.2. H-02: sin timeout y con servidor de un solo hilo
+## 3. Cómo funciona hoy el servidor
 
-```python
-17:class ServidorChuspaCalc(BaseHTTPRequestHandler):
-88:    servidor = HTTPServer((host, puerto), ServidorChuspaCalc)
-```
+- `iniciar_servidor(host="localhost", puerto=8000)` crea un `HTTPServer` (línea 88), que atiende **una conexión por vez** en un solo hilo.
+- Solo existe `do_POST`. Cualquier ruta que no empiece por `/calcular/` responde 404 (líneas 45-48).
+- Lee `Content-Length` con `int()` y llama a `self.rfile.read(longitud)` (líneas 50-51).
+- Decodifica el cuerpo como UTF-8, lo interpreta como JSON y responde con un objeto que repite el nombre de la herramienta y los parámetros, con `resultado: null` (líneas 54-67).
+- Solo captura `json.JSONDecodeError` (línea 69).
+- Hereda de `BaseHTTPRequestHandler`, que usa HTTP/1.0 y limita la línea de petición a 65 536 bytes (medido: una ruta de 70 000 caracteres da 414, una de 60 000 da 200).
 
-- `HTTPServer` atiende una conexión a la vez (L88).
-- La clase manejadora no define el atributo `timeout` (L17), por lo que el socket no tiene tiempo máximo de espera.
+## 4. Hallazgos
 
-**Evidencia (pruebas 5, 6 y 13):**
+### S-01. Sin límite máximo de `Content-Length` (agotamiento de memoria)
 
-- Con `Content-Length: -1` (prueba 5), el servidor siguió esperando hasta que `curl` cerró la conexión por su propio límite de 3 s. Recién entonces registró la solicitud (`00:13:26`, unos 3 a 4 s después de la anterior) y falló al escribir la respuesta con `ConnectionAbortedError` en L67.
-- Con `Content-Length: 999999999` y sin cuerpo (prueba 6), pasó lo mismo: el servidor devolvió 400 a las `00:13:30`, cuando el cliente se rindió.
-- En la prueba 13, una conexión que prometía 100 bytes y no los enviaba impidió atender una segunda solicitud normal: `curl` terminó con código 28 (tiempo agotado). El registro del servidor muestra las dos entradas (400 y 200) a las `00:13:43`, es decir, solo cuando la conexión lenta terminó.
-
-**Impacto:** una sola conexión lenta o abierta deja el servicio sin respuesta para el resto de los clientes (denegación de servicio).
-
-### 4.3. H-03: excepciones no capturadas
-
-El único `except` es `json.JSONDecodeError` (L69). Quedan sin capturar:
-
-| Entrada | Línea | Excepción | Resultado observado |
-|---|---|---|---|
-| `Content-Length: abc` | L50 | `ValueError` | Respuesta vacía (`curl` sale con 52) |
-| Cuerpo con bytes UTF-8 inválidos | L54 | `UnicodeDecodeError` | Respuesta vacía (52) |
-| JSON con 200 000 corchetes anidados | L54 | `RecursionError` | Respuesta vacía (52) |
-| Cliente que cierra antes de la respuesta | L67 | `ConnectionAbortedError` | Traza en la consola del servidor |
-
-Las dos primeras están documentadas en la propia docstring del método (L40-42: "estos casos no se capturan"). El servidor sigue funcionando después de cada error, porque `socketserver` captura la excepción, imprime la traza y cierra la conexión, pero el cliente no recibe un código HTTP y la consola del servidor se llena de trazas.
-
-**Impacto:** respuestas incorrectas para el cliente y trazas que facilitan la inundación del registro. Un tamaño máximo de cuerpo (H-01) no elimina el caso del JSON anidado, porque unos pocos kilobytes bastan para superar el límite de recursión.
-
-### 4.4. H-04: nombre de herramienta sin validar
+**Ubicación:** `servidor_local.py`, líneas 50-51.
 
 ```python
-45:        if not self.path.startswith("/calcular/"):
-57:                "herramienta": self.path.replace("/calcular/", ""),
+longitud = int(self.headers.get("Content-Length", 0))
+datos = self.rfile.read(longitud)
 ```
 
-El nombre se obtiene de `self.path` sin normalizar ni validar contra las herramientas registradas. Observado:
+**Descripción:** el valor de `Content-Length` se usa tal cual para leer el cuerpo, sin compararlo con un máximo. Además, el cuerpo se copia varias veces en memoria: los bytes leídos (línea 51), la cadena decodificada (línea 54), el objeto JSON (línea 54) y la respuesta serializada (línea 62), que además se envía de vuelta completa.
 
-| Solicitud | Valor de `herramienta` en la respuesta |
+**Evidencia (medida):** un cuerpo JSON de 100 MiB (una cadena de caracteres) fue aceptado con 200 y el proceso pasó de 17 MiB a un máximo de **417 MiB** de memoria residente (unas 4 veces el tamaño del cuerpo). La respuesta devolvió 104 857 780 bytes: el servidor reenvía todo lo recibido. Con un cuerpo de 1 GiB el consumo sería de unos 4 GiB, y el sistema podría terminar el proceso por falta de memoria.
+
+**Impacto:** cualquier cliente local, o una página web visitada en el navegador (ver S-06), puede agotar la memoria del equipo y hacer caer la aplicación.
+
+**Cómo acotarlo:**
+
+1. Definir un máximo (por ejemplo 1 MiB, de sobra para parámetros de cálculo) y rechazar antes de leer: responder `413 Payload Too Large` si `Content-Length` lo supera.
+2. Reducir las copias: no hace falta devolver todos los parámetros recibidos; basta con el resultado.
+3. Limitar también la profundidad y el tamaño del JSON aceptado (ver S-04).
+
+### S-02. Sin timeout y servidor de un solo hilo
+
+**Ubicación:** clase `ServidorChuspaCalc` (línea 17, sin atributo `timeout`), lectura del cuerpo (línea 51) y `HTTPServer` (línea 88).
+
+**Descripción:** el manejador no define `timeout`, por lo que los sockets no tienen tiempo de espera, y `HTTPServer` atiende las conexiones de una en una. Mientras el servidor espera el resto de un cuerpo que no llega, no atiende a ningún otro cliente.
+
+**Evidencia (medida):**
+
+- Una conexión que declara `Content-Length: 100` y envía solo 5 bytes deja al servidor esperando. Una segunda petición de `curl` con `--max-time 4` termina por tiempo agotado (código de salida 28). Al cerrar la conexión lenta, el servidor vuelve a responder.
+- Una conexión que declara `Content-Length: 1073741824` (1 GiB) y no envía datos también bloquea al servidor.
+- Con `Content-Length: 8589934592` (8 GiB) en esa máquina falló de inmediato con `MemoryError` (ver S-04); el comportamiento depende de la memoria disponible.
+
+**Impacto:** una sola conexión abierta e inactiva (el ataque conocido como "slowloris") deja el servicio sin respuesta de forma indefinida.
+
+**Cómo acotarlo:**
+
+1. Definir `timeout` en el manejador (por ejemplo 10 s). `StreamRequestHandler` lo aplica al socket y la lectura lanza `TimeoutError`, que debe capturarse y responder `408`.
+2. Usar `ThreadingHTTPServer` con `daemon_threads = True` para que una conexión lenta no bloquee a las demás, y limitar el número de conexiones simultáneas.
+3. Mantener el máximo de tamaño de S-01: el timeout limita el tiempo y el máximo limita el volumen.
+
+### S-03. `Content-Length` inválido o negativo sin validar
+
+**Ubicación:** líneas 50-51.
+
+**Descripción:** `int()` se aplica sin protección, y el valor resultante se pasa a `read()`.
+
+**Evidencia (medida):**
+
+- `Content-Length: abc` provoca `ValueError`, que no se captura: el servidor imprime el traceback y cierra la conexión sin responder (`curl` termina con el código 52, "respuesta vacía").
+- `Content-Length: -1` hace que `read(-1)` lea hasta que el cliente cierre la conexión: el servidor queda bloqueado (misma situación que S-02) hasta que el cliente cierra su lado.
+
+**Cómo acotarlo:** convertir con `try/except ValueError` y responder `400`; rechazar valores negativos con `400`; aplicar el máximo de S-01.
+
+### S-04. Excepciones sin capturar
+
+**Ubicación:** línea 54 (`decode` y `json.loads`) y línea 69 (solo se captura `JSONDecodeError`).
+
+**Descripción:** hay entradas que provocan excepciones distintas de `JSONDecodeError`. No detienen el servidor (la biblioteca las imprime y sigue), pero el cliente recibe la conexión cerrada sin ninguna respuesta HTTP, y cada una escribe un traceback en la salida de error.
+
+**Evidencia (medida):**
+
+| Entrada | Excepción | Resultado en `curl` |
+|---|---|---|
+| Cuerpo `[[[[…]]]]` con 100 000 niveles (200 KB) | `RecursionError` | código 52 |
+| Número de 5000 dígitos (`{"n": 999…}`) | `ValueError` (límite de 4300 dígitos de Python) | código 52 |
+| Bytes no UTF-8 (`\xff\xfe\x00`) | `UnicodeDecodeError` | código 52 |
+| `Content-Length` de 1 TB | `MemoryError` | conexión cerrada |
+
+El caso del JSON anidado importa porque cabe en 200 KB: un límite de tamaño por sí solo no lo evita.
+
+**Cómo acotarlo:** capturar `(ValueError, RecursionError)` (esto cubre `JSONDecodeError`, `UnicodeDecodeError` y el entero gigante) y responder `400` con un cuerpo JSON de error genérico, sin traceback. Capturar `MemoryError` es una medida de último recurso; lo correcto es no llegar a él con S-01.
+
+### S-05. Nombre de herramienta sin validar y reflejado
+
+**Ubicación:** línea 45 (`startswith("/calcular/")`) y línea 57 (`self.path.replace("/calcular/", "")`).
+
+**Descripción:** el nombre de la herramienta es "el resto de la ruta". No se valida contra el registro ni contra un formato, incluye la cadena de consulta (`?…`), puede estar vacío, puede contener `/` y `..`, y `replace` elimina **todas** las apariciones de `/calcular/`. Se devuelve tal cual en la respuesta.
+
+**Evidencia (medida), todas con `200`:**
+
+| Ruta | `herramienta` en la respuesta |
 |---|---|
-| `/calcular/../../etc/passwd` (con `--path-as-is`) | `"../../etc/passwd"` |
-| `/calcular/` | `""` (nombre vacío aceptado) |
-| `/calcular/a/calcular/b` | `"ab"` (`replace` elimina todas las apariciones) |
+| `/calcular/` | `""` (vacío) |
+| `/calcular/x?y=1` | `"x?y=1"` |
+| `/calcular/../../etc/passwd` | `"../../etc/passwd"` |
+| `/calcular//calcular/x` | `"x"` |
+| `/calcular/a/b/c` | `"a/b/c"` |
+| `/calcular/%3Cscript%3E…` | `"%3Cscript%3E…"` (no se decodifica) |
 
-`self.path` incluye además la cadena de consulta, si la hay. El valor se serializa con `json.dumps` (L62), así que no se produce inyección en el JSON.
+**Impacto:** hoy el efecto es bajo, porque el nombre solo se devuelve como texto dentro de un JSON y `json.dumps` lo escapa. El riesgo aparece cuando el nombre se use para buscar o cargar una herramienta: un valor como `../../etc/passwd` o con separadores podría llegar a una búsqueda de archivos, de módulos o del registro. También permite eco de contenido arbitrario controlado por el cliente.
 
-**Impacto:** hoy es bajo, porque el resultado siempre es `None` y el nombre no se usa para ejecutar nada. Cuando el servidor se conecte con el registro de herramientas, un nombre sin validar podría seleccionar o provocar errores en herramientas no previstas.
+**Cómo acotarlo:** separar la ruta de la consulta con `urllib.parse.urlsplit`, exigir exactamente la forma `/calcular/<nombre>`, validar el nombre con una expresión regular estricta (por ejemplo `^[a-z0-9][a-z0-9_-]{0,63}$`) y comprobar que exista en el registro de herramientas. Cualquier otro valor debe responder `404`.
 
-### 4.5. H-05: no se valida `Content-Type`, `Origin` ni `Host`
+### S-06. Binding, `Host`, `Origin` y `Content-Type`
 
-El servidor interpreta el cuerpo como JSON sin comprobar `Content-Type` (prueba 12: con `text/plain` responde 200). Tampoco comprueba `Origin` ni `Host`.
+**Ubicación:** firma de `iniciar_servidor` (línea 74), creación del servidor (línea 88) y lectura del cuerpo (líneas 50-54).
 
-Análisis (no verificado con un navegador en esta revisión):
+**Lo que está bien:** el valor por defecto es `localhost` y el servidor está desactivado hasta que se inicia explícitamente. Medido: con el valor por defecto el puerto 8000 escucha solo en `127.0.0.1`, de modo que no es accesible desde otras máquinas de la red.
 
-- Una página web puede enviar desde el navegador un `POST` con `Content-Type: text/plain` a `http://localhost:8000`, que no requiere solicitud previa de verificación (preflight). El servidor lo procesaría. No habría lectura de la respuesta, porque no se envían cabeceras CORS, pero sí el efecto de la solicitud.
-- La ausencia de validación de `Host` permite ataques de tipo DNS rebinding.
+**Problemas:**
 
-**Impacto:** hoy bajo, porque no hay efectos secundarios. Será relevante cuando el servidor ejecute cálculos o acciones, sobre todo si se añaden funciones con efectos sobre archivos o datos.
+1. **`host` acepta cualquier valor.** `iniciar_servidor("0.0.0.0")` arranca sin avisos y escucha en todas las interfaces (medido: `0.0.0.0:8000`), exponiendo a toda la red un servicio sin autenticación ni límites.
+2. **No se valida la cabecera `Host`.** Medido: una petición con `Host: sitio-malicioso.example:8000` recibe `200`. Un sitio web puede aprovecharlo con un ataque de "DNS rebinding": hace que el navegador trate `localhost` como si fuera el dominio del atacante y así leer las respuestas.
+3. **No se revisa `Origin` ni `Content-Type`.** Medido: una petición con `Content-Type: text/plain` y `Origin: http://sitio-malicioso.example` recibe `200`. Una página web puede enviar ese tipo de petición a `http://localhost:8000` sin que el navegador pida permiso previo (petición "simple", sin pre-vuelo CORS). Aunque la página no pueda leer la respuesta, sí consigue que el servidor la procese, lo que habilita las agresiones de S-01 y S-02 desde un sitio externo y, cuando existan herramientas con efectos, acciones no deseadas. Esto se deduce del comportamiento del servidor; no se reprodujo con un navegador.
+4. **No hay autenticación.** Cualquier proceso del equipo puede usar el servicio. Para una API local con herramientas de cálculo es aceptable, pero conviene considerar un token si algún día el servidor produce efectos.
 
-### 4.6. H-06: cabeceras de respuesta
+**Cómo acotarlo:**
 
-Observado en las pruebas 1 y 11:
+1. Usar `127.0.0.1` como valor por defecto y rechazar con `ValueError` cualquier `host` que no sea de bucle local (`127.0.0.1`, `::1`, `localhost`).
+2. Validar `Host` contra una lista de permitidos (`localhost:<puerto>`, `127.0.0.1:<puerto>`) y responder `403` en otro caso. Esto frena el DNS rebinding.
+3. Exigir `Content-Type: application/json` y responder `415` en otro caso: un navegador no puede enviar ese tipo desde otro origen sin un pre-vuelo CORS, que el servidor no aprobará.
+4. No agregar cabeceras `Access-Control-Allow-Origin` (hoy no existen, lo cual es correcto).
 
-- `Server: BaseHTTP/0.6 Python/3.12.16` revela la versión de Python.
-- La respuesta 200 solo incluye `Content-Type: application/json` (L65). No incluye `Content-Length`, `charset`, `X-Content-Type-Options: nosniff` ni `Cache-Control: no-store`.
-- Las respuestas 404 y 400 no tienen cuerpo (L46-47 y L70-71).
-- Para métodos distintos de `POST` (prueba 11), `http.server` devuelve 501 con un cuerpo HTML (`text/html;charset=utf-8`, `Content-Length: 356`).
-- La respuesta se emite como `HTTP/1.0`.
+### S-07. Cabeceras HTTP de respuesta
 
-**Impacto:** bajo. Son endurecimientos recomendables.
+**Ubicación:** respuesta 200 (líneas 64-67) y respuestas 404 y 400 (líneas 46-47 y 70-71).
 
-### 4.7. H-07: binding
+**Evidencia (medida), respuesta 200:**
 
-```python
-74:def iniciar_servidor(host: str = "localhost", puerto: int = 8000) -> None:
-88:    servidor = HTTPServer((host, puerto), ServidorChuspaCalc)
+```
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.18
+Date: ...
+Content-Type: application/json
 ```
 
-**Aspecto positivo:** el valor por defecto es `localhost`. `netstat -ano` confirma que el proceso escucha únicamente en la interfaz de loopback:
+**Problemas:**
 
-```text
-TCP    127.0.0.1:8000         0.0.0.0:0              LISTENING       8092
-```
+| Falta o sobra | Efecto |
+|---|---|
+| `Server: BaseHTTP/0.6 Python/3.13.18` | Revela la versión exacta de Python y facilita buscar vulnerabilidades conocidas. |
+| Sin `X-Content-Type-Options: nosniff` | Un navegador podría interpretar la respuesta con otro tipo de contenido. |
+| Sin `Cache-Control: no-store` | Los resultados podrían quedar en cachés. |
+| Sin `Content-Length` | Con HTTP/1.0 el cliente solo sabe que terminó cuando se cierra la conexión; no puede distinguir una respuesta cortada. |
+| `Content-Type` sin `charset` | Menos explícito de lo recomendable (`application/json; charset=utf-8`). |
+| 400 y 404 sin cuerpo ni `Content-Type` | El cliente no recibe un mensaje de error utilizable; ambos casos no se distinguen de un fallo del servidor. |
 
-**Riesgo:** el parámetro `host` acepta cualquier valor y se usa sin validar (L88). Quien llame a `iniciar_servidor("0.0.0.0")` expone el servicio, sin autenticación, a toda la red local, sin ninguna advertencia. Esto es relevante porque el plan de pruebas manuales ya contempla acceder desde una IP de LAN (`tests/casos/funcionales/api-servidor-local.md`, línea 123).
+**Cómo acotarlo:** centralizar el envío en una función que agregue siempre `Content-Type: application/json; charset=utf-8`, `Content-Length`, `X-Content-Type-Options: nosniff` y `Cache-Control: no-store`; sobrescribir `server_version` y `sys_version` para no exponer la versión; y devolver cuerpos JSON de error como `{"error": "..."}` con el código HTTP adecuado.
 
-## 5. Cómo acotar el riesgo de agotamiento de memoria (DoS)
+## 5. Cómo acotar el agotamiento de memoria (DoS)
 
-El agotamiento de memoria no tiene un único punto de corrección. Se acota combinando cuatro medidas:
+Ningún control resuelve por sí solo los riesgos de S-01 a S-04. Combinados, acotan el consumo de memoria, el tiempo y la concurrencia:
 
-1. **Límite de tamaño del cuerpo.** Rechazar con `413` cualquier `Content-Length` mayor que un máximo (por ejemplo, 1 MiB) **antes** de leer el cuerpo, y con `400` los valores no enteros o negativos.
-2. **Timeout por conexión.** Definir `timeout` en la clase manejadora para que las conexiones lentas se cierren, y capturar `TimeoutError`.
-3. **Concurrencia acotada.** Usar `ThreadingHTTPServer` para que una conexión lenta no bloquee a las demás, y limitar el número de conexiones simultáneas si se necesita.
-4. **Errores controlados.** Capturar `ValueError` (incluye `UnicodeDecodeError`), `RecursionError` y errores de conexión, y responder `400` en JSON.
+| Control | Qué acota | Valor sugerido |
+|---|---|---|
+| Máximo de `Content-Length` (413 si lo supera) | Memoria por petición | 1 MiB |
+| Rechazar longitud inválida o negativa (400) | Bloqueo por `read(-1)` y excepciones | siempre |
+| `timeout` del manejador (408) | Tiempo que puede retener la conexión un cliente lento | 10 s |
+| `ThreadingHTTPServer` con límite de conexiones | Que un cliente no bloquee a los demás | p. ej. 8 simultáneas |
+| Captura de `ValueError` y `RecursionError` (400) | Cierres de conexión sin respuesta | siempre |
+| Reducir el eco de `parametros` en la respuesta | Copias en memoria y tráfico de salida | no devolver el cuerpo completo |
 
-Ejemplo ilustrativo (no aplicado en esta revisión):
+Con el límite de 1 MiB, el pico de memoria por petición queda por debajo de unos 5 MiB (unas 4 veces el límite, según la medición de S-01), frente a los 417 MiB medidos con 100 MiB.
+
+### Esbozo de corrección (referencia, no aplicado)
 
 ```python
-TAMANO_MAXIMO_CUERPO = 1_048_576  # 1 MiB
+import json
+import re
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+
+TAMANO_MAXIMO_CUERPO = 1_048_576          # 1 MiB
+TIEMPO_ESPERA_S = 10
+HOSTS_PERMITIDOS = {"localhost", "127.0.0.1", "[::1]"}
+NOMBRE_VALIDO = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 
 class ServidorChuspaCalc(BaseHTTPRequestHandler):
-    timeout = 10  # segundos; cierra conexiones que no envían datos
+    timeout = TIEMPO_ESPERA_S
+    server_version = "ChuspaCalc"
+    sys_version = ""
 
-    def _leer_cuerpo(self) -> bytes | None:
+    def _responder(self, codigo: int, objeto: dict) -> None:
+        cuerpo = json.dumps(objeto).encode("utf-8")
+        self.send_response(codigo)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def do_POST(self) -> None:
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        if host not in HOSTS_PERMITIDOS:
+            return self._responder(403, {"error": "host no permitido"})
+
+        partes = urlsplit(self.path).path.split("/")
+        if len(partes) != 3 or partes[:2] != ["", "calcular"] \
+                or not NOMBRE_VALIDO.match(partes[2]):   # y existir en el registro
+            return self._responder(404, {"error": "herramienta no encontrada"})
+
+        if self.headers.get_content_type() != "application/json":
+            return self._responder(415, {"error": "se requiere application/json"})
+
         try:
-            longitud = int(self.headers.get("Content-Length", ""))
+            longitud = int(self.headers.get("Content-Length", "0"))
         except ValueError:
-            self._error(400, "Content-Length invalido")
-            return None
+            return self._responder(400, {"error": "Content-Length inválido"})
         if longitud < 0:
-            self._error(400, "Content-Length negativo")
-            return None
+            return self._responder(400, {"error": "Content-Length inválido"})
         if longitud > TAMANO_MAXIMO_CUERPO:
-            self._error(413, "Cuerpo demasiado grande")
-            return None
-        return self.rfile.read(longitud)
+            return self._responder(413, {"error": "cuerpo demasiado grande"})
+
+        try:
+            datos = self.rfile.read(longitud)
+            parametros = json.loads(datos.decode("utf-8"))
+        except TimeoutError:
+            return self._responder(408, {"error": "tiempo de espera agotado"})
+        except (ValueError, RecursionError):
+            return self._responder(400, {"error": "JSON inválido"})
+
+        self._responder(200, {"herramienta": partes[2], "resultado": None})
 ```
 
-Para el nombre de herramienta, la validación debe usar una lista de nombres permitidos (las herramientas del registro) o, como mínimo, una expresión regular estricta como `^[a-z0-9_-]{1,64}$`, y rechazar con `404` lo que no coincida.
+`iniciar_servidor` debería, además, usar `ThreadingHTTPServer` con `daemon_threads = True`, tener `127.0.0.1` como valor por defecto y lanzar `ValueError` si `host` no es de bucle local.
 
-## 6. Recomendaciones priorizadas
+## 6. Pruebas negativas con `curl`
 
-| Prioridad | Recomendación | Hallazgos |
-|---|---|---|
-| Alta | Limitar y validar `Content-Length` (entero, no negativo, máximo) y responder `400` o `413` | H-01 |
-| Alta | Definir `timeout` en el manejador y usar `ThreadingHTTPServer` | H-02 |
-| Alta | Capturar `ValueError`, `RecursionError` y errores de conexión y responder en JSON | H-03 |
-| Media | Validar el nombre de herramienta contra el registro y no usar `replace` sobre la ruta | H-04 |
-| Media | Exigir `Content-Type: application/json` (`415`), y validar `Host` y `Origin` (`403`) | H-05 |
-| Media | Rechazar `host` que no sea de loopback, o exigir una opción explícita y advertir | H-07 |
-| Baja | Añadir `Content-Length`, `charset=utf-8`, `X-Content-Type-Options: nosniff` y `Cache-Control: no-store`; ocultar la versión en `Server` | H-06 |
-| Baja | Responder los errores y los métodos no admitidos (`405` con `Allow: POST`) en JSON | H-06 |
-| Baja | Agregar a `tests/automatizados/integration/test_servidor_local_http.py` las pruebas negativas de la sección 7 | Todos |
+Sirven para comprobar, después de corregir, que el servidor rechaza correctamente cada caso. Cada prueba indica el resultado **medido hoy** y el **esperado tras la corrección**.
 
-## 7. Pruebas negativas con `curl`
-
-Servidor en una terminal (PowerShell, en la raíz del repositorio):
-
-```powershell
-.\.venv\Scripts\python.exe -m chuspacalc.api.servidor_local
-```
-
-Pruebas en otra terminal (Git Bash):
+**Preparación:**
 
 ```bash
-B=http://localhost:8000
+# Terminal 1: iniciar el servidor (desde la raíz del repositorio, con el entorno activado)
+python -m chuspacalc.api.servidor_local
 
-echo "== 1 solicitud normal"; curl -s -i -m 5 -X POST $B/calcular/biseccion -d '{"a":1}'; echo
-echo "== 2 ruta fuera de /calcular/"; curl -s -m 5 -o /dev/null -w "%{http_code}\n" -X POST $B/otra
-echo "== 3 JSON invalido"; curl -s -m 5 -o /dev/null -w "%{http_code}\n" -X POST $B/calcular/x -d '{malo'
-echo "== 4 Content-Length no entero"; curl -s -m 5 -X POST $B/calcular/x -H "Content-Length: abc" -d '{}'; echo "[salida curl=$?]"
-echo "== 5 Content-Length negativo"; curl -s -m 3 -X POST $B/calcular/x -H "Content-Length: -1" -d '{}'; echo "[salida curl=$?]"
-echo "== 6 Content-Length enorme sin cuerpo"; curl -s -m 3 -X POST $B/calcular/x -H "Content-Length: 999999999" -d ''; echo "[salida curl=$?]"
-echo "== 7 UTF-8 invalido"; printf '\xff\xfe' > /tmp/mal.bin; curl -s -m 5 -X POST $B/calcular/x --data-binary @/tmp/mal.bin; echo "[salida curl=$?]"
-echo "== 8 JSON muy anidado"; head -c 200000 /dev/zero | tr '\0' '[' > /tmp/anidado.json; curl -s -m 5 -X POST $B/calcular/x --data-binary @/tmp/anidado.json; echo "[salida curl=$?]"
-echo "== 9 ruta sin normalizar"; curl -s -m 5 --path-as-is -X POST "$B/calcular/../../etc/passwd" -d '{}'; echo
-echo "== 10 nombre vacio y repetido"; curl -s -m 5 -X POST $B/calcular/ -d '{}'; echo; curl -s -m 5 -X POST $B/calcular/a/calcular/b -d '{}'; echo
-echo "== 11 metodo GET y cabeceras"; curl -s -i -m 5 $B/calcular/x | head -8
-echo "== 12 Content-Type text/plain"; curl -s -m 5 -w " [codigo=%{http_code}]\n" -X POST $B/calcular/x -H "Content-Type: text/plain" -d '{"a":1}'
-echo "== 13 una conexion lenta bloquea a las demas"
-curl -s -m 8 -X POST $B/calcular/x -H "Content-Length: 100" -d '' > /dev/null &
-sleep 1
-curl -s -m 3 -X POST $B/calcular/x -d '{}'; echo "[salida curl=$?]"
-wait
+# Terminal 2: variable y archivos de prueba
+U=http://localhost:8000
+python -c "import sys; sys.stdout.write('\"' + 'a'*(2*1024*1024) + '\"')" > grande.json
+python -c "print('['*100000 + ']'*100000, end='')" > profundo.json
+python -c "print('{\"n\": ' + '9'*5000 + '}', end='')" > entero.json
+printf '\xff\xfe\x00' > nonutf8.bin
 ```
 
-Prueba 14 (memoria, para verificar la corrección de H-01). No se ejecutó en esta revisión:
+En PowerShell, `curl` es un alias de otro comando: usar `curl.exe`. Las pruebas P2, P3 y P4 usan `-m` para no quedar esperando indefinidamente; el código de salida 28 de `curl` significa "tiempo agotado" y el 52 "respuesta vacía". Con la corrección sugerida, las pruebas que envían JSON deben añadir `-H "Content-Type: application/json"`, porque pasan a ser obligatorias (P15 comprueba lo contrario). Los archivos de prueba no deben agregarse al repositorio.
 
-```bash
-head -c 52428800 /dev/zero | tr '\0' 'a' > /tmp/grande.bin
-curl -s -m 60 -o /dev/null -w "%{http_code}\n" -X POST $B/calcular/x --data-binary @/tmp/grande.bin
-```
-
-En una segunda ventana de PowerShell, `Get-Process -Id <PID> | Select-Object PeakWorkingSet64` muestra el pico de memoria del servidor, con el PID que informa `netstat -ano | findstr :8000`.
-
-Resultados observados y resultado esperado tras las correcciones:
-
-| # | Qué comprueba | Resultado actual | Resultado esperado tras corregir |
+| ID | Prueba | Resultado hoy (medido) | Esperado tras corregir |
 |---|---|---|---|
-| 1 | Solicitud válida | `200` con `{"herramienta": "biseccion", "parametros": {"a": 1}, "resultado": null}` | `200` con la cabecera `Server` sin la versión de Python |
-| 2 | Ruta ajena | `404` | `404` |
-| 3 | JSON inválido | `400` | `400` |
-| 4 | `Content-Length` no entero | Sin respuesta (`curl` sale con 52) | `400` |
-| 5 | `Content-Length` negativo | Sin respuesta en 3 s (`curl` sale con 28) | `400` inmediato |
-| 6 | `Content-Length` enorme sin cuerpo | Sin respuesta en 3 s (28) | `413` inmediato |
-| 7 | UTF-8 inválido | Sin respuesta (52) | `400` |
-| 8 | JSON muy anidado | Sin respuesta (52) | `400` |
-| 9 | Ruta sin normalizar | `200`, `herramienta: "../../etc/passwd"` | `404` |
-| 10 | Nombre vacío y repetido | `200` con `""` y con `"ab"` | `404` en ambos casos |
-| 11 | Método `GET` | `501` en HTML, con `Server: BaseHTTP/0.6 Python/3.12.16` | `405` con `Allow: POST`, en JSON |
-| 12 | `Content-Type: text/plain` | `200` | `415` |
-| 13 | Conexión lenta y segunda solicitud | La segunda solicitud no se atiende (28) | La segunda solicitud responde `200` y la lenta se cierra al vencer el `timeout` |
-| 14 | Cuerpo de 50 MB | No medido | `413` sin leer el cuerpo, con consumo de memoria sin cambios |
+| P1 | `curl -s -o /dev/null -w '%{http_code}\n' -X POST $U/calcular/x --data-binary @grande.json` (cuerpo de 2 MiB) | `200` | `413` |
+| P2 | `curl -m 15 -X POST $U/calcular/x -H "Content-Length: 100" -d '{'` (declara 100 bytes, envía 1) | espera hasta el `-m`, salida 28 | `408` a los 10 s (el timeout sugerido) |
+| P3 | Terminal A: la orden de P2 con `-m 30`. Terminal B, de inmediato: `curl -m 5 -X POST $U/calcular/x -d '{}'` | B queda esperando, salida 28 | B recibe `200` al instante |
+| P4 | `curl -m 5 -X POST $U/calcular/x -H "Content-Length: -1" -d '{}'` | espera, salida 28 | `400` |
+| P5 | `curl -X POST $U/calcular/x -H "Content-Length: abc" -d '{}'` | sin respuesta, salida 52 | `400` |
+| P6 | `curl -X POST $U/calcular/x --data-binary @profundo.json` | sin respuesta, salida 52 | `400` |
+| P7 | `curl -X POST $U/calcular/x --data-binary @entero.json` | sin respuesta, salida 52 | `400` |
+| P8 | `curl -X POST $U/calcular/x --data-binary @nonutf8.bin` | sin respuesta, salida 52 | `400` |
+| P9 | `curl -X POST --path-as-is "$U/calcular/../../etc/passwd" -d '{}'` | `200` | `404` |
+| P10 | `curl -X POST "$U/calcular/x?y=1" -d '{}'` | `200` (nombre `x?y=1`) | `200` con nombre `x`, o `404` si no existe |
+| P11 | `curl -X POST "$U/calcular/" -d '{}'` | `200` (nombre vacío) | `404` |
+| P12 | `curl -X POST "$U/calcular//calcular/x" -d '{}'` | `200` (nombre `x`) | `404` |
+| P13 | `curl -X POST "$U/calcular/a/b/c" -d '{}'` | `200` | `404` |
+| P14 | `curl -X POST $U/calcular/x -H "Host: sitio-malicioso.example:8000" -d '{}'` | `200` | `403` |
+| P15 | `curl -X POST $U/calcular/x -H "Content-Type: text/plain" -H "Origin: http://sitio-malicioso.example" -d '{}'` | `200` | `415` |
+| P16 | `curl -si -X POST $U/calcular/x -d '{}' \| grep -iE '^(x-content-type-options\|cache-control\|content-length\|server):'` | solo `Server: BaseHTTP/0.6 Python/3.13.18` | aparecen `X-Content-Type-Options: nosniff`, `Cache-Control: no-store` y `Content-Length`; `Server` sin la versión de Python |
 
-## 8. Comandos reproducibles
+Para P1, P6 a P15 se puede ver solo el código con `-s -o /dev/null -w '%{http_code}\n'`. En P9 a P13, `-X POST` ya envía el cuerpo con `-d`.
+
+**Binding:**
 
 ```bash
-# Versión del archivo auditado y su historial
-git log --oneline -5 -- src/chuspacalc/api/servidor_local.py
-
-# Líneas citadas en este informe
-cat -n src/chuspacalc/api/servidor_local.py
-
-# Versión de Python del entorno virtual
-.venv/Scripts/python.exe --version
-
-# Quién usa el servidor
-grep -rn "servidor_local\|iniciar_servidor" src docs examples tests --include="*.py" --include="*.md"
+# Linux/macOS/Git Bash con ss disponible:
+ss -ltn | grep ':8000'
+# Windows (PowerShell o cmd):
+netstat -an | findstr :8000
 ```
 
-```powershell
-# Servidor y comprobación del binding
-.\.venv\Scripts\python.exe -m chuspacalc.api.servidor_local
-netstat -ano | findstr :8000
-```
+- **Hoy (medido, valor por defecto):** `127.0.0.1:8000`. Correcto; el servidor no debe aparecer nunca como `0.0.0.0:8000` ni `[::]:8000`.
+- **Prueba negativa:** `python -c "from chuspacalc.api.servidor_local import iniciar_servidor; iniciar_servidor('0.0.0.0')"`. Hoy arranca y escucha en `0.0.0.0:8000` (medido). Tras corregir debe terminar con `ValueError`.
 
-Las pruebas con `curl` están en la sección 7.
+**Memoria (opcional, cuerpo grande):** con `grande.json` regenerado a 100 MiB (`'a'*(100*1024*1024)`) y la orden de P1, medir el pico de memoria del servidor con `grep VmHWM /proc/<pid>/status` en Linux (hoy 417 MiB); tras corregir debe responder `413` sin que la memoria suba.
+
+## 7. Prioridad de corrección
+
+1. **S-01 a S-04, en un mismo cambio:** límite de tamaño, validación de `Content-Length`, timeout, servidor con hilos y captura de excepciones. Son los que permiten dejar el servicio sin respuesta hoy.
+2. **S-06:** restringir el `host` al bucle local y validar `Host` y `Content-Type`. Cierra el acceso desde páginas web externas, antes de que el servidor ejecute herramientas.
+3. **S-05:** validar el nombre contra el registro, antes de conectar las herramientas al servidor.
+4. **S-07:** cabeceras y cuerpos de error.
+
+## 8. Limitaciones
+
+- La revisión corresponde al estado de `dev` en el commit indicado; el servidor aún no ejecuta herramientas (`resultado` es `null`), de modo que no se evaluó el impacto de los cálculos.
+- Las pruebas se hicieron en Linux con Python 3.13.18. Los valores de memoria y el comportamiento ante longitudes muy grandes dependen del equipo.
+- Los riesgos de páginas web externas (S-06) se deducen del comportamiento medido del servidor (acepta peticiones con `Host`, `Origin` y `Content-Type` arbitrarios); no se reprodujeron en un navegador.
+- No se evaluaron la autenticación, HTTPS ni el registro de actividad, que quedan fuera del alcance del issue.
