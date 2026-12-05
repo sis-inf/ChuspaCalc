@@ -15,6 +15,20 @@ import pytest
 
 RAIZ_REPO = Path(__file__).resolve().parents[3]
 TIMEOUT_SEGUNDOS = 60
+AVISO_EN_CONSTRUCCION = "en construcción"
+
+# Defecto preexistente de la CLI, documentado en un issue independiente:
+# https://github.com/sis-inf/ChuspaCalc/issues/2480
+# Las herramientas se registran como subcomandos con su nombre legible
+# (p. ej. "Ley de Ohm"), pero ejecutar_herramienta intenta importar
+# chuspacalc.modulos.<nombre>; el import falla y la CLI imprime que la
+# herramienta está "en construcción" en lugar de ejecutarla o emitir JSON.
+# Con strict=True, cuando se corrija el defecto estas pruebas pasarán
+# (XPASS) y fallarán hasta que se retire este marcador.
+XFAIL_DEFECTO_2480 = pytest.mark.xfail(
+    reason="Defecto de la CLI, ver issue #2480: no ejecuta herramientas ni emite JSON.",
+    strict=True,
+)
 
 
 def ejecutar_cli(*argumentos: str) -> subprocess.CompletedProcess:
@@ -115,24 +129,22 @@ def test_listar_con_carrera_inexistente_informa_las_validas() -> None:
     assert "Carreras disponibles" in resultado.stdout
 
 
+@XFAIL_DEFECTO_2480
 def test_tres_herramientas_reales_en_texto() -> None:
-    """Ejecuta al menos tres herramientas reales y verifica salida de texto."""
+    """Ejecuta al menos tres herramientas reales y verifica salida de texto.
+
+    Una ejecución real no debe terminar en el aviso de herramienta
+    "en construcción", que la CLI imprime cuando no logra cargar el módulo.
+    """
     for nombre in nombres_de_herramientas(3):
         resultado = ejecutar_cli(nombre)
 
         assert resultado.returncode == 0, f"{nombre}: {resultado.stderr}"
         assert resultado.stdout.strip() != "", nombre
+        assert AVISO_EN_CONSTRUCCION not in resultado.stdout, nombre
 
 
-@pytest.mark.xfail(
-    reason=(
-        "La CLI registra las herramientas por su nombre legible (p. ej. "
-        "'Ley de Ohm') pero ejecutar_herramienta intenta importar "
-        "chuspacalc.modulos.<nombre>, por lo que imprime 'en construcción' "
-        "en vez de JSON. Quitar xfail cuando se corrija en src/."
-    ),
-    strict=False,
-)
+@XFAIL_DEFECTO_2480
 def test_tres_herramientas_reales_con_json_valido() -> None:
     """Con ``--json`` la salida de cada herramienta es JSON parseable."""
     for nombre in nombres_de_herramientas(3):
