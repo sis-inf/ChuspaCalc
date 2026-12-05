@@ -71,9 +71,7 @@ def test_arcotangente_de_1_es_45_grados():
     assert arcotangente(1) == pytest.approx(45.0)
 
 
-@pytest.mark.parametrize(
-    "funcion", [seno, coseno, tangente, arcoseno, arcocoseno, arcotangente]
-)
+@pytest.mark.parametrize("funcion", [seno, coseno, tangente, arcoseno, arcocoseno, arcotangente])
 @pytest.mark.parametrize("valor", [True, False])
 def test_rechaza_booleanos(funcion, valor):
     with pytest.raises(ErrorValidacion):
@@ -99,9 +97,7 @@ def test_seno_de_angulos_grandes_conserva_precision(angulo, resultado):
         (tangente, 180 * 10**15 + 45, 1.0),
     ],
 )
-def test_funciones_trigonometricas_conservan_periodicidad(
-    funcion, angulo, resultado
-):
+def test_funciones_trigonometricas_conservan_periodicidad(funcion, angulo, resultado):
     assert funcion(angulo) == pytest.approx(resultado)
 
 
@@ -113,14 +109,8 @@ def test_funciones_trigonometricas_conservan_periodicidad(
         (tangente, 45),
     ],
 )
-def test_funciones_trigonometricas_conservan_periodicidad_normal(
-    funcion, angulo
-):
+def test_funciones_trigonometricas_conservan_periodicidad_normal(funcion, angulo):
     periodo = 360 if funcion != tangente else 180
 
-    assert funcion(angulo + periodo * 10**6) == pytest.approx(
-        funcion(angulo)
-    )
-    assert funcion(angulo - periodo * 10**6) == pytest.approx(
-        funcion(angulo)
-    )
+    assert funcion(angulo + periodo * 10**6) == pytest.approx(funcion(angulo))
+    assert funcion(angulo - periodo * 10**6) == pytest.approx(funcion(angulo))
