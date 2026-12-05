@@ -1,0 +1,5 @@
+# CALC-CHK-CLI-14 - servidor no activo antes de iniciarlo
+# Comando: curl --max-time 3 -i http://localhost:8000/
+----- salida -----
+curl: (7) Failed to connect to localhost:8000 after 2339 ms: Could not connect to server
+----- codigo de salida de curl: 7 (7 o 28 = sin servidor) -----
