@@ -33,6 +33,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- refactor(discriminante): calcular_discriminante lanza ErrorValidacion en lugar de TypeError y ValueError y añade anotaciones de tipo completas (#1999).
 - fix(diseno_vial): validar entradas y resultados de la herramienta con ErrorValidacion, completar tipos y mostrar errores descriptivos en la interfaz (#1944).
 - refactor(area_seccion): validación de parámetros numéricos finitos y positivos, control de desbordamientos mediante ErrorValidacion y anotaciones de tipo completas (#1935).
 - chore(core): documentar y tipar componentes en registry (#1921)
