@@ -28,7 +28,8 @@ def seno(angulo_grados: int | float) -> float:
         ErrorValidacion: Si el ángulo no es un número finito.
     """
     _validar_numero_finito(angulo_grados)
-    return math.sin(math.radians(angulo_grados))
+    angulo_normalizado = angulo_grados % 360
+    return math.sin(math.radians(angulo_normalizado))
 
 
 def coseno(angulo_grados: int | float) -> float:
@@ -39,7 +40,8 @@ def coseno(angulo_grados: int | float) -> float:
         ErrorValidacion: Si el ángulo no es un número finito.
     """
     _validar_numero_finito(angulo_grados)
-    return math.cos(math.radians(angulo_grados))
+    angulo_normalizado = angulo_grados % 360
+    return math.cos(math.radians(angulo_normalizado))
 
 
 def tangente(angulo_grados: int | float) -> float:
@@ -56,7 +58,7 @@ def tangente(angulo_grados: int | float) -> float:
     if math.isclose(angulo_normalizado, 90.0, abs_tol=1e-9):
         raise ErrorValidacion("Tangente indefinida para este ángulo")
 
-    return math.tan(math.radians(angulo_grados))
+    return math.tan(math.radians(angulo_normalizado))
 
 
 def arcoseno(valor: int | float) -> float:
