@@ -1,0 +1,6 @@
+# CALC-VAL-01 - valido (parte consola)
+# Fecha: 2026-12-07 15:32:22
+
+----- comando: python -c from chuspacalc.modulos.electrica.divisor_tension import calcular_tension_salida as f; print(f(10.0, 100.0, 100.0)) -----
+{'v_entrada': 10.0, 'r1': 100.0, 'r2': 100.0, 'v_salida': 5.0, 'unidad': 'V'}
+----- codigo de salida: 0 -----
