@@ -43,7 +43,7 @@ JSON se guarda directamente en un archivo. Markdown y LaTeX **devuelven texto**;
 ### 3. Cómo guardar los archivos
 
 - **JSON:** `exportar_resultado(datos, ruta)` guarda un resultado y `exportar_lista(lista, ruta)` guarda una lista. Si el archivo ya existe, da el error `FileExistsError`. Para reemplazarlo, agrega `sobreescribir=True`.
-- **Markdown y LaTeX:** usa `exportar_a_archivo(contenido, ruta)` (en `chuspacalc.utils.helpers`). Crea las carpetas que falten y guarda en UTF-8. **Ojo:** si el archivo existe, lo reemplaza sin avisar.
+- **Markdown y LaTeX:** usa `exportar_a_archivo(contenido, ruta)` (en `chuspacalc.utils.helpers`). Crea las carpetas que falten y guarda en UTF-8. **Ojo:** si el archivo existe, lo reemplaza sin avisar. El Ejemplo 3 muestra el recorrido completo: abrir la vista previa, confirmar y guardar.
 
 ### 4. Estructura de un CSV de entrada
 
@@ -105,7 +105,7 @@ exportar_resultado(ohm, "ley_ohm.json")
 
 **Resultado Markdown:**
 
-```
+````text
 # Ley de Ohm
 
 ## 📥 Parámetros de entrada
@@ -117,10 +117,12 @@ exportar_resultado(ohm, "ley_ohm.json")
 
 ## 📤 Resultado
 
-Resistencia calculada
+**Resistencia calculada**
 
+```
 6.0 Ω
 ```
+````
 
 **Resultado LaTeX:**
 
@@ -158,7 +160,7 @@ R = \frac{V}{I}
 
 ![Ventana "Vista previa de exportación [MARKDOWN]" con el texto Markdown de la Ley de Ohm en el cuadro de texto y los botones Ver crudo, Copiar, Cancelar y Confirmar exportación](./captura-01-vista-previa-markdown.png)
 
-*Captura 01.* La ventana muestra en el título el formato `[MARKDOWN]`. El cuadro central contiene el texto del resultado. Como ese texto incluye títulos y no es solo una tabla, la vista preliminar lo muestra sin cambios. Abajo, a la izquierda, están **Ver crudo** y **Copiar**; a la derecha, **Cancelar** y **Confirmar exportación**.
+*Captura 01.* La ventana muestra en el título el formato `[MARKDOWN]`. El cuadro central muestra el texto Markdown de la Ley de Ohm: el título `# Ley de Ohm`, la sección de parámetros con su tabla (voltaje 12, corriente 2) y la sección de resultado con `**Resistencia calculada**` y el valor `6.0 Ω` dentro de un bloque de código. Como ese texto incluye títulos y no es solo una tabla, la vista preliminar lo muestra sin cambios. Abajo, a la izquierda, están **Ver crudo** y **Copiar**; a la derecha, **Cancelar** y **Confirmar exportación**.
 
 ![Ventana "Vista previa de exportación [LATEX]" con la tabla tabular y la fórmula de la Ley de Ohm](./captura-02-salida-latex.png)
 
@@ -216,6 +218,93 @@ El archivo `resistencias.json` contiene una lista con un objeto por medición (`
 ![Ventana "Vista previa de exportación [CSV]" con las mediciones M1, M2 y M3 en columnas alineadas](./captura-03-csv-procesado.png)
 
 *Captura 03.* El título indica `[CSV]`. El cuadro muestra el CSV como tabla con las columnas `medicion`, `voltaje` y `corriente` alineadas y separadas por `|`, con las tres filas M1, M2 y M3. Esto es la vista preliminar; con **Ver crudo** se ve el texto original con comas.
+
+### Ejemplo 3 — Abrir la vista previa y guardar en Markdown y LaTeX (de principio a fin)
+
+Este ejemplo abre la ventana de vista previa para el resultado de la Ley de Ohm, deja que decidas si exportar y, solo si confirmas, guarda los archivos `ley_ohm.md` y `ley_ohm.tex`.
+
+**Datos de entrada:** voltaje = 12 V, corriente = 2 A.
+
+**Requisitos:** ChuspaCalc instalado (capítulo 01) y una terminal PowerShell.
+
+**Pasos:**
+
+1. Abre PowerShell.
+2. Crea el archivo `ejemplo_exportacion.py` con este comando (copia y pega el bloque completo):
+
+```powershell
+@'
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+from PySide6.QtWidgets import QApplication
+
+from chuspacalc.io.exportador_latex import exportar_tabla as latex_tabla
+from chuspacalc.io.exportador_markdown import exportar_markdown
+from chuspacalc.modulos.electrica.ley_ohm import calcular_ohm
+from chuspacalc.ui.dialogo_preview_exportacion import DialogoPreviewExportacion
+from chuspacalc.utils.helpers import exportar_a_archivo
+
+carpeta = Path(sys.argv[1] if len(sys.argv) > 1 else "exportacion_ejemplo")
+app = QApplication([])
+
+parametros = {"voltaje": 12, "corriente": 2}
+ohm = calcular_ohm(**parametros)
+
+md = exportar_markdown(
+    "Ley de Ohm", parametros, ohm["resistencia"],
+    descripcion="Resistencia calculada", unidad="Ω",
+)
+latex = latex_tabla(parametros, ohm["resistencia"], formula=r"R = \frac{V}{I}")
+
+for formato, contenido, nombre in (
+    ("markdown", md, "ley_ohm.md"),
+    ("latex", latex, "ley_ohm.tex"),
+):
+    dialogo = DialogoPreviewExportacion(formato, contenido)
+    if dialogo.mostrar():
+        ruta = carpeta / nombre
+        exportar_a_archivo(contenido, ruta)
+        print(f"[GUARDADO] {formato}: {ruta}")
+    else:
+        print(f"[CANCELADO] {formato}: no se guardó nada")
+'@ | Set-Content -Encoding utf8 ejemplo_exportacion.py
+```
+
+3. Ejecútalo indicando la carpeta donde quieres guardar los archivos (se crea si no existe):
+
+```powershell
+python ejemplo_exportacion.py mi_exportacion
+```
+
+4. Se abre la ventana **Vista previa de exportación [MARKDOWN]**. El programa espera hasta que pulses un botón:
+   - Revisa el texto del cuadro.
+   - Pulsa **Ver crudo** o **Ver preliminar** para cambiar de vista. En Markdown y LaTeX el texto es el mismo en ambas, porque no son tablas simples.
+   - Pulsa **Copiar** si quieres copiar el texto al portapapeles.
+   - Pulsa **Confirmar exportación** para guardar, o **Cancelar** para no guardar.
+5. Al cerrarse, se abre la ventana **Vista previa de exportación [LATEX]**. Repite el paso anterior.
+6. En la terminal verás una línea por formato. Si confirmaste los dos:
+
+```
+[GUARDADO] markdown: mi_exportacion\ley_ohm.md
+[GUARDADO] latex: mi_exportacion\ley_ohm.tex
+```
+
+Si pulsaste **Cancelar** en alguno, verás `[CANCELADO] ...: no se guardó nada` y ese archivo no se crea.
+
+7. Comprueba los archivos:
+
+```powershell
+Get-ChildItem mi_exportacion
+Get-Content mi_exportacion\ley_ohm.md -Encoding UTF8
+Get-Content mi_exportacion\ley_ohm.tex -Encoding UTF8
+```
+
+**Resultado:** `ley_ohm.md` contiene el texto Markdown y `ley_ohm.tex` el texto LaTeX del Ejemplo 1, sin cambios.
+
+**Importante:** si ya existe un archivo con ese nombre en la carpeta, se reemplaza sin avisar. Cambia el nombre de la carpeta para conservar versiones anteriores.
 
 ## Errores frecuentes y consejos
 
