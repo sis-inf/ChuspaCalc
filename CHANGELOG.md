@@ -133,6 +133,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - chore(dialogo_preview_exportacion): el diálogo se abre aunque falle la vista previa, los errores al generarla, alternar o copiar se muestran en un aviso, los botones pasan a ser atributos y se aplica Black (#2038).
 - refactor(transformadores): validación de voltajes y potencia positivos mediante ErrorValidacion y anotaciones de tipo completas (#1967).
 - refactor(herramienta_divisor_tension): validación de tipos numéricos, NaN, infinitos y resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1961).
+- refactor(herramienta_karnaugh): validación del número de variables y de los minterms mediante ErrorValidacion en lugar de ignorar en silencio los valores fuera de rango, con anotaciones de tipo completas (#2027).
 
 ### Security
 - security(evaluators): sustitución de evaluación dinámica insegura por evaluadores matemáticos y lógicos con listas blancas y límites de complejidad
