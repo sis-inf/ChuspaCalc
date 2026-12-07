@@ -1,5 +1,4 @@
 ﻿# Distribución y FinOps de ChuspaCalc en laboratorios universitarios
-# Distribución y FinOps de ChuspaCalc en laboratorios universitarios
 
 ## Alcance
 
@@ -147,7 +146,6 @@ ChuspaCalc se despliega como contenedor o aplicación web detrás de un proxy in
 | Ejecutable local PyInstaller | Sin Internet, bajo costo, datos locales, despliegue simple | Compilación por plataforma, actualización distribuida, soporte en cada PC |
 | VDI universitario | Configuración central, buena uniformidad, equipos livianos | Licencias, infraestructura pico, dependencia de red, latencia |
 | Contenedor o servicio web | Actualizaciones únicas, escalable, bajo hardware cliente | Backend complejo, sin offline, exposición a Internet y seguridad |
-| ... | | |
 
 ## Estimación de mantenimiento por semestre
 
