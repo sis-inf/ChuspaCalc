@@ -1,0 +1,8 @@
+# CALC-CHK-CLI-12 - JSON invalido
+# POST http://localhost:8000/calcular/demo  cuerpo: {invalid
+----- respuesta -----
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.11.2
+Date: Fri, 04 Dec 2026 03:45:39 GMT
+
+

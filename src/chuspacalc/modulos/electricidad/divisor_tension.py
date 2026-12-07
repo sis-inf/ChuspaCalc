@@ -10,8 +10,12 @@ Fórmula:
 
 import math
 
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 
-def calcular_divisor_tension(tension_entrada, resistencia_1, resistencia_2):
+
+def calcular_divisor_tension(
+    tension_entrada: float, resistencia_1: float, resistencia_2: float
+) -> float:
     """
     Calcula la tensión de salida de un divisor resistivo.
 
@@ -24,9 +28,8 @@ def calcular_divisor_tension(tension_entrada, resistencia_1, resistencia_2):
         Tensión de salida sobre la segunda resistencia, en voltios.
 
     Raises:
-        TypeError: Si algún argumento no es numérico.
-        ValueError: Si los valores no son finitos o las resistencias
-            no son positivas.
+        ErrorValidacion: Si algún argumento no es un número finito, las
+            resistencias no son positivas o no se puede calcular la salida.
     """
     valores = (
         tension_entrada,
@@ -36,16 +39,16 @@ def calcular_divisor_tension(tension_entrada, resistencia_1, resistencia_2):
 
     for valor in valores:
         if isinstance(valor, bool) or not isinstance(valor, (int, float)):
-            raise TypeError("Todos los argumentos deben ser números.")
+            raise ErrorValidacion("Todos los argumentos deben ser números.")
 
         try:
             if not math.isfinite(valor):
-                raise ValueError("Todos los valores deben ser finitos.")
+                raise ErrorValidacion("Todos los valores deben ser finitos.")
         except OverflowError as error:
-            raise ValueError("Todos los valores deben ser finitos.") from error
+            raise ErrorValidacion("Todos los valores deben ser finitos.") from error
 
     if resistencia_1 <= 0 or resistencia_2 <= 0:
-        raise ValueError("Las resistencias deben ser mayores que cero.")
+        raise ErrorValidacion("Las resistencias deben ser mayores que cero.")
 
     try:
         mayor = max(resistencia_1, resistencia_2)
@@ -54,9 +57,9 @@ def calcular_divisor_tension(tension_entrada, resistencia_1, resistencia_2):
         )
         tension_salida = tension_entrada * proporcion
     except (OverflowError, ZeroDivisionError) as error:
-        raise ValueError("No se pudo calcular la tensión de salida.") from error
+        raise ErrorValidacion("No se pudo calcular la tensión de salida.") from error
 
     if not math.isfinite(tension_salida):
-        raise ValueError("La tensión de salida debe ser finita.")
+        raise ErrorValidacion("La tensión de salida debe ser finita.")
 
     return tension_salida
