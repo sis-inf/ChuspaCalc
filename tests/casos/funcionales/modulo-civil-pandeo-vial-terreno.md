@@ -21,7 +21,6 @@
 
 **Fuera de alcance**
 
-- **Combinaciones con sismo.** El enunciado original las menciona, pero el código vigente no las implementa: `combinacion_cargas.py` solo tiene LRFD, ASD y combinación de servicio con **viento**. Si en el futuro se agregan, deberán sumarse nuevos casos a esta suite.
 - **Parámetros desde el CLI.** El CLI no permite pasar parámetros a las herramientas. El caso CALC-CIV2-21 documenta ese comportamiento, pero los cálculos se prueban con la GUI o con `python -c`.
 - Otras funciones del módulo: `area_rectangular`, `area_circular_hueca`, `area_perfil_t`, `momento_inercia_rectangular` y `radio_giro` en `area_seccion.py`, y los demás archivos del módulo civil (vigas, cargas y esfuerzo axial, que cubre otro plan).
 - Pruebas de rendimiento y de desbordes numéricos.
@@ -55,7 +54,7 @@ $env:PYTHONIOENCODING = "utf-8"
 
 ## 3. Casos de prueba
 
-La suite tiene 30 casos: 16 válidos, 5 de borde y 9 inválidos.
+La suite tiene 34 casos: 17 válidos, 6 de borde y 11 inválidos. El caso CALC-CIV2-34 está bloqueado.
 
 ### Casos válidos
 
@@ -479,6 +478,64 @@ La suite tiene 30 casos: 16 válidos, 5 de borde y 9 inválidos.
   3. Comprueba que no se imprime ningún resultado y que aparece un error.
 - **Resultado esperado:** el comando termina con `ErrorValidacion: El valor de 'profundidad' debe ser mayor que cero (valor recibido: 0.0).`
 
+### Casos de factores negativos y sismo
+
+#### CALC-CIV2-31 — Factor de carga muerta negativo
+
+- **Tipo:** Inválido
+- **Escenario:** Factor de carga muerta negativo.
+- **Datos de entrada:** `100, 50, -1.2, 1.6`
+- **Pasos:**
+  1. Abre una consola en la raíz del repositorio (rama `dev`).
+  2. Ejecuta:
+     ```powershell
+     python -c "from chuspacalc.modulos.civil.combinacion_cargas import combinar_cargas_lrfd; print(combinar_cargas_lrfd(100, 50, -1.2, 1.6))"
+     ```
+  3. Compara la salida con el resultado esperado.
+- **Resultado esperado:** se rechaza el factor con `ErrorValidacion`. **Comportamiento observado en el código:** no valida el signo y devuelve `-40.0`; en ese caso se registra Falla y se abre un bug.
+
+#### CALC-CIV2-32 — Factor de carga viva negativo
+
+- **Tipo:** Inválido
+- **Escenario:** Factor de carga viva negativo.
+- **Datos de entrada:** `100, 50, 1.2, -1.6`
+- **Pasos:**
+  1. Abre una consola en la raíz del repositorio (rama `dev`).
+  2. Ejecuta:
+     ```powershell
+     python -c "from chuspacalc.modulos.civil.combinacion_cargas import combinar_cargas_lrfd; print(combinar_cargas_lrfd(100, 50, 1.2, -1.6))"
+     ```
+  3. Compara la salida con el resultado esperado.
+- **Resultado esperado:** se rechaza el factor con `ErrorValidacion`. **Comportamiento observado en el código:** no valida el signo y devuelve `40.0`; en ese caso se registra Falla y se abre un bug.
+
+#### CALC-CIV2-33 — Viento negativo
+
+- **Tipo:** Borde
+- **Escenario:** Viento negativo.
+- **Datos de entrada:** `100, 50, -20`
+- **Pasos:**
+  1. Abre una consola en la raíz del repositorio (rama `dev`).
+  2. Ejecuta:
+     ```powershell
+     python -c "from chuspacalc.modulos.civil.combinacion_cargas import combinacion_servicio; print(combinacion_servicio(100, 50, -20))"
+     ```
+  3. Compara la salida con el resultado esperado.
+- **Resultado esperado:** `{'basica': 150.0, 'viento_presion': 170.0, 'viento_succion': 130.0, 'critica': 170.0}`. El signo del viento se ignora por diseño.
+
+#### CALC-CIV2-34 — Combinación sísmica (bloqueado)
+
+- **Tipo:** Válido
+- **Escenario:** Combinación sísmica (bloqueado).
+- **Datos de entrada:** D = 100 kN, L = 50 kN, sismo E = 30 kN.
+- **Pasos:**
+  1. Abre una consola en la raíz del repositorio (rama `dev`).
+  2. Ejecuta:
+     ```powershell
+     python -c "import chuspacalc.modulos.civil.combinacion_cargas as c; print([n for n in dir(c) if n.startswith('combina')])"
+     ```
+  3. Compara la salida con el resultado esperado.
+- **Resultado esperado:** **Estado: Bloqueado.** La lista es `['combinacion_servicio', 'combinar_cargas_asd', 'combinar_cargas_lrfd']`: no hay combinación sísmica. Se desbloquea cuando se implemente y se definan la norma, la fórmula y los factores para calcular el resultado.
+
 ## 4. Plantilla de registro de resultados
 
 Copia esta tabla en el informe de ejecución (`tests/reportes/ejecucion-modulo-civil-pandeo-vial-terreno.md`) y complétala caso por caso.
@@ -515,3 +572,7 @@ Copia esta tabla en el informe de ejecución (`tests/reportes/ejecucion-modulo-c
 | CALC-CIV2-28 | | | | |
 | CALC-CIV2-29 | | | | |
 | CALC-CIV2-30 | | | | |
+| CALC-CIV2-31 | | | | |
+| CALC-CIV2-32 | | | | |
+| CALC-CIV2-33 | | | | |
+| CALC-CIV2-34 | Funcionalidad no implementada | Bloqueado | | |
