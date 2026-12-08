@@ -1,0 +1,6 @@
+# CALC-SMK-09 - CLI en texto
+# Fecha: 2026-12-08 16:45:29
+
+----- comando: python -m chuspacalc Ley de Ohm -----
+La herramienta 'Ley de Ohm' aún está en construcción y no está disponible.
+----- codigo de salida: 0 -----

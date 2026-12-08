@@ -1,0 +1,50 @@
+# CALC-SMK-08 - listar herramientas
+# Fecha: 2026-12-08 16:45:27
+
+----- comando: python -m chuspacalc listar -----
+
+Ingeniería Civil
+────────────────
+  Carga Crítica de Euler         Calcula la carga crítica de pandeo para columnas a compresión.
+  Combinación de cargas          Calcula una combinación simplificada de cargas vivas y muertas.
+  Diseño Vial                    Calcula pendiente y peralte de curva para diseño vial.
+
+Ingeniería Eléctrica
+────────────────────
+  Conversión de unidades eléctricas Convierte entre unidades de potencia (W, kW, HP)y unidades de energía (Wh, kWh, J).
+  Divisor de tensión             Calcula el voltaje de salida o las resistencias necesarias en un divisor de tensión.
+  Ley de Ohm                     Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.
+  Potencia Trifásica             Calcula la potencia activa, reactiva y aparente en sistemas trifásicos.
+
+Geometría
+─────────
+  Cálculo de áreas               Calcula el área de figuras geométricas básicas: triángulo, círculo, rectángulo y trapecio.
+  Figuras Compuestas             Calcula el área y volumen total de una figura compuesta.
+  Resolución de triángulos       Calcula triángulos usando ley de senos y cosenos.
+  Transformaciones Geométricas   Permite rotar, trasladar y escalar puntos en el plano cartesiano.
+
+Matemáticas
+───────────
+  Calculadora científica         Calculadora con operaciones aritméticas, trigonométricas, logarítmicas y constantes.
+  Conversión de unidades         Convierte valores entre unidades de longitud, masa, tiempo y temperatura.
+  Matemática financiera          Calcula valor futuro, valor presente e interés compuesto.
+  Números complejos              Operaciones con números complejos: suma, resta, producto, división, módulo, conjugado y conversiones entre forma rectangular y polar.
+  Sistemas de ecuaciones lineales Resuelve sistemas A·x = b para tamaños entre 2x2 y 5x5.
+
+Ingeniería de Sistemas e Informática
+────────────────────────────────────
+  Complemento a 2                Convierte entre decimal con signo y representación en complemento a 2.
+  Conversión de bases            Convierte un número entre decimal, binario, octal y hexadecimal.
+  Mapas de Karnaugh              Genera mapas de Karnaugh y realiza simplificaciones básicas de expresiones booleanas.
+  Tabla ASCII                    Convierte caracteres a código ASCII y lista rangos de la tabla estándar.
+  Tablas de verdad               Genera la tabla de verdad de una expresión booleana con hasta 4 variables.
+----- codigo de salida: 0 -----
+
+----- comando: python -m chuspacalc listar --carrera civil -----
+
+Ingeniería Civil
+────────────────
+  Carga Crítica de Euler         Calcula la carga crítica de pandeo para columnas a compresión.
+  Combinación de cargas          Calcula una combinación simplificada de cargas vivas y muertas.
+  Diseño Vial                    Calcula pendiente y peralte de curva para diseño vial.
+----- codigo de salida: 0 -----
