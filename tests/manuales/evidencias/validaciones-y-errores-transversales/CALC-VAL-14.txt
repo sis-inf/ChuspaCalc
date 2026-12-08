@@ -1,0 +1,7 @@
+# CALC-VAL-14 - carrera inexistente
+# Fecha: 2026-12-07 15:32:28
+
+----- comando: python -m chuspacalc listar --carrera zzz -----
+No se encontraron herramientas para la carrera 'zzz'.
+Carreras disponibles: civil, electrica, geometria, matematicas, sistemas
+----- codigo de salida: 0 -----
