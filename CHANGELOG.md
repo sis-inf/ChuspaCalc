@@ -22,6 +22,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ### Fixed
 - fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos (#2026)
 - fix(tabla_ascii): mensajes de validación descriptivos para códigos vacíos, no enteros o fuera del rango 0 a 127
+- fix(cli): restaurar el menú interactivo mediante el registro de herramientas vigente (#2479).
 
 ### Added
 - feat(conversor_longitud): agregado módulo de conversión de longitud
