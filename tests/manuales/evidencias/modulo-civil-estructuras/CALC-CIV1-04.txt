@@ -1,0 +1,6 @@
+# CALC-CIV1-04
+# Fecha: 2026-12-09 01:52:50
+
+----- comando: python -c "from chuspacalc.modulos.civil.carga_distribuida import calcular_reacciones_carga_parcial; print(calcular_reacciones_carga_parcial(10, 5, 2, 6))" -----
+{'reaccion_izquierda': 12.0, 'reaccion_derecha': 8.0, 'resultante': 20.0, 'posicion_resultante': 4.0}
+----- codigo de salida: 0 -----
