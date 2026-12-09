@@ -1,30 +1,91 @@
-@'
-# Empaquetado y distribucion de ChuspaCalc (Windows y Linux)
+# Empaquetado y Distribución de ChuspaCalc (Windows y Linux)
 
-Guia para compilar ejecutables de ChuspaCalc con PyInstaller (build_app.py y chuspacalc.spec / escuadra.spec), generar y verificar SHA256SUMS, validar en maquina limpia y manejar falsos positivos de antivirus.
+Esta guía describe el procedimiento reproducible para generar ejecutables independientes (*standalone*) de **ChuspaCalc** con **PyInstaller** y verificar su integridad mediante sumas de comprobación **SHA-256**.
 
-## 1. Requisitos de build
-* Python compatible y entorno virtual (venv)
-* Dependencias del proyecto y PyInstaller: pip install -r requirements.txt pyinstaller
-* Scripts y archivos spec en la raiz: build_app.py, chuspacalc.spec o escuadra.spec
+---
 
-## 2. Compilacion en Windows y Linux
-* Windows: activar venv y ejecutar python build_app.py; revisar salida en dist/
-* Linux: activar venv, ejecutar python3 build_app.py y asignar chmod +x al binario en dist/
+## 1. Preparación del entorno
 
-## 3. Generacion y verificacion de SHA256SUMS
-* Generar en Linux / Git Bash: sha256sum * > SHA256SUMS
-* Verificar en Linux / macOS / Git Bash: sha256sum -c SHA256SUMS
-* Verificar en Windows (PowerShell): Get-FileHash .\<archivo> -Algorithm SHA256
+Ejecutar los siguientes pasos desde la raíz del repositorio (`ChuspaCalc/`) utilizando **Python 3.10 o superior**.
 
-## 4. Checklist en maquina limpia
-* Probar sin Python instalado ni dependencias de desarrollo
-* Comprobar el hash SHA-256 antes de ejecutar
-* Ejecutar el binario y verificar que inicia y completa una operacion basica
-* Confirmar que no depende de rutas locales del equipo de compilacion
+### 1.1 Linux
 
-## 5. Falsos positivos de antivirus
-* Los binarios de PyInstaller sin firma comercial pueden generar falsos positivos
-* Revisar cuarentena/historial si bloquea el archivo y validar siempre con SHA256SUMS
-* Avisar a estudiantes sobre posibles alertas de antivirus y como verificar el hash
-'@ | Set-Content -Path docs/empaquetado-distribucion.md -Encoding UTF8s
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -e ".[dev]"
+```
+
+### 1.2 Windows
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -e ".[dev]"
+```
+
+---
+
+## 2. Compilación reproducible con PyInstaller
+
+El paquete define el punto de entrada `chuspacalc = "chuspacalc.cli:main"` en `pyproject.toml`. Para generar un binario autocontenido con todas las dependencias de interfaz gráfica (`PySide6`), ejecutar desde la raíz del proyecto:
+
+### 2.1 Compilación en Linux
+
+```bash
+pyinstaller --noconfirm --clean --onefile --windowed \
+  --name chuspacalc-linux-x86_64 \
+  --paths src \
+  --collect-all PySide6 \
+  src/chuspacalc/cli.py
+```
+
+- **Artefacto generado:** `dist/chuspacalc-linux-x86_64`
+
+### 2.2 Compilación en Windows
+
+```bat
+pyinstaller --noconfirm --clean --onefile --windowed ^
+  --name chuspacalc-windows-x86_64 ^
+  --paths src ^
+  --collect-all PySide6 ^
+  src/chuspacalc/cli.py
+```
+
+- **Artefacto generado:** `dist\chuspacalc-windows-x86_64.exe`
+
+---
+
+## 3. Generación y verificación de integridad (`SHA256SUMS`)
+
+Antes de distribuir los binarios compilados, se debe generar el archivo `SHA256SUMS` dentro de `dist/` y comprobar que los hashes coincidan exactamente.
+
+### 3.1 En Linux
+
+1. **Generar `SHA256SUMS`:**
+   ```bash
+   cd dist
+   sha256sum chuspacalc-linux-x86_64 > SHA256SUMS
+   ```
+
+2. **Verificar integridad:**
+   ```bash
+   sha256sum -c SHA256SUMS
+   ```
+   *Salida esperada:* `chuspacalc-linux-x86_64: OK`
+
+### 3.2 En Windows
+
+1. **Generar `SHA256SUMS`:**
+   ```bat
+   cd dist
+   python -c "import hashlib, pathlib; p = pathlib.Path('chuspacalc-windows-x86_64.exe'); h = hashlib.sha256(p.read_bytes()).hexdigest(); pathlib.Path('SHA256SUMS').write_text(f'{h}  {p.name}\n', encoding='utf-8')"
+   ```
+
+2. **Verificar integridad:**
+   ```bat
+   python -c "import hashlib, pathlib; expected, name = pathlib.Path('SHA256SUMS').read_text(encoding='utf-8').split(); actual = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest(); assert expected == actual, 'Hash no coincide'; print(f'{name}: OK')"
+   ```
+   *Salida esperada:* `chuspacalc-windows-x86_64.exe: OK`
