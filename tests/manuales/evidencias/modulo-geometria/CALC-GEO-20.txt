@@ -1,0 +1,8 @@
+Caso: CALC-GEO-20
+Comando: python -c "from chuspacalc.modulos.geometria.transformaciones import reflejar_punto; print(reflejar_punto((2, 3), 'x')); print(reflejar_punto((2, 3), 'y')); print(reflejar_punto((2, 3), 'origen'))"
+---- salida ----
+(2.0, -3.0)
+(-2.0, 3.0)
+(-2.0, -3.0)
+---- codigo de salida: 0 ----
+
