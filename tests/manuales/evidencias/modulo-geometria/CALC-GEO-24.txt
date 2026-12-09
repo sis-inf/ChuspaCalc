@@ -1,0 +1,13 @@
+Caso: CALC-GEO-24
+Comando: python -c "from chuspacalc.modulos.geometria.centroide_triangulo import calcular_centroide_triangulo; print(calcular_centroide_triangulo((0, 0), (6, 0), (0, 6)))"
+---- salida ----
+(2.0, 2.0)
+---- codigo de salida: 0 ----
+
+Caso: CALC-GEO-24
+Comando: python -c "from chuspacalc.modulos.geometria.coordenadas import cartesiana_a_polar, polar_a_cartesiana; print(cartesiana_a_polar(1, 1)); print(polar_a_cartesiana(2, 90))"
+---- salida ----
+{'r': 1.4142135623730951, 'theta_grados': 45.0, 'theta_radianes': 0.7853981633974483}
+{'x': 0.0, 'y': 2.0}
+---- codigo de salida: 0 ----
+

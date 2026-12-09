@@ -1,0 +1,12 @@
+Caso: CALC-GEO-26
+Comando: python -m chuspacalc listar --carrera geometria
+---- salida ----
+
+Geometría
+─────────
+  Cálculo de áreas               Calcula el área de figuras geométricas básicas: triángulo, círculo, rectángulo y trapecio.
+  Figuras Compuestas             Calcula el área y volumen total de una figura compuesta.
+  Resolución de triángulos       Calcula triángulos usando ley de senos y cosenos.
+  Transformaciones Geométricas   Permite rotar, trasladar y escalar puntos en el plano cartesiano.
+---- codigo de salida: 0 ----
+
