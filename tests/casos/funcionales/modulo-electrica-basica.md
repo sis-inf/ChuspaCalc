@@ -7,7 +7,7 @@
 **Cubierto:**
 
 - Ley de Ohm: GUI (Carrera → Ingeniería Eléctrica → Ley de Ohm) y función `calcular_ohm` en `src/chuspacalc/modulos/electrica/ley_ohm.py`.
-- Divisor de tensión: GUI (Carrera → Ingeniería Eléctrica → Divisor de tensión).
+- Divisor de tensión: GUI (Carrera → Ingeniería Eléctrica → Divisor de tensión) y función `calcular_tension_salida` en `src/chuspacalc/modulos/electrica/divisor_tension.py`.
 - Resistencias en serie y paralelo: `resistencia_serie` y `resistencia_paralelo` en `src/chuspacalc/modulos/electrica/circuito_serie_paralelo.py`.
 - Resistencia en paralelo: `calcular_resistencia_paralelo` en `src/chuspacalc/modulos/electricidad/resistencia_paralelo.py`.
 - Caída de tensión: `calcular_caida` en `src/chuspacalc/modulos/electrica/caida_tension.py`.
@@ -17,8 +17,8 @@
 
 - Conversión de unidades eléctricas, Potencia Trifásica, circuitos RC/RL, transformadores, corrección de factor de potencia y reactancia capacitiva.
 - Las funciones de capacitancia de `circuito_serie_paralelo.py`.
-- Los modos "Calcular R2" y "Calcular R1" del divisor de tensión.
-- El archivo `divisor_tension.py` de las carpetas `electrica` y `electricidad`, que no usa la ventana.
+- Los modos "Calcular R2" y "Calcular R1" del divisor de tensión, y la función `calcular_r2_para_tension`.
+- El archivo `divisor_tension.py` de la carpeta `electricidad`, que no usa la ventana.
 
 **Limitaciones conocidas de `dev` (al preparar este plan):**
 
@@ -173,7 +173,7 @@
   1. Abrir Ley de Ohm en la ventana.
   2. Escribir 12 en Voltaje y 0 en Resistencia. Dejar Corriente vacío.
   3. Presionar Calcular.
-- **Resultado esperado verificable:** texto rojo `El valor 'R' no puede ser cero (división por cero)`.
+- **Resultado esperado verificable:** texto rojo `El valor de 'R' no puede ser cero (división por cero).`
 
 ### CALC-EL1-16
 - **Tipo:** Inválido
@@ -265,6 +265,24 @@
 - **Pasos de ejecución:**
   1. Ejecutar: `python -c "from chuspacalc.modulos.electrica.caida_tension import calcular_caida as c; c(longitud=100,corriente=15,seccion=4,material='oro')"`
 - **Resultado esperado verificable:** `ValueError: Material 'oro' no reconocido. Valores aceptados: 'cobre', 'aluminio'.`
+
+### CALC-EL1-25
+- **Tipo:** Inválido
+- **Escenario:** Ley de Ohm en la ventana con voltaje negativo.
+- **Datos de entrada concretos:** Voltaje = `-12`, Resistencia = `4`, Corriente vacío.
+- **Pasos de ejecución:**
+  1. Abrir Ley de Ohm en la ventana (ver CALC-EL1-05).
+  2. Escribir -12 en Voltaje y 4 en Resistencia. Dejar Corriente vacío.
+  3. Presionar Calcular.
+- **Resultado esperado verificable:** texto rojo `Error: el valor de V debe ser positivo.` y no se calcula nada.
+
+### CALC-EL1-26
+- **Tipo:** Válido
+- **Escenario:** divisor de tensión por Python, calcular la tensión de salida.
+- **Datos de entrada concretos:** `calcular_tension_salida(12, 1000, 2000)`
+- **Pasos de ejecución:**
+  1. Ejecutar: `python -c "from chuspacalc.modulos.electrica.divisor_tension import calcular_tension_salida as c; print(c(12,1000,2000))"`
+- **Resultado esperado verificable:** `{'v_entrada': 12.0, 'r1': 1000.0, 'r2': 2000.0, 'v_salida': 8.0, 'unidad': 'V'}`. Se comprueba a mano: 12 × 2000 / (1000 + 2000) = 8.
 
 ## 4. Plantilla de registro de resultados
 
