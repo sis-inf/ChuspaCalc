@@ -19,8 +19,8 @@ CASOS = [
 NOMBRES = {
     "vin": "V_in",
     "vout": "V_out",
-    "r1": "R1",
-    "r2": "R2",
+    "r1": "r1",
+    "r2": "r2",
 }
 
 
@@ -48,13 +48,13 @@ def test_entradas_no_numericas_o_no_finitas_lanzan_error_validacion(
 
 
 def test_errores_de_dominio_son_error_validacion_con_mensaje():
-    with pytest.raises(ErrorValidacion, match="Las resistencias deben ser positivas"):
+    with pytest.raises(ErrorValidacion, match="r1 debe ser positivo"):
         calcular_vout(12, 0, 2000)
-    with pytest.raises(ErrorValidacion, match="R1 debe ser positiva"):
+    with pytest.raises(ErrorValidacion, match="r1 debe ser positivo"):
         calcular_r2(12, 5, -1)
     with pytest.raises(ErrorValidacion, match="V_in debe ser mayor que V_out"):
         calcular_r2(12, 12, 1000)
-    with pytest.raises(ErrorValidacion, match="R2 debe ser positiva"):
+    with pytest.raises(ErrorValidacion, match="r2 debe ser positivo"):
         calcular_r1(12, 5, 0)
     with pytest.raises(ErrorValidacion, match="V_out debe ser mayor que cero"):
         calcular_r1(12, 0, 1000)
@@ -62,9 +62,11 @@ def test_errores_de_dominio_son_error_validacion_con_mensaje():
         calcular_r1(5, 12, 1000)
 
 
+def test_resultado_representable_evade_desbordamiento_intermedio():
+    assert calcular_vout(1e308, 1e-308, 1e8) == pytest.approx(1e308)
+
+
 def test_resultado_desbordado_lanza_error_validacion():
-    with pytest.raises(ErrorValidacion, match="excede el rango"):
-        calcular_vout(1e308, 1e-308, 1e308 * 1e-300)
     with pytest.raises(ErrorValidacion, match="excede el rango"):
         calcular_r1(1e308, 1e-300, 1e308)
 
