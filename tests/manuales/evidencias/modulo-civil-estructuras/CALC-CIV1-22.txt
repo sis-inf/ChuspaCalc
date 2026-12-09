@@ -1,0 +1,10 @@
+# CALC-CIV1-22
+# Fecha: 2026-12-09 01:53:00
+
+----- comando: python -c "from chuspacalc.modulos.civil.momento_flector import calcular_momento_max; print(calcular_momento_max(6, 12, 'triangular'))" -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\momento_flector.py", line 54, in calcular_momento_max
+    raise ErrorValidacion(
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El tipo de carga debe ser 'puntual_central' o 'distribuida'
+----- codigo de salida: 1 -----

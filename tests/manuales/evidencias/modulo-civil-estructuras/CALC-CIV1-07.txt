@@ -1,0 +1,6 @@
+# CALC-CIV1-07
+# Fecha: 2026-12-09 01:52:53
+
+----- comando: python -c "from chuspacalc.modulos.civil.momento_flector import calcular_momento_max; print(calcular_momento_max(8, 5, 'distribuida'))" -----
+{'momento_max': 40.0, 'posicion': 4.0, 'unidad': 'kN·m'}
+----- codigo de salida: 0 -----

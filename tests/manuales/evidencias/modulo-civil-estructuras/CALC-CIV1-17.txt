@@ -1,0 +1,10 @@
+# CALC-CIV1-17
+# Fecha: 2026-12-09 01:52:57
+
+----- comando: python -c "from chuspacalc.modulos.civil.reacciones_carga_distribuida import calcular_reacciones_carga_distribuida; print(calcular_reacciones_carga_distribuida(2000, -5))" -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\reacciones_carga_distribuida.py", line 59, in calcular_reacciones_carga_distribuida
+    raise ErrorValidacion("La longitud debe ser mayor que cero.")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: La longitud debe ser mayor que cero.
+----- codigo de salida: 1 -----
