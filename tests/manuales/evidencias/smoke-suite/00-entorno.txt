@@ -1,8 +1,9 @@
-Fecha: 2026-12-08 16:45:23 -0400
+Fecha: 2026-12-09 01:00:40 -0400
 SO: MINGW64_NT-10.0-19045 DESKTOP-BB9G8M0 3.6.10-710e5275.x86_64 2026-07-28 09:32 UTC x86_64 Msys
-Commit SHA: e7287cbef5c11807b1b545a1b49e8bce549cae2a
+Commit SHA: fd0593c83b911372320c392b1c6bb2725d274739
 Rama: test/ejecucion-smoke-suite
 Python 3.11.2
 Ejecutable: D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\.venv\Scripts\python.exe
 PySide6 6.12.1
 pip 22.3.1 from D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\.venv\Lib\site-packages\pip (python 3.11)
+Commit base probado (upstream/dev): 7f30f0b3f60f14da64e58bb461ba240e8cca8365

@@ -1,6 +1,7 @@
 # CALC-SMK-09 - CLI en texto
-# Fecha: 2026-12-08 16:45:29
+# Fecha: 2026-12-09 01:00:52
 
 ----- comando: python -m chuspacalc Ley de Ohm -----
-La herramienta 'Ley de Ohm' aún está en construcción y no está disponible.
+Ley de Ohm: Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.
+Usa --help para consultar las opciones de cálculo.
 ----- codigo de salida: 0 -----

@@ -1,5 +1,5 @@
 # CALC-SMK-01 - verificaciones de la instalacion
-# Fecha: 2026-12-08 16:45:27
+# Fecha: 2026-12-09 01:00:48
 
 ----- comando: python --version -----
 Python 3.11.2

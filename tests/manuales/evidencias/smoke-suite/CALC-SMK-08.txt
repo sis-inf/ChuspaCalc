@@ -1,5 +1,5 @@
 # CALC-SMK-08 - listar herramientas
-# Fecha: 2026-12-08 16:45:27
+# Fecha: 2026-12-09 01:00:49
 
 ----- comando: python -m chuspacalc listar -----
 

@@ -1,23 +1,14 @@
 # CALC-SMK-10 - CLI en JSON
-# Fecha: 2026-12-08 16:45:30
+# Fecha: 2026-12-09 01:00:53
 
 ----- comando: python -m chuspacalc --json Ley de Ohm -----
-La herramienta 'Ley de Ohm' aún está en construcción y no está disponible.
+{
+  "herramienta": "Ley de Ohm",
+  "parametros": {},
+  "resultado": null
+}
 ----- codigo de salida: 0 -----
 
 ----- parseo de la salida como JSON -----
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py", line 293, in load
-    return loads(fp.read(),
-           ^^^^^^^^^^^^^^^^
-  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py", line 346, in loads
-    return _default_decoder.decode(s)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\json\decoder.py", line 337, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\json\decoder.py", line 355, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
------ codigo del parseo: 1 -----
+JSON VALIDO, claves: ['herramienta', 'parametros', 'resultado']
+----- codigo del parseo: 0 -----
