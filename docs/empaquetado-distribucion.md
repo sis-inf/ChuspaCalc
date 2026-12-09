@@ -1,12 +1,17 @@
 # Empaquetado y Distribución de ChuspaCalc (Windows y Linux)
 
-Esta guía describe el procedimiento reproducible para generar ejecutables independientes (*standalone*) de **ChuspaCalc** con **PyInstaller** y verificar su integridad mediante sumas de comprobación **SHA-256**.
+Esta guía describe el procedimiento reproducible para generar ejecutables
+independientes (*standalone*) de **ChuspaCalc** con **PyInstaller**, verificar su
+integridad mediante sumas de comprobación **SHA-256** y validarlos en una máquina
+limpia antes de entregarlos.
 
 ---
 
 ## 1. Preparación del entorno
 
-Ejecutar los siguientes pasos desde la raíz del repositorio (`ChuspaCalc/`) utilizando **Python 3.10 o superior**.
+Ejecutar los siguientes pasos desde la raíz del repositorio (`ChuspaCalc/`)
+utilizando **Python 3.10 o superior**. El extra `dev` de `pyproject.toml` ya
+incluye `pyinstaller>=6`, de modo que no hace falta instalarlo por separado.
 
 ### 1.1 Linux
 
@@ -28,64 +33,279 @@ pip install -e ".[dev]"
 
 ---
 
-## 2. Compilación reproducible con PyInstaller
+## 2. Empaquetado con `build_app.py` y `chuspacalc.spec`
 
-El paquete define el punto de entrada `chuspacalc = "chuspacalc.cli:main"` en `pyproject.toml`. Para generar un binario autocontenido con todas las dependencias de interfaz gráfica (`PySide6`), ejecutar desde la raíz del proyecto:
+Esta es la ruta oficial del proyecto: `build_app.py` envuelve a PyInstaller y le
+pasa el archivo de especificación, de modo que la compilación siempre usa la
+misma configuración.
 
-### 2.1 Compilación en Linux
+```bash
+python build_app.py
+```
+
+### 2.1 Qué hace `build_app.py`
+
+1. Busca el archivo de especificación en la raíz, en orden de preferencia:
+   primero `chuspacalc.spec` y, como respaldo, el nombre histórico
+   `escuadra.spec`. Si usa el histórico lo advierte por pantalla.
+2. Si no encuentra ninguno de los dos, informa el error y termina con código 1.
+3. Ejecuta `python -m PyInstaller <spec>` con el intérprete activo, de modo que
+   la compilación ocurre dentro del entorno virtual preparado en el paso 1.
+4. Al terminar informa si la compilación fue exitosa y deja el artefacto en
+   `dist/`. Si PyInstaller falla, termina con código 1.
+
+Salida esperada en una corrida correcta:
+
+```text
+📄 Archivo spec seleccionado: chuspacalc.spec
+🚀 Compilando ChuspaCalc con PyInstaller...
+✅ ¡Compilación exitosa!
+📁 El ejecutable se encuentra en: dist/
+```
+
+### 2.2 Qué define `chuspacalc.spec`
+
+| Aspecto | Valor |
+|---|---|
+| Punto de entrada | `src/chuspacalc/app.py` |
+| Nombre del ejecutable | `chuspacalc` |
+| Modo | Un solo archivo, con `upx=True` |
+| Consola | `console=False` |
+| Imports ocultos | `collect_submodules("chuspacalc.modulos")` más `PySide6.QtCore`, `QtGui` y `QtWidgets` |
+
+El `spec` incorpora además como **datos** diez módulos estudiantiles que siguen
+viviendo físicamente bajo el namespace histórico `src/escuadra/modulos/`
+(estadística, física y química). Se incluyen de esa forma para que la extensión
+de `chuspacalc.modulos.__path__` también funcione dentro del directorio temporal
+que crea la aplicación en modo *one-file*. Si se agregan módulos nuevos bajo ese
+namespace, hay que sumarlos a la lista `modulos_estudiantiles` del `spec` o no
+estarán disponibles en el ejecutable.
+
+El `spec` también filtra de los binarios recolectados las copias externas de ICU
+(`icuuc.dll`, `icudt78.dll`) que provengan de una distribución ajena presente en
+el `PATH`. Sin ese filtro, PyInstaller las confunde con la ICU del sistema que
+necesita Qt6Core y produce un ejecutable que falla con `ERROR_PROC_NOT_FOUND`.
+El filtro es selectivo y no descarta las DLL propias de PySide6.
+
+**Artefacto generado:** `dist/chuspacalc` en Linux y `dist\chuspacalc.exe` en
+Windows.
+
+---
+
+## 3. Compilación manual con PyInstaller (alternativa)
+
+Solo cuando se necesite un binario con un nombre o una configuración distinta a
+la del `spec`. Se recomienda preferir el paso 2, porque la invocación manual no
+incluye los módulos estudiantiles ni el filtro de ICU descritos arriba.
+
+### 3.1 Compilación en Linux
 
 ```bash
 pyinstaller --noconfirm --clean --onefile --windowed \
   --name chuspacalc-linux-x86_64 \
   --paths src \
   --collect-all PySide6 \
-  src/chuspacalc/cli.py
+  src/chuspacalc/app.py
 ```
 
-- **Artefacto generado:** `dist/chuspacalc-linux-x86_64`
-
-### 2.2 Compilación en Windows
+### 3.2 Compilación en Windows
 
 ```bat
 pyinstaller --noconfirm --clean --onefile --windowed ^
   --name chuspacalc-windows-x86_64 ^
   --paths src ^
   --collect-all PySide6 ^
-  src/chuspacalc/cli.py
+  src/chuspacalc/app.py
 ```
-
-- **Artefacto generado:** `dist\chuspacalc-windows-x86_64.exe`
 
 ---
 
-## 3. Generación y verificación de integridad (`SHA256SUMS`)
+## 4. Generación y verificación de integridad (`SHA256SUMS`)
 
-Antes de distribuir los binarios compilados, se debe generar el archivo `SHA256SUMS` dentro de `dist/` y comprobar que los hashes coincidan exactamente.
+Antes de distribuir los binarios compilados, se debe generar el archivo
+`SHA256SUMS` dentro de `dist/` y comprobar que los hashes coincidan exactamente.
 
-### 3.1 En Linux
+### 4.1 En Linux
 
 1. **Generar `SHA256SUMS`:**
    ```bash
    cd dist
-   sha256sum chuspacalc-linux-x86_64 > SHA256SUMS
+   sha256sum chuspacalc > SHA256SUMS
    ```
 
 2. **Verificar integridad:**
    ```bash
    sha256sum -c SHA256SUMS
    ```
-   *Salida esperada:* `chuspacalc-linux-x86_64: OK`
+   *Salida esperada:* `chuspacalc: OK`
 
-### 3.2 En Windows
+### 4.2 En Windows
 
 1. **Generar `SHA256SUMS`:**
    ```bat
    cd dist
-   python -c "import hashlib, pathlib; p = pathlib.Path('chuspacalc-windows-x86_64.exe'); h = hashlib.sha256(p.read_bytes()).hexdigest(); pathlib.Path('SHA256SUMS').write_text(f'{h}  {p.name}\n', encoding='utf-8')"
+   certutil -hashfile chuspacalc.exe SHA256
    ```
 
-2. **Verificar integridad:**
-   ```bat
-   python -c "import hashlib, pathlib; expected, name = pathlib.Path('SHA256SUMS').read_text(encoding='utf-8').split(); actual = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest(); assert expected == actual, 'Hash no coincide'; print(f'{name}: OK')"
-   ```
-   *Salida esperada:* `chuspacalc-windows-x86_64.exe: OK`
+2. **Verificar integridad:** volver a calcular el hash en la máquina de destino
+   con el mismo comando y comparar la cadena con la publicada. Si difiere, el
+   archivo se corrompió en la transferencia o fue alterado, y no debe ejecutarse.
+
+Publicar siempre el `SHA256SUMS` junto al binario, nunca dentro del mismo
+archivo comprimido que se descarga, para que la comprobación tenga sentido.
+
+---
+
+## 5. Compatibilidad del ejecutable con la CLI
+
+Conviene tener presente que **el ejecutable del `spec` no es la CLI**. Son dos
+puntos de entrada distintos del mismo paquete:
+
+| | Interfaz gráfica | Línea de comandos |
+|---|---|---|
+| Módulo | `chuspacalc.app:main` | `chuspacalc.cli:main` |
+| Declarado en | `chuspacalc.spec` | `[project.scripts]` de `pyproject.toml` |
+| Consola | `console=False` | requiere consola |
+
+El `spec` compila `src/chuspacalc/app.py` con `console=False`, así que el binario
+abre la ventana de PySide6 y, en Windows, no dispone de consola donde escribir.
+Un `chuspacalc.exe --help` generado de esa forma no mostrará salida de texto.
+
+### 5.1 Verificar la CLI instalada
+
+Con el entorno virtual activo, el script de consola que declara `pyproject.toml`
+queda disponible:
+
+```bash
+chuspacalc --help
+```
+
+Debe listar los comandos y las opciones de la interfaz de línea de comandos.
+
+### 5.2 Generar un ejecutable de la CLI
+
+Si la entrega también requiere la CLI como binario independiente, hay que
+compilarla por separado, con consola y desde `cli.py`:
+
+```bash
+pyinstaller --noconfirm --clean --onefile --console \
+  --name chuspacalc-cli \
+  --paths src \
+  --collect-all PySide6 \
+  src/chuspacalc/cli.py
+```
+
+Y comprobar que responde:
+
+```bash
+./dist/chuspacalc-cli --help
+```
+
+### 5.3 Qué verificar en cada entrega
+
+- [ ] El binario gráfico abre la ventana principal sin consola de fondo.
+- [ ] `chuspacalc --help` funciona dentro del entorno virtual.
+- [ ] Si se distribuye el binario de CLI, responde a `--help` y a un cálculo de
+      ejemplo mostrando el resultado en la terminal.
+- [ ] Ambos binarios reportan la misma versión del paquete.
+
+---
+
+## 6. Checklist de validación en máquina limpia sin Python
+
+El objetivo de esta etapa es confirmar que el ejecutable es realmente
+autocontenido. Una máquina de desarrollo siempre tiene Python, PySide6 y las
+dependencias instaladas, así que un binario incompleto puede funcionar allí y
+fallar en la computadora del estudiante.
+
+### 6.1 Preparar el entorno de prueba
+
+Sirve cualquiera de estas opciones, siempre que **no tenga Python instalado**:
+
+- Una máquina virtual con una instalación limpia de Windows 10/11 o de Ubuntu.
+- Un equipo de laboratorio recién formateado.
+- Un contenedor sin Python, para el caso de Linux.
+
+Verificar que efectivamente no hay intérprete disponible antes de empezar:
+
+```bash
+python --version
+python3 --version
+```
+
+Ambos comandos deben fallar con "no se encontró" o equivalente. Si alguno
+responde con una versión, el entorno no sirve como máquina limpia.
+
+### 6.2 Checklist de validación
+
+Copiar únicamente el ejecutable y el `SHA256SUMS` a la máquina de prueba, sin el
+repositorio ni el entorno virtual.
+
+- [ ] El hash del archivo copiado coincide con el publicado en `SHA256SUMS`.
+- [ ] El ejecutable arranca con doble clic y también desde la terminal.
+- [ ] La ventana principal aparece con sus menús Archivo, Carrera, Herramientas
+      y Ayuda.
+- [ ] El menú Carrera y el menú Herramientas se llenan con las herramientas
+      disponibles, lo que confirma que el descubrimiento de módulos funciona
+      dentro del empaquetado.
+- [ ] Se abre al menos una herramienta de cada carrera y se ejecuta un cálculo
+      con resultado correcto.
+- [ ] Se abre una herramienta de los módulos estudiantiles incluidos como datos
+      en el `spec` (estadística, física o química), para confirmar que el
+      namespace histórico se resolvió dentro del ejecutable.
+- [ ] El botón "Copiar resultado" deja el valor en el portapapeles del sistema.
+- [ ] Un dato inválido produce el mensaje de error esperado y la aplicación
+      sigue abierta.
+- [ ] El diálogo "Acerca de" muestra la versión correcta.
+- [ ] Al cerrar, no queda ningún proceso residual en el administrador de tareas.
+- [ ] El arranque demora menos de lo tolerable para el usuario; el modo
+      *one-file* descomprime en un directorio temporal en cada ejecución, de modo
+      que el primer inicio siempre es más lento.
+
+Si algún punto falla, no se distribuye el binario: se corrige, se recompila y se
+repite la lista completa, porque un cambio en el `spec` puede afectar puntos ya
+verificados.
+
+---
+
+## 7. Falsos positivos de antivirus
+
+Los ejecutables generados con PyInstaller son detectados con frecuencia como
+sospechosos por los antivirus, sin que haya nada malicioso en ellos. Esto ocurre
+porque el binario incluye un *bootloader* que descomprime la aplicación en un
+directorio temporal en cada ejecución, un comportamiento que se parece al de
+ciertos programas maliciosos. El uso de compresión UPX, habilitado en el `spec`
+con `upx=True`, aumenta la probabilidad de la detección.
+
+### 7.1 Recomendaciones para reducir los falsos positivos
+
+- **Compilar sin UPX** cuando la detección sea un problema: poner `upx=False` en
+  el `spec` o agregar `--noupx` en la invocación manual. El ejecutable pesa más
+  pero levanta menos alertas.
+- **Publicar siempre el `SHA256SUMS`**, para que quien descargue pueda comprobar
+  que el archivo es el mismo que se generó.
+- **Verificar antes de distribuir** subiendo el binario a un servicio de análisis
+  con varios motores y revisando cuántos lo marcan. Un par de detecciones
+  aisladas sobre varias decenas de motores es el patrón típico de un falso
+  positivo de PyInstaller.
+- **Firmar digitalmente el ejecutable** si se dispone de un certificado de firma
+  de código. Es la única solución que elimina el problema de raíz, aunque tiene
+  costo.
+- **Mantener PyInstaller actualizado**, porque las firmas de los *bootloaders*
+  antiguos suelen estar en más listas de detección.
+
+### 7.2 Qué informar a los estudiantes
+
+Conviene acompañar la entrega con una nota breve que explique que la advertencia
+puede aparecer, que indique el hash SHA-256 publicado para que lo comparen, y que
+describa cómo autorizar el archivo en Windows: al aparecer la pantalla azul de
+SmartScreen, elegir "Más información" y luego "Ejecutar de todas formas".
+
+### 7.3 Si el antivirus corporativo bloquea el archivo
+
+- Solicitar a la administración de sistemas que agregue una excepción por hash,
+  no por nombre de archivo ni por carpeta, que son más fáciles de eludir.
+- Reportar el falso positivo al fabricante del antivirus; la mayoría tiene un
+  formulario para ello y suelen corregirlo en pocos días.
+- Como alternativa provisional, distribuir el proyecto para ejecutarlo desde el
+  código fuente con el entorno virtual del paso 1, en lugar del ejecutable.
