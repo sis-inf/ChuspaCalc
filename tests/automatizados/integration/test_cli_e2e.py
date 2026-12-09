@@ -15,27 +15,16 @@ import pytest
 
 RAIZ_REPO = Path(__file__).resolve().parents[3]
 TIMEOUT_SEGUNDOS = 60
-AVISO_EN_CONSTRUCCION = "en construcción"
-
-# Defecto preexistente de la CLI, documentado en un issue independiente:
-# https://github.com/sis-inf/ChuspaCalc/issues/2480
-# Las herramientas se registran como subcomandos con su nombre legible
-# (p. ej. "Ley de Ohm"), pero ejecutar_herramienta intenta importar
-# chuspacalc.modulos.<nombre>; el import falla y la CLI imprime que la
-# herramienta está "en construcción" en lugar de ejecutarla o emitir JSON.
-# Con strict=True, cuando se corrija el defecto estas pruebas pasarán
-# (XPASS) y fallarán hasta que se retire este marcador.
-XFAIL_DEFECTO_2480 = pytest.mark.xfail(
-    reason="Defecto de la CLI, ver issue #2480: no ejecuta herramientas ni emite JSON.",
-    strict=True,
-)
 
 
-def ejecutar_cli(*argumentos: str) -> subprocess.CompletedProcess:
+def ejecutar_cli(
+    *argumentos: str, codificacion: str = "utf-8"
+) -> subprocess.CompletedProcess[str]:
     """Ejecuta ``python -m chuspacalc`` con los argumentos dados.
 
     Args:
         *argumentos: Argumentos de línea de comandos para la CLI.
+        codificacion: Codificación de las entradas y salidas redirigidas.
 
     Returns:
         Resultado del subproceso con stdout y stderr como texto.
@@ -43,7 +32,7 @@ def ejecutar_cli(*argumentos: str) -> subprocess.CompletedProcess:
     entorno = {
         **os.environ,
         "QT_QPA_PLATFORM": "offscreen",
-        "PYTHONIOENCODING": "utf-8",
+        "PYTHONIOENCODING": codificacion,
         "NO_COLOR": "1",
         "PYTHONPATH": os.pathsep.join(
             [str(RAIZ_REPO / "src"), os.environ.get("PYTHONPATH", "")]
@@ -52,7 +41,7 @@ def ejecutar_cli(*argumentos: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         [sys.executable, "-m", "chuspacalc", *argumentos],
         capture_output=True,
-        encoding="utf-8",
+        encoding=codificacion,
         env=entorno,
         timeout=TIMEOUT_SEGUNDOS,
         check=False,
@@ -129,31 +118,117 @@ def test_listar_con_carrera_inexistente_informa_las_validas() -> None:
     assert "Carreras disponibles" in resultado.stdout
 
 
-@XFAIL_DEFECTO_2480
-def test_tres_herramientas_reales_en_texto() -> None:
-    """Ejecuta al menos tres herramientas reales y verifica salida de texto.
-
-    Una ejecución real no debe terminar en el aviso de herramienta
-    "en construcción", que la CLI imprime cuando no logra cargar el módulo.
-    """
+def test_tres_herramientas_del_registro_se_describen_en_texto() -> None:
+    """Sin datos, se describe cada herramienta del registro en texto."""
     for nombre in nombres_de_herramientas(3):
         resultado = ejecutar_cli(nombre)
 
         assert resultado.returncode == 0, f"{nombre}: {resultado.stderr}"
-        assert resultado.stdout.strip() != "", nombre
-        assert AVISO_EN_CONSTRUCCION not in resultado.stdout, nombre
+        assert resultado.stderr == ""
+        assert resultado.stdout.startswith(f"{nombre}: ")
 
 
-@XFAIL_DEFECTO_2480
-def test_tres_herramientas_reales_con_json_valido() -> None:
-    """Con ``--json`` la salida de cada herramienta es JSON parseable."""
-    for nombre in nombres_de_herramientas(3):
+def test_herramientas_sin_parametros_devuelven_json_con_resultado_nulo() -> None:
+    """La invocación sin datos emite un solo JSON y no calcula con datos ficticios."""
+    for nombre in ["Calculadora científica", *nombres_de_herramientas(3)]:
         resultado = ejecutar_cli("--json", nombre)
 
         assert resultado.returncode == 0, f"{nombre}: {resultado.stderr}"
-        datos = json.loads(resultado.stdout)
-        assert datos["herramienta"] == nombre
-        assert "resultado" in datos
+        assert resultado.stderr == ""
+        assert json.loads(resultado.stdout) == {
+            "herramienta": nombre,
+            "parametros": {},
+            "resultado": None,
+        }
+
+
+@pytest.mark.parametrize(
+    ("herramienta", "opciones", "parametros", "esperado", "codificacion"),
+    [
+        pytest.param(
+            "Calculadora científica",
+            ("--expresion", "sin(30)", "--modo-angular", "Grados"),
+            {"expresion": "sin(30)", "modo_angular": "Grados"},
+            pytest.approx(0.5),
+            "utf-8",
+            id="cientifica",
+        ),
+        pytest.param(
+            "Ley de Ohm",
+            ("--voltaje", "12", "--resistencia", "4"),
+            {"voltaje": 12.0, "resistencia": 4.0},
+            {
+                "voltaje": 12.0,
+                "corriente": 3.0,
+                "resistencia": 4.0,
+                "unidad_v": "V",
+                "unidad_i": "A",
+                "unidad_r": "Ω",
+            },
+            "cp1252",
+            id="ohm-con-salida-redirigida",
+        ),
+        pytest.param(
+            "Conversión de bases",
+            ("--numero=-FF", "--base-origen", "16"),
+            {"numero": "-FF", "base_origen": 16},
+            {
+                "decimal": "-255",
+                "binario": "-11111111",
+                "octal": "-377",
+                "hexadecimal": "-FF",
+            },
+            "utf-8",
+            id="bases",
+        ),
+    ],
+)
+def test_calculos_reales_emiten_un_unico_json(
+    herramienta: str,
+    opciones: tuple[str, ...],
+    parametros: dict[str, object],
+    esperado: object,
+    codificacion: str,
+) -> None:
+    resultado = ejecutar_cli(
+        "--json", herramienta, *opciones, codificacion=codificacion
+    )
+
+    assert resultado.returncode == 0, resultado.stderr
+    assert resultado.stderr == ""
+    assert json.loads(resultado.stdout) == {
+        "herramienta": herramienta,
+        "parametros": parametros,
+        "resultado": esperado,
+    }
+
+
+def test_calculo_real_en_texto() -> None:
+    resultado = ejecutar_cli("Calculadora científica", "--expresion", "sqrt(81)+2")
+
+    assert resultado.returncode == 0, resultado.stderr
+    assert resultado.stderr == ""
+    assert resultado.stdout.strip() == "11.0"
+
+
+@pytest.mark.parametrize(
+    ("herramienta", "opciones", "codigo", "mensaje"),
+    [
+        ("Calculadora científica", ("--modo-angular", "Grados"), 2, "--expresion"),
+        ("Calculadora científica", ("--expresion", "1/0"), 1, "División por cero"),
+        ("Ley de Ohm", ("--voltaje", "inf", "--resistencia", "4"), 1, "finito"),
+        ("Conversión de bases", ("--base-origen", "3"), 2, "--base-origen"),
+    ],
+)
+def test_errores_no_emiten_json_parcial(
+    herramienta: str, opciones: tuple[str, ...], codigo: int, mensaje: str
+) -> None:
+    resultado = ejecutar_cli("--json", herramienta, *opciones)
+
+    assert resultado.returncode == codigo, resultado.stderr
+    assert resultado.stdout == ""
+    assert mensaje in resultado.stderr
+    assert "Traceback" not in resultado.stderr
 
 
 def test_subcomando_inexistente_falla() -> None:
