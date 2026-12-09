@@ -7,10 +7,95 @@ import argparse
 import json
 import platform
 import sys
+from collections.abc import Callable
+from typing import NamedTuple
 
 import argcomplete
 
-from chuspacalc.core.registry import descubrir_herramientas, herramientas_por_carrera
+from chuspacalc.core.herramienta import Herramienta
+from chuspacalc.core.registry import (
+    buscar_por_nombre,
+    descubrir_herramientas,
+    herramientas_por_carrera,
+)
+from chuspacalc.modulos.electrica.herramienta_ley_ohm import HerramientaLeyOhm
+from chuspacalc.modulos.electrica.ley_ohm import calcular_ohm
+from chuspacalc.modulos.matematicas.herramienta_calculadora_cientifica import (
+    HerramientaCalculadoraCientifica,
+)
+from chuspacalc.modulos.sistemas.conversor_bases import BASES_SOPORTADAS
+from chuspacalc.modulos.sistemas.herramienta_conversion_bases import (
+    HerramientaConversionBases,
+    convertir_desde_decimal,
+    parsear_valor,
+)
+
+
+class ArgumentoCalculo(NamedTuple):
+    nombre: str
+    tipo: type[str] | type[int] | type[float]
+    ayuda: str
+    requerido: bool = False
+    opciones: tuple[str, ...] | tuple[int, ...] = ()
+
+    @property
+    def indicador(self) -> str:
+        return f"--{self.nombre.replace('_', '-')}"
+
+
+class CalculoCLI(NamedTuple):
+    ejecutar: Callable[..., object]
+    argumentos: tuple[ArgumentoCalculo, ...]
+
+
+def _evaluar_expresion(expresion: str, modo_angular: str = "Radianes") -> float:
+    return HerramientaCalculadoraCientifica().evaluar_expresion(expresion, modo_angular)
+
+
+def _convertir_bases(numero: str, base_origen: int) -> dict[str, str]:
+    return convertir_desde_decimal(parsear_valor(numero, base_origen))
+
+
+_CALCULOS_CLI: dict[type[Herramienta], CalculoCLI] = {
+    HerramientaCalculadoraCientifica: CalculoCLI(
+        _evaluar_expresion,
+        (
+            ArgumentoCalculo("expresion", str, "Expresión matemática", requerido=True),
+            ArgumentoCalculo(
+                "modo_angular",
+                str,
+                "Unidad para funciones trigonométricas (predeterminado: Radianes)",
+                opciones=("Radianes", "Grados"),
+            ),
+        ),
+    ),
+    HerramientaLeyOhm: CalculoCLI(
+        calcular_ohm,
+        (
+            ArgumentoCalculo("voltaje", float, "Voltaje en V (indica dos magnitudes)"),
+            ArgumentoCalculo("corriente", float, "Corriente en A"),
+            ArgumentoCalculo("resistencia", float, "Resistencia en ohmios"),
+        ),
+    ),
+    HerramientaConversionBases: CalculoCLI(
+        _convertir_bases,
+        (
+            ArgumentoCalculo(
+                "numero",
+                str,
+                "Número que deseas convertir (por ejemplo --numero=-FF)",
+                requerido=True,
+            ),
+            ArgumentoCalculo(
+                "base_origen",
+                int,
+                "Base en la que está escrito el número",
+                requerido=True,
+                opciones=tuple(sorted(BASES_SOPORTADAS)),
+            ),
+        ),
+    ),
+}
 
 
 def verificar_entorno() -> None:
@@ -47,75 +132,62 @@ def verificar_entorno() -> None:
 __version__ = "0.1.0"
 
 
-def obtener_modulos_disponibles() -> set[str]:
-    """
-    Obtiene los nombres de las herramientas disponibles desde el registry.
-
-    Returns:
-        Conjunto con el nombre de cada herramienta registrada.
-    """
-    return {herramienta.nombre for herramienta in descubrir_herramientas()}
-
-
-def herramienta_no_disponible(nombre_herramienta: str) -> None:
-    """
-    Muestra mensaje para herramientas no implementadas.
-
-    Args:
-        nombre_herramienta: Nombre de la herramienta solicitada.
-    """
-    print(
-        f"La herramienta '{nombre_herramienta}' aún está en construcción "
-        "y no está disponible."
-    )
-
-
 def ejecutar_herramienta(args: argparse.Namespace) -> None:
     """
-    Ejecuta el subcomando correspondiente si el módulo existe.
+    Resuelve el subcomando en el registro y calcula con los argumentos dados.
 
-    Si la herramienta no está registrada o su módulo no se puede importar,
-    muestra un mensaje de herramienta no disponible. Con ``--json`` imprime
-    el resultado como JSON; en caso contrario, lo imprime tal cual.
-
-    Args:
-        args: Argumentos parseados de la línea de comandos. Debe incluir
-            ``herramienta`` y ``json``; el resto se pasa como parámetros
-            a la función ``ejecutar`` del módulo.
+    Sin opciones de cálculo se describe la herramienta en texto o se devuelve
+    un resultado nulo en JSON. Los errores se escriben en stderr.
     """
-    herramienta = args.herramienta
-    modulos_disponibles = obtener_modulos_disponibles()
+    herramienta = buscar_por_nombre(args.herramienta)
+    if herramienta is None:
+        print(f"Error: herramienta desconocida '{args.herramienta}'.", file=sys.stderr)
+        sys.exit(1)
 
-    if herramienta not in modulos_disponibles:
-        herramienta_no_disponible(herramienta)
-        return
+    parametros = {
+        nombre: valor
+        for nombre, valor in vars(args).items()
+        if nombre not in {"herramienta", "json"}
+    }
+    calculo = _CALCULOS_CLI.get(herramienta)
+    resultado = None
 
     try:
-        modulo = __import__(f"chuspacalc.modulos.{herramienta}", fromlist=["ejecutar"])
-    except (ModuleNotFoundError, ImportError):
-        herramienta_no_disponible(herramienta)
-        return
+        if calculo is not None and parametros:
+            faltantes = [
+                argumento.indicador
+                for argumento in calculo.argumentos
+                if argumento.requerido and argumento.nombre not in parametros
+            ]
+            if faltantes:
+                print(
+                    f"Error: faltan opciones de cálculo: {', '.join(faltantes)}.",
+                    file=sys.stderr,
+                )
+                sys.exit(2)
+            resultado = calculo.ejecutar(**parametros)
 
-    kwargs = vars(args).copy()
-    kwargs.pop("herramienta")
-    salida_json = kwargs.pop("json")
-
-    resultado = modulo.ejecutar(**kwargs)
-
-    if salida_json:
-        print(
-            json.dumps(
+        if args.json:
+            salida = json.dumps(
                 {
-                    "herramienta": herramienta,
-                    "parametros": kwargs,
+                    "herramienta": herramienta.nombre,
+                    "parametros": parametros,
                     "resultado": resultado,
                 },
-                ensure_ascii=False,
+                allow_nan=False,
                 indent=2,
             )
-        )
-    else:
-        print(resultado)
+        elif resultado is not None:
+            salida = str(resultado)
+        else:
+            salida = f"{herramienta.nombre}: {herramienta.descripcion}"
+            if calculo is not None:
+                salida += "\nUsa --help para consultar las opciones de cálculo."
+    except (ArithmeticError, SyntaxError, ValueError) as error:
+        print(f"Error en {herramienta.nombre}: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    print(salida)
 
 
 def cmd_version(args: argparse.Namespace) -> None:
@@ -223,9 +295,22 @@ def main() -> None:
         )
         listar_parser.set_defaults(func=cmd_listar)
 
-        herramientas = descubrir_herramientas()
-        for herramienta in herramientas:
-            subparsers.add_parser(herramienta.nombre, help=herramienta.descripcion)
+        for herramienta in descubrir_herramientas():
+            subcomando = subparsers.add_parser(
+                herramienta.nombre,
+                help=herramienta.descripcion,
+                description=herramienta.descripcion,
+            )
+            calculo = _CALCULOS_CLI.get(herramienta)
+            if calculo is not None:
+                for argumento in calculo.argumentos:
+                    subcomando.add_argument(
+                        argumento.indicador,
+                        type=argumento.tipo,
+                        help=argumento.ayuda,
+                        choices=argumento.opciones or None,
+                        default=argparse.SUPPRESS,
+                    )
 
         argcomplete.autocomplete(parser)
         args = parser.parse_args()
