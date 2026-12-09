@@ -1,0 +1,15 @@
+CALC-MAT-07
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import numeros_complejos as c
+try: print(c.dividir(3+4j, 0+0j))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+ErrorDivisionPorCero No es posible dividir entre cero.
+
+
+STDERR
+(sin salida)
