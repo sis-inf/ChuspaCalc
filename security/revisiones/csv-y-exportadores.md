@@ -127,4 +127,53 @@ exportar_codigo(
 
 #### Mitigación Recomendada
 - **Delimitadores dinámicos o escape de *backticks*:** Utilizar un delimitador con más acentos graves que cualquier secuencia consecutiva presente en el texto (ej. ```` ```` ```` si el texto contiene ```` ``` ````).
--
+- **Delimitadores dinámicos o escape de *backticks*:** Utilizar un delimitador con más acentos graves que cualquier secuencia consecutiva presente en el texto (ej. ```` ```` ```` si el texto contiene ```` ``` ````).
+- **Sanitización de texto en línea:** Eliminar saltos de línea y caracteres de control en `titulo`, `descripcion` y `elementos`, y escapar `<` y `>` (`&lt;`, `&gt;`) cuando el destino sea renderizado web.
+
+---
+
+### 2.5. Plantillas de Exportación (`PlantillaExportacion`)
+
+#### Riesgos Identificados
+1. **Deserialización sin límites en `PlantillaExportacion.cargar`:** No limita la cantidad máxima de elementos en `campos` ni la longitud de cada cadena.
+2. **Propagación de payloads de inyección en `campos`:** `self.campos` admite cualquier `str`, incluyendo caracteres de control (`\n`, `\r`), barras invertidas (`\`) o prefijos de fórmula (`=`).
+
+#### Condiciones de Materialización
+- **Inyección de segundo orden:** Se materializa cuando una plantilla cargada desde una fuente externa (por ejemplo, un JSON importado por el usuario) contiene nombres de campos maliciosos y posteriormente se utiliza para filtrar o nombrar columnas/claves en los exportadores CSV, LaTeX o Markdown.
+- **Consumo excesivo de memoria:** Ocurre si se carga un diccionario JSON manipulado con decenas de miles de entradas en `campos`.
+
+#### Ejemplo de Entrada Adversa
+```python
+plantilla = PlantillaExportacion.cargar({
+    "formato": "latex",
+    "incluir_pasos": True,
+    "campos": [r"\input{/etc/shadow}", "=HYPERLINK(\"http://evil.tld\")"],
+})
+```
+
+#### Mitigación Recomendada
+- **Restringir patrón de nombres de campos:** Validar cada elemento de `campos` contra una lista blanca de caracteres seguros (`^[a-zA-Z0-9_\-áéíóúÁÉÍÓÚñÑ ]{1,64}$`).
+- **Limitar cardinalidad:** Establecer un límite máximo de campos por plantilla (ej. `len(campos) <= 100`).
+
+---
+
+## 3. Checklist de Seguridad para Nuevos Exportadores
+
+Todo nuevo exportador o parser que se incorpore a `src/chuspacalc/io/` debe cumplir con los siguientes controles antes de su integración:
+
+- [ ] **Validación de rutas de entrada/salida (*Path Traversal*):**
+  - [ ] La ruta se normaliza y resuelve (`Path.resolve()` / `os.path.realpath()`) verificando que permanezca dentro del directorio base permitido.
+  - [ ] Se rechazan explícitamente rutas con componentes `..`, bytes nulos (`\0`) y enlaces simbólicos (`os.path.islink()`).
+  - [ ] Se valida que la extensión del archivo corresponda al formato esperado.
+- [ ] **Límites de recursos (Prevención de DoS):**
+  - [ ] Los archivos de lectura verifican un tamaño máximo en bytes antes de cargarse en memoria.
+  - [ ] Las colecciones, tablas y cadenas de entrada tienen límites máximos definidos de longitud y profundidad.
+- [ ] **Escapado específico del contexto de salida:**
+  - [ ] **CSV:** Celdas que inician con `=`, `+`, `-`, `@`, `\t` o `\r` se neutralizan para evitar *Formula Injection*.
+  - [ ] **LaTeX:** Se escapan todos los caracteres reservados (`\`, `{`, `}`, `&`, `%`, `$`, `#`, `_`, `~`, `^`) y se bloquean macros de I/O o ejecución (`\write18`, `\input`, `\include`, `\openout`).
+  - [ ] **Markdown / HTML:** Se neutralizan cierres prematuros de bloques (```` ``` ````), etiquetas HTML crudas (`<`, `>`) y esquemas de URL peligrosos (`javascript:`, `data:`).
+  - [ ] **JSON / XML / YAML:** Se utilizan serializadores estándar seguros (prohibido `yaml.load` sin `SafeLoader` o construcción manual de strings por concatenación).
+- [ ] **Manejo seguro de errores:**
+  - [ ] Los mensajes de excepción (`ErrorValidacion`) no exponen rutas absolutas internas del servidor ni volcados de datos sensibles.
+- [ ] **Pruebas adversas automatizadas:**
+  - [ ] Existen pruebas unitarias con entradas maliciosas (rutas `../../`, payloads `\write18`, fórmulas `=cmd|...` y archivos vacíos o sobredimensionados).
