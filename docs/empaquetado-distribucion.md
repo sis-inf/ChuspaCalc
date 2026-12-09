@@ -90,6 +90,13 @@ El filtro es selectivo y no descarta las DLL propias de PySide6.
 **Artefacto generado:** `dist/chuspacalc` en Linux y `dist\chuspacalc.exe` en
 Windows.
 
+En Linux, si el binario no queda con permiso de ejecución, asignarlo antes de
+probarlo o distribuirlo:
+
+```bash
+chmod +x dist/chuspacalc
+```
+
 ---
 
 ## 3. Compilación manual con PyInstaller (alternativa)
@@ -130,7 +137,7 @@ Antes de distribuir los binarios compilados, se debe generar el archivo
 1. **Generar `SHA256SUMS`:**
    ```bash
    cd dist
-   sha256sum chuspacalc > SHA256SUMS
+   sha256sum * > SHA256SUMS
    ```
 
 2. **Verificar integridad:**
@@ -147,9 +154,13 @@ Antes de distribuir los binarios compilados, se debe generar el archivo
    certutil -hashfile chuspacalc.exe SHA256
    ```
 
-2. **Verificar integridad:** volver a calcular el hash en la máquina de destino
-   con el mismo comando y comparar la cadena con la publicada. Si difiere, el
-   archivo se corrompió en la transferencia o fue alterado, y no debe ejecutarse.
+2. **Verificar integridad en PowerShell:**
+   ```powershell
+   Get-FileHash .\chuspacalc.exe -Algorithm SHA256
+   ```
+   Comparar la cadena obtenida con la publicada en `SHA256SUMS`. Si difiere, el
+   archivo se corrompió en la transferencia o fue alterado, y no debe
+   ejecutarse.
 
 Publicar siempre el `SHA256SUMS` junto al binario, nunca dentro del mismo
 archivo comprimido que se descarga, para que la comprobación tenga sentido.
@@ -257,6 +268,9 @@ repositorio ni el entorno virtual.
 - [ ] Un dato inválido produce el mensaje de error esperado y la aplicación
       sigue abierta.
 - [ ] El diálogo "Acerca de" muestra la versión correcta.
+- [ ] La aplicación no depende de rutas locales del equipo de compilación: no
+      aparecen errores de archivo no encontrado que apunten a carpetas del
+      entorno de desarrollo.
 - [ ] Al cerrar, no queda ningún proceso residual en el administrador de tareas.
 - [ ] El arranque demora menos de lo tolerable para el usuario; el modo
       *one-file* descomprime en un directorio temporal en cada ejecución, de modo
@@ -305,6 +319,9 @@ SmartScreen, elegir "Más información" y luego "Ejecutar de todas formas".
 
 - Solicitar a la administración de sistemas que agregue una excepción por hash,
   no por nombre de archivo ni por carpeta, que son más fáciles de eludir.
+- Revisar la cuarentena o el historial del antivirus si el archivo desaparece
+  después de copiarlo: suele haber sido movido allí en silencio, y desde ese
+  registro se puede restaurar y autorizar.
 - Reportar el falso positivo al fabricante del antivirus; la mayoría tiene un
   formulario para ello y suelen corregirlo en pocos días.
 - Como alternativa provisional, distribuir el proyecto para ejecutarlo desde el
