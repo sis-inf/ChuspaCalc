@@ -192,36 +192,48 @@ class HerramientaDivisorTension(Herramienta):
         else:
             self.r1.setReadOnly(True)
 
+    @staticmethod
+    def _leer_numero(campo: QLineEdit, nombre: str) -> float:
+        texto = campo.text().strip()
+        if not texto:
+            raise ErrorValidacion(f"El campo {nombre} es obligatorio.")
+        try:
+            return float(texto)
+        except ValueError:
+            raise ErrorValidacion(
+                f"El valor de {nombre} no es un número válido."
+            ) from None
+
     def realizar_calculo(self) -> None:
         try:
             modo = self.modo.currentIndex()
 
             if modo == 0:
-                vin = float(self.vin.text())
-                r1 = float(self.r1.text())
-                r2 = float(self.r2.text())
+                vin = self._leer_numero(self.vin, "V_in")
+                r1 = self._leer_numero(self.r1, "R1")
+                r2 = self._leer_numero(self.r2, "R2")
 
                 resultado = calcular_vout(vin, r1, r2)
 
                 self.vout.setText(f"{resultado:.2f}")
 
             elif modo == 1:
-                vin = float(self.vin.text())
-                vout = float(self.vout.text())
-                r1 = float(self.r1.text())
+                vin = self._leer_numero(self.vin, "V_in")
+                vout = self._leer_numero(self.vout, "V_out")
+                r1 = self._leer_numero(self.r1, "R1")
 
                 resultado = calcular_r2(vin, vout, r1)
 
                 self.r2.setText(f"{resultado:.2f}")
 
             else:
-                vin = float(self.vin.text())
-                vout = float(self.vout.text())
-                r2 = float(self.r2.text())
+                vin = self._leer_numero(self.vin, "V_in")
+                vout = self._leer_numero(self.vout, "V_out")
+                r2 = self._leer_numero(self.r2, "R2")
 
                 resultado = calcular_r1(vin, vout, r2)
 
                 self.r1.setText(f"{resultado:.2f}")
 
-        except ValueError as error:
+        except ErrorValidacion as error:
             QMessageBox.warning(None, "Error", str(error))
