@@ -1,0 +1,15 @@
+CALC-MAT-01
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import financiera as f
+try: print(f.calcular_interes_simple(1000, 0.05, 3))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+150.0
+
+
+STDERR
+(sin salida)
