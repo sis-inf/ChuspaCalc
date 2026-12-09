@@ -16,10 +16,10 @@
 
 ### 1.2 Manejo de tipos inesperados y estructura raíz
 - **Validación de tipo raíz:** Después de `yaml.safe_load(f)`, el módulo verifica explícitamente `if not isinstance(contenido, dict):` y lanza `yaml.YAMLError` indicando el tipo recibido (`NoneType`, `list`, `str`, `int`, etc.). Esto protege contra archivos YAML vacíos (`None`) o mal estructurados cuya raíz no sea un mapa clave-valor.
-- **Validación de valores fuera de rango:**
-  - En `load_font_scale()`: Se valida que el valor asociado a `"font_scale"` pertenezca estrictamente a la lista blanca `FONT_SCALE_OPTIONS = [1.0, 1.25, 1.5]`. Si el archivo contiene un tipo inesperado (ej. una cadena `"grande"`, un booleano o un número fuera de rango como `99.0`), el código descarta el valor y retorna `DEFAULT_FONT_SCALE` (`1.0`) de forma segura.
+- **Validación de valores fuera de rango y tipos no numéricos:**
+  - En `load_font_scale()`: Se valida que el valor asociado a `"font_scale"` pertenezca a la lista blanca `FONT_SCALE_OPTIONS = [1.0, 1.25, 1.5]` mediante el operador `in`. Si el archivo contiene cadenas (ej. `"grande"`), listas, `None` o números fuera de rango (ej. `99.0`), el código descarta el valor y retorna `DEFAULT_FONT_SCALE` (`1.0`).
+  - **Comportamiento específico con booleanos (`True` / `False`):** En Python, `bool` es una subclase de `int` donde `True == 1.0` y `False == 0.0`. Si se edita manualmente `config.yaml` con `font_scale: false`, `False in [1.0, 1.25, 1.5]` es `False` y se descarta hacia `1.0`. En cambio, si se coloca `font_scale: true`, la expresión `True in [1.0, 1.25, 1.5]` evalúa como `True` y `float(True)` convierte el valor a `1.0`. Aunque no compromete la seguridad ni produce un valor fuera de rango (ya que resulta en `1.0`), se documenta como recomendación preventiva añadir `not isinstance(scale, bool)` en futuras versiones para rechazar explícitamente tipos booleanos.
   - En `save_font_scale(scale: float)`: Antes de escribir en disco, verifica `if scale not in FONT_SCALE_OPTIONS:` y lanza un `ValueError` si el parámetro está fuera de los valores permitidos.
-- **Observación menor (Edge case en Python):** En Python, `True == 1.0` se evalúa como `True`. Si un usuario editara manualmente `config.yaml` colocando `font_scale: true`, `True in [1.0, 1.25, 1.5]` sería verdadero y `float(True)` devolvería `1.0`. Aunque no compromete la seguridad ni altera el resultado final (`1.0`), se recomienda verificar `not isinstance(scale, bool)` como endurecimiento preventivo.
 
 ---
 
