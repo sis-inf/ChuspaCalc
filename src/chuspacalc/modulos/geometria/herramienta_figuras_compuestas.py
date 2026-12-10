@@ -2,11 +2,13 @@
 Herramienta de Figuras Compuestas para ChuspaCalc.
 """
 
+from __future__ import annotations
+
 import json
 import math
 from collections.abc import Callable, Mapping, Sequence
 from numbers import Real
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from PySide6.QtWidgets import (
     QHBoxLayout,
@@ -26,7 +28,8 @@ from .figuras_compuestas import calcular_area_compuesta, calcular_volumen_compue
 
 OPERACIONES_VALIDAS = ("sumar", "restar")
 
-Figuras = Sequence[Mapping[str, Any]]
+if TYPE_CHECKING:
+    Figuras = Sequence[Mapping[str, Any]]
 
 
 def _validar_numero(valor: object, nombre: str) -> None:
