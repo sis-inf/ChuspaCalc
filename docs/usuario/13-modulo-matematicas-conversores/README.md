@@ -1,6 +1,6 @@
 # Capítulo 13 — Conversores de unidades
 
-> **Estado de este capítulo:** la ventana **Conversión de unidades** (Carrera → Matemáticas) tiene 4 categorías: Longitud, Masa, Tiempo y Temperatura. Los conversores de **presión, energía, velocidad y ángulo** ya existen en el código, pero **todavía no tienen ventana ni comando**: se usan desde Python, en la terminal. El comando de la terminal tampoco convierte nada todavía. Los detalles están en la sección [Limitaciones actuales](#5-limitaciones-actuales).
+> **Estado de este capítulo:** la ventana **Conversión de unidades** (Carrera → Matemáticas) tiene 4 categorías: Longitud, Masa, Tiempo y Temperatura. Los conversores de **presión, energía, velocidad y ángulo** ya existen en el código, pero **todavía no tienen ventana ni comando**: se usan desde Python, en la terminal. El comando de la terminal muestra la herramienta, pero **no recibe datos para convertir**. Los detalles están en la sección [Limitaciones actuales](#5-limitaciones-actuales).
 
 ## 1. Propósito y qué aprenderás en este capítulo
 
@@ -44,6 +44,7 @@ La ventana tiene 4 categorías:
 Puntos importantes:
 
 - **No hay botón Calcular.** El resultado aparece solo mientras escribes el valor.
+- **Si cambias solo la unidad de origen (De unidad) o la de destino (A unidad), el resultado no se actualiza por sí solo.** Para que se actualice, vuelve a introducir el valor en **Valor**.
 - El campo **Resultado** es de solo lectura: no se puede escribir en él.
 - Al cambiar de categoría, el valor se mantiene y el resultado se borra.
 - Al abrir una categoría, **De unidad** queda en la primera unidad de la lista y **A unidad** en la segunda. En Temperatura quedan `°C` y `°F`.
@@ -121,14 +122,26 @@ Puntos importantes:
 - **Qué devuelve:** longitud devuelve un diccionario con el valor original, la unidad original, el valor convertido y la unidad de destino. Las demás devuelven solo el número.
 - **Diferencias con la ventana:** la ventana tiene `mi` en longitud y acepta valores negativos en longitud y masa; los conversores de Python no. El conversor de masa tiene `mg` y `slug`, que la ventana no tiene.
 
-### 2.5 Captura 4: la terminal
+### 2.5 Captura 4: el comando de la terminal
 
-![Terminal con el comando python -m chuspacalc "Conversión de unidades" y el mensaje que dice que la herramienta aún está en construcción](./captura-04-cli.png)
+El comando `python -m chuspacalc "Conversión de unidades"` **muestra la herramienta, pero no convierte**: no recibe ningún dato (su ayuda solo tiene la opción `-h`). Por eso no hay forma de pasarle un valor ni unidades desde la terminal. Las conversiones se hacen en la ventana (sección 2.2) o desde Python (sección 2.4).
+
+Hay dos formas de ejecutarlo:
+
+| Comando | Qué muestra |
+|---|---|
+| `python -m chuspacalc "Conversión de unidades"` | El nombre y la descripción de la herramienta. |
+| `python -m chuspacalc --json "Conversión de unidades"` | La misma información en formato JSON. |
+
+![Terminal con los comandos python -m chuspacalc "Conversión de unidades" y python -m chuspacalc --json "Conversión de unidades", cada uno con su salida: la descripción de la herramienta y un JSON con parametros vacío y resultado null](./captura-04-cli.png)
 
 **Qué ves en la captura:**
 
-- El comando `python -m chuspacalc "Conversión de unidades"`.
-- Debajo: `La herramienta 'Conversión de unidades' aún está en construcción y no está disponible.`
+- El primer comando, `python -m chuspacalc "Conversión de unidades"`, y debajo su salida: `Conversión de unidades: Convierte valores entre unidades de longitud, masa, tiempo y temperatura.`
+- El segundo comando, `python -m chuspacalc --json "Conversión de unidades"`, y debajo su salida en JSON:
+  - `"herramienta": "Conversi\u00f3n de unidades"` (el `\u00f3` es la letra ó escrita en código).
+  - `"parametros": {}`, que está vacío porque el comando no recibe datos.
+  - `"resultado": null`, que significa que no se calculó ninguna conversión.
 
 ### 2.6 Ejemplos cotidianos de ingeniería
 
@@ -213,6 +226,7 @@ python -c "from chuspacalc.modulos.matematicas.conversor_masa import convertir_m
 |---|---|---|---|
 | Temperatura bajo el cero absoluto | Temperatura, °C a K, valor `-300` | `Error en la conversión: La temperatura no puede ser menor al cero absoluto: -300.0 °C` | Escribe una temperatura igual o mayor que −273.15 °C, −459.67 °F o 0 K. |
 | Texto en vez de número en Valor | Escribir `abc` en **Valor** | `Error: ingrese un valor numérico válido.` | Escribe solo números, con punto decimal. |
+| El resultado no cambia al elegir otra unidad | Cambiar solo **De unidad** o **A unidad** sin tocar **Valor** | No sale ningún mensaje: el resultado se queda con la conversión anterior. | Vuelve a introducir el valor en **Valor** para que el resultado se actualice. |
 
 **En los conversores de Python**
 
@@ -232,15 +246,17 @@ python -c "from chuspacalc.modulos.matematicas.conversor_masa import convertir_m
 
 - Usa punto como separador decimal.
 - Revisa que **De unidad** y **A unidad** sean las que quieres. Si las dos son iguales, el resultado es el mismo valor.
+- Si cambias una unidad, vuelve a escribir el valor para actualizar el resultado.
 - En los conversores de Python, escribe las unidades entre comillas y con las mayúsculas exactas de la tabla.
 - Si ves `ModuleNotFoundError`, estás usando un Python que no tiene ChuspaCalc instalado: usa el mismo Python con el que abres el programa.
 
 ## 5. Limitaciones actuales
 
 1. **La ventana solo tiene 4 categorías:** Longitud, Masa, Tiempo y Temperatura. Presión, energía, velocidad y ángulo no aparecen en la ventana.
-2. **El comando de la terminal no convierte.** `python -m chuspacalc "Conversión de unidades"` responde: «La herramienta 'Conversión de unidades' aún está en construcción y no está disponible.». Por eso los conversores de presión, energía, velocidad y ángulo se usan desde Python.
-3. **La ventana y los conversores de Python tienen reglas distintas.** Por ejemplo, la ventana tiene `mi` y acepta valores negativos en longitud y masa, y los conversores de Python no.
-4. **Hay un conversor de longitud extendido** (`conversor_longitud_extendido.py`) con cuatro unidades más: `ua`, `al`, `mn` y `pc`. No se usa en la ventana y no se explica en este capítulo.
+2. **El comando de la terminal no convierte.** `python -m chuspacalc "Conversión de unidades"` muestra el nombre y la descripción de la herramienta, y con `--json` muestra un JSON con `"parametros": {}` y `"resultado": null`. No recibe valores ni unidades (su ayuda solo tiene `-h`). Por eso las conversiones se hacen en la ventana, y los conversores de presión, energía, velocidad y ángulo se usan desde Python.
+3. **En la ventana, el resultado no se actualiza al cambiar solo una unidad.** Hay que volver a introducir el valor.
+4. **La ventana y los conversores de Python tienen reglas distintas.** Por ejemplo, la ventana tiene `mi` y acepta valores negativos en longitud y masa, y los conversores de Python no.
+5. **Hay un conversor de longitud extendido** (`conversor_longitud_extendido.py`) con cuatro unidades más: `ua`, `al`, `mn` y `pc`. No se usa en la ventana y no se explica en este capítulo.
 
 ## 6. Navegación del manual
 
