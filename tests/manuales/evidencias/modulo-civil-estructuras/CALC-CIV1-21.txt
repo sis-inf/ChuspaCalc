@@ -1,0 +1,10 @@
+# CALC-CIV1-21
+# Fecha: 2026-12-09 01:53:00
+
+----- comando: python -c "from chuspacalc.modulos.civil.viga import calcular_reacciones; print(calcular_reacciones(6, 12, 7))" -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\viga.py", line 50, in calcular_reacciones
+    raise ErrorValidacion(
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: La posición debe estar en el intervalo [0, 6.0]. Valor recibido: 7.0
+----- codigo de salida: 1 -----

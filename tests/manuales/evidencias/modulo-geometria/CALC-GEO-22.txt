@@ -1,0 +1,8 @@
+Caso: CALC-GEO-22
+Comando: python -c "from chuspacalc.modulos.geometria.sector_circular import calcular_area_sector; print(calcular_area_sector(2, 90)); print(calcular_area_sector(2, 0)); print(calcular_area_sector(2, 360))"
+---- salida ----
+3.141592653589793
+0.0
+12.566370614359172
+---- codigo de salida: 0 ----
+

@@ -12,6 +12,11 @@ from PySide6.QtWidgets import (
 
 from chuspacalc.core.carrera import Carrera
 from chuspacalc.core.herramienta import Herramienta
+from chuspacalc.modulos.electrica.divisor_tension import (
+    _validar_positivo,
+    _valor_resistencia_r2,
+    _valor_tension_salida,
+)
 from chuspacalc.modulos.matematicas.error_validacion import (
     ErrorValidacion,
     validar_numero,
@@ -51,13 +56,10 @@ def calcular_vout(vin: float, r1: float, r2: float) -> float:
             resistencias no son positivas o si el resultado no es finito.
     """
     vin = validar_numero(vin, "V_in")
-    r1 = validar_numero(r1, "R1")
-    r2 = validar_numero(r2, "R2")
+    r1 = _validar_positivo(r1, "r1")
+    r2 = _validar_positivo(r2, "r2")
 
-    if r1 <= 0 or r2 <= 0:
-        raise ErrorValidacion("Las resistencias deben ser positivas.")
-
-    return _resultado_finito(vin * r2 / (r1 + r2))
+    return _valor_tension_salida(vin, r1, r2)
 
 
 def calcular_r2(vin: float, vout: float, r1: float) -> float:
@@ -78,15 +80,12 @@ def calcular_r2(vin: float, vout: float, r1: float) -> float:
     """
     vin = validar_numero(vin, "V_in")
     vout = validar_numero(vout, "V_out")
-    r1 = validar_numero(r1, "R1")
-
-    if r1 <= 0:
-        raise ErrorValidacion("R1 debe ser positiva.")
+    r1 = _validar_positivo(r1, "r1")
 
     if vin <= vout:
         raise ErrorValidacion("V_in debe ser mayor que V_out.")
 
-    return _resultado_finito((vout * r1) / (vin - vout))
+    return _valor_resistencia_r2(vin, vout, r1)
 
 
 def calcular_r1(vin: float, vout: float, r2: float) -> float:
@@ -107,10 +106,7 @@ def calcular_r1(vin: float, vout: float, r2: float) -> float:
     """
     vin = validar_numero(vin, "V_in")
     vout = validar_numero(vout, "V_out")
-    r2 = validar_numero(r2, "R2")
-
-    if r2 <= 0:
-        raise ErrorValidacion("R2 debe ser positiva.")
+    r2 = _validar_positivo(r2, "r2")
 
     if vout <= 0:
         raise ErrorValidacion("V_out debe ser mayor que cero.")
@@ -119,6 +115,10 @@ def calcular_r1(vin: float, vout: float, r2: float) -> float:
         raise ErrorValidacion("V_out no puede ser mayor que V_in.")
 
     return _resultado_finito(r2 * (vin - vout) / vout)
+
+
+def _formatear_resultado(valor: float) -> str:
+    return str(valor) if abs(valor) >= 1e16 else f"{valor:.2f}"
 
 
 class HerramientaDivisorTension(Herramienta):
@@ -202,8 +202,7 @@ class HerramientaDivisorTension(Herramienta):
                 r2 = float(self.r2.text())
 
                 resultado = calcular_vout(vin, r1, r2)
-
-                self.vout.setText(f"{resultado:.2f}")
+                self.vout.setText(_formatear_resultado(resultado))
 
             elif modo == 1:
                 vin = float(self.vin.text())
@@ -211,8 +210,7 @@ class HerramientaDivisorTension(Herramienta):
                 r1 = float(self.r1.text())
 
                 resultado = calcular_r2(vin, vout, r1)
-
-                self.r2.setText(f"{resultado:.2f}")
+                self.r2.setText(_formatear_resultado(resultado))
 
             else:
                 vin = float(self.vin.text())
@@ -220,8 +218,7 @@ class HerramientaDivisorTension(Herramienta):
                 r2 = float(self.r2.text())
 
                 resultado = calcular_r1(vin, vout, r2)
-
-                self.r1.setText(f"{resultado:.2f}")
+                self.r1.setText(_formatear_resultado(resultado))
 
         except ValueError as error:
             QMessageBox.warning(None, "Error", str(error))
