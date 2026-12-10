@@ -35,6 +35,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- refactor(herramienta_complemento_a_2): la herramienta convierte los errores de rango y formato a ErrorValidacion, valida los campos vacíos y prueba los límites por ancho de bits (#2025).
 - fix(circuito_serie_paralelo): validar resistencias y capacitancias con ErrorValidacion, completar tipos y conservar equivalentes representables sin desbordar los inversos intermedios (#1954).
 - refactor(herramienta_codigo_paridad): el adaptador devuelve un resultado tipado de cinco claves y propaga ErrorValidacion del motor (#2024).
 - refactor(conversor_presion): convertir_presion lanza ErrorValidacion en lugar de ValueError, rechaza tipos no numéricos, bool y enteros desbordados, y añade anotaciones de tipo completas (#1996).
@@ -138,6 +139,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(herramienta_divisor_tension): validación de tipos numéricos, NaN, infinitos y resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1961).
 - refactor(herramienta_karnaugh): validación del número de variables y de los minterms mediante ErrorValidacion en lugar de ignorar en silencio los valores fuera de rango, con anotaciones de tipo completas (#2027).
 - refactor(rango_estadistico): validación de listas, elementos no numéricos, NaN, infinitos y resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1972).
+- refactor(figuras_compuestas): validación de parámetros numéricos finitos y positivos mediante ErrorValidacion y anotaciones de tipo completas en herramienta_figuras_compuestas (#1982).
 
 ### Security
 - security(evaluators): sustitución de evaluación dinámica insegura por evaluadores matemáticos y lógicos con listas blancas y límites de complejidad
