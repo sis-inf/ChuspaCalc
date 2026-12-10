@@ -1,0 +1,10 @@
+Caso: CALC-GEO-09
+Comando: python -c "from chuspacalc.modulos.geometria.volumen import volumen_cubo, volumen_cilindro, volumen_esfera, volumen_cono, volumen_paralelepipedo; print(volumen_cubo(3)); print(volumen_cilindro(2, 5)); print(volumen_esfera(1)); print(volumen_cono(3, 4)); print(volumen_paralelepipedo(2, 3, 4))"
+---- salida ----
+27.0
+62.83185307179586
+4.1887902047863905
+37.69911184307752
+24.0
+---- codigo de salida: 0 ----
+

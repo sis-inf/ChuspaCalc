@@ -1,0 +1,26 @@
+Caso: CALC-GEO-21
+Comando: python -c "from chuspacalc.modulos.geometria.transformaciones import reflejar_punto; print(reflejar_punto((2, 3), 'z'))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\transformaciones.py", line 161, in reflejar_punto
+    raise ErrorValidacion(
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: Eje 'z' no valido. Solo se admiten 'x', 'y' y 'origen'.
+---- codigo de salida: 1 ----
+
+Caso: CALC-GEO-21
+Comando: python -c "from chuspacalc.modulos.geometria.transformaciones import rotar_punto; print(rotar_punto((float('nan'), 0), 90))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\transformaciones.py", line 61, in rotar_punto
+    x, y = _validar_punto(punto, "punto")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\transformaciones.py", line 34, in _validar_punto
+    _validar_numero(punto[0], f"{nombre}[0]"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\transformaciones.py", line 23, in _validar_numero
+    raise ErrorValidacion(
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: 'punto[0]' debe ser un numero finito (sin NaN ni infinitos).
+---- codigo de salida: 1 ----
+

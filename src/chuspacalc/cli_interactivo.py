@@ -1,110 +1,71 @@
-"""
-Modo interactivo (REPL) para ChuspaCalc CLI.
+"""Modo interactivo (REPL) para ChuspaCalc CLI."""
 
-Permite elegir una herramienta registrada, ingresar sus parámetros uno a
-uno con validación de tipos y mostrar el resultado del cálculo.
-"""
+import json
+from inspect import signature
 
-from typing import Any
-
-from chuspacalc.registry import obtener_herramientas
-
-# Descripción de una herramienta tal como la entrega el registry.
-Herramienta = dict[str, Any]
-
-# Valores que puede tomar un parámetro ingresado por el usuario.
-ValorParametro = int | float | str
+from chuspacalc.core.registry import descubrir_herramientas
 
 
 def ejecutar_interactivo() -> None:
-    """
-    Ejecuta el bucle interactivo (REPL) de la CLI.
-
-    Muestra el menú de herramientas obtenidas del registry, solicita al
-    usuario cada parámetro de la herramienta elegida, valida su tipo
-    (``int``, ``float`` o ``str``) y muestra el resultado. El bucle se
-    repite hasta que el usuario elige ``0`` o no hay herramientas
-    registradas.
-
-    Returns:
-        None: La función no devuelve valor; interactúa por consola.
-
-    Raises:
-        Exception: Se propaga cualquier excepción que lance la función
-            de la herramienta seleccionada al ejecutarse.
-    """
+    """Muestra las herramientas registradas hasta que el usuario elige salir."""
+    herramientas = descubrir_herramientas()
     while True:
         print("\n=== ChuspaCalc MODO INTERACTIVO ===\n")
-
-        # 1. Obtener herramientas desde el registry (OBLIGATORIO)
-        herramientas: list[Herramienta] = obtener_herramientas()
 
         if not herramientas:
             print("No hay herramientas registradas.")
             return
 
-        # 2. Mostrar lista dinámica
-        for i, h in enumerate(herramientas, start=1):
-            print(f"{i}. {h['nombre']}")
-
+        for indice, herramienta in enumerate(herramientas, start=1):
+            print(f"{indice}. {herramienta.nombre}")
         print("0. Salir")
 
-        # 3. Selección con validación
         try:
-            opcion: int = int(input("\nSelecciona una herramienta: "))
+            opcion = int(input("\nSelecciona una herramienta: "))
         except ValueError:
             print("❌ Debes ingresar un número")
             continue
 
         if opcion == 0:
             print("Saliendo...")
-            break
+            return
 
-        if opcion < 1 or opcion > len(herramientas):
+        if not 1 <= opcion <= len(herramientas):
             print("❌ Opción inválida")
             continue
 
-        herramienta: Herramienta = herramientas[opcion - 1]
+        herramienta = herramientas[opcion - 1]
+        if not callable(getattr(herramienta, "ejecutar", None)):
+            print(f"'{herramienta.nombre}' está disponible en la interfaz gráfica.")
+            continue
 
-        # 4. Pedir parámetros dinámicamente
-        parametros: dict[str, ValorParametro] = {}
+        ejecutar = getattr(herramienta(), "ejecutar")
+        parametros: dict[str, object] = {}
+        print(f"\n--- {herramienta.nombre} ---\n")
 
-        print(f"\n--- {herramienta['nombre']} ---\n")
-
-        for param in herramienta["parametros"]:
+        for parametro in signature(ejecutar).parameters.values():
+            conversor, error = {
+                int: (int, "Debe ser entero"),
+                float: (float, "Debe ser decimal"),
+                str: (str, "No puede estar vacío"),
+            }.get(parametro.annotation, (json.loads, "Debe ser JSON válido"))
+            formato = " (JSON)" if conversor is json.loads else ""
             while True:
-                entrada: str = input(f"Ingrese {param['nombre']}: ")
-                valor: ValorParametro
-
-                # 5. VALIDACIÓN DE TIPOS
-                if param["tipo"] == "int":
-                    if not entrada.isdigit():
-                        print("❌ Debe ser entero")
-                        continue
-                    valor = int(entrada)
-
-                elif param["tipo"] == "float":
-                    try:
-                        valor = float(entrada)
-                    except ValueError:
-                        print("❌ Debe ser decimal")
-                        continue
-
-                elif param["tipo"] == "str":
+                entrada = input(f"Ingrese {parametro.name}{formato}: ")
+                try:
                     if not entrada.strip():
-                        print("❌ No puede estar vacío")
-                        continue
-                    valor = entrada
-
-                else:
-                    valor = entrada
-
-                parametros[param["nombre"]] = valor
+                        raise ValueError
+                    parametros[parametro.name] = conversor(entrada)
+                except ValueError:
+                    print(f"❌ {error}")
+                    continue
                 break
 
-        # 6. Ejecutar función real
-        resultado = herramienta["funcion"](**parametros)
+        try:
+            resultado = ejecutar(**parametros)
+        except (TypeError, ValueError) as error_calculo:
+            print(f"❌ {error_calculo}")
+            continue
 
-        # 7. Mostrar resultado
         print("\n=== RESULTADO ===\n")
         print(resultado)

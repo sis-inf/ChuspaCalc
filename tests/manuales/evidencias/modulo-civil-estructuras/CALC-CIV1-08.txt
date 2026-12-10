@@ -1,0 +1,6 @@
+# CALC-CIV1-08
+# Fecha: 2026-12-09 01:52:53
+
+----- comando: python -c "from chuspacalc.modulos.civil.deflexion_viga import calcular_deflexion_max; print(calcular_deflexion_max(2, 48000, 200e9, 1e-4))" -----
+{'deflexion_max': 0.4, 'posicion': 1.0}
+----- codigo de salida: 0 -----
