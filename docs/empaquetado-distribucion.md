@@ -131,14 +131,24 @@ pyinstaller --noconfirm --clean --onefile --windowed ^
 
 Antes de distribuir los binarios compilados, se debe generar el archivo
 `SHA256SUMS` dentro de `dist/` y comprobar que los hashes coincidan exactamente.
+El propio `SHA256SUMS` **no debe listarse dentro de sí mismo**: su hash cambia al
+escribirlo, por lo que esa línea nunca verificaría y la comprobación fallaría.
 
 ### 4.1 En Linux
 
 1. **Generar `SHA256SUMS`:**
    ```bash
    cd dist
-   sha256sum * > SHA256SUMS
+   rm -f SHA256SUMS
+   find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' -printf '%P\n' \
+     | sort | xargs -d '\n' sha256sum > SHA256SUMS.tmp
+   mv SHA256SUMS.tmp SHA256SUMS
+   grep -c SHA256SUMS SHA256SUMS   # debe imprimir 0
    ```
+   Se escribe primero en un temporal (excluido por el filtro `SHA256SUMS*`) para
+   que el archivo de sumas nunca aparezca en su propia lista. No usar
+   `sha256sum * > SHA256SUMS`: al regenerarlo, `*` incluye el `SHA256SUMS`
+   anterior, que queda listado con un hash que ya no es válido.
 
 2. **Verificar integridad:**
    ```bash
@@ -149,10 +159,21 @@ Antes de distribuir los binarios compilados, se debe generar el archivo
 ### 4.2 En Windows
 
 1. **Generar `SHA256SUMS`:**
-   ```bat
+   ```powershell
    cd dist
-   certutil -hashfile chuspacalc.exe SHA256
+   Remove-Item SHA256SUMS -ErrorAction SilentlyContinue
+   $lineas = Get-ChildItem -File | Where-Object Name -notlike 'SHA256SUMS*' |
+     Sort-Object Name | ForEach-Object {
+       '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+     }
+   # Fin de línea LF para que `sha256sum -c` también lo lea en Linux
+   [IO.File]::WriteAllText("$PWD\SHA256SUMS", ($lineas -join "`n") + "`n")
    ```
+   La lista se calcula completa en `$lineas` antes de crear el archivo, de modo
+   que `SHA256SUMS` no se incluye a sí mismo. El formato (`hash  nombre`) es el
+   mismo que produce `sha256sum`, así que el archivo también se verifica con
+   `sha256sum -c` en Linux. Para consultar un solo hash a mano puede usarse
+   `certutil -hashfile chuspacalc.exe SHA256`.
 
 2. **Verificar integridad en PowerShell:**
    ```powershell
@@ -299,29 +320,45 @@ con `upx=True`, aumenta la probabilidad de la detección.
 - **Publicar siempre el `SHA256SUMS`**, para que quien descargue pueda comprobar
   que el archivo es el mismo que se generó.
 - **Verificar antes de distribuir** subiendo el binario a un servicio de análisis
-  con varios motores y revisando cuántos lo marcan. Un par de detecciones
-  aisladas sobre varias decenas de motores es el patrón típico de un falso
-  positivo de PyInstaller.
+  con varios motores y revisando cuántos lo marcan y con qué nombre de amenaza.
+  Pocas detecciones genéricas pueden indicar un falso positivo de PyInstaller,
+  pero eso no lo demuestra: hay que confirmar que el binario se compiló desde el
+  código revisado del repositorio, en una máquina limpia, y que su hash coincide
+  con el publicado. Ante cualquier duda, tratar la alerta como real.
 - **Firmar digitalmente el ejecutable** si se dispone de un certificado de firma
-  de código. Es la única solución que elimina el problema de raíz, aunque tiene
-  costo.
+  de código. La firma acredita quién publicó el archivo y que no fue modificado,
+  y suele mejorar la reputación en SmartScreen, pero **no garantiza que no haya
+  detecciones**: un ejecutable firmado puede seguir siendo marcado por algún
+  antivirus.
 - **Mantener PyInstaller actualizado**, porque las firmas de los *bootloaders*
   antiguos suelen estar en más listas de detección.
 
 ### 7.2 Qué informar a los estudiantes
 
 Conviene acompañar la entrega con una nota breve que explique que la advertencia
-puede aparecer, que indique el hash SHA-256 publicado para que lo comparen, y que
-describa cómo autorizar el archivo en Windows: al aparecer la pantalla azul de
-SmartScreen, elegir "Más información" y luego "Ejecutar de todas formas".
+puede aparecer y que indique el hash SHA-256 publicado. **No se debe indicar que
+ignoren la alerta**: primero deben verificar el binario, y solo si se cumplen
+todas estas condiciones pueden continuar:
+
+1. El archivo se descargó del canal oficial del proyecto.
+2. Su hash, calculado con `Get-FileHash`, coincide con el de `SHA256SUMS`.
+3. El antivirus no reporta una amenaza concreta (si la reporta, no ejecutar y
+   avisar al equipo).
+
+Cumplidas esas condiciones, en la pantalla de SmartScreen se puede elegir
+"Más información" y luego "Ejecutar de todas formas". Si el hash no coincide o
+hay dudas, no ejecutar el archivo y usar la alternativa desde código fuente
+(sección 7.3).
 
 ### 7.3 Si el antivirus corporativo bloquea el archivo
 
-- Solicitar a la administración de sistemas que agregue una excepción por hash,
-  no por nombre de archivo ni por carpeta, que son más fáciles de eludir.
+- Verificar primero el binario (hash publicado y análisis con varios motores) y
+  solo entonces solicitar a la administración de sistemas una excepción **por
+  hash**, no por nombre de archivo ni por carpeta, que son más fáciles de
+  eludir. Nunca desactivar el antivirus para ejecutar el programa.
 - Revisar la cuarentena o el historial del antivirus si el archivo desaparece
-  después de copiarlo: suele haber sido movido allí en silencio, y desde ese
-  registro se puede restaurar y autorizar.
+  después de copiarlo: suele haber sido movido allí en silencio. Restaurarlo solo
+  después de comprobar que su hash coincide con el publicado.
 - Reportar el falso positivo al fabricante del antivirus; la mayoría tiene un
   formulario para ello y suelen corregirlo en pocos días.
 - Como alternativa provisional, distribuir el proyecto para ejecutarlo desde el
