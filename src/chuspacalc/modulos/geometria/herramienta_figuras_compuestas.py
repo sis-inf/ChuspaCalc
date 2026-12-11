@@ -8,7 +8,7 @@ import json
 import math
 from collections.abc import Callable, Mapping, Sequence
 from numbers import Real
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from PySide6.QtWidgets import (
     QHBoxLayout,
@@ -111,7 +111,9 @@ def _normalizar_figuras(figuras: object) -> object:
             }
             if extra:
                 figura = {
-                    clave: figura[clave] for clave in CLAVES_DESCRIPTOR if clave in figura
+                    clave: figura[clave]
+                    for clave in CLAVES_DESCRIPTOR
+                    if clave in figura
                 } | {"parametros": extra}
         normalizadas.append(figura)
     return normalizadas
@@ -119,10 +121,10 @@ def _normalizar_figuras(figuras: object) -> object:
 
 def _calcular_validado(funcion: Callable[[Figuras], float], figuras: Figuras) -> float:
     """Valida la entrada, ejecuta el cálculo y verifica que el resultado sea finito."""
-    figuras = _normalizar_figuras(figuras)
-    _validar_figuras(figuras)
+    normalizadas = _normalizar_figuras(figuras)
+    _validar_figuras(normalizadas)
     try:
-        resultado = funcion(figuras)
+        resultado = funcion(cast("Figuras", normalizadas))
     except TypeError as error:
         raise ErrorValidacion(
             f"Los parámetros no corresponden al tipo de figura: {error}"
