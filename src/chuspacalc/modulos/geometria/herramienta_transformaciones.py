@@ -71,6 +71,22 @@ class HerramientaTransformaciones(Herramienta):
             maximo=maximo,
         )
 
+    @staticmethod
+    def _formatear(valor: float) -> str:
+        """Formatea una coordenada con 4 decimales sin mostrar ``-0.0000``.
+
+        Los errores de redondeo de punto flotante (por ejemplo, ``-1e-16``
+        tras rotar 360°) se mostrarían como ``-0.0000``. Se redondea primero
+        a 4 decimales y se suma ``0.0`` para convertir ``-0.0`` en ``0.0``.
+
+        Args:
+            valor: Coordenada que se desea mostrar.
+
+        Returns:
+            Texto con la coordenada formateada a 4 decimales.
+        """
+        return f"{round(valor, 4) + 0.0:.4f}"
+
     def crear_widget(self) -> QWidget:
         """Construye la interfaz gráfica de las transformaciones.
 
@@ -348,5 +364,6 @@ class HerramientaTransformaciones(Herramienta):
             return
 
         self.resultado.setText(
-            f"Resultado: X = {resultado[0]:.4f}, " f"Y = {resultado[1]:.4f}"
+            f"Resultado: X = {self._formatear(resultado[0])}, "
+            f"Y = {self._formatear(resultado[1])}"
         )
