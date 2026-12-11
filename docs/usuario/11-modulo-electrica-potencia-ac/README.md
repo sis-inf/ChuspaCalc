@@ -209,6 +209,51 @@ El código de ChuspaCalc incluye cálculos de **potencia monofásica**, **correc
 
 Además, **la línea de comandos todavía no ejecuta las herramientas de la carrera Eléctrica**. Si escribes, por ejemplo:
 
+## Conceptos de apoyo: frecuencia, factor de potencia y RC/RL
+
+> **Nota:** estos cálculos (corrección del factor de potencia y circuitos RC/RL) aún no están disponibles como herramientas de ChuspaCalc; se explican aquí para que entiendas los conceptos. Consulta la sección "5. Limitaciones actuales".
+
+### Frecuencia (Hz) en circuitos de corriente alterna
+
+La frecuencia indica cuántos ciclos completos de la onda de tensión ocurren en un segundo y se mide en hercios (Hz). En Bolivia y en gran parte del mundo la red eléctrica trabaja a **50 Hz**; en otros países, como Estados Unidos, a **60 Hz**.
+
+- La frecuencia **no cambia** el cálculo de potencia trifásica con tensión, corriente y factor de potencia (P = √3 · V · I · cos φ). Por eso la herramienta Potencia Trifásica no la pide.
+- La frecuencia **sí importa** cuando hay bobinas o capacitores, porque determina su reactancia:
+  - Reactancia inductiva: X_L = 2π · f · L (aumenta con la frecuencia).
+  - Reactancia capacitiva: X_C = 1 / (2π · f · C) (disminuye con la frecuencia).
+- Ejemplo: un capacitor de 100 µF a 50 Hz tiene X_C = 1 / (2π · 50 · 0.0001) ≈ **31.83 Ω**; a 60 Hz baja a ≈ **26.53 Ω**.
+
+### Cómo interpretar la corrección del factor de potencia
+
+Un factor de potencia bajo (por ejemplo 0.8) significa que parte de la corriente solo "va y viene" para alimentar motores o transformadores (potencia reactiva) y no produce trabajo útil. Eso obliga a usar cables y transformadores más grandes y puede generar recargos en la factura.
+
+Un **banco de capacitores** aporta potencia reactiva y reduce lo que se toma de la red. La potencia reactiva que debe aportar el banco es:
+
+Q_c = P · (tan φ₁ − tan φ₂)
+
+Ejemplo con la carga del capítulo (P = 5542.56 W, cos φ₁ = 0.8) para llevarla a cos φ₂ = 0.95:
+
+- tan φ₁ = 0.75 y tan φ₂ ≈ 0.3287
+- Q_c ≈ 5542.56 · (0.75 − 0.3287) ≈ **2335 VAR**
+
+Interpretación: con un banco de unos 2.3 kVAR, la potencia aparente baja de 6928 VA a unos 5834 VA, así que la misma potencia útil se entrega con menos corriente. Si se corrige de más (factor de potencia adelantado) también aparecen problemas, por lo que conviene no pasarse de ≈ 0.95–0.98.
+
+### Cómo interpretar la constante de tiempo en circuitos RC y RL
+
+La constante de tiempo **τ** (tau) indica qué tan rápido responde un circuito a un cambio brusco de tensión:
+
+- Circuito RC: τ = R · C. Ejemplo: 10 kΩ y 100 µF → τ = 1 s.
+- Circuito RL: τ = L / R. Ejemplo: 0.5 H y 100 Ω → τ = 5 ms.
+
+| Tiempo transcurrido | Avance del proceso (carga del capacitor o corriente en la bobina) |
+|---|---|
+| 1 τ | ≈ 63.2 % del valor final |
+| 2 τ | ≈ 86.5 % |
+| 3 τ | ≈ 95.0 % |
+| 5 τ | ≈ 99.3 % (se considera régimen estable) |
+
+Un τ grande significa un circuito "lento"; uno pequeño, un circuito "rápido". En el ejemplo RC, el capacitor tarda unos 5 s (5 τ) en cargarse casi por completo.
+
 ```bash
 python -m chuspacalc "Potencia Trifásica"
 ```
