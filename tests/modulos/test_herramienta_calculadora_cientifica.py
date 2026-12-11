@@ -62,3 +62,64 @@ def test_errores_siguen_siendo_value_error(calculadora):
 def test_casos_validos_no_se_afectan(calculadora):
     assert calculadora.evaluar_expresion("sqrt(9)") == pytest.approx(3.0)
     assert calculadora.evaluar_expresion("sin(90)", "Grados") == pytest.approx(1.0)
+
+
+@pytest.fixture
+def pantalla(qapp, qtbot) -> HerramientaCalculadoraCientifica:
+    herramienta = HerramientaCalculadoraCientifica()
+    widget = herramienta.crear_widget()
+    qtbot.addWidget(widget)
+    herramienta._widget_prueba = widget
+    return herramienta
+
+
+def test_crear_widget_muestra_controles(pantalla):
+    assert pantalla._widget_prueba.layout() is not None
+    assert pantalla._expresion_input.isReadOnly() is False
+    assert pantalla._modo_angular.currentText() == "Radianes"
+    assert pantalla._resultado_output.isReadOnly() is True
+
+
+@pytest.mark.parametrize(
+    ("expresion", "modo", "esperado"),
+    [
+        ("2 * sin(pi / 4) + sqrt(9)", "Radianes", "4.414213562"),
+        ("sin(90)", "Grados", "1"),
+        ("2^3", "Radianes", "8"),
+        ("-0.0", "Radianes", "0"),
+    ],
+)
+def test_calcular_muestra_resultado(pantalla, expresion, modo, esperado):
+    pantalla._expresion_input.setText(expresion)
+    pantalla._modo_angular.setCurrentText(modo)
+    pantalla._calcular()
+
+    assert pantalla._resultado_output.text() == esperado
+    assert pantalla._error_label.text() == ""
+
+
+@pytest.mark.parametrize(
+    ("expresion", "mensaje"),
+    [
+        ("", "vacía"),
+        ("1/0", "División por cero"),
+        ("2+*3", "sintaxis"),
+        ("sqrt(-1)", "dominio"),
+    ],
+)
+def test_calcular_muestra_error(pantalla, expresion, mensaje):
+    pantalla._expresion_input.setText(expresion)
+    pantalla._calcular()
+
+    assert mensaje in pantalla._error_label.text()
+    assert pantalla._resultado_output.text() == ""
+
+
+def test_limpiar_borra_expresion_resultado_y_error(pantalla):
+    pantalla._expresion_input.setText("1/0")
+    pantalla._calcular()
+    pantalla._limpiar()
+
+    assert pantalla._expresion_input.text() == ""
+    assert pantalla._resultado_output.text() == ""
+    assert pantalla._error_label.text() == ""
