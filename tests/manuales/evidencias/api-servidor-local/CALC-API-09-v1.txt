@@ -1,0 +1,6 @@
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.10
+Date: Fri, 11 Dec 2026 14:33:11 GMT
+Content-Type: application/json
+
+{"herramienta": "conversion-bases", "parametros": {"valor": "255", "base_origen": 10, "base_destino": 2}, "resultado": null}

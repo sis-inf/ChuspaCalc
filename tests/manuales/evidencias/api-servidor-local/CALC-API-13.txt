@@ -1,0 +1,9 @@
+curl.exe : curl: (52) Empty reply from server
+En línea: 19 Carácter: 3
++   curl.exe -sS -i @a 2>&1 | Out-File -Encoding utf8
+"$ev\$id.txt"
++   ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (52)
+    Empty reply from server:String) [], RemoteExceptio
+  n
+    + FullyQualifiedErrorId : NativeCommandError
