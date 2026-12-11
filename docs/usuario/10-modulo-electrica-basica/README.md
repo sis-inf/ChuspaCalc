@@ -18,7 +18,7 @@ Este capítulo explica las herramientas básicas de Ingeniería Eléctrica de Ch
 - Conocer la [interfaz gráfica principal](../02-interfaz-grafica-principal/README.md) y el [modo CLI](../03-modo-cli-y-comandos/README.md).
 - Conocer, a nivel básico, qué son el voltaje, la corriente y la resistencia.
 
-> **Nota importante:** solo la **Ley de Ohm** y el **Divisor de tensión** tienen ventana propia, en el menú **Carrera > Ingeniería Eléctrica**. Los cálculos de **serie/paralelo** y de **caída de tensión** no tienen botón ni subcomando: se piden escribiendo una línea de Python en la terminal, como se explica en las secciones 2.5 y 2.6.
+> **Nota importante:** solo la **Ley de Ohm** y el **Divisor de tensión** tienen ventana propia, en el menú **Carrera > Ingeniería Eléctrica**. Los cálculos de **serie/paralelo** y de **caída de tensión** no tienen botón ni subcomando: se piden escribiendo una línea de Python en la terminal, como se explica en las secciones 2.6 y 2.7.
 
 ## 2. Explicación detallada paso a paso
 
