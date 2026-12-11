@@ -207,7 +207,7 @@
   1. Abrir Divisor de tensión en la ventana (ver CALC-EL1-06).
   2. Escribir 12 en V_in, 0 en R1 y 2000 en R2.
   3. Presionar Calcular.
-- **Resultado esperado verificable:** ventana emergente "Error" con el texto `Las resistencias deben ser positivas.`
+- **Resultado esperado verificable:** ventana emergente "Error" con el texto `r1 debe ser positivo`. Es el mensaje de validación del núcleo, que la ventana muestra sin cambios (fix #2525). Si el valor inválido fuera R2, el texto sería `r2 debe ser positivo`.
 
 ### CALC-EL1-20
 - **Tipo:** Inválido
