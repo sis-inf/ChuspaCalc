@@ -185,52 +185,77 @@ el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
 
 ### CALC-CLI-13
 - **Tipo:** Válido
-- **Escenario:** Ejecutar una herramienta por su nombre, en texto.
+- **Escenario:** Ejecutar una herramienta por su nombre, en texto y sin opciones
+  de cálculo.
 - **Datos de entrada:** `python -m chuspacalc "Ley de Ohm"`
 - **Pasos:**
   1. Ejecutar el comando (el nombre va entre comillas por los espacios).
   2. Ejecutar `echo $?`.
-- **Resultado esperado:** se imprime `La herramienta 'Ley de Ohm' aún está en
-  construcción y no está disponible.` Código de salida **0**. (Comportamiento
-  actual: el módulo `chuspacalc.modulos.Ley de Ohm` no existe. Si el ejecutor
-  espera un cálculo real, lo reporta como bug.)
+- **Resultado esperado:** se imprime la descripción de la herramienta, en dos
+  líneas:
+  ```text
+  Ley de Ohm: Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.
+  Usa --help para consultar las opciones de cálculo.
+  ```
+  Código de salida **0**. (Comportamiento actual: sin opciones de cálculo la CLI
+  solo describe la herramienta; el cálculo se verifica en CALC-CLI-21 y
+  CALC-CLI-22.)
 
 ### CALC-CLI-14
 - **Tipo:** Válido
-- **Escenario:** Herramienta no disponible con `--json` (flag global antes del
-  subcomando). Este caso NO verifica un JSON válido: ejercita el camino de
-  herramienta no disponible. La verificación de JSON válido está en
-  CALC-CLI-21.
+- **Escenario:** Herramienta sin opciones de cálculo con `--json` (flag global
+  antes del subcomando). Verifica la estructura del JSON; el cálculo con
+  resultado está en CALC-CLI-21.
 - **Datos de entrada:** `python -m chuspacalc --json "Ley de Ohm"`
 - **Pasos:**
   1. Ejecutar el comando.
-  2. Verificar si la salida es un JSON válido.
+  2. Verificar que la salida es un JSON válido (por ejemplo, validarla con
+     `python -m json.tool`).
   3. Ejecutar `echo $?`.
-- **Resultado esperado:** se imprime el mismo mensaje de "aún está en
-  construcción" (texto plano, no JSON). Código de salida **0**. (Comportamiento
-  actual; el JSON solo se genera si el módulo de la herramienta existe.)
+- **Resultado esperado:** se imprime un JSON válido, con indentación de 2
+  espacios:
+  ```json
+  {
+    "herramienta": "Ley de Ohm",
+    "parametros": {},
+    "resultado": null
+  }
+  ```
+  Código de salida **0**. `resultado` es `null` porque no se indicó ninguna
+  opción de cálculo.
 
 ### CALC-CLI-15
 - **Tipo:** Válido
-- **Escenario:** Herramienta no disponible (Conversión de bases) con y sin
-  `--json`. Este caso NO verifica un JSON válido; ver CALC-CLI-21.
+- **Escenario:** Herramienta con nombre con tilde (Conversión de bases), sin
+  opciones de cálculo, con y sin `--json`.
 - **Datos de entrada:** `python -m chuspacalc "Conversión de bases"` y
   `python -m chuspacalc --json "Conversión de bases"`
 - **Pasos:**
   1. Ejecutar el primer comando y `echo $?`.
   2. Ejecutar el segundo comando y `echo $?`.
-- **Resultado esperado:** ambos imprimen `La herramienta 'Conversión de bases'
-  aún está en construcción y no está disponible.` Código de salida **0**.
+- **Resultado esperado:** el primero imprime la descripción de la herramienta:
+  ```text
+  Conversión de bases: Convierte un número entre decimal, binario, octal y hexadecimal.
+  Usa --help para consultar las opciones de cálculo.
+  ```
+  El segundo imprime un JSON válido con `"parametros": {}` y
+  `"resultado": null`, y la tilde del nombre sale escapada:
+  `"herramienta": "Conversi\u00f3n de bases"`. Ambos con código de salida
+  **0**. El escape de caracteres no ASCII es el comportamiento actual de
+  `json.dumps`; el ejecutor lo anota como observación.
 
 ### CALC-CLI-16
 - **Tipo:** Inválido
-- **Escenario:** Pasar argumentos a una herramienta (la CLI no los declara).
+- **Escenario:** Pasar a Ley de Ohm una sola magnitud. La CLI sí declara las
+  opciones `--voltaje`, `--corriente` y `--resistencia`; la herramienta exige
+  exactamente dos.
 - **Datos de entrada:** `python -m chuspacalc "Ley de Ohm" --voltaje 10`
 - **Pasos:**
   1. Ejecutar el comando.
   2. Ejecutar `echo $?`.
-- **Resultado esperado:** `chuspacalc: error: unrecognized arguments: --voltaje
-  10`. Código de salida **2**.
+- **Resultado esperado:** se escribe en stderr `Error en Ley de Ohm: Debe
+  proporcionar exactamente dos parámetros`, sin `Traceback`. Código de salida
+  **1**. (Los argumentos no reconocidos, con código 2, se verifican en CALC-CLI-19.)
 
 ### CALC-CLI-17
 - **Tipo:** Inválido
@@ -277,29 +302,14 @@ el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
 
 ### CALC-CLI-21
 - **Tipo:** Válido
-- **Escenario:** Salida `--json` válida del serializador de la CLI. En `dev` ninguna
-  herramienta es ejecutable desde la CLI (ver CALC-CLI-13 y CALC-CLI-14), por lo
-  que se ejercita `ejecutar_herramienta` de `src/chuspacalc/cli.py` con un módulo
-  simulado, que es la vía equivalente que usa el serializador real.
-- **Datos de entrada:** el script de más abajo (herramienta simulada `Demo`,
-  parámetros `a=2`, `b=3`, `json=True`).
+- **Escenario:** Salida `--json` válida de un cálculo real. En `dev` la CLI
+  calcula desde la línea de comandos en Ley de Ohm, Calculadora científica y
+  Conversión de bases (ver `_CALCULOS_CLI` en `src/chuspacalc/cli.py`), por lo
+  que no hace falta un módulo simulado.
+- **Datos de entrada:**
+  `python -m chuspacalc --json "Conversión de bases" --numero FF --base-origen 16`
 - **Pasos:**
-  1. Con el entorno activo, ejecutar:
-     ```bash
-     python - << 'EOF'
-     import argparse, sys, types
-     from unittest.mock import patch
-     import chuspacalc.cli as cli
-
-     mod = types.ModuleType("chuspacalc.modulos.Demo")
-     mod.ejecutar = lambda **kw: {"suma": kw["a"] + kw["b"]}
-     sys.modules["chuspacalc.modulos.Demo"] = mod
-
-     args = argparse.Namespace(herramienta="Demo", json=True, a=2, b=3)
-     with patch.object(cli, "obtener_modulos_disponibles", return_value={"Demo"}):
-         cli.ejecutar_herramienta(args)
-     EOF
-     ```
+  1. Ejecutar el comando.
   2. Copiar la salida y validarla con un parser JSON (por ejemplo
      `python -m json.tool`).
   3. Ejecutar `echo $?`.
@@ -307,30 +317,36 @@ el comportamiento actual es un defecto, lo reporta como bug (ver sección 4).
   espacios, con esta estructura exacta:
   ```json
   {
-    "herramienta": "Demo",
+    "herramienta": "Conversi\u00f3n de bases",
     "parametros": {
-      "a": 2,
-      "b": 3
+      "numero": "FF",
+      "base_origen": 16
     },
     "resultado": {
-      "suma": 5
+      "decimal": "255",
+      "binario": "11111111",
+      "octal": "377",
+      "hexadecimal": "FF"
     }
   }
   ```
   Las claves de primer nivel son `herramienta`, `parametros` y `resultado`;
-  `parametros` no incluye `herramienta` ni `json`. Código de salida **0**.
+  `parametros` solo incluye las opciones indicadas, sin `herramienta` ni `json`.
+  La tilde del nombre sale escapada (`\u00f3`), igual que en CALC-CLI-15.
+  Código de salida **0**.
 
 ### CALC-CLI-22
 - **Tipo:** Borde
-- **Escenario:** Mismo script de CALC-CLI-21 pero sin `--json` (`json=False`).
-- **Datos de entrada:** el script de CALC-CLI-21 cambiando `json=True` por
-  `json=False`.
+- **Escenario:** Mismo cálculo de CALC-CLI-21 pero sin `--json`.
+- **Datos de entrada:**
+  `python -m chuspacalc "Conversión de bases" --numero FF --base-origen 16`
 - **Pasos:**
-  1. Ejecutar el script modificado.
+  1. Ejecutar el comando.
   2. Ejecutar `echo $?`.
 - **Resultado esperado:** se imprime el diccionario de Python tal cual,
-  `{'suma': 5}`, sin la estructura `herramienta`/`parametros`/`resultado` (no es
-  JSON válido por las comillas simples). Código de salida **0**.
+  `{'decimal': '255', 'binario': '11111111', 'octal': '377', 'hexadecimal': 'FF'}`,
+  sin la estructura `herramienta`/`parametros`/`resultado` (no es JSON válido
+  por las comillas simples). Código de salida **0**.
 
 ### CALC-CLI-23
 - **Tipo:** Inválido
