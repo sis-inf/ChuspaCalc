@@ -20,6 +20,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ## [Unreleased]
 
 ### Fixed
+- fix(civil): `combinar_cargas_lrfd` rechaza con `ErrorValidacion` los factores de carga negativos (#2596)
 - fix(geometria): «Transformaciones Geométricas» ya no muestra `-0.0000` al rotar vueltas completas; los valores que redondean a cero se muestran como `0.0000` (#2572)
 - fix(cli): el modo interactivo sale limpiamente al agotarse la entrada estándar (EOF) en lugar de terminar con `EOFError` (#2563)
 - fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos (#2026)
