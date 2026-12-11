@@ -1,0 +1,6 @@
+# CALC-CIV2-13
+# Fecha: 2026-12-11 01:22:53
+
+----- comando: python -c "from chuspacalc.modulos.civil.volumen_excavacion import calcular_volumen_excavacion; print(calcular_volumen_excavacion(10, 4, 2.5))" -----
+100.0
+----- codigo de salida: 0 -----

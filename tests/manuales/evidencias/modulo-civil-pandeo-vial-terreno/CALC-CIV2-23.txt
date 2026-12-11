@@ -1,0 +1,10 @@
+# CALC-CIV2-23
+# Fecha: 2026-12-11 01:22:59
+
+----- comando: python -c "from chuspacalc.modulos.civil.columna_pandeo import calcular_carga_critica_euler; print(calcular_carga_critica_euler(200e9, 1e-4, 4, 'libre-libre'))" -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\columna_pandeo.py", line 96, in calcular_carga_critica_euler
+    raise ErrorValidacion(
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: condicion_apoyo debe ser una de: ['biarticulada', 'empotrada-libre', 'empotrada-empotrada', 'empotrada-articulada']. Valor recibido: libre-libre
+----- codigo de salida: 1 -----
