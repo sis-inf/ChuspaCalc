@@ -1,0 +1,2 @@
+Ley de Ohm: Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.
+Usa --help para consultar las opciones de cálculo.
