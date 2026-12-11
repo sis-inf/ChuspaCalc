@@ -71,7 +71,10 @@ exe = EXE(
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=False,
+    # La CLI necesita consola para escribir en Windows. ``hide_console`` la
+    # oculta cuando el ejecutable abre la GUI con doble clic.
+    console=True,
+    hide_console="hide-early",
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
