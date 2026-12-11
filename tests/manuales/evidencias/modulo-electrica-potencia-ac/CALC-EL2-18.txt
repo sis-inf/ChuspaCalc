@@ -1,0 +1,3 @@
+$ python -c "from chuspacalc.modulos.electrica.circuitos_rc_rl import calcular_voltaje_carga_capacitor; print(calcular_voltaje_carga_capacitor(12, 0, 0.001))"
+0.0
+Código de salida: 0
