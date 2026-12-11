@@ -1,0 +1,12 @@
+﻿CALC-SEC-07 - Verificación de interfaz de escucha
+
+Comando: Get-NetTCPConnection -LocalPort 8000 -State Listen
+
+Resultado:
+LocalAddress: 127.0.0.1
+LocalPort: 8000
+
+Conclusión: el servidor escucha en la interfaz de loopback (localhost).
+No se observó escucha en 0.0.0.0.
+
+Estado: APROBADA

@@ -1,0 +1,16 @@
+﻿CALC-SEC-04 - Validación de ruta de exportación
+
+Función evaluada: exportar_a_archivo()
+Archivo inspeccionado: src/chuspacalc/utils/helpers.py
+
+Entrada: ../../../../configuracion-robada.json
+Contenido de prueba: contenido de prueba
+
+Resultado observado:
+- El archivo se creó fuera de la carpeta proyecto.
+- El contenido se escribió correctamente.
+- La función no rechazó la ruta relativa que escapaba de la carpeta proyecto.
+- La prueba se ejecutó en un directorio temporal, eliminado al finalizar.
+
+Estado: FALLIDA
+Observación: la función no restringe el destino de exportación a una carpeta autorizada.

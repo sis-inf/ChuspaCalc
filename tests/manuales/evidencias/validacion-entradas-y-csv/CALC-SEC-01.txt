@@ -1,0 +1,15 @@
+﻿CALC-SEC-01 - JSON válido mínimo
+
+PRUEBA 1:
+Envío directo mediante curl.
+Resultado: HTTP 400.
+Observación: no se obtuvo el resultado esperado.
+
+PRUEBA 2:
+Envío mediante archivo JSON con --data-binary.
+Resultado: HTTP 200 OK.
+Respuesta:
+{"herramienta": "suma", "parametros": {"a": 2, "b": 3}, "resultado": null}
+
+Estado final: APROBADA.
+La solicitud mediante archivo JSON fue procesada correctamente.
