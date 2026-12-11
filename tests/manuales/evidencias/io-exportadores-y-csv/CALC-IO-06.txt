@@ -1,0 +1,13 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_markdown import exportar_tabla
+print(exportar_tabla("Especiales", ["Clave", "Valor"], [["a|b", "linea1\nlinea2"]]))
+EOF
+
+--- Salida ---
+## Especiales
+
+| Clave | Valor |
+| --- | --- |
+| a\|b | linea1 linea2 |
+
+Código de salida: 0
