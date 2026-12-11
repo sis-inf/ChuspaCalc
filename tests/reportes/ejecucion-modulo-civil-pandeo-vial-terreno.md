@@ -22,7 +22,7 @@ Detalle completo en `tests/manuales/evidencias/modulo-civil-pandeo-vial-terreno/
 
 Se ejecutaron los 34 casos `CALC-CIV2-01` a `CALC-CIV2-34`. Pasaron 31, fallaron 2 y 1 quedó bloqueado.
 
-- Casos 31 y 32: `combinar_cargas_lrfd` no valida el signo de los factores de carga y devuelve `-40.0` y `40.0` en lugar de rechazarlos con `ErrorValidacion`. Bug: #2570.
+- Casos 31 y 32: `combinar_cargas_lrfd` no valida el signo de los factores de carga y devuelve `-40.0` y `40.0` en lugar de rechazarlos con `ErrorValidacion`. Bug: #2596.
 - Caso 34: bloqueado, porque la combinación sísmica no está implementada.
 - Los 28 casos de consola y los 6 de GUI restantes coinciden con los resultados del plan.
 
@@ -60,8 +60,8 @@ Se ejecutaron los 34 casos `CALC-CIV2-01` a `CALC-CIV2-34`. Pasaron 31, fallaron
 | CALC-CIV2-28 | `ErrorValidacion: El valor de 'radio' debe ser mayor que 0` (código 1) | Pasa | `CALC-CIV2-28.txt` | |
 | CALC-CIV2-29 | GUI, módulo vacío: `Error: el campo modulo_elasticidad es obligatorio.`; inercia `-5`: `Error: el valor de momento_inercia debe ser positivo.`; módulo `abc`: `Error: «abc» no es un número válido.` En los tres, Carga crítica queda en `—` | Pasa | `CALC-CIV2-29a-gui.png`, `CALC-CIV2-29b-gui.png`, `CALC-CIV2-29c-gui.png` | |
 | CALC-CIV2-30 | `ErrorValidacion: El valor de 'profundidad' debe ser mayor que cero (valor recibido: 0.0).` (código 1) | Pasa | `CALC-CIV2-30.txt` | |
-| CALC-CIV2-31 | `-40.0` (código 0): no rechaza el factor de carga muerta negativo | Falla | `CALC-CIV2-31.txt` | #2570 |
-| CALC-CIV2-32 | `40.0` (código 0): no rechaza el factor de carga viva negativo | Falla | `CALC-CIV2-32.txt` | #2570 |
+| CALC-CIV2-31 | `-40.0` (código 0): no rechaza el factor de carga muerta negativo | Falla | `CALC-CIV2-31.txt` | #2596 |
+| CALC-CIV2-32 | `40.0` (código 0): no rechaza el factor de carga viva negativo | Falla | `CALC-CIV2-32.txt` | #2596 |
 | CALC-CIV2-33 | `{'basica': 150.0, 'viento_presion': 170.0, 'viento_succion': 130.0, 'critica': 170.0}` | Pasa | `CALC-CIV2-33.txt` | |
 | CALC-CIV2-34 | `['combinacion_servicio', 'combinar_cargas_asd', 'combinar_cargas_lrfd']`: no existe una combinación sísmica | Bloqueado | `CALC-CIV2-34.txt` | |
 
@@ -71,7 +71,7 @@ Todos los archivos de evidencia están en `tests/manuales/evidencias/modulo-civi
 
 - **CALC-CIV2-21:** el plan espera que el CLI responda que la herramienta está en construcción. Tras la corrección de #2480, el CLI muestra la descripción de la herramienta. El caso registra el comportamiento actual del CLI y no verifica los cálculos, por lo que se marca Pasa; el texto esperado del plan quedó desactualizado.
 - **CALC-CIV2-18:** el peralte negativo sin error es el comportamiento descrito en el plan y se registra como observación.
-- **CALC-CIV2-31 y 32:** el plan prevé este comportamiento y pide registrar Falla y abrir un bug. Un solo bug, #2570, cubre ambos casos porque tienen la misma causa: la función no valida el signo de `factor_muerta` ni de `factor_viva`.
+- **CALC-CIV2-31 y 32:** el plan prevé este comportamiento y pide registrar Falla y abrir un bug. Un solo bug, #2596, cubre ambos casos porque tienen la misma causa: la función no valida el signo de `factor_muerta` ni de `factor_viva`.
 - **Capturas de GUI:** en algunas capturas el campo Longitud muestra `4.`, equivalente a `4`. En el caso 15, los campos de carga muestran la coma decimal del sistema (`100,00 kN`) y el resultado usa punto (`200.00 kN`); no se considera un fallo del plan.
 - **Forma de ejecución:** los 28 casos de consola se ejecutaron con un script en Git Bash que corre los comandos del plan tal como aparecen y guarda la salida de cada uno con su código de salida. Se usó `PYTHONUTF8=1`. El script no forma parte del repositorio.
 - **Diferencias con las precondiciones del plan:** se usó Git Bash en lugar de PowerShell y un entorno virtual `.venv` con el paquete instalado en modo editable.
