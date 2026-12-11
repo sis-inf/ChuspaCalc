@@ -1,0 +1,7 @@
+$ python -c "from chuspacalc.modulos.electrica.potencia_trifasica import calcular_potencia_trifasica; print(calcular_potencia_trifasica(400, 10, 1.2))"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\MAGALY\Documents\ChuspaCalc\src\chuspacalc\modulos\electrica\potencia_trifasica.py", line 85, in calcular_potencia_trifasica
+    raise ErrorValidacion("factor_potencia debe estar entre 0 y 1 y ser finito")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: factor_potencia debe estar entre 0 y 1 y ser finito
+Código de salida: 1
