@@ -71,6 +71,7 @@ python -c "from chuspacalc.modulos.quimica.molaridad import calcular_molaridad a
 - En los casos con error, el comando termina con un *traceback*. La última línea indica el tipo de excepción y el mensaje.
 - Registrar el resultado exacto observado, no solo "pasa" o "falla".
 - Los valores flotantes se comparan tal como los imprime Python.
+- Las excepciones `ErrorValidacion` se imprimen con su nombre completo (`chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion`); `ValueError` y `TypeError` se imprimen solo con su nombre.
 
 ## 3. Casos de prueba
 
@@ -105,7 +106,7 @@ python -c "from chuspacalc.modulos.quimica.molaridad import calcular_molaridad a
   1. Abrir una terminal en la raíz del repositorio con el entorno activo.
   2. Ejecutar `python -c "from chuspacalc.modulos.quimica.molaridad import calcular_molaridad as f; print(f(1, 0))"`.
   3. Leer la última línea del *traceback*.
-- **Resultado esperado:** `ErrorValidacion: El volumen debe ser mayor que cero.`
+- **Resultado esperado:** `chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El volumen debe ser mayor que cero.`
 
 ### CALC-QEI-04
 
@@ -391,7 +392,7 @@ python -c "from chuspacalc.modulos.quimica.molaridad import calcular_molaridad a
   1. Abrir una terminal en la raíz del repositorio con el entorno activo.
   2. Ejecutar `python -c "from chuspacalc.modulos.investigacion_operativa.punto_equilibrio import calcular_punto_equilibrio as f; print(f(1000, 5, 5))"`.
   3. Leer la última línea del *traceback*.
-- **Resultado esperado:** `ErrorValidacion: El precio unitario debe ser mayor que el costo variable`
+- **Resultado esperado:** `chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El precio unitario debe ser mayor que el costo variable.`
 
 ## 4. Plantilla de registro de resultados
 
