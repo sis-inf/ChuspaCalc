@@ -226,13 +226,13 @@
 ### CALC-GUI-16
 
 - **Tipo:** Válido
-- **Escenario:** El CLI lista las 21 herramientas y no ejecuta herramientas.
+- **Escenario:** El CLI lista las 21 herramientas y muestra la descripción de una herramienta con cálculo disponible.
 - **Datos de entrada:** `python -m chuspacalc listar` y `python -m chuspacalc "Ley de Ohm"`.
 - **Pasos de ejecución:**
   1. Ejecutar `python -m chuspacalc listar`.
   2. Contar las herramientas por carrera.
   3. Ejecutar `python -m chuspacalc "Ley de Ohm"`.
-- **Resultado esperado:** el listado muestra las 5 carreras con 3, 4, 4, 5 y 5 herramientas (21 en total), con los mismos nombres del CALC-GUI-02. El segundo comando responde exactamente `La herramienta 'Ley de Ohm' aún está en construcción y no está disponible.`
+- **Resultado esperado:** el listado muestra las 5 carreras con 3, 4, 4, 5 y 5 herramientas (21 en total), con los mismos nombres del CALC-GUI-02. El segundo comando imprime la descripción de la herramienta (`Ley de Ohm: Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.`) y la línea `Usa --help para consultar las opciones de cálculo.`, con código de salida 0. No aparece ningún mensaje de «en construcción».`
 
 ## 4. Plantilla de registro de resultados
 

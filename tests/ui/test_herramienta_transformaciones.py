@@ -152,3 +152,34 @@ def test_selector_sin_transformacion_muestra_error(herramienta):
     assert herramienta.resultado.text() == (
         "Error: Debe seleccionar una transformación válida."
     )
+
+
+@pytest.mark.parametrize("angulo", [360.0, -360.0, 720.0])
+def test_rotacion_completa_no_muestra_cero_negativo(herramienta, angulo):
+    """Comprueba que rotar vueltas completas no muestra ``-0.0000`` (#2572)."""
+    herramienta.selector.setCurrentIndex(0)
+    herramienta.entrada_x.setValue(1.0)
+    herramienta.entrada_y.setValue(0.0)
+    herramienta.rotacion_centro_x.setValue(0.0)
+    herramienta.rotacion_centro_y.setValue(0.0)
+    herramienta.angulo.setValue(angulo)
+
+    herramienta.aplicar_transformacion()
+
+    assert herramienta.resultado.text() == "Resultado: X = 1.0000, Y = 0.0000"
+
+
+@pytest.mark.parametrize(
+    ("valor", "esperado"),
+    [
+        (-1e-16, "0.0000"),
+        (-0.0, "0.0000"),
+        (-0.00004, "0.0000"),
+        (-0.00005, "-0.0001"),
+        (-2.5, "-2.5000"),
+        (3.14159, "3.1416"),
+    ],
+)
+def test_formatear_normaliza_cero_negativo(valor, esperado):
+    """Comprueba que solo los valores que redondean a cero pierden el signo."""
+    assert HerramientaTransformaciones._formatear(valor) == esperado

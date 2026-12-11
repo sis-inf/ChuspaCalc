@@ -3,7 +3,15 @@ import math
 import operator
 from collections.abc import Callable, Mapping
 
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import (
+    QComboBox,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 from chuspacalc.core.carrera import Carrera
 from chuspacalc.core.herramienta import Herramienta
@@ -124,6 +132,11 @@ class HerramientaCalculadoraCientifica(Herramienta):
         "logarítmicas y constantes."
     )
 
+    _expresion_input: QLineEdit
+    _modo_angular: QComboBox
+    _resultado_output: QLineEdit
+    _error_label: QLabel
+
     def __init__(self) -> None:
         super().__init__()
 
@@ -171,4 +184,86 @@ class HerramientaCalculadoraCientifica(Herramienta):
 
     def crear_widget(self) -> QWidget:
         widget = QWidget()
+        root = QVBoxLayout()
+        root.setSpacing(10)
+
+        ayuda = QLabel(
+            "Escribe una expresión y pulsa Calcular. Operadores: + - * / // % ^. "
+            "Funciones: sin, cos, tan, log, ln, sqrt. Constantes: pi, e."
+        )
+        ayuda.setWordWrap(True)
+        root.addWidget(ayuda)
+
+        fila_expresion = QHBoxLayout()
+        fila_expresion.addWidget(QLabel("Expresión:"))
+
+        self._expresion_input = QLineEdit()
+        self._expresion_input.setPlaceholderText("Ejemplo: 2 * sin(pi / 4) + sqrt(9)")
+        self._expresion_input.setMaxLength(MAX_EXPRESSION_LENGTH)
+        self._expresion_input.returnPressed.connect(self._calcular)
+
+        fila_expresion.addWidget(self._expresion_input)
+        root.addLayout(fila_expresion)
+
+        fila_modo = QHBoxLayout()
+        fila_modo.addWidget(QLabel("Modo angular:"))
+
+        self._modo_angular = QComboBox()
+        self._modo_angular.addItems(["Radianes", "Grados"])
+
+        fila_modo.addWidget(self._modo_angular)
+        root.addLayout(fila_modo)
+
+        botones = QHBoxLayout()
+
+        btn_calcular = QPushButton("Calcular")
+        btn_calcular.clicked.connect(self._calcular)
+
+        btn_limpiar = QPushButton("Limpiar")
+        btn_limpiar.clicked.connect(self._limpiar)
+
+        botones.addWidget(btn_calcular)
+        botones.addWidget(btn_limpiar)
+        root.addLayout(botones)
+
+        fila_resultado = QHBoxLayout()
+        fila_resultado.addWidget(QLabel("Resultado:"))
+
+        self._resultado_output = QLineEdit()
+        self._resultado_output.setReadOnly(True)
+        self._resultado_output.setPlaceholderText("—")
+
+        fila_resultado.addWidget(self._resultado_output)
+        root.addLayout(fila_resultado)
+
+        self._error_label = QLabel("")
+        self._error_label.setStyleSheet("color: red;")
+        self._error_label.setWordWrap(True)
+        root.addWidget(self._error_label)
+
+        root.addStretch()
+        widget.setLayout(root)
+
         return widget
+
+    def _calcular(self) -> None:
+        """Evalúa la expresión ingresada y muestra el resultado o el error."""
+        self._error_label.clear()
+        self._resultado_output.clear()
+
+        try:
+            resultado = self.evaluar_expresion(
+                self._expresion_input.text(), self._modo_angular.currentText()
+            )
+        except (ErrorValidacion, ZeroDivisionError, SyntaxError) as error:
+            self._error_label.setText(str(error))
+            return
+
+        # Sumar 0.0 convierte -0.0 en 0.0.
+        self._resultado_output.setText(f"{resultado + 0.0:.10g}")
+
+    def _limpiar(self) -> None:
+        """Limpia la expresión, el resultado y los errores."""
+        self._expresion_input.clear()
+        self._resultado_output.clear()
+        self._error_label.clear()
