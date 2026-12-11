@@ -1,0 +1,6 @@
+# CALC-CIV2-34
+# Fecha: 2026-12-11 01:23:02
+
+----- comando: python -c "import chuspacalc.modulos.civil.combinacion_cargas as c; print([n for n in dir(c) if n.startswith('combina')])" -----
+['combinacion_servicio', 'combinar_cargas_asd', 'combinar_cargas_lrfd']
+----- codigo de salida: 0 -----
