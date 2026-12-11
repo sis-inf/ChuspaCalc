@@ -1,16 +1,21 @@
 ﻿CALC-SEC-04 - Validación de ruta de exportación
 
-Función evaluada: exportar_a_archivo()
-Archivo inspeccionado: src/chuspacalc/utils/helpers.py
+Función evaluada: exportar_resultado()
+Archivo inspeccionado: src/chuspacalc/io/exportador_json.py
 
-Entrada: ../../../../configuracion-robada.json
-Contenido de prueba: contenido de prueba
+Entrada: ruta relativa que contiene el segmento ..
+Contenido de prueba: {"valor": "prueba"}
 
 Resultado observado:
-- El archivo se creó fuera de la carpeta proyecto.
-- El contenido se escribió correctamente.
-- La función no rechazó la ruta relativa que escapaba de la carpeta proyecto.
-- La prueba se ejecutó en un directorio temporal, eliminado al finalizar.
+- La función aceptó la ruta que contenía ..
+- El archivo temporal se creó correctamente.
+- La ruta resuelta permaneció dentro de la carpeta de evidencias.
+- El archivo temporal y la carpeta de prueba se eliminaron al finalizar.
+
+Inspección de implementación:
+- _validar_ruta() comprueba que la ruta sea texto y no esté vacía.
+- No se comprueba que la ruta resuelta permanezca dentro de una carpeta autorizada.
+- _escribir_json() utiliza la ruta recibida para escribir el archivo.
 
 Estado: FALLIDA
-Observación: la función no restringe el destino de exportación a una carpeta autorizada.
+Observación: la implementación no contiene una validación de contención de rutas. La prueba controlada confirmó la aceptación de .., pero no verificó una escritura fuera del proyecto.
