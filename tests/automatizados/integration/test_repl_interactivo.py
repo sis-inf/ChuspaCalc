@@ -66,6 +66,21 @@ def _simular_entradas(
     return pendientes
 
 
+def _simular_entradas_hasta_eof(
+    monkeypatch: pytest.MonkeyPatch, entradas: list[str]
+) -> None:
+    """Reemplaza ``input``: entrega ``entradas`` y luego lanza ``EOFError``."""
+    pendientes = list(entradas)
+
+    def entrada_falsa(mensaje: str = "") -> str:
+        print(mensaje, end="")
+        if not pendientes:
+            raise EOFError
+        return pendientes.pop(0)
+
+    monkeypatch.setattr("builtins.input", entrada_falsa)
+
+
 def _usar_herramientas(
     monkeypatch: pytest.MonkeyPatch, herramientas: list[type]
 ) -> None:
@@ -247,4 +262,42 @@ def test_sesion_completa_en_subproceso_termina_sin_rastreo() -> None:
     assert "Traceback" not in proceso.stdout + proceso.stderr
     assert "❌ Debe ser JSON válido" in proceso.stdout
     assert _resultado_numerico(proceso.stdout) == 15
+    assert "Saliendo..." in proceso.stdout
+
+
+def test_fin_de_entrada_en_el_menu_sale_sin_error(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Regresión de #2563: EOF en el menú equivale a "0. Salir"."""
+    _simular_entradas_hasta_eof(monkeypatch, [])
+
+    repl.ejecutar_interactivo()
+
+    salida = capsys.readouterr().out
+    assert "ChuspaCalc MODO INTERACTIVO" in salida
+    assert "Saliendo..." in salida
+
+
+def test_fin_de_entrada_al_pedir_un_parametro_sale_sin_error(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _usar_herramientas(monkeypatch, [HerramientaSuma])
+    _simular_entradas_hasta_eof(monkeypatch, ["1", "2"])
+
+    repl.ejecutar_interactivo()
+
+    salida = capsys.readouterr().out
+    assert salida.count("Ingrese a:") == 1
+    assert salida.count("Ingrese b:") == 1
+    assert "=== RESULTADO ===" not in salida
+    assert "Saliendo..." in salida
+
+
+def test_sesion_en_subproceso_con_entrada_agotada_termina_sin_rastreo() -> None:
+    """Reproduce #2563: una línea vacía no válida y luego se agota stdin."""
+    proceso = _ejecutar_sesion_real("\n")
+
+    assert proceso.returncode == 0, proceso.stderr
+    assert "Traceback" not in proceso.stdout + proceso.stderr
+    assert "❌ Debes ingresar un número" in proceso.stdout
     assert "Saliendo..." in proceso.stdout

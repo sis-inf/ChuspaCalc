@@ -20,6 +20,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ## [Unreleased]
 
 ### Fixed
+- fix(cli): el modo interactivo sale limpiamente al agotarse la entrada estándar (EOF) en lugar de terminar con `EOFError` (#2563)
 - fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos (#2026)
 - fix(cli): resuelve las herramientas por su nombre registrado y ofrece cálculos en texto y JSON para la calculadora científica, Ley de Ohm y conversión de bases (#2480)
 - fix(tabla_ascii): mensajes de validación descriptivos para códigos vacíos, no enteros o fuera del rango 0 a 127

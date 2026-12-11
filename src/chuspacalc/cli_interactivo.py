@@ -7,7 +7,20 @@ from chuspacalc.core.registry import descubrir_herramientas
 
 
 def ejecutar_interactivo() -> None:
-    """Muestra las herramientas registradas hasta que el usuario elige salir."""
+    """Muestra las herramientas registradas hasta que el usuario elige salir.
+
+    Si la entrada estándar se agota (EOF, por ejemplo ``Ctrl+D`` o una
+    redirección vacía), el modo interactivo se cierra igual que con la
+    opción "0. Salir", sin traceback.
+    """
+    try:
+        _bucle_interactivo()
+    except EOFError:
+        print("\nSaliendo...")
+
+
+def _bucle_interactivo() -> None:
+    """Ciclo principal del menú; propaga ``EOFError`` si se agota la entrada."""
     herramientas = descubrir_herramientas()
     while True:
         print("\n=== ChuspaCalc MODO INTERACTIVO ===\n")
