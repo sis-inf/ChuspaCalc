@@ -1,0 +1,5 @@
+Título de ventana: ChuspaCalc
+Área cliente en píxeles físicos: 1250x875
+DPI de pantalla: 120 (escala 125%)
+Tamaño lógico equivalente: 1000x700
+Ventana maximizada: no
