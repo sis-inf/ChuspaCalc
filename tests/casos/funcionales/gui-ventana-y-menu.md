@@ -74,17 +74,16 @@
   3. Contar las opciones y compararlas con el CALC-GUI-02.
 - **Resultado esperado:** aparecen exactamente 21 opciones, agrupadas en el mismo orden de las carreras del CALC-GUI-02 (las 3 de Civil primero y las 5 de Sistemas al final). No hay opciones repetidas ni la opción "Sin herramientas disponibles".
 
-### CALC-GUI-04
+### CALC-GUI-16
 
 - **Tipo:** Válido
-- **Escenario:** Carga dinámica de las 21 herramientas desde el menú Carrera.
-- **Datos de entrada:** cada una de las 21 herramientas del CALC-GUI-02.
+- **Escenario:** El CLI lista las 21 herramientas y muestra la descripción de una herramienta con cálculo disponible.
+- **Datos de entrada:** `python -m chuspacalc listar` y `python -m chuspacalc "Ley de Ohm"`.
 - **Pasos de ejecución:**
-  1. Abrir la aplicación.
-  2. Elegir **Carrera → (carrera) → (herramienta)** para la primera herramienta.
-  3. Observar el área central y la barra de estado.
-  4. Repetir los pasos 2 y 3 para las otras 20 herramientas.
-- **Resultado esperado:** con cada herramienta se muestra su pantalla en el área central (por ejemplo, Conversión de bases muestra los campos Decimal, Binario, Octal y Hexadecimal con los botones Convertir y Limpiar). La barra de estado muestra `Herramienta activa: ` seguido del nombre interno de la clase de la herramienta. No aparece ningún diálogo de error ni un área vacía.
+  1. Ejecutar `python -m chuspacalc listar`.
+  2. Contar las herramientas por carrera.
+  3. Ejecutar `python -m chuspacalc "Ley de Ohm"`.
+- **Resultado esperado:** el listado muestra las 5 carreras con 3, 4, 4, 5 y 5 herramientas (21 en total), con los mismos nombres del CALC-GUI-02. El segundo comando imprime la descripción de la herramienta (`Ley de Ohm: Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.`) y la línea `Usa --help para consultar las opciones de cálculo.`, con código de salida 0. No aparece ningún mensaje de «en construcción».
 
 ### CALC-GUI-05
 
