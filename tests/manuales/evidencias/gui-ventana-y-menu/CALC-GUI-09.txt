@@ -1,0 +1,16 @@
+$ python -c "from chuspacalc.config.loader import save_font_scale, load_font_scale; save_font_scale(1.25); print(load_font_scale())"
+1.25
+Código de salida: 0
+
+$ ls -la "$CFG"; cat "$CFG"
+-rw-r--r-- 1 MAGALY 197121 18 Dec 11 07:19 /c/Users/MAGALY/.config/chuspacalc/config.yaml
+font_scale: 1.25
+Código de salida: 0
+
+$ python -c "from chuspacalc.config.loader import save_font_scale, load_font_scale; save_font_scale(1.5); print(load_font_scale())"
+1.5
+Código de salida: 0
+
+$ cat "$CFG"
+font_scale: 1.5
+Código de salida: 0
