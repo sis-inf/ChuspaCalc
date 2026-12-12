@@ -1,0 +1,1 @@
+﻿[{'nombre': 'beta', 'valor': '10'}, {'nombre': 'alfa', 'valor': '20'}]

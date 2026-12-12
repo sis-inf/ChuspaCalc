@@ -1,0 +1,5 @@
+nombre,valor
+prueba_igual,"=1+1"
+prueba_mas,"+SUM(1,1)"
+prueba_menos,"-1+2"
+prueba_arroba,"@SUM(1,1)"

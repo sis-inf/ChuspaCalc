@@ -1,0 +1,10 @@
+﻿CALC-SEC-03 - Payload grande
+Tamaño del archivo: 2000012 bytes
+POST con payload grande: revisar y registrar código HTTP de la ejecución.
+POST posterior con payload pequeño: HTTP 200 OK.
+GET de comprobación: HTTP 501 (método no implementado; no indica caída).
+Resultado: APROBADA; el servidor continuó respondiendo.
+
+Ejecución verificada: HTTP 200.
+Bytes de respuesta: 2000073.
+Resultado: APROBADA.

@@ -1,0 +1,11 @@
+﻿CALC-SEC-05 - Inspección del flujo CSV
+
+Se ejecutó una búsqueda de funciones de escritura CSV en src/chuspacalc.
+No se encontraron csv.writer, csv.DictWriter, writerow, writerows ni exportadores CSV.
+
+También se buscó parse_csv en src.
+Solo se encontró su definición en src/chuspacalc/io/csv_parser.py.
+No se encontraron usos adicionales dentro de src.
+
+El parser conserva las cuatro entradas con prefijos =, +, - y @ como texto.
+No se encontró un flujo de exportación CSV integrado para completar esa parte de la prueba.

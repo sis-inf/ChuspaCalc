@@ -1,0 +1,11 @@
+﻿CALC-SEC-08 - Configuración YAML dañada
+
+Se creó un archivo YAML temporal con sintaxis inválida.
+Se aisló la ruta de configuración mediante una sustitución temporal en el proceso Python.
+Se ejecutó load_font_scale().
+
+Resultado obtenido: 1.0
+Resultado esperado: 1.0
+
+Conclusión: APROBADA. La función recupera el valor predeterminado ante un YAML dañado.
+La configuración personal del usuario no fue modificada.

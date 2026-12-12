@@ -1,0 +1,13 @@
+﻿CALC-SEC-09 - YAML con raíz de tipo lista
+
+Archivo probado: config-raiz-lista.yaml
+Contenido:
+- font_scale
+- 1.5
+
+Se ejecutó load() sobre el archivo.
+
+Resultado: yaml.YAMLError
+Mensaje: La raíz del archivo de configuración debe ser un mapa, se recibió list.
+
+Conclusión: APROBADA. El cargador rechaza correctamente una raíz que no sea un mapa.

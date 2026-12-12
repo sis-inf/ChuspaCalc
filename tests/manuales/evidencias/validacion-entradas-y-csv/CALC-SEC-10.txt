@@ -1,0 +1,19 @@
+﻿CALC-SEC-10 - Validación de rutas del exportador JSON
+
+PRUEBA 1: Ruta vacía
+Resultado: ErrorValidacion.
+Mensaje: La ruta del archivo no puede estar vacía.
+Estado: APROBADA.
+
+PRUEBA 2: Ruta absoluta fuera del proyecto
+Se utilizó un directorio temporal mediante TemporaryDirectory.
+Se intentó exportar un JSON a una ruta absoluta fuera del proyecto.
+Resultado: El archivo fue creado correctamente.
+Ruta absoluta: True.
+Estado: FALLIDA.
+
+Conclusión:
+El exportador acepta rutas absolutas fuera del directorio del proyecto.
+No aplica una restricción de directorio permitido.
+El archivo temporal se eliminó automáticamente al finalizar la prueba.
+Se requiere registrar un posible defecto.

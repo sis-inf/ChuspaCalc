@@ -1,0 +1,11 @@
+﻿CALC-SEC-02 - JSON malformado
+
+Entrada:
+{"a":2,"b":
+
+Resultado HTTP: 400 Bad Request.
+El servidor rechazó el JSON malformado.
+No devolvió un JSON de cálculo.
+La consola registró la solicitud con estado 400.
+
+Estado: APROBADA.

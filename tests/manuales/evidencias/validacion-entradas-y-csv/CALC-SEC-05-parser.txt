@@ -1,0 +1,1 @@
+﻿[{'nombre': 'prueba_igual', 'valor': '=1+1'}, {'nombre': 'prueba_mas', 'valor': '+SUM(1,1)'}, {'nombre': 'prueba_menos', 'valor': '-1+2'}, {'nombre': 'prueba_arroba', 'valor': '@SUM(1,1)'}]
