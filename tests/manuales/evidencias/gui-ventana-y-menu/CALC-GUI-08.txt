@@ -1,0 +1,7 @@
+$ test -f "$CFG" && echo "True: config.yaml existe" || echo "False: config.yaml no existe"
+False: config.yaml no existe
+Código de salida: 0
+
+$ python -c "from chuspacalc.config.loader import load_font_scale; print(load_font_scale())"
+1.0
+Código de salida: 0

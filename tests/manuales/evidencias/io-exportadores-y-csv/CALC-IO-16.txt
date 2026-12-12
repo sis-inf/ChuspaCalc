@@ -1,0 +1,15 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.csv_parser import parse_csv
+open("duplicado.csv", "w", encoding="utf-8").write("a,a\n1,2\n")
+for ruta in ["duplicado.csv", "no-existe.csv"]:
+    try:
+        parse_csv(ruta)
+    except Exception as e:
+        print(type(e).__name__, "-", e)
+EOF
+
+--- Salida ---
+ValueError - Fila 1: el encabezado 'a' está duplicado
+FileNotFoundError - [Errno 2] No se encuentra el archivo: 'no-existe.csv'
+
+Código de salida: 0

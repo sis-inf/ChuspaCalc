@@ -81,20 +81,29 @@ def combinar_cargas_lrfd(
     Args:
         carga_muerta: carga permanente o muerta. Debe ser finita y no negativa.
         carga_viva: carga variable o viva. Debe ser finita y no negativa.
-        factor_muerta: factor aplicado a carga muerta. Debe ser finito.
-        factor_viva: factor aplicado a carga viva. Debe ser finito.
+        factor_muerta: factor aplicado a carga muerta. Debe ser finito y no
+            negativo.
+        factor_viva: factor aplicado a carga viva. Debe ser finito y no
+            negativo.
 
     Returns:
         Carga ultima combinada.
 
     Raises:
         ErrorValidacion: si alguna carga o factor no es un numero real
-            finito, si es booleano, si una carga es negativa o si el
-            resultado se desborda.
+            finito, si es booleano, si es negativo o si el resultado se
+            desborda.
     """
     muerta, viva = _validar_cargas(carga_muerta, carga_viva)
     peso_muerta = validar_numero(factor_muerta, "factor_muerta")
     peso_viva = validar_numero(factor_viva, "factor_viva")
+
+    for nombre, peso in (("factor_muerta", peso_muerta), ("factor_viva", peso_viva)):
+        if peso < 0:
+            raise ErrorValidacion(
+                f"El valor de '{nombre}' no puede ser negativo "
+                f"(valor recibido: {peso})."
+            )
 
     return _validar_resultado(peso_muerta * muerta + peso_viva * viva, "carga ultima")
 

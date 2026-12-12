@@ -479,7 +479,7 @@ Verificar los resultados y la validación de datos de estas funcionalidades de `
 - **Pasos:**
   1. Ejecuta `python -m chuspacalc listar --carrera electrica`.
   2. Ejecuta `python -m chuspacalc "Potencia Trifásica"`.
-- **Resultado esperado:** El paso 1 incluye Conversión de unidades eléctricas y Potencia Trifásica. El paso 2 imprime `La herramienta 'Potencia Trifásica' aún está en construcción y no está disponible.`
+- **Resultado esperado:** El paso 1 incluye Conversión de unidades eléctricas y Potencia Trifásica. El paso 2 imprime la descripción de la herramienta (`Potencia Trifásica: Calcula la potencia activa, reactiva y aparente en sistemas trifásicos.`) con código de salida 0, porque la herramienta no tiene cálculo registrado en la CLI. No aparece ningún mensaje de «en construcción».
 
 ### CALC-EL2-34 — GUI: conversión con datos no válidos
 
