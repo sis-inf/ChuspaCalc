@@ -71,7 +71,10 @@ class HerramientaKarnaugh(Herramienta):
 
     carrera = Carrera.SISTEMAS
 
-    descripcion = "Genera mapas de Karnaugh y realiza simplificaciones básicas de expresiones booleanas."
+    descripcion = (
+        "Genera mapas de Karnaugh y realiza simplificaciones básicas de "
+        "expresiones booleanas."
+    )
 
     def crear_widget(self) -> QWidget:
         widget = QWidget()
