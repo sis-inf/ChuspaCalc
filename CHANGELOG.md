@@ -38,6 +38,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
+- test(regresion-core): se documentan los resultados de 13 pruebas manuales del núcleo, GUI y CLI; 12 pasan y CALC-REG-07 queda registrado como fallo conocido en el issue #2609. Se normaliza el formato Black de los archivos Python.
 - refactor(herramienta_complemento_a_2): la herramienta convierte los errores de rango y formato a ErrorValidacion, valida los campos vacíos y prueba los límites por ancho de bits (#2025).
 - fix(circuito_serie_paralelo): validar resistencias y capacitancias con ErrorValidacion, completar tipos y conservar equivalentes representables sin desbordar los inversos intermedios (#1954).
 - refactor(herramienta_codigo_paridad): el adaptador devuelve un resultado tipado de cinco claves y propaga ErrorValidacion del motor (#2024).
