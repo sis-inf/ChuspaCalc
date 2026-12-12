@@ -8,7 +8,7 @@ import json
 import math
 from collections.abc import Callable, Mapping, Sequence
 from numbers import Real
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from PySide6.QtWidgets import (
     QHBoxLayout,
@@ -79,11 +79,52 @@ def _validar_figuras(figuras: object) -> None:
             )
 
 
+CLAVES_DESCRIPTOR = ("tipo", "operacion")
+
+
+def _normalizar_figuras(figuras: object) -> object:
+    """Acepta también el formato plano de cada figura.
+
+    Además del formato ``{"tipo": ..., "parametros": {...}}``, se admite
+    ``{"tipo": "rectangulo", "base": 5, "altura": 3}``: las claves distintas
+    de ``tipo`` y ``operacion`` se agrupan en ``parametros``. Las figuras que
+    ya traen ``parametros``, o que no tienen datos extra, se dejan igual para
+    que la validación informe el error correspondiente.
+
+    Args:
+        figuras: Lista de descriptores tal como se recibió.
+
+    Returns:
+        La lista con cada descriptor plano convertido al formato con
+        ``parametros``, o el valor original si no es una lista de figuras.
+    """
+    if isinstance(figuras, (str, bytes, Mapping)) or not isinstance(figuras, Sequence):
+        return figuras
+
+    normalizadas: list[object] = []
+    for figura in figuras:
+        if isinstance(figura, Mapping) and "parametros" not in figura:
+            extra = {
+                clave: valor
+                for clave, valor in figura.items()
+                if clave not in CLAVES_DESCRIPTOR
+            }
+            if extra:
+                figura = {
+                    clave: figura[clave]
+                    for clave in CLAVES_DESCRIPTOR
+                    if clave in figura
+                } | {"parametros": extra}
+        normalizadas.append(figura)
+    return normalizadas
+
+
 def _calcular_validado(funcion: Callable[[Figuras], float], figuras: Figuras) -> float:
     """Valida la entrada, ejecuta el cálculo y verifica que el resultado sea finito."""
-    _validar_figuras(figuras)
+    normalizadas = _normalizar_figuras(figuras)
+    _validar_figuras(normalizadas)
     try:
-        resultado = funcion(figuras)
+        resultado = funcion(cast("Figuras", normalizadas))
     except TypeError as error:
         raise ErrorValidacion(
             f"Los parámetros no corresponden al tipo de figura: {error}"
