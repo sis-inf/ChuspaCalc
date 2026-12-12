@@ -21,7 +21,7 @@
 | CALC-REG-04 | PASA | CALC-REG-04.txt |
 | CALC-REG-05 | PASA | CALC-REG-05.txt |
 | CALC-REG-06 | PASA | CALC-REG-06.txt |
-| CALC-REG-07 | FALLA | CALC-REG-07-cli.txt, CALC-REG-07-python.txt, CALC-REG-07-gui.png |
+| CALC-REG-07 | PASA | CALC-REG-07-cli.txt, CALC-REG-07-python.txt, CALC-REG-07-gui.png |
 | CALC-REG-08 | PASA | CALC-REG-08.txt, CALC-REG-08-segunda.txt |
 | CALC-REG-09 | PASA | CALC-REG-09.txt, CALC-REG-09-segunda.txt |
 | CALC-REG-10 | PASA | CALC-REG-10.txt |
@@ -29,22 +29,34 @@
 | CALC-REG-12 | PASA | CALC-REG-12.txt |
 | CALC-REG-13 | PASA | CALC-REG-13-error-gui.png, CALC-REG-13-limpiar-gui.png |
 
-## 3. Detalle del fallo confirmado
+## 3. Verificación de CALC-REG-07
 
 ### CALC-REG-07 — Ejecución de Ley de Ohm desde CLI
 
-La API de Python realizó correctamente el cálculo de Ley de Ohm. Sin embargo, al ejecutar la herramienta desde CLI, se mostró la descripción y las instrucciones de ayuda en lugar de realizar el cálculo.
+Se repitió la prueba utilizando los parámetros requeridos para realizar el cálculo:
 
-El comportamiento incorrecto fue registrado en el siguiente issue:
+```bash
+python -m chuspacalc "Ley de Ohm" --voltaje 12 --resistencia 4
+```
 
-- [#2609 — bug(cli): el comando de Ley de Ohm no ejecuta el cálculo](https://github.com/sis-inf/ChuspaCalc/issues/2609)
+**Resultado obtenido:**
+
+```text
+{'voltaje': 12.0, 'unidad_v': 'V', 'corriente': 3.0, 'unidad_i': 'A', 'resistencia': 4.0, 'unidad_r': 'Ω'}
+```
+
+La ejecución fue correcta. Se obtuvo una corriente de 3 A, por lo que CALC-REG-07 se registra como aprobada.
+
+La ejecución anterior no incluía los parámetros necesarios para realizar el cálculo, por lo que no se confirmó un error en la operación de Ley de Ohm.
+
+Se deja constancia de esta verificación en relación con el issue #2609.
 
 ## 4. Resumen
 
 - Casos ejecutados: 13.
-- Casos aprobados: 12.
-- Casos fallidos: 1.
-- Fallo confirmado: CALC-REG-07.
+- Casos aprobados: 13.
+- Casos fallidos: 0.
+- CALC-REG-07: aprobada tras repetir la ejecución con los parámetros requeridos.
 
 Las evidencias de ejecución se encuentran en:
 

@@ -1,2 +1,3 @@
-Ley de Ohm: Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.
-Usa --help para consultar las opciones de cálculo.
+
+$ python -m chuspacalc "Ley de Ohm" --voltaje 12 --resistencia 4
+{'voltaje': 12.0, 'unidad_v': 'V', 'corriente': 3.0, 'unidad_i': 'A', 'resistencia': 4.0, 'unidad_r': 'Ω'}
