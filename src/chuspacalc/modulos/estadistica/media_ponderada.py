@@ -2,8 +2,8 @@
 Calculadora de la media ponderada de un conjunto de valores.
 """
 
-import math
 from fractions import Fraction
+import math
 
 
 def calcular_media_ponderada(valores, pesos):

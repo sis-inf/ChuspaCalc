@@ -1,3 +1,4 @@
+
 """
 Módulo para resolver sistemas de ecuaciones lineales NxN.
 Utiliza eliminación gaussiana con pivoteo parcial.
@@ -6,10 +7,7 @@ Utiliza eliminación gaussiana con pivoteo parcial.
 import math
 from collections.abc import Sequence
 
-from chuspacalc.modulos.matematicas.error_validacion import (
-    ErrorValidacion,
-    validar_numero,
-)
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion, validar_numero
 
 
 def _validar_valor(valor: object, nombre: str) -> float:
@@ -22,7 +20,6 @@ def _validar_valor(valor: object, nombre: str) -> float:
                 f"El valor de {nombre} debe ser finito: {valor}."
             ) from exc
         raise
-
 
 def resolver_sistema(
     A: Sequence[Sequence[float]],
@@ -65,14 +62,19 @@ def resolver_sistema(
         raise ValueError("El vector b debe ser una secuencia.")
 
     if len(b) != n:
-        raise ValueError(f"El vector de términos independientes debe tener tamaño {n}.")
+        raise ValueError(
+            f"El vector de términos independientes debe tener tamaño {n}."
+        )
 
     matriz = [
         [_validar_valor(valor, f"A[{i}][{j}]") for j, valor in enumerate(fila)]
         for i, fila in enumerate(A)
     ]
 
-    vector = [_validar_valor(valor, f"b[{i}]") for i, valor in enumerate(b)]
+    vector = [
+        _validar_valor(valor, f"b[{i}]")
+        for i, valor in enumerate(b)
+    ]
 
     M = [matriz[i][:] + [vector[i]] for i in range(n)]
 
@@ -91,9 +93,7 @@ def resolver_sistema(
             factor = M[indice_fila][col] / pivote
 
             if not math.isfinite(factor):
-                raise ErrorValidacion(
-                    "Se produjo un desbordamiento durante la eliminación."
-                )
+                raise ErrorValidacion("Se produjo un desbordamiento durante la eliminación.")
 
             for j in range(col, n + 1):
                 M[indice_fila][j] -= factor * M[col][j]

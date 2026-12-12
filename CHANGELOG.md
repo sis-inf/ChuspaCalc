@@ -20,6 +20,9 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ## [Unreleased]
 
 ### Fixed
+- fix(civil): `combinar_cargas_lrfd` rechaza con `ErrorValidacion` los factores de carga negativos (#2596)
+- fix(geometria): «Figuras Compuestas» acepta el ejemplo de su texto de ayuda también en formato plano (`{"tipo": "rectangulo", "base": 5, "altura": 3}`), además del formato con `"parametros"` (#2571)
+- fix(gui): «Calculadora científica» y «Números complejos» muestran su pantalla con campos, botones, resultado y mensajes de error en lugar de un área vacía (#2599)
 - fix(geometria): «Transformaciones Geométricas» ya no muestra `-0.0000` al rotar vueltas completas; los valores que redondean a cero se muestran como `0.0000` (#2572)
 - fix(cli): el modo interactivo sale limpiamente al agotarse la entrada estándar (EOF) en lugar de terminar con `EOFError` (#2563)
 - fix(conversion_bases): validación estricta de base, tipo y dígitos con mensajes descriptivos; se rechazan prefijos, guiones bajos y signos repetidos (#2026)
@@ -38,7 +41,6 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
 
 ### Changed
-- test(regresion-core): se documentan los resultados de 13 pruebas manuales del núcleo, GUI y CLI; 12 pasan y CALC-REG-07 queda registrado como fallo conocido en el issue #2609. Se normaliza el formato Black de los archivos Python.
 - refactor(herramienta_complemento_a_2): la herramienta convierte los errores de rango y formato a ErrorValidacion, valida los campos vacíos y prueba los límites por ancho de bits (#2025).
 - fix(circuito_serie_paralelo): validar resistencias y capacitancias con ErrorValidacion, completar tipos y conservar equivalentes representables sin desbordar los inversos intermedios (#1954).
 - refactor(herramienta_codigo_paridad): el adaptador devuelve un resultado tipado de cinco claves y propaga ErrorValidacion del motor (#2024).

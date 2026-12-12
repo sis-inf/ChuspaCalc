@@ -40,9 +40,7 @@ def parsear_minterms(texto: str, num_vars: int) -> list[int]:
     """Convierte '0,1,3' en una lista de enteros validando el dominio."""
     validar_num_variables(num_vars)
     if not isinstance(texto, str):
-        raise ErrorValidacion(
-            "Los minterms deben ingresarse como texto separado por comas."
-        )
+        raise ErrorValidacion("Los minterms deben ingresarse como texto separado por comas.")
 
     total = 2**num_vars
     minterms: list[int] = []
@@ -72,8 +70,7 @@ class HerramientaKarnaugh(Herramienta):
     carrera = Carrera.SISTEMAS
 
     descripcion = (
-        "Genera mapas de Karnaugh y realiza simplificaciones básicas de "
-        "expresiones booleanas."
+        "Genera mapas de Karnaugh y realiza simplificaciones básicas de expresiones booleanas."
     )
 
     def crear_widget(self) -> QWidget:

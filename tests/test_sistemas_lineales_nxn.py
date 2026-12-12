@@ -73,19 +73,15 @@ def test_resolver_sistema_valida_dimensiones_antes_que_finitud():
     with pytest.raises(ValueError, match="cuadrada"):
         resolver_sistema([[math.nan, 1], [1]], [1, 2])
 
-
-@pytest.mark.parametrize(
-    "A, b",
-    [
-        (None, [1]),
-        ([[1]], None),
-        ("matriz", [1]),
-        ([[1]], "vector"),
-        ([None], [1]),
-        ([[1]], [1, 2]),
-        ([[1, 2]], [1]),
-    ],
-)
+@pytest.mark.parametrize("A, b", [
+    (None, [1]),
+    ([[1]], None),
+    ("matriz", [1]),
+    ([[1]], "vector"),
+    ([None], [1]),
+    ([[1]], [1, 2]),
+    ([[1, 2]], [1]),
+])
 def test_resolver_sistema_rechaza_estructuras_invalidas(A, b):
     with pytest.raises(ValueError):
         resolver_sistema(A, b)

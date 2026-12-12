@@ -71,9 +71,7 @@ def test_arcotangente_de_1_es_45_grados():
     assert arcotangente(1) == pytest.approx(45.0)
 
 
-@pytest.mark.parametrize(
-    "funcion", [seno, coseno, tangente, arcoseno, arcocoseno, arcotangente]
-)
+@pytest.mark.parametrize("funcion", [seno, coseno, tangente, arcoseno, arcocoseno, arcotangente])
 @pytest.mark.parametrize("valor", [True, False])
 def test_rechaza_booleanos(funcion, valor):
     with pytest.raises(ErrorValidacion):
