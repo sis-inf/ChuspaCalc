@@ -16,9 +16,7 @@ def calcular_conductancia(resistencia):
         ValueError: Si la resistencia es inválida o el resultado
             no es finito.
     """
-    if isinstance(resistencia, bool) or not isinstance(
-        resistencia, (int, float)
-    ):
+    if isinstance(resistencia, bool) or not isinstance(resistencia, (int, float)):
         raise ValueError("La resistencia debe ser un número.")
 
     try:

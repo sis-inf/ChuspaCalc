@@ -27,19 +27,23 @@ def encontrar_spec():
 def main():
     spec = encontrar_spec()
     if spec is None:
-        print("❌ No se encontró ningún archivo spec (se buscó: "
-              + ", ".join(SPEC_CANDIDATOS) + ")")
+        print(
+            "❌ No se encontró ningún archivo spec (se buscó: "
+            + ", ".join(SPEC_CANDIDATOS)
+            + ")"
+        )
         sys.exit(1)
 
     if spec.name != SPEC_CANDIDATOS[0]:
-        print(f"⚠️  No existe {SPEC_CANDIDATOS[0]}; "
-              f"se usa el archivo histórico {spec.name}")
+        print(
+            f"⚠️  No existe {SPEC_CANDIDATOS[0]}; "
+            f"se usa el archivo histórico {spec.name}"
+        )
     print(f"📄 Archivo spec seleccionado: {spec.name}")
 
     print("🚀 Compilando ChuspaCalc con PyInstaller...")
     result = subprocess.run(
-        [sys.executable, "-m", "PyInstaller", str(spec)],
-        capture_output=False
+        [sys.executable, "-m", "PyInstaller", str(spec)], capture_output=False
     )
     if result.returncode == 0:
         print("✅ ¡Compilación exitosa!")

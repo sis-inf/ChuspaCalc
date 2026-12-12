@@ -17,14 +17,10 @@ def calcular_energia_capacitor(capacitancia, voltaje):
         ValueError: Si los valores son inválidos o el resultado
             no es finito.
     """
-    if isinstance(capacitancia, bool) or not isinstance(
-        capacitancia, (int, float)
-    ):
+    if isinstance(capacitancia, bool) or not isinstance(capacitancia, (int, float)):
         raise ValueError("La capacitancia debe ser un número.")
 
-    if isinstance(voltaje, bool) or not isinstance(
-        voltaje, (int, float)
-    ):
+    if isinstance(voltaje, bool) or not isinstance(voltaje, (int, float)):
         raise ValueError("El voltaje debe ser un número.")
 
     try:

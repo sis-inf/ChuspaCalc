@@ -1,6 +1,5 @@
 """Calculadora de carga eléctrica."""
 
-
 import math
 
 
@@ -18,14 +17,10 @@ def calcular_carga_electrica(corriente, tiempo):
         ValueError: Si los valores son inválidos o el resultado
             no es finito.
     """
-    if isinstance(corriente, bool) or not isinstance(
-        corriente, (int, float)
-    ):
+    if isinstance(corriente, bool) or not isinstance(corriente, (int, float)):
         raise ValueError("La corriente debe ser un número.")
 
-    if isinstance(tiempo, bool) or not isinstance(
-        tiempo, (int, float)
-    ):
+    if isinstance(tiempo, bool) or not isinstance(tiempo, (int, float)):
         raise ValueError("El tiempo debe ser un número.")
 
     try:

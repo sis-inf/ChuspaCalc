@@ -368,7 +368,9 @@ def recopilar(rutas: list[Path]) -> list[Resultado]:
             resultados.append(Resultado(ruta, errores=["la ruta no existe"]))
         elif ruta.is_dir():
             archivos = sorted(
-                p for p in ruta.rglob("*") if p.is_file() and p.suffix.lower() in EXTENSIONES
+                p
+                for p in ruta.rglob("*")
+                if p.is_file() and p.suffix.lower() in EXTENSIONES
             )
             resultados.extend(Resultado(p) for p in archivos)
         elif ruta.suffix.lower() in EXTENSIONES:

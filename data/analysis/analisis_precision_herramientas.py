@@ -1,4 +1,3 @@
-
 """Analiza la precisión y los tiempos de ejecución de ChuspaCalc."""
 
 import argparse
@@ -65,13 +64,10 @@ def comparar(obtenido, esperado, tolerancia):
             return False, None
 
         comparaciones = [
-            comparar(a, b, tolerancia)
-            for a, b in zip(obtenido, esperado, strict=True)
+            comparar(a, b, tolerancia) for a, b in zip(obtenido, esperado, strict=True)
         ]
 
-        errores = [
-            error for _, error in comparaciones if error is not None
-        ]
+        errores = [error for _, error in comparaciones if error is not None]
 
         return (
             all(estado for estado, _ in comparaciones),
@@ -165,11 +161,7 @@ def generar_resumen(resultados):
     resumen = []
 
     for (carrera, herramienta), casos in sorted(grupos.items()):
-        tiempos = [
-            caso["tiempo_us"]
-            for caso in casos
-            if caso["tiempo_us"] is not None
-        ]
+        tiempos = [caso["tiempo_us"] for caso in casos if caso["tiempo_us"] is not None]
 
         errores = [
             caso["error_relativo"]
@@ -179,16 +171,18 @@ def generar_resumen(resultados):
 
         aprobados = sum(caso["estado"] == "OK" for caso in casos)
 
-        resumen.append({
-            "carrera": carrera,
-            "herramienta": herramienta,
-            "casos": len(casos),
-            "aprobados": aprobados,
-            "fallidos": len(casos) - aprobados,
-            "tiempo_promedio_us": statistics.mean(tiempos) if tiempos else None,
-            "error_relativo_maximo": max(errores, default=None),
-            "estado": "OK" if aprobados == len(casos) else "FALLO",
-        })
+        resumen.append(
+            {
+                "carrera": carrera,
+                "herramienta": herramienta,
+                "casos": len(casos),
+                "aprobados": aprobados,
+                "fallidos": len(casos) - aprobados,
+                "tiempo_promedio_us": statistics.mean(tiempos) if tiempos else None,
+                "error_relativo_maximo": max(errores, default=None),
+                "estado": "OK" if aprobados == len(casos) else "FALLO",
+            }
+        )
 
     return resumen
 
@@ -221,10 +215,7 @@ def generar_markdown(reporte):
             f"| {fila['casos']} | {tiempo} | {error} | {fila['estado']} |"
         )
 
-    fallidos = [
-        caso for caso in reporte["resultados"]
-        if caso["estado"] == "FALLO"
-    ]
+    fallidos = [caso for caso in reporte["resultados"] if caso["estado"] == "FALLO"]
 
     if fallidos:
         lineas.extend(["", "## Casos fallidos", ""])
@@ -284,9 +275,10 @@ def main():
 
         if args.output:
             if args.output.suffix.lower() == ".json":
-                contenido = json.dumps(
-                    reporte, indent=2, ensure_ascii=False, allow_nan=False
-                ) + "\n"
+                contenido = (
+                    json.dumps(reporte, indent=2, ensure_ascii=False, allow_nan=False)
+                    + "\n"
+                )
             else:
                 contenido = generar_markdown(reporte)
 
