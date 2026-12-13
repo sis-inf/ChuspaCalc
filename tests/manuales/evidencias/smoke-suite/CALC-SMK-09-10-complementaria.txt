@@ -1,0 +1,24 @@
+# CALC-SMK-09/10 - prueba complementaria con valores reales (PYTHONUTF8=1)
+# Fecha: 2026-12-09 01:05:49
+
+----- comando: python -m chuspacalc "Ley de Ohm" --voltaje 10 --corriente 2 -----
+{'voltaje': 10.0, 'unidad_v': 'V', 'corriente': 2.0, 'unidad_i': 'A', 'resistencia': 5.0, 'unidad_r': 'Ω'}
+----- codigo de salida: 0 -----
+
+----- comando: python -m chuspacalc --json "Ley de Ohm" --voltaje 10 --corriente 2 -----
+{
+  "herramienta": "Ley de Ohm",
+  "parametros": {
+    "voltaje": 10.0,
+    "corriente": 2.0
+  },
+  "resultado": {
+    "voltaje": 10.0,
+    "unidad_v": "V",
+    "corriente": 2.0,
+    "unidad_i": "A",
+    "resistencia": 5.0,
+    "unidad_r": "\u03a9"
+  }
+}
+----- codigo de salida: 0 -----

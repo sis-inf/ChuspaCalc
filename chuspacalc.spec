@@ -23,7 +23,6 @@ modulos_estudiantiles = [
 
 hiddenimports = (
     collect_submodules("chuspacalc.modulos")
-    + collect_submodules("escuadra.modulos")
     + [
         "PySide6.QtCore",
         "PySide6.QtGui",
@@ -65,14 +64,17 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="ChuspaCalc",
+    name="chuspacalc",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=False,
+    # La CLI necesita consola para escribir en Windows. ``hide_console`` la
+    # oculta cuando el ejecutable abre la GUI con doble clic.
+    console=True,
+    hide_console="hide-early",
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,

@@ -1,0 +1,32 @@
+Script iniciado en 2026-12-11 09:52:39-04:00 [COMMAND="python -m chuspacalc interactivo" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="118" LINES="59"]
+
+=== ChuspaCalc MODO INTERACTIVO ===
+
+1. Carga Crítica de Euler
+2. Combinación de cargas
+3. Diseño Vial
+4. Conversión de unidades eléctricas
+5. Divisor de tensión
+6. Ley de Ohm
+7. Potencia Trifásica
+8. Cálculo de áreas
+9. Figuras Compuestas
+10. Resolución de triángulos
+11. Transformaciones Geométricas
+12. Calculadora científica
+13. Conversión de unidades
+14. Matemática financiera
+15. Números complejos
+16. Sistemas de ecuaciones lineales
+17. Complemento a 2
+18. Conversión de bases
+19. Mapas de Karnaugh
+20. Tabla ASCII
+21. Tablas de verdad
+0. Salir
+
+Selecciona una herramienta: 
+Saliendo...
+
+Script terminado en 2026-12-11 09:52:44-04:00 [CÓDIGO_SALIDA_ORDEN="0"]
+Codigo de salida: 0

@@ -1,0 +1,10 @@
+# CALC-CIV2-25
+# Fecha: 2026-12-11 01:23:00
+
+----- comando: python -c "from chuspacalc.modulos.civil.diseno_vial import calcular_pendiente; print(calcular_pendiente(100, 105, 0))" -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\diseno_vial.py", line 50, in calcular_pendiente
+    raise ErrorDisenoVial("La distancia horizontal debe ser mayor a 0")
+chuspacalc.modulos.civil.diseno_vial.ErrorDisenoVial: La distancia horizontal debe ser mayor a 0
+----- codigo de salida: 1 -----

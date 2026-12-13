@@ -72,3 +72,32 @@ def test_resolver_sistema_rechaza_termino_independiente_no_finito(i, no_finito):
 def test_resolver_sistema_valida_dimensiones_antes_que_finitud():
     with pytest.raises(ValueError, match="cuadrada"):
         resolver_sistema([[math.nan, 1], [1]], [1, 2])
+
+@pytest.mark.parametrize("A, b", [
+    (None, [1]),
+    ([[1]], None),
+    ("matriz", [1]),
+    ([[1]], "vector"),
+    ([None], [1]),
+    ([[1]], [1, 2]),
+    ([[1, 2]], [1]),
+])
+def test_resolver_sistema_rechaza_estructuras_invalidas(A, b):
+    with pytest.raises(ValueError):
+        resolver_sistema(A, b)
+
+
+@pytest.mark.parametrize("valor", ["texto", True, False, None, object()])
+def test_resolver_sistema_rechaza_valores_invalidos(valor):
+    with pytest.raises(ValueError):
+        resolver_sistema([[valor]], [1])
+
+
+def test_resolver_sistema_rechaza_valor_fuera_de_rango():
+    with pytest.raises(ValueError):
+        resolver_sistema([[10**400]], [1])
+
+
+def test_resolver_sistema_rechaza_desbordamiento_en_calculos():
+    with pytest.raises(ValueError):
+        resolver_sistema([[1e308, 1e308], [-1e308, 1e308]], [1, 1])

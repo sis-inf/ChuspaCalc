@@ -1,0 +1,1376 @@
+[
+  {
+    "name": "carga_critica_de_euler",
+    "description": "Calcula la carga crítica de pandeo de Euler para columnas a compresión usando P_cr = π²·E·I/(K·L)².",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "modulo_elasticidad": {
+          "type": "number",
+          "unit": "Pa",
+          "description": "Módulo de elasticidad del material en pascales (Pa). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "momento_inercia": {
+          "type": "number",
+          "unit": "m⁴",
+          "description": "Momento de inercia de la sección en metros a la cuarta (m⁴). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "longitud": {
+          "type": "number",
+          "unit": "m",
+          "description": "Longitud de la columna en metros (m). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "condicion_apoyo": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Condición de apoyo de la columna. Valores admitidos: 'biarticulada' (K=1.0), 'empotrada-libre' (K=2.0), 'empotrada-empotrada' (K=0.5) o 'empotrada-articulada' (K=0.7). Por defecto 'biarticulada'.",
+          "enum": [
+            "biarticulada",
+            "empotrada-libre",
+            "empotrada-empotrada",
+            "empotrada-articulada"
+          ],
+          "default": "biarticulada"
+        }
+      },
+      "required": [
+        "modulo_elasticidad",
+        "momento_inercia",
+        "longitud"
+      ]
+    }
+  },
+  {
+    "name": "combinacion_de_cargas",
+    "description": "Calcula una combinación simplificada de cargas vivas y muertas mediante los factores LRFD U = 1.2·carga_muerta + 1.6·carga_viva.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "carga_muerta": {
+          "type": "number",
+          "unit": "kN",
+          "description": "Carga permanente o muerta en kilonewtons (kN). Debe ser un número finito no negativo.",
+          "minimum": 0
+        },
+        "carga_viva": {
+          "type": "number",
+          "unit": "kN",
+          "description": "Carga variable o viva en kilonewtons (kN). Debe ser un número finito no negativo.",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "carga_muerta",
+        "carga_viva"
+      ]
+    }
+  },
+  {
+    "name": "diseno_vial",
+    "description": "Calcula la pendiente de la rasante y el peralte de una curva horizontal para diseño vial.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "elevacion_inicial": {
+          "type": "number",
+          "unit": "m",
+          "description": "Elevación inicial de la rasante en metros (m). Puede ser negativa."
+        },
+        "elevacion_final": {
+          "type": "number",
+          "unit": "m",
+          "description": "Elevación final de la rasante en metros (m). Puede ser negativa."
+        },
+        "distancia_horizontal": {
+          "type": "number",
+          "unit": "m",
+          "description": "Distancia horizontal entre los dos puntos en metros (m). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "velocidad_diseno": {
+          "type": "number",
+          "unit": "km/h",
+          "description": "Velocidad de diseño en kilómetros por hora (km/h). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "radio_curva": {
+          "type": "number",
+          "unit": "m",
+          "description": "Radio de la curva horizontal en metros (m). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "friccion_lateral": {
+          "type": "number",
+          "unit": "adimensional",
+          "description": "Coeficiente de fricción lateral, sin unidades. Debe ser un número finito no negativo. Por defecto 0.15.",
+          "minimum": 0,
+          "default": 0.15
+        }
+      },
+      "required": [
+        "elevacion_inicial",
+        "elevacion_final",
+        "distancia_horizontal",
+        "velocidad_diseno",
+        "radio_curva"
+      ]
+    }
+  },
+  {
+    "name": "conversion_de_unidades_electricas",
+    "description": "Convierte magnitudes entre unidades eléctricas de potencia (W, kW, MW, HP, CV) y de energía (J, kJ, Wh, kWh, MJ).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "valor": {
+          "type": "number",
+          "unit": "adimensional",
+          "description": "Valor numérico finito que se desea convertir, expresado en la unidad de origen."
+        },
+        "de_unidad": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Unidad de origen. Debe pertenecer a la categoría seleccionada: potencia (W, kW, MW, HP, CV) o energía (J, kJ, Wh, kWh, MJ).",
+          "enum": [
+            "W",
+            "kW",
+            "MW",
+            "HP",
+            "CV",
+            "J",
+            "kJ",
+            "Wh",
+            "kWh",
+            "MJ"
+          ]
+        },
+        "a_unidad": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Unidad de destino. Debe pertenecer a la misma categoría que la unidad de origen.",
+          "enum": [
+            "W",
+            "kW",
+            "MW",
+            "HP",
+            "CV",
+            "J",
+            "kJ",
+            "Wh",
+            "kWh",
+            "MJ"
+          ]
+        },
+        "categoria": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Categoría de conversión: 'Potencia' o 'Energía'.",
+          "enum": [
+            "Potencia",
+            "Energía"
+          ]
+        }
+      },
+      "required": [
+        "valor",
+        "de_unidad",
+        "a_unidad",
+        "categoria"
+      ]
+    }
+  },
+  {
+    "name": "divisor_de_tension",
+    "description": "Calcula el voltaje de salida o una de las resistencias de un divisor de tensión según el modo seleccionado.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "modo": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Operación a realizar: 'calcular_vout' usa vin, r1 y r2; 'calcular_r2' usa vin, vout y r1; 'calcular_r1' usa vin, vout y r2.",
+          "enum": [
+            "calcular_vout",
+            "calcular_r2",
+            "calcular_r1"
+          ]
+        },
+        "vin": {
+          "type": "number",
+          "unit": "V",
+          "description": "Voltaje de entrada en voltios (V)."
+        },
+        "vout": {
+          "type": "number",
+          "unit": "V",
+          "description": "Voltaje de salida en voltios (V). Requerido para calcular_r2 y calcular_r1. Debe ser mayor que 0 y no mayor que vin."
+        },
+        "r1": {
+          "type": "number",
+          "unit": "Ω",
+          "description": "Resistencia R1 en ohmios (Ω). Debe ser mayor que 0 cuando se utilice."
+        },
+        "r2": {
+          "type": "number",
+          "unit": "Ω",
+          "description": "Resistencia R2 en ohmios (Ω). Debe ser mayor que 0 cuando se utilice."
+        }
+      },
+      "required": [
+        "modo",
+        "vin"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "modo": {
+                "const": "calcular_vout"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "r1",
+              "r2"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "modo": {
+                "const": "calcular_r2"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "vout",
+              "r1"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "modo": {
+                "const": "calcular_r1"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "vout",
+              "r2"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "ley_de_ohm",
+    "description": "Calcula la magnitud faltante de la Ley de Ohm (V = I·R) a partir de exactamente dos de las tres magnitudes voltaje, corriente y resistencia, y devuelve también la potencia.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "voltaje": {
+          "type": "number",
+          "unit": "V",
+          "description": "Voltaje en voltios (V). Omitir únicamente si se desea calcular."
+        },
+        "corriente": {
+          "type": "number",
+          "unit": "A",
+          "description": "Corriente en amperios (A). Omitir únicamente si se desea calcular."
+        },
+        "resistencia": {
+          "type": "number",
+          "unit": "Ω",
+          "description": "Resistencia en ohmios (Ω). Omitir únicamente si se desea calcular."
+        }
+      },
+      "required": [],
+      "anyOf": [
+        {
+          "required": [
+            "voltaje",
+            "corriente"
+          ]
+        },
+        {
+          "required": [
+            "voltaje",
+            "resistencia"
+          ]
+        },
+        {
+          "required": [
+            "corriente",
+            "resistencia"
+          ]
+        }
+      ],
+      "not": {
+        "required": [
+          "voltaje",
+          "corriente",
+          "resistencia"
+        ]
+      }
+    }
+  },
+  {
+    "name": "potencia_trifasica",
+    "description": "Calcula la potencia activa, reactiva y aparente de un sistema trifásico a partir del voltaje de línea, la corriente de línea y el factor de potencia.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "voltaje_linea": {
+          "type": "number",
+          "unit": "V",
+          "description": "Voltaje de línea en voltios (V). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "corriente_linea": {
+          "type": "number",
+          "unit": "A",
+          "description": "Corriente de línea en amperios (A). Debe ser un número finito mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "factor_potencia": {
+          "type": "number",
+          "unit": "adimensional",
+          "description": "Factor de potencia cos(φ), sin unidades. Debe estar entre 0 y 1.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "conexion": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Tipo de conexión del sistema: 'estrella' o 'triangulo'. Por defecto 'estrella'.",
+          "enum": [
+            "estrella",
+            "triangulo"
+          ],
+          "default": "estrella"
+        }
+      },
+      "required": [
+        "voltaje_linea",
+        "corriente_linea",
+        "factor_potencia"
+      ]
+    }
+  },
+  {
+    "name": "calculo_de_areas",
+    "description": "Calcula el área de figuras geométricas básicas: triángulo, círculo, rectángulo y trapecio.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "figura": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Figura geométrica a calcular: 'Triángulo', 'Círculo', 'Rectángulo' o 'Trapecio'.",
+          "enum": [
+            "Triángulo",
+            "Círculo",
+            "Rectángulo",
+            "Trapecio"
+          ]
+        },
+        "base": {
+          "type": "number",
+          "unit": "m",
+          "description": "Base en metros (m) para triángulo o rectángulo. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "altura": {
+          "type": "number",
+          "unit": "m",
+          "description": "Altura en metros (m) para triángulo, rectángulo o trapecio. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "radio": {
+          "type": "number",
+          "unit": "m",
+          "description": "Radio en metros (m) para el círculo. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "base_mayor": {
+          "type": "number",
+          "unit": "m",
+          "description": "Base mayor en metros (m) para el trapecio. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "base_menor": {
+          "type": "number",
+          "unit": "m",
+          "description": "Base menor en metros (m) para el trapecio. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "figura"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "figura": {
+                "enum": [
+                  "Triángulo",
+                  "Rectángulo"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "base",
+              "altura"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "figura": {
+                "const": "Círculo"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "radio"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "figura": {
+                "const": "Trapecio"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "base_mayor",
+              "base_menor",
+              "altura"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "figuras_compuestas",
+    "description": "Calcula el área o el volumen total de una figura compuesta formada por varias figuras geométricas.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Magnitud a calcular: 'area' para área total o 'volumen' para volumen total.",
+          "enum": [
+            "area",
+            "volumen"
+          ]
+        },
+        "figuras": {
+          "type": "array",
+          "unit": "adimensional",
+          "description": "Lista de figuras que componen la figura compuesta. Cada elemento indica su tipo, sus parámetros geométricos y si se suma o se resta.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "unit": "adimensional",
+                "description": "Tipo de figura. Para área: 'triangulo', 'circulo' o 'rectangulo'. Para volumen: 'cubo', 'esfera', 'cilindro', 'cono' o 'paralelepipedo'.",
+                "enum": [
+                  "triangulo",
+                  "circulo",
+                  "rectangulo",
+                  "cubo",
+                  "esfera",
+                  "cilindro",
+                  "cono",
+                  "paralelepipedo"
+                ]
+              },
+              "parametros": {
+                "type": "object",
+                "unit": "adimensional",
+                "description": "Parámetros geométricos de la figura, por ejemplo base y altura para un rectángulo, o radio y altura para un cilindro. Las dimensiones se expresan en metros (m).",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "operacion": {
+                "type": "string",
+                "unit": "adimensional",
+                "description": "Indica si el área o volumen de la figura se suma o se resta al total. Por defecto 'sumar'.",
+                "enum": [
+                  "sumar",
+                  "restar"
+                ],
+                "default": "sumar"
+              }
+            },
+            "required": [
+              "tipo",
+              "parametros"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "tipo",
+        "figuras"
+      ]
+    }
+  },
+  {
+    "name": "resolucion_de_triangulos",
+    "description": "Resuelve triángulos usando la ley de cosenos (tres lados) o la ley de senos (un lado y dos ángulos).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "modo": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Método de resolución: 'tres_lados' para ley de cosenos o 'lado_y_dos_angulos' para ley de senos.",
+          "enum": [
+            "tres_lados",
+            "lado_y_dos_angulos"
+          ]
+        },
+        "a": {
+          "type": "number",
+          "unit": "m",
+          "description": "Lado a en metros (m). En modo 'tres_lados' es el primer lado; en modo 'lado_y_dos_angulos' es el lado conocido. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "b": {
+          "type": "number",
+          "unit": "m",
+          "description": "Lado b en metros (m) para el modo 'tres_lados'. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "c": {
+          "type": "number",
+          "unit": "m",
+          "description": "Lado c en metros (m) para el modo 'tres_lados'. Debe ser mayor que 0.",
+          "exclusiveMinimum": 0
+        },
+        "angulo_a": {
+          "type": "number",
+          "unit": "°",
+          "description": "Ángulo A en grados (°) opuesto al lado a para el modo 'lado_y_dos_angulos'. Debe estar entre 0 y 180 grados.",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 180
+        },
+        "angulo_b": {
+          "type": "number",
+          "unit": "°",
+          "description": "Ángulo B en grados (°) para el modo 'lado_y_dos_angulos'. Debe estar entre 0 y 180 grados y junto con angulo_a debe sumar menos de 180 grados.",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 180
+        }
+      },
+      "required": [
+        "modo"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "modo": {
+                "const": "tres_lados"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "modo": {
+                "const": "lado_y_dos_angulos"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "a",
+              "angulo_a",
+              "angulo_b"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "transformaciones_geometricas",
+    "description": "Rota, traslada o escala un punto en el plano cartesiano.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "transformacion": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Transformación a aplicar: 'rotar', 'trasladar' o 'escalar'.",
+          "enum": [
+            "rotar",
+            "trasladar",
+            "escalar"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "unit": "u",
+          "description": "Coordenada X del punto original, en unidades del plano (u)."
+        },
+        "y": {
+          "type": "number",
+          "unit": "u",
+          "description": "Coordenada Y del punto original, en unidades del plano (u)."
+        },
+        "angulo": {
+          "type": "number",
+          "unit": "°",
+          "description": "Ángulo de rotación en grados (°) para la transformación 'rotar'.",
+          "minimum": -360000,
+          "maximum": 360000
+        },
+        "centro_x": {
+          "type": "number",
+          "unit": "u",
+          "description": "Coordenada X del centro de rotación o escalado, en unidades del plano (u). Por defecto 0.",
+          "default": 0
+        },
+        "centro_y": {
+          "type": "number",
+          "unit": "u",
+          "description": "Coordenada Y del centro de rotación o escalado, en unidades del plano (u). Por defecto 0.",
+          "default": 0
+        },
+        "desplazamiento_x": {
+          "type": "number",
+          "unit": "u",
+          "description": "Desplazamiento horizontal dx en unidades del plano (u) para la transformación 'trasladar'.",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "desplazamiento_y": {
+          "type": "number",
+          "unit": "u",
+          "description": "Desplazamiento vertical dy en unidades del plano (u) para la transformación 'trasladar'.",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "factor_escala": {
+          "type": "number",
+          "unit": "adimensional",
+          "description": "Factor de escala sin unidades para la transformación 'escalar'.",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "transformacion",
+        "x",
+        "y"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "transformacion": {
+                "const": "rotar"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "angulo"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transformacion": {
+                "const": "trasladar"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "desplazamiento_x",
+              "desplazamiento_y"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transformacion": {
+                "const": "escalar"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "factor_escala"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "calculadora_cientifica",
+    "description": "Evalúa expresiones matemáticas con operaciones aritméticas, funciones trigonométricas, logarítmicas, raíces y constantes, mediante un evaluador seguro.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "expresion": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Expresión matemática a evaluar, de hasta 512 caracteres. Admite operadores +, -, *, /, //, %, ^ o **, funciones sin, cos, tan, log, ln, sqrt y constantes pi y e.",
+          "maxLength": 512
+        },
+        "modo_angular": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Modo angular para las funciones trigonométricas: 'Radianes' o 'Grados'. Por defecto 'Radianes'.",
+          "enum": [
+            "Radianes",
+            "Grados"
+          ],
+          "default": "Radianes"
+        }
+      },
+      "required": [
+        "expresion"
+      ]
+    }
+  },
+  {
+    "name": "conversion_de_unidades",
+    "description": "Convierte valores entre unidades de longitud, masa, tiempo y temperatura.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "valor": {
+          "type": "number",
+          "unit": "adimensional",
+          "description": "Valor numérico finito que se desea convertir, expresado en la unidad de origen."
+        },
+        "de_unidad": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Unidad de origen. Debe pertenecer a la categoría seleccionada: longitud (m, km, cm, mm, in, ft, mi), masa (kg, g, lb, oz, t), tiempo (s, min, h, d) o temperatura (°C, °F, K).",
+          "enum": [
+            "m",
+            "km",
+            "cm",
+            "mm",
+            "in",
+            "ft",
+            "mi",
+            "kg",
+            "g",
+            "lb",
+            "oz",
+            "t",
+            "s",
+            "min",
+            "h",
+            "d",
+            "°C",
+            "°F",
+            "K"
+          ]
+        },
+        "a_unidad": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Unidad de destino. Debe pertenecer a la misma categoría que la unidad de origen.",
+          "enum": [
+            "m",
+            "km",
+            "cm",
+            "mm",
+            "in",
+            "ft",
+            "mi",
+            "kg",
+            "g",
+            "lb",
+            "oz",
+            "t",
+            "s",
+            "min",
+            "h",
+            "d",
+            "°C",
+            "°F",
+            "K"
+          ]
+        },
+        "categoria": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Categoría de conversión: 'Longitud', 'Masa', 'Tiempo' o 'Temperatura'.",
+          "enum": [
+            "Longitud",
+            "Masa",
+            "Tiempo",
+            "Temperatura"
+          ]
+        }
+      },
+      "required": [
+        "valor",
+        "de_unidad",
+        "a_unidad",
+        "categoria"
+      ]
+    }
+  },
+  {
+    "name": "matematica_financiera",
+    "description": "Calcula valor futuro, valor presente o interés compuesto a partir de un monto, una tasa de interés decimal y un número de períodos.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tipo_calculo": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Cálculo a realizar: 'futuro' (valor futuro), 'presente' (valor presente) o 'interes' (interés compuesto).",
+          "enum": [
+            "futuro",
+            "presente",
+            "interes"
+          ]
+        },
+        "monto": {
+          "type": "number",
+          "unit": "unidades monetarias",
+          "description": "Monto base en unidades monetarias. Para 'futuro' es el valor presente o capital; para 'presente' es el valor futuro; para 'interes' es el capital inicial. Debe ser finito y no negativo.",
+          "minimum": 0
+        },
+        "tasa": {
+          "type": "number",
+          "unit": "adimensional",
+          "description": "Tasa de interés expresada en forma decimal, por ejemplo 0.05 para 5%. Debe ser finita y no negativa.",
+          "minimum": 0
+        },
+        "periodos": {
+          "type": "integer",
+          "unit": "períodos",
+          "description": "Número de períodos de capitalización. Debe ser un entero mayor que 0 y no superar 10000.",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "tipo_calculo",
+        "monto",
+        "tasa",
+        "periodos"
+      ]
+    }
+  },
+  {
+    "name": "numeros_complejos",
+    "description": "Realiza operaciones con números complejos: suma, resta, producto, división, módulo, conjugado y conversiones entre forma rectangular y polar.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operacion": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Operación a realizar: 'sumar', 'restar', 'multiplicar', 'dividir', 'modulo', 'conjugado', 'rectangular_a_polar' o 'polar_a_rectangular'.",
+          "enum": [
+            "sumar",
+            "restar",
+            "multiplicar",
+            "dividir",
+            "modulo",
+            "conjugado",
+            "rectangular_a_polar",
+            "polar_a_rectangular"
+          ]
+        },
+        "a": {
+          "type": "object",
+          "unit": "adimensional",
+          "description": "Primer número complejo a en forma rectangular.",
+          "properties": {
+            "real": {
+              "type": "number",
+              "unit": "adimensional",
+              "description": "Parte real del número complejo a."
+            },
+            "imaginaria": {
+              "type": "number",
+              "unit": "adimensional",
+              "description": "Parte imaginaria del número complejo a."
+            }
+          },
+          "required": [
+            "real",
+            "imaginaria"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "unit": "adimensional",
+          "description": "Segundo número complejo b en forma rectangular, usado en suma, resta, producto y división.",
+          "properties": {
+            "real": {
+              "type": "number",
+              "unit": "adimensional",
+              "description": "Parte real del número complejo b."
+            },
+            "imaginaria": {
+              "type": "number",
+              "unit": "adimensional",
+              "description": "Parte imaginaria del número complejo b."
+            }
+          },
+          "required": [
+            "real",
+            "imaginaria"
+          ]
+        },
+        "z": {
+          "type": "object",
+          "unit": "adimensional",
+          "description": "Número complejo z en forma rectangular, usado en módulo, conjugado y conversión rectangular a polar.",
+          "properties": {
+            "real": {
+              "type": "number",
+              "unit": "adimensional",
+              "description": "Parte real del número complejo z."
+            },
+            "imaginaria": {
+              "type": "number",
+              "unit": "adimensional",
+              "description": "Parte imaginaria del número complejo z."
+            }
+          },
+          "required": [
+            "real",
+            "imaginaria"
+          ]
+        },
+        "r": {
+          "type": "number",
+          "unit": "u",
+          "description": "Módulo no negativo del número complejo en forma polar, en unidades del plano complejo (u).",
+          "minimum": 0
+        },
+        "theta": {
+          "type": "number",
+          "unit": "rad",
+          "description": "Ángulo de la forma polar en radianes (rad)."
+        }
+      },
+      "required": [
+        "operacion"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "enum": [
+                  "sumar",
+                  "restar",
+                  "multiplicar",
+                  "dividir"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "enum": [
+                  "modulo",
+                  "conjugado",
+                  "rectangular_a_polar"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "z"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "const": "polar_a_rectangular"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "r",
+              "theta"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "sistemas_de_ecuaciones_lineales",
+    "description": "Resuelve sistemas de ecuaciones lineales A·x = b de tamaño entre 2x2 y 5x5 mediante eliminación gaussiana con pivoteo parcial.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Tamaño del sistema (número de ecuaciones e incógnitas), entre 2 y 5.",
+          "minimum": 2,
+          "maximum": 5
+        },
+        "A": {
+          "type": "array",
+          "unit": "adimensional",
+          "description": "Matriz cuadrada de coeficientes A de tamaño n×n. Cada fila contiene n números finitos.",
+          "items": {
+            "type": "array",
+            "unit": "adimensional",
+            "description": "Fila de la matriz A con n coeficientes.",
+            "items": {
+              "type": "number",
+              "unit": "adimensional",
+              "description": "Coeficiente de la matriz A."
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "minItems": 2,
+          "maxItems": 5
+        },
+        "b": {
+          "type": "array",
+          "unit": "adimensional",
+          "description": "Vector de términos independientes b de tamaño n. Cada valor debe ser un número finito.",
+          "items": {
+            "type": "number",
+            "unit": "adimensional",
+            "description": "Término independiente del sistema."
+          },
+          "minItems": 2,
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "n",
+        "A",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "complemento_a_2",
+    "description": "Convierte entre un número decimal con signo y su representación binaria en complemento a 2.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operacion": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Dirección de conversión: 'decimal_a_complemento' o 'complemento_a_decimal'.",
+          "enum": [
+            "decimal_a_complemento",
+            "complemento_a_decimal"
+          ]
+        },
+        "bits": {
+          "type": "integer",
+          "unit": "bits",
+          "description": "Cantidad de bits de la representación. La interfaz admite 4, 8, 16 o 32 bits.",
+          "enum": [
+            4,
+            8,
+            16,
+            32
+          ]
+        },
+        "numero": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Número decimal con signo a convertir cuando la operación es 'decimal_a_complemento'. Debe caber en el rango de la cantidad de bits.",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "binario": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Cadena de ceros y unos de exactamente 'bits' caracteres cuando la operación es 'complemento_a_decimal'.",
+          "pattern": "^[01]+$"
+        }
+      },
+      "required": [
+        "operacion",
+        "bits"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "const": "decimal_a_complemento"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "numero"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "const": "complemento_a_decimal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "binario"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "conversion_de_bases",
+    "description": "Convierte un número entre las bases decimal, binaria, octal y hexadecimal.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "numero": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Número a convertir escrito en la base de origen, con signo opcional. Solo puede contener dígitos válidos para esa base."
+        },
+        "base_origen": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Base en la que está escrito el número: 2 (binaria), 8 (octal), 10 (decimal) o 16 (hexadecimal).",
+          "enum": [
+            2,
+            8,
+            10,
+            16
+          ]
+        },
+        "base_destino": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Base a la que se desea convertir: 2 (binaria), 8 (octal), 10 (decimal) o 16 (hexadecimal).",
+          "enum": [
+            2,
+            8,
+            10,
+            16
+          ]
+        }
+      },
+      "required": [
+        "numero",
+        "base_origen",
+        "base_destino"
+      ]
+    }
+  },
+  {
+    "name": "mapas_de_karnaugh",
+    "description": "Genera el mapa de Karnaugh de una función booleana de 2 a 4 variables y obtiene su expresión simplificada en suma de productos.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "num_variables": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Número de variables booleanas del mapa, entre 2 y 4.",
+          "minimum": 2,
+          "maximum": 4
+        },
+        "minterminos": {
+          "type": "array",
+          "unit": "adimensional",
+          "description": "Lista de mintérminos (índices donde la función vale 1). Cada valor debe ser un entero entre 0 y 2^num_variables - 1.",
+          "items": {
+            "type": "integer",
+            "unit": "adimensional",
+            "description": "Índice de un mintérmino.",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "num_variables",
+        "minterminos"
+      ]
+    }
+  },
+  {
+    "name": "tabla_ascii",
+    "description": "Convierte caracteres a código ASCII y viceversa, o lista un rango de la tabla ASCII estándar (0 a 127).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operacion": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Operación a realizar: 'caracter_a_ascii', 'ascii_a_caracter' o 'listar_rango'.",
+          "enum": [
+            "caracter_a_ascii",
+            "ascii_a_caracter",
+            "listar_rango"
+          ]
+        },
+        "caracter": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Carácter ASCII a convertir cuando la operación es 'caracter_a_ascii'. Debe ser exactamente un carácter de la tabla ASCII (0 a 127).",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        "codigo": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Código ASCII a convertir cuando la operación es 'ascii_a_caracter'. Debe estar entre 0 y 127.",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "inicio": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Primer código ASCII del rango cuando la operación es 'listar_rango'. Debe estar entre 0 y 127.",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "fin": {
+          "type": "integer",
+          "unit": "adimensional",
+          "description": "Último código ASCII del rango, incluido, cuando la operación es 'listar_rango'. Debe estar entre 0 y 127 y ser mayor o igual que inicio.",
+          "minimum": 0,
+          "maximum": 127
+        }
+      },
+      "required": [
+        "operacion"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "const": "caracter_a_ascii"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "caracter"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "const": "ascii_a_caracter"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "codigo"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operacion": {
+                "const": "listar_rango"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "inicio",
+              "fin"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "tablas_de_verdad",
+    "description": "Genera la tabla de verdad de una expresión booleana con hasta 4 variables.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "expresion": {
+          "type": "string",
+          "unit": "adimensional",
+          "description": "Expresión booleana de hasta 256 caracteres. Admite variables A-Z, constantes 0 y 1 y los operadores AND (&, *, ∧), OR (|, +, ∨), NOT (!, ~, ¬) y XOR (^).",
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "expresion"
+      ]
+    }
+  }
+]

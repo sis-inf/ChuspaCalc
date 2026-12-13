@@ -1,0 +1,6 @@
+# CALC-CIV2-20
+# Fecha: 2026-12-11 01:22:55
+
+----- comando: python -c "from chuspacalc.modulos.civil.combinacion_cargas import combinar_cargas_lrfd; print(combinar_cargas_lrfd(0, 0))" -----
+0.0
+----- codigo de salida: 0 -----

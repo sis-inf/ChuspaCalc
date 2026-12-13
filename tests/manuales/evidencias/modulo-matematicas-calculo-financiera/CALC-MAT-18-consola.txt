@@ -1,0 +1,27 @@
+CALC-MAT-18
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas.numeros_primos import es_numero_primo as e_p
+try: print(e_p(-7))
+except Exception as e: print(type(e).__name__, e)
+try: print(e_p(1))
+except Exception as e: print(type(e).__name__, e)
+try: print(e_p(2))
+except Exception as e: print(type(e).__name__, e)
+try: print(e_p(9))
+except Exception as e: print(type(e).__name__, e)
+try: print(e_p(97))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+False
+False
+True
+False
+True
+
+
+STDERR
+(sin salida)

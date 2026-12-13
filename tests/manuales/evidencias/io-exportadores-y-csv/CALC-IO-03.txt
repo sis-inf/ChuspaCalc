@@ -1,0 +1,17 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_json import exportar_resultado
+exportar_resultado({"v": 1}, "existente.json", sobreescribir=True)
+try:
+    exportar_resultado({"v": 2}, "existente.json")
+except Exception as e:
+    print(type(e).__name__, e)
+print(open("existente.json", encoding="utf-8").read())
+EOF
+
+--- Salida ---
+FileExistsError existente.json
+{
+  "v": 1
+}
+
+Código de salida: 0

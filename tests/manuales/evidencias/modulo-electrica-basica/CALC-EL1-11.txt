@@ -1,0 +1,1 @@
+﻿{'caida_v': 4.7, 'porcentaje': 2.1364, 'admisible': True, 'tension_v': 220.0}

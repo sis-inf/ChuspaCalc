@@ -1,0 +1,9 @@
+Fecha: 2026-12-10
+Rama: dev
+Commit SHA probado: 0c227fd3405de9d397d9a2301c9bf207987eb464
+Sistema operativo: Windows 11 Home 10.0.26300 (MINGW64_NT-10.0-26300, Git Bash)
+Python: 3.12.10
+PySide6: 6.12.0
+pytest: 9.2.0
+Git: 2.55.0.windows.5
+pip: 26.3

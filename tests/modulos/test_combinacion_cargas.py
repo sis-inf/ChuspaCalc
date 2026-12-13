@@ -10,6 +10,7 @@ import pytest
 from chuspacalc.modulos.civil.combinacion_cargas import (
     combinar_cargas_lrfd,
 )
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 
 
 def test_combinar_cargas_lrfd_valores_predeterminados():
@@ -44,3 +45,17 @@ def test_combinar_cargas_lrfd_factores_personalizados():
     )
 
     assert resultado == pytest.approx(15.0)
+
+
+@pytest.mark.parametrize(
+    ("factor_muerta", "factor_viva", "nombre"),
+    [
+        (-1.2, 1.6, "factor_muerta"),
+        (1.2, -1.6, "factor_viva"),
+    ],
+)
+def test_combinar_cargas_lrfd_rechaza_factor_negativo(
+    factor_muerta, factor_viva, nombre
+):
+    with pytest.raises(ErrorValidacion, match=nombre):
+        combinar_cargas_lrfd(100, 50, factor_muerta, factor_viva)

@@ -1,0 +1,1 @@
+﻿{'voltaje': 12, 'unidad_v': 'V', 'corriente': 3.0, 'unidad_i': 'A', 'resistencia': 4, 'unidad_r': 'Ω'}

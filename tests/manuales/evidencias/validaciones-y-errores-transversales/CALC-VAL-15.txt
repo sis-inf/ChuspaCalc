@@ -1,0 +1,20 @@
+# CALC-VAL-15 - subcomando con entradas
+# Fecha: 2026-12-07 15:32:29
+
+----- comando: python -m chuspacalc Divisor de tensión -----
+La herramienta 'Divisor de tensión' aún está en construcción y no está disponible.
+----- codigo de salida: 0 -----
+
+----- comando: python -m chuspacalc Divisor de tensión --vin 10 -----
+usage: chuspacalc [-h] [--version] [--json]
+                  {interactivo,version,listar,Carga Crítica de
+                  Euler,Combinación de cargas,Diseño Vial,Conversión de
+                  unidades eléctricas,Divisor de tensión,Ley de Ohm,Potencia
+                  Trifásica,Cálculo de áreas,Figuras Compuestas,Resolución de
+                  triángulos,Transformaciones Geométricas,Calculadora
+                  científica,Conversión de unidades,Matemática
+                  financiera,Números complejos,Sistemas de ecuaciones
+                  lineales,Complemento a 2,Conversión de bases,Mapas de
+                  Karnaugh,Tabla ASCII,Tablas de verdad} ...
+chuspacalc: error: unrecognized arguments: --vin 10
+----- codigo de salida: 2 -----

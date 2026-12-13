@@ -1,0 +1,7 @@
+$ python -c "from chuspacalc.modulos.electricidad.reactancia_capacitiva import calcular_reactancia_capacitiva; print(calcular_reactancia_capacitiva(-60, 100e-6))"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\MAGALY\Documents\ChuspaCalc\src\chuspacalc\modulos\electricidad\reactancia_capacitiva.py", line 50, in calcular_reactancia_capacitiva
+    raise ErrorValidacion(mensaje)
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: La frecuencia y la capacitancia deben ser mayores que cero.
+Código de salida: 1

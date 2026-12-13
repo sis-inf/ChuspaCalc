@@ -1,0 +1,3 @@
+$ python -c "from chuspacalc.modulos.electrica.potencia import potencia_vr; print(potencia_vr(220, 44))"
+1100.0
+Código de salida: 0

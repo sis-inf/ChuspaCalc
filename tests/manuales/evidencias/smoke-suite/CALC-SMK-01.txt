@@ -1,0 +1,10 @@
+# CALC-SMK-01 - verificaciones de la instalacion
+# Fecha: 2026-12-09 01:00:48
+
+----- comando: python --version -----
+Python 3.11.2
+----- codigo de salida: 0 -----
+
+----- comando: python -c import PySide6; print(PySide6.__version__) -----
+6.12.1
+----- codigo de salida: 0 -----

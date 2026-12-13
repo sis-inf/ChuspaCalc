@@ -14,8 +14,10 @@ Donde:
 
 import math
 
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 
-def calcular_reactancia_capacitiva(frecuencia, capacitancia):
+
+def calcular_reactancia_capacitiva(frecuencia: float, capacitancia: float) -> float:
     """
     Calcula la reactancia capacitiva de un condensador.
 
@@ -27,39 +29,40 @@ def calcular_reactancia_capacitiva(frecuencia, capacitancia):
         Reactancia capacitiva en ohmios.
 
     Raises:
-        TypeError: Si los argumentos no son numéricos.
-        ValueError: Si los valores no son positivos, finitos
-            o si el resultado no es finito.
+        ErrorValidacion: Si los argumentos no son numéricos, si los valores
+            no son positivos y finitos o si el resultado no es finito.
+            ErrorValidacion hereda de ValueError.
     """
     valores = (frecuencia, capacitancia)
 
     for valor in valores:
         if isinstance(valor, bool) or not isinstance(valor, (int, float)):
-            raise TypeError("La frecuencia y la capacitancia deben ser números.")
+            raise ErrorValidacion("La frecuencia y la capacitancia deben ser números.")
 
         try:
             if not math.isfinite(valor):
-                raise ValueError("Los valores deben ser finitos.")
+                raise ErrorValidacion("Los valores deben ser finitos.")
         except OverflowError as error:
-            raise ValueError("Los valores deben ser finitos.") from error
+            raise ErrorValidacion("Los valores deben ser finitos.") from error
 
         if valor <= 0:
-            raise ValueError(
-                "La frecuencia y la capacitancia deben ser mayores que cero."
-            )
+            mensaje = "La frecuencia y la capacitancia deben ser mayores que cero."
+            raise ErrorValidacion(mensaje)
 
     try:
         denominador = 2 * math.pi * frecuencia * capacitancia
 
         if not math.isfinite(denominador) or denominador <= 0:
-            raise ValueError("No se puede calcular un resultado finito.")
+            raise ErrorValidacion("No se puede calcular un resultado finito.")
 
         reactancia = 1 / denominador
 
     except (OverflowError, ZeroDivisionError) as error:
-        raise ValueError("No se pudo calcular la reactancia capacitiva.") from error
+        mensaje = "No se pudo calcular la reactancia capacitiva."
+        raise ErrorValidacion(mensaje) from error
 
     if not math.isfinite(reactancia) or reactancia <= 0:
-        raise ValueError("La reactancia debe ser un número positivo y finito.")
+        mensaje = "La reactancia debe ser un número positivo y finito."
+        raise ErrorValidacion(mensaje)
 
     return reactancia

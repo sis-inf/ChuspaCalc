@@ -12,10 +12,56 @@ from PySide6.QtWidgets import (
 
 from chuspacalc.core.carrera import Carrera
 from chuspacalc.core.herramienta import Herramienta
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 from chuspacalc.modulos.sistemas.karnaugh import (
     generar_mapa_karnaugh,
     simplificar_expresion,
 )
+
+MIN_VARIABLES = 2
+MAX_VARIABLES = 4
+
+
+def validar_num_variables(num_vars: int) -> int:
+    """Valida que el número de variables sea un entero dentro del rango permitido."""
+    if isinstance(num_vars, bool) or not isinstance(num_vars, int):
+        raise ErrorValidacion(
+            f"El número de variables debe ser un entero, se recibió {type(num_vars).__name__}."
+        )
+    if not MIN_VARIABLES <= num_vars <= MAX_VARIABLES:
+        raise ErrorValidacion(
+            f"El número de variables debe estar entre {MIN_VARIABLES} y "
+            f"{MAX_VARIABLES}, se recibió {num_vars}."
+        )
+    return num_vars
+
+
+def parsear_minterms(texto: str, num_vars: int) -> list[int]:
+    """Convierte '0,1,3' en una lista de enteros validando el dominio."""
+    validar_num_variables(num_vars)
+    if not isinstance(texto, str):
+        raise ErrorValidacion("Los minterms deben ingresarse como texto separado por comas.")
+
+    total = 2**num_vars
+    minterms: list[int] = []
+    for parte in texto.split(","):
+        parte = parte.strip()
+        if not parte:
+            continue
+        try:
+            valor = int(parte)
+        except ValueError:
+            raise ErrorValidacion(f"'{parte}' no es un entero válido.") from None
+        if not 0 <= valor < total:
+            raise ErrorValidacion(
+                f"El minterm {valor} está fuera de rango para {num_vars} "
+                f"variables (0 a {total - 1})."
+            )
+        minterms.append(valor)
+
+    if not minterms:
+        raise ErrorValidacion("Ingresa al menos un minterm, ej: 0,1,3.")
+    return minterms
 
 
 class HerramientaKarnaugh(Herramienta):
@@ -24,8 +70,7 @@ class HerramientaKarnaugh(Herramienta):
     carrera = Carrera.SISTEMAS
 
     descripcion = (
-        "Genera mapas de Karnaugh y realiza simplificaciones "
-        "básicas de expresiones booleanas."
+        "Genera mapas de Karnaugh y realiza simplificaciones básicas de expresiones booleanas."
     )
 
     def crear_widget(self) -> QWidget:
@@ -38,7 +83,7 @@ class HerramientaKarnaugh(Herramienta):
         fila = QHBoxLayout()
         fila.addWidget(QLabel("N° variables (2-4):"))
         spin_vars = QSpinBox()
-        spin_vars.setRange(2, 4)
+        spin_vars.setRange(MIN_VARIABLES, MAX_VARIABLES)
         spin_vars.setValue(3)
         fila.addWidget(spin_vars)
 
@@ -57,20 +102,15 @@ class HerramientaKarnaugh(Herramienta):
         resultado = QLabel("Expresión simplificada: -")
         layout.addWidget(resultado)
 
-        def on_generar():
+        def on_generar() -> None:
             try:
-                num_vars = spin_vars.value()
-                texto = input_minterms.text().strip()
-                if not texto:
-                    resultado.setText("Ingresa minterms ej: 0,1,3")
-                    return
+                num_vars = validar_num_variables(spin_vars.value())
+                minterms = parsear_minterms(input_minterms.text(), num_vars)
 
-                minterms = [int(x.strip()) for x in texto.split(",") if x.strip() != ""]
                 total = 2**num_vars
                 tabla_verdad = [0] * total
                 for m in minterms:
-                    if 0 <= m < total:
-                        tabla_verdad[m] = 1
+                    tabla_verdad[m] = 1
 
                 mapa = generar_mapa_karnaugh(tabla_verdad, num_vars)
                 expr = simplificar_expresion(mapa)
@@ -92,6 +132,8 @@ class HerramientaKarnaugh(Herramienta):
                         tabla.setItem(0, 0, QTableWidgetItem(str(mapa)))
 
                 resultado.setText(f"Expresión simplificada: {expr}")
+            except ErrorValidacion as e:
+                resultado.setText(f"Error de validación: {e}")
             except Exception as e:
                 resultado.setText(f"Error: {e}")
 

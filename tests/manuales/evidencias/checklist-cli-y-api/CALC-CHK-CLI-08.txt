@@ -1,0 +1,16 @@
+# CALC-CHK-CLI-08 - subcomando desconocido
+# Comando: python -m chuspacalc herramienta-inexistente
+# Fecha: 2026-12-03 23:45:28
+----- salida -----
+usage: chuspacalc [-h] [--version] [--json]
+                  {interactivo,version,listar,Carga Crítica de
+                  Euler,Combinación de cargas,Diseño Vial,Conversión de
+                  unidades eléctricas,Divisor de tensión,Ley de Ohm,Potencia
+                  Trifásica,Cálculo de áreas,Figuras Compuestas,Resolución de
+                  triángulos,Transformaciones Geométricas,Calculadora
+                  científica,Conversión de unidades,Matemática
+                  financiera,Números complejos,Sistemas de ecuaciones
+                  lineales,Complemento a 2,Conversión de bases,Mapas de
+                  Karnaugh,Tabla ASCII,Tablas de verdad} ...
+chuspacalc: error: argument herramienta: invalid choice: 'herramienta-inexistente' (choose from 'interactivo', 'version', 'listar', 'Carga Crítica de Euler', 'Combinación de cargas', 'Diseño Vial', 'Conversión de unidades eléctricas', 'Divisor de tensión', 'Ley de Ohm', 'Potencia Trifásica', 'Cálculo de áreas', 'Figuras Compuestas', 'Resolución de triángulos', 'Transformaciones Geométricas', 'Calculadora científica', 'Conversión de unidades', 'Matemática financiera', 'Números complejos', 'Sistemas de ecuaciones lineales', 'Complemento a 2', 'Conversión de bases', 'Mapas de Karnaugh', 'Tabla ASCII', 'Tablas de verdad')
+----- codigo de salida: 2 -----

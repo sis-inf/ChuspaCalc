@@ -1,0 +1,14 @@
+﻿python : Traceback (most recent call last):
+En línea: 16 Carácter: 1
++ python -c "from chuspacalc.modulos.electrica.caida_tension import cal ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    from chuspacalc.modulos.electrica.caida_tension import calcular_caida as c; c(longitud=0,corriente=15,seccion=4)
+                                                                                ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\I.Am.Deylit\Documents\ChuspaCalc\src\chuspacalc\modulos\electrica\caida_tension.py", line 92, in 
+calcular_caida
+    raise ValueError(mensaje)
+ValueError: El parametro 'longitud' debe ser positivo. Se recibio: 0.

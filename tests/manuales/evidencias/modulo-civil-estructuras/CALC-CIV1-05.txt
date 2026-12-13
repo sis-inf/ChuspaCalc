@@ -1,0 +1,6 @@
+# CALC-CIV1-05
+# Fecha: 2026-12-09 01:52:51
+
+----- comando: python -c "from chuspacalc.modulos.civil.reacciones_carga_distribuida import calcular_reacciones_carga_distribuida; print(calcular_reacciones_carga_distribuida(2000, 6))" -----
+(6000.0, 6000.0)
+----- codigo de salida: 0 -----

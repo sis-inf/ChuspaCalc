@@ -1,0 +1,30 @@
+Caso: CALC-GEO-23
+Comando: python -c "from chuspacalc.modulos.geometria.sector_circular import calcular_area_sector; print(calcular_area_sector(2, 361))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\sector_circular.py", line 40, in calcular_area_sector
+    raise ValueError("El ángulo debe estar entre 0 y 360 grados.")
+ValueError: El ángulo debe estar entre 0 y 360 grados.
+---- codigo de salida: 1 ----
+
+Caso: CALC-GEO-23
+Comando: python -c "from chuspacalc.modulos.geometria.sector_circular import calcular_area_sector; print(calcular_area_sector(0, 90))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\sector_circular.py", line 37, in calcular_area_sector
+    raise ValueError("El radio debe ser positivo.")
+ValueError: El radio debe ser positivo.
+---- codigo de salida: 1 ----
+
+Caso: CALC-GEO-23
+Comando: python -c "from chuspacalc.modulos.geometria.sector_circular import calcular_area_sector; print(calcular_area_sector('a', 90))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\sector_circular.py", line 31, in calcular_area_sector
+    raise TypeError("El radio y el ángulo deben ser numéricos.")
+TypeError: El radio y el ángulo deben ser numéricos.
+---- codigo de salida: 1 ----
+

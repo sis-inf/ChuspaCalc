@@ -1,0 +1,6 @@
+# CALC-CIV2-19
+# Fecha: 2026-12-11 01:22:55
+
+----- comando: python -c "from chuspacalc.modulos.civil.terreno import volumen_areas_extremas; print(volumen_areas_extremas(0, 10, 5))" -----
+25.0
+----- codigo de salida: 0 -----

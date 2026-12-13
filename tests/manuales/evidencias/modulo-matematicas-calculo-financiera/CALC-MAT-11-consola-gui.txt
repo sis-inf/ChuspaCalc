@@ -1,0 +1,8 @@
+CALC-MAT-11
+Consola de la aplicación durante el clic en Resolver
+
+STDOUT
+(sin salida)
+
+STDERR
+(sin salida)

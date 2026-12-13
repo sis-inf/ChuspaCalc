@@ -1,0 +1,4 @@
+﻿[] ErrorValidacion('Se requieren al menos 2 resistencias.')
+[5] ErrorValidacion('Se requieren al menos 2 resistencias.')
+[0, 5] ErrorValidacion('Todas las resistencias deben ser mayores que 0 (resistencia 1).')
+[-5, 5] ErrorValidacion('Todas las resistencias deben ser mayores que 0 (resistencia 1).')

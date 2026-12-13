@@ -1,0 +1,517 @@
+{
+  "info": {
+    "_postman_id": "b7ce8fbd-84e4-4ce1-ae1d-4b7b95dca8c8",
+    "name": "ChuspaCalc - Servidor HTTP local",
+    "description": "Colección para probar el servidor local de ChuspaCalc en http://localhost:8000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Ley de Ohm válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"voltaje\": 12,\n  \"resistencia\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/ley-ohm",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "ley-ohm"
+          ]
+        },
+        "description": "Prueba válida de la carrera Eléctrica."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Responde con JSON\", function () {",
+              "  pm.response.to.have.header(\"Content-Type\");",
+              "  pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Devuelve la herramienta y los parámetros\", function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.herramienta).to.eql(\"ley-ohm\");",
+              "  pm.expect(body.parametros).to.eql({ voltaje: 12, resistencia: 4 });",
+              "  pm.expect(body.resultado).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Conversión de bases válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor\": \"255\",\n  \"base_origen\": 10,\n  \"base_destino\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/conversion-bases",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "conversion-bases"
+          ]
+        },
+        "description": "Prueba válida de la carrera Sistemas."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"El resultado JSON tiene la estructura esperada\", function () {",
+              "  pm.response.to.be.json;",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.herramienta).to.eql(\"conversion-bases\");",
+              "  pm.expect(body.parametros.valor).to.eql(\"255\");",
+              "  pm.expect(body.parametros.base_origen).to.eql(10);",
+              "  pm.expect(body.parametros.base_destino).to.eql(2);",
+              "  pm.expect(body.resultado).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Conversión de longitud válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor\": 1000,\n  \"unidad_origen\": \"m\",\n  \"unidad_destino\": \"km\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/conversion-longitud",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "conversion-longitud"
+          ]
+        },
+        "description": "Prueba válida de la carrera Matemáticas."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Los parámetros recibidos coinciden\", function () {",
+              "  pm.response.to.be.json;",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.herramienta).to.eql(\"conversion-longitud\");",
+              "  pm.expect(body.parametros).to.eql({",
+              "    valor: 1000,",
+              "    unidad_origen: \"m\",",
+              "    unidad_destino: \"km\"",
+              "  });",
+              "  pm.expect(body.resultado).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Cálculo de área válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"figura\": \"triangulo\",\n  \"base\": 10,\n  \"altura\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/calculo-area",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "calculo-area"
+          ]
+        },
+        "description": "Prueba válida de la carrera Geometría."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Valida el nombre y los datos recibidos\", function () {",
+              "  pm.response.to.be.json;",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.herramienta).to.eql(\"calculo-area\");",
+              "  pm.expect(body.parametros.figura).to.eql(\"triangulo\");",
+              "  pm.expect(body.parametros.base).to.eql(10);",
+              "  pm.expect(body.parametros.altura).to.eql(5);",
+              "  pm.expect(body.resultado).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Columna de pandeo válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"longitud\": 3,\n  \"modulo_elasticidad\": 200000000000,\n  \"momento_inercia\": 0.0001\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/columna-pandeo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "columna-pandeo"
+          ]
+        },
+        "description": "Prueba válida de la carrera Civil."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"La respuesta contiene JSON válido\", function () {",
+              "  pm.response.to.be.json;",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.herramienta).to.eql(\"columna-pandeo\");",
+              "  pm.expect(body.parametros.longitud).to.eql(3);",
+              "  pm.expect(body.resultado).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Potencia trifásica válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"voltaje\": 400,\n  \"corriente\": 10,\n  \"factor_potencia\": 0.8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/potencia-trifasica",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "potencia-trifasica"
+          ]
+        },
+        "description": "Otra prueba válida de la carrera Eléctrica."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Devuelve los parámetros de potencia trifásica\", function () {",
+              "  pm.response.to.be.json;",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.herramienta).to.eql(\"potencia-trifasica\");",
+              "  pm.expect(body.parametros.voltaje).to.eql(400);",
+              "  pm.expect(body.parametros.corriente).to.eql(10);",
+              "  pm.expect(body.parametros.factor_potencia).to.eql(0.8);",
+              "  pm.expect(body.resultado).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Objeto JSON vacío válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/sin-parametros",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "sin-parametros"
+          ]
+        },
+        "description": "Prueba el comportamiento actual con un objeto vacío."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Acepta un objeto vacío\", function () {",
+              "  pm.response.to.be.json;",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.herramienta).to.eql(\"sin-parametros\");",
+              "  pm.expect(body.parametros).to.eql({});",
+              "  pm.expect(body.resultado).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Ruta inexistente 404",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ruta-inexistente",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ruta-inexistente"
+          ]
+        },
+        "description": "Ruta fuera del prefijo /calcular/."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 404 Not Found\", function () {",
+              "  pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"No contiene JSON válido\", function () {",
+              "  pm.expect(pm.response.text()).to.eql(\"\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - JSON malformado 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{json-malformado",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calcular/suma",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calcular",
+            "suma"
+          ]
+        },
+        "description": "Envía texto que no puede interpretarse como JSON."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Responde 400 Bad Request\", function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"No devuelve un cuerpo JSON\", function () {",
+              "  pm.expect(pm.response.text()).to.eql(\"\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

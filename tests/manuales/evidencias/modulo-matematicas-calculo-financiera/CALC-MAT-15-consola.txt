@@ -1,0 +1,19 @@
+CALC-MAT-15
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import potencias_raices as p
+from chuspacalc.modulos.matematicas.herramienta_calculadora_cientifica import HerramientaCalculadoraCientifica as H
+try: print(p.raiz_cuadrada(-4))
+except Exception as e: print(type(e).__name__, e)
+try: print(H().evaluar_expresion('sqrt(-4)'))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+ErrorValidacion No se puede calcular la raíz cuadrada de un número negativo
+ErrorValidacion Error de dominio o sintaxis: Argumento fuera del dominio de sqrt(-4).
+
+
+STDERR
+(sin salida)

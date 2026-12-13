@@ -1,0 +1,9 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.csv_parser import parse_csv
+print(parse_csv("valido.csv"))
+EOF
+
+--- Salida ---
+[{'nombre': 'José', 'carrera': 'Eléctrica', 'nota': '85'}, {'nombre': 'Ana', 'carrera': 'Civil, Vial', 'nota': '90'}]
+
+Código de salida: 0

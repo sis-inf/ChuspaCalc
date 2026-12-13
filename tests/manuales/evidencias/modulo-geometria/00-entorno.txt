@@ -1,0 +1,8 @@
+Fecha: 2026-12-09 02:12
+SO: MINGW64_NT-10.0-19045 DESKTOP-BB9G8M0 3.6.10-710e5275.x86_64 2026-07-28 09:32 UTC x86_64 Msys
+Python: Python 3.11.2
+PySide6: 6.12.1
+Git: git version 2.55.0.windows.5
+pip: pip 22.3.1 from D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\.venv\Lib\site-packages\pip (python 3.11)
+Rama: test/ejecucion-modulo-geometria
+Commit: 79a3eba33a5b0564d85e9bd8bc1ad724461724aa

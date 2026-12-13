@@ -1,0 +1,15 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_json import exportar_resultado
+datos = {"herramienta": "Ley de Ohm", "nota": "tensión, año, Ω", "resultado": 12.5}
+exportar_resultado(datos, "res.json", sobreescribir=True)
+print(open("res.json", encoding="utf-8").read())
+EOF
+
+--- Salida ---
+{
+  "herramienta": "Ley de Ohm",
+  "nota": "tensión, año, Ω",
+  "resultado": 12.5
+}
+
+Código de salida: 0

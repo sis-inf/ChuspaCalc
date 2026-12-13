@@ -1,0 +1,15 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.csv_parser import parse_csv
+open("vacio.csv", "w").close()
+try:
+    parse_csv("vacio.csv")
+except Exception as e:
+    print(type(e).__name__, "-", e)
+print(parse_csv("vacio.csv", has_header=False))
+EOF
+
+--- Salida ---
+ValueError - El archivo CSV está vacío
+[]
+
+Código de salida: 0

@@ -1,0 +1,6 @@
+# CALC-CIV2-10
+# Fecha: 2026-12-11 01:22:53
+
+----- comando: python -c "from chuspacalc.modulos.civil.area_seccion import area_perfil_i; print(area_perfil_i(0.2, 0.02, 0.3, 0.01))" -----
+0.011
+----- codigo de salida: 0 -----

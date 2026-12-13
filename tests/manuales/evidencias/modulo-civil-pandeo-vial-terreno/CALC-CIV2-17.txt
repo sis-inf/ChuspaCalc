@@ -1,0 +1,6 @@
+# CALC-CIV2-17
+# Fecha: 2026-12-11 01:22:54
+
+----- comando: python -c "from chuspacalc.modulos.civil.diseno_vial import calcular_pendiente; print(calcular_pendiente(105, 100, 200))" -----
+-2.5
+----- codigo de salida: 0 -----

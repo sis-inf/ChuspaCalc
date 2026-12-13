@@ -1,0 +1,19 @@
+CALC-MAT-20
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas.numeros_primos import es_numero_primo as e_p
+from chuspacalc.modulos.matematicas.minimo_comun_multiplo import calcular_mcm as m
+try: print(e_p(2.5))
+except Exception as e: print(type(e).__name__, e)
+try: print(m(4.5, 6))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+ErrorValidacion El argumento debe ser un número entero.
+TypeError Los argumentos deben ser numeros enteros.
+
+
+STDERR
+(sin salida)

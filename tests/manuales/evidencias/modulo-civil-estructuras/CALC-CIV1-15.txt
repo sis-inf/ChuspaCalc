@@ -1,0 +1,6 @@
+# CALC-CIV1-15
+# Fecha: 2026-12-09 01:52:56
+
+----- comando: python -c "from chuspacalc.modulos.civil.viga import calcular_reacciones; print(calcular_reacciones(0.001, 10))" -----
+{'Ra': 5.0, 'Rb': 5.0, 'unidad': 'kN'}
+----- codigo de salida: 0 -----

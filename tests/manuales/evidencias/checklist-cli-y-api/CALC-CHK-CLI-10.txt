@@ -1,0 +1,15 @@
+# CALC-CHK-CLI-10 - REPL opcion invalida
+# Comando: python -m chuspacalc interactivo
+# Fecha: 2026-12-03 23:45:30
+----- salida -----
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\__main__.py", line 6, in <module>
+    main()
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\cli.py", line 238, in main
+    from chuspacalc.cli_interactivo import ejecutar_interactivo
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\cli_interactivo.py", line 10, in <module>
+    from chuspacalc.registry import obtener_herramientas
+ModuleNotFoundError: No module named 'chuspacalc.registry'
+----- codigo de salida: 1 -----

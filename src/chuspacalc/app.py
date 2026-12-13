@@ -94,5 +94,21 @@ def main() -> None:
         sys.exit(1)
 
 
+def despachar() -> None:
+    """
+    Elige la interfaz según los argumentos de la línea de comandos.
+
+    El ejecutable empaquetado se construye desde este módulo: con argumentos
+    ejecuta la CLI (por ejemplo ``--version`` o ``listar``) y sin ellos abre
+    la interfaz gráfica.
+    """
+    if len(sys.argv) > 1:
+        from chuspacalc.cli import main as main_cli
+
+        main_cli()
+    else:
+        main()
+
+
 if __name__ == "__main__":
-    main()
+    despachar()

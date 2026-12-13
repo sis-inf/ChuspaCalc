@@ -1,0 +1,3 @@
+$ python -c "from chuspacalc.modulos.electrica.potencia_trifasica import calcular_potencia_trifasica; print(calcular_potencia_trifasica(400, 10, 1))"
+{'potencia_activa': 6928.203230275509, 'potencia_reactiva': 0.0, 'potencia_aparente': 6928.203230275509}
+Código de salida: 0

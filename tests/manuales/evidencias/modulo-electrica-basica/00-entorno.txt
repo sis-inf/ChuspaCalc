@@ -1,0 +1,5 @@
+﻿Rama: dev (trabajo en test/ejecucion-pruebas-electrica-basica)
+Commit SHA: 0c227fd3405de9d397d9a2301c9bf207987eb464
+SO: Windows-10-10.0.19045-SP0
+Python 3.13.15
+PySide6: 6.12.0

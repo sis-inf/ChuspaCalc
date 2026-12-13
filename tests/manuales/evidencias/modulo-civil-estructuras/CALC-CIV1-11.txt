@@ -1,0 +1,6 @@
+# CALC-CIV1-11
+# Fecha: 2026-12-09 01:52:55
+
+----- comando: python -c "from chuspacalc.modulos.civil.esfuerzo_axial import calcular_esfuerzo_axial; print(calcular_esfuerzo_axial(-50000, 0.002))" -----
+-25000000.0
+----- codigo de salida: 0 -----

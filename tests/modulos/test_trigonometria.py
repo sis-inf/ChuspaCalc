@@ -6,6 +6,7 @@ fuera de dominio.
 
 import pytest
 
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 from chuspacalc.modulos.matematicas.trigonometria import (
     arcocoseno,
     arcoseno,
@@ -68,3 +69,48 @@ def test_arcocoseno_de_menos_2_lanza_value_error():
 def test_arcotangente_de_1_es_45_grados():
     # atan(1) = 45° (el resultado se devuelve en grados)
     assert arcotangente(1) == pytest.approx(45.0)
+
+
+@pytest.mark.parametrize("funcion", [seno, coseno, tangente, arcoseno, arcocoseno, arcotangente])
+@pytest.mark.parametrize("valor", [True, False])
+def test_rechaza_booleanos(funcion, valor):
+    with pytest.raises(ErrorValidacion):
+        funcion(valor)
+
+
+@pytest.mark.parametrize(
+    "angulo, resultado",
+    [
+        (360 * 10**15 + 30, 0.5),
+        (-(360 * 10**15 + 30), -0.5),
+    ],
+)
+def test_seno_de_angulos_grandes_conserva_precision(angulo, resultado):
+    assert seno(angulo) == pytest.approx(resultado)
+
+
+@pytest.mark.parametrize(
+    "funcion, angulo, resultado",
+    [
+        (seno, 360 * 10**15 + 30, 0.5),
+        (coseno, 360 * 10**15 + 60, 0.5),
+        (tangente, 180 * 10**15 + 45, 1.0),
+    ],
+)
+def test_funciones_trigonometricas_conservan_periodicidad(funcion, angulo, resultado):
+    assert funcion(angulo) == pytest.approx(resultado)
+
+
+@pytest.mark.parametrize(
+    "funcion, angulo",
+    [
+        (seno, 30),
+        (coseno, 60),
+        (tangente, 45),
+    ],
+)
+def test_funciones_trigonometricas_conservan_periodicidad_normal(funcion, angulo):
+    periodo = 360 if funcion != tangente else 180
+
+    assert funcion(angulo + periodo * 10**6) == pytest.approx(funcion(angulo))
+    assert funcion(angulo - periodo * 10**6) == pytest.approx(funcion(angulo))

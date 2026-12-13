@@ -1,0 +1,18 @@
+$ cd ~/calc-io && python - <<'EOF'
+import os
+from chuspacalc.io.exportador_json import exportar_resultado
+for datos, ruta in [({"v": {1, 2}}, "malo.json"), ([1, 2], "malo.json"), ({"v": 1}, "  ")]:
+    try:
+        exportar_resultado(datos, ruta)
+    except Exception as e:
+        print(type(e).__name__, "-", e)
+print("existe malo.json:", os.path.exists("malo.json"))
+EOF
+
+--- Salida ---
+ErrorValidacion - Los datos no se pueden serializar a JSON: Object of type set is not JSON serializable
+ErrorTipoExportacion - Se esperaba un dict, se recibió list
+ErrorValidacion - La ruta del archivo no puede estar vacía
+existe malo.json: False
+
+Código de salida: 0

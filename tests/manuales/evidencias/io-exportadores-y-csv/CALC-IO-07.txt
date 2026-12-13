@@ -1,0 +1,14 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_markdown import exportar_tabla
+for args in [("T", ["a", "b"], [["1"]]), ("", ["a"], [["1"]])]:
+    try:
+        exportar_tabla(*args)
+    except Exception as e:
+        print(type(e).__name__, "-", e)
+EOF
+
+--- Salida ---
+ErrorValidacion - La fila 1 no coincide con los encabezados
+ErrorValidacion - titulo debe ser texto válido
+
+Código de salida: 0

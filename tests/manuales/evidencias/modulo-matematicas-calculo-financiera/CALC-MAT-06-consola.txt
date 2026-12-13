@@ -1,0 +1,21 @@
+CALC-MAT-06
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import numeros_complejos as c
+try: print(c.sumar(3+4j, 1-2j))
+except Exception as e: print(type(e).__name__, e)
+try: print(c.multiplicar(3+4j, 1-2j))
+except Exception as e: print(type(e).__name__, e)
+try: print(c.modulo(3+4j))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+(4+2j)
+(11-2j)
+5.0
+
+
+STDERR
+(sin salida)

@@ -1,0 +1,22 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_latex import exportar_tabla
+print(exportar_tabla({"I": 2, "R": 5}, 10, formula=r"V = I \cdot R"))
+EOF
+
+--- Salida ---
+\begin{tabular}{|l|l|}
+\hline
+Parámetro & Valor \\
+\hline
+I & 2 \\
+R & 5 \\
+\hline
+Resultado & 10 \\
+\hline
+\end{tabular}
+
+\[
+V = I \cdot R
+\]
+
+Código de salida: 0

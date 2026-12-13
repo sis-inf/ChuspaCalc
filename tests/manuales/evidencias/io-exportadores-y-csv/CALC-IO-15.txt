@@ -1,0 +1,17 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.csv_parser import parse_csv
+open("puntoycoma.csv", "w", encoding="utf-8").write("nombre;nota\nAna;90\n")
+print(parse_csv("puntoycoma.csv"))
+print(parse_csv("puntoycoma.csv", delimiter=";"))
+try:
+    parse_csv("puntoycoma.csv", delimiter=";;")
+except Exception as e:
+    print(type(e).__name__, "-", e)
+EOF
+
+--- Salida ---
+[{'nombre;nota': 'Ana;90'}]
+[{'nombre': 'Ana', 'nota': '90'}]
+ValueError - delimiter debe tener un carácter distinto de un salto de línea o NUL
+
+Código de salida: 0
