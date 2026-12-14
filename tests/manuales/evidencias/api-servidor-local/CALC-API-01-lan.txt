@@ -1,0 +1,10 @@
+curl.exe : curl: (7) Failed to connect to
+10.252.117.242 port 8000 after 2025 ms: Could not
+connect to server
+En línea: 19 Carácter: 3
++   curl.exe -sS -i @a 2>&1 | Out-File -Encoding utf8
+"$ev\$id.txt"
++   ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (7)
+   Faile...nnect to server:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError

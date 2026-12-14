@@ -1,0 +1,37 @@
+Servidor iniciado en http://localhost:8000
+127.0.0.1 - - [11/Dec/2026 10:31:58] "POST /calcular/conversion-bases HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:31:58] "POST /calcular/ley-ohm HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:31:58] "POST /calcular/conversion-bases HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:31:59] "POST /calcular/conversion-bases HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:31:59] "POST /calcular/conversion-bases HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:31:59] "POST /calcular/conversion-bases HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:31:59] "POST /calcular/herramienta-inexistente HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:33:11] "POST /otra-ruta HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 10:33:11] "POST /calcular HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 10:33:11] "POST /calcular/conversion-bases HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:33:12] "POST /calcular/conversion-bases HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:33:12] "POST /calcular/conversion-bases HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:33:12] "POST /calcular/conversion-bases HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:33:12] code 501, message Unsupported method ('GET')
+127.0.0.1 - - [11/Dec/2026 10:33:12] "GET /calcular/conversion-bases HTTP/1.1" 501 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56780)
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\HP\ChuspaCalc\src\chuspacalc\api\servidor_local.py", line 54, in do_POST
+    parametros = json.loads(datos.decode("utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+----------------------------------------
+127.0.0.1 - - [11/Dec/2026 10:34:22] "POST /calcular/conversion-bases HTTP/1.1" 200 -
