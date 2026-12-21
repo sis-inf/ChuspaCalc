@@ -1,0 +1,5 @@
+{
+  "herramienta": "Ley de Ohm",
+  "parametros": {},
+  "resultado": null
+}

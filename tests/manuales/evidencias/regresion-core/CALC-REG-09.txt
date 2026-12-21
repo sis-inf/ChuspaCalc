@@ -1,0 +1,4 @@
+{
+  "resistencia": 4.0,
+  "unidad_r": "Ω"
+}
