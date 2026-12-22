@@ -30,12 +30,13 @@ def main() -> None:
     3. Descubre las herramientas disponibles.
     4. Crea la ventana principal.
     5. Crea el cargador de herramientas.
-    6. Construye el menú dinámico.
-    7. Conecta el menú Acerca de.
-    8. Muestra la ventana e inicia el event loop.
+    6. Conecta los atajos de herramientas recientes.
+    7. Construye el menú dinámico.
+    8. Conecta el menú Acerca de.
+    9. Muestra la ventana e inicia el event loop.
 
     Returns:
-        None. El proceso termina con `sys.exit` al cerrar la aplicación
+        None. El proceso termina con sys.exit al cerrar la aplicación
         (código 0) o si ocurre un error fatal al arrancar (código 1).
     """
     configurar_logging()
@@ -60,11 +61,32 @@ def main() -> None:
         ventana = VentanaPrincipal()
         cargador = CargadorHerramienta(ventana)
 
+        # Mantener las últimas nueve herramientas utilizadas.
+        recientes: list[type] = []
+
+        def seleccionar_herramienta(clase: type) -> None:
+            """Carga la herramienta y la registra como reciente."""
+            cargador.cargar(clase)
+
+            if clase in recientes:
+                recientes.remove(clase)
+
+            recientes.insert(0, clase)
+            del recientes[9:]
+
+        def cargar_herramienta_reciente(indice: int) -> None:
+            """Carga una herramienta según su posición en recientes."""
+            if 0 <= indice < len(recientes):
+                cargador.cargar(recientes[indice])
+
+        # Conectar los atajos Ctrl+1 a Ctrl+9.
+        ventana.conectar_atajos_recientes(cargar_herramienta_reciente)
+
         # Construir menú dinámico
         construir_menu(
             ventana,
             por_carrera,
-            callback_seleccion=lambda clase: cargador.cargar(clase),
+            callback_seleccion=seleccionar_herramienta,
         )
 
         # Conectar Acerca de
@@ -98,9 +120,9 @@ def despachar() -> None:
     """
     Elige la interfaz según los argumentos de la línea de comandos.
 
-    El ejecutable empaquetado se construye desde este módulo: con argumentos
-    ejecuta la CLI (por ejemplo ``--version`` o ``listar``) y sin ellos abre
-    la interfaz gráfica.
+   El ejecutable empaquetado se construye desde este módulo: con argumentos
+ejecuta la CLI (por ejemplo ``--version`` o ``listar``) y sin ellos abre
+la interfaz gráfica.
     """
     if len(sys.argv) > 1:
         from chuspacalc.cli import main as main_cli
