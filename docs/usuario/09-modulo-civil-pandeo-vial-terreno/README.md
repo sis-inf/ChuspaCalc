@@ -23,6 +23,17 @@ Al terminar sabrás:
 
 > **Importante:** este módulo contiene tres herramientas gráficas: Carga Crítica de Euler, Combinación de cargas y Diseño Vial. Las funciones de áreas, secciones, terreno y excavación se utilizan desde Python en la terminal; no tienen una ventana independiente en el menú.
 
+
+## Navegación del manual
+
+Este capítulo forma parte del [Manual de Usuario de ChuspaCalc](../README.md).
+
+Para complementar su contenido, puedes consultar:
+
+- [Capítulo 03 — Modo CLI y comandos](../03-modo-cli-y-comandos/README.md): uso de ChuspaCalc desde la terminal.
+- [Capítulo 08 — Módulo civil: estructuras](../08-modulo-civil-estructuras/README.md): otras herramientas de Ingeniería Civil.
+- [Capítulo 18 — Solución de problemas y FAQ](../18-solucion-de-problemas-y-faq/README.md): solución de errores frecuentes.
+
 ## 2. Cómo abrir las herramientas
 
 ### 2.1 Abrir la aplicación gráfica
@@ -57,6 +68,31 @@ Actualmente se muestran las siguientes herramientas:
 - Activar el entorno virtual antes de ejecutar la aplicación.
 - Utilizar valores numéricos válidos y respetar las unidades indicadas.
 - Las capturas incluidas en esta documentación corresponden a pruebas realizadas en la aplicación gráfica.
+
+
+### 2.4 Consulta de las herramientas desde la terminal (CLI)
+
+Las herramientas civiles también aparecen en el listado de comandos de ChuspaCalc. Sin embargo, su presencia en la CLI no significa que permitan ejecutar cálculos mediante argumentos desde la terminal.
+
+Para consultar las herramientas disponibles en la carrera Civil, ejecuta:
+
+```bash
+PYTHONPATH=src python -m chuspacalc listar --carrera civil
+```
+
+También puedes consultar la descripción de cada herramienta:
+
+```bash
+PYTHONPATH=src python -m chuspacalc "Carga Crítica de Euler"
+PYTHONPATH=src python -m chuspacalc "Combinación de cargas"
+PYTHONPATH=src python -m chuspacalc "Diseño Vial"
+```
+
+Estos comandos muestran el nombre y la descripción de cada herramienta.
+
+**Importante:** actualmente, los cálculos de Carga Crítica de Euler, Combinación de cargas y Diseño Vial se realizan desde la aplicación gráfica. La CLI permite consultar estas herramientas, pero no ejecutar sus cálculos mediante parámetros.
+
+Para conocer el funcionamiento general de la línea de comandos y las herramientas que sí permiten realizar cálculos desde ella, consulta el [Capítulo 03 — Modo CLI y comandos](../03-modo-cli-y-comandos/README.md).
 
 ## 3. Carga crítica de Euler (pandeo de columnas)
 
@@ -610,7 +646,7 @@ source .venv/Scripts/activate
 Después puedes ejecutar el siguiente ejemplo:
 
 ```bash
-PYTHONPATH=src python -c "PYTHONPATH=src python -c "from chuspacalc.modulos.civil.area_seccion import area_rectangular, momento_inercia_rectangular, radio_giro; A=area_rectangular(0.20, 0.40); I=momento_inercia_rectangular(0.20, 0.40); print('Área:', A); print('Momento de inercia:', I); print('Radio de giro:', radio_giro(I, A))""
+PYTHONPATH=src python -c "from chuspacalc.modulos.civil.area_seccion import area_rectangular, momento_inercia_rectangular, radio_giro; A=area_rectangular(0.20, 0.40); I=momento_inercia_rectangular(0.20, 0.40); print('Área:', A); print('Momento de inercia:', I); print('Radio de giro:', radio_giro(I, A))"
 ```
 
 El comando realiza los tres cálculos utilizando las dimensiones del ejemplo anterior.
@@ -744,7 +780,7 @@ source .venv/Scripts/activate
 **a) Calcular el volumen por áreas extremas promedio**
 
 ```bash
-PYTHONPATH=src python -c "from chuspacalc.modulos.civil.volumen_excavacion import calcular_volumen_excavacion; print(volumen_areas_extremas(12, 18, 20))"
+PYTHONPATH=src python -c "from chuspacalc.modulos.civil.terreno import volumen_areas_extremas; print(volumen_areas_extremas(12, 18, 20))"
 ```
 
 Resultado esperado:
