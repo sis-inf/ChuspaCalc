@@ -32,6 +32,7 @@ Para complementar su contenido, puedes consultar:
 
 - [Capítulo 03 — Modo CLI y comandos](../03-modo-cli-y-comandos/README.md): uso de ChuspaCalc desde la terminal.
 - [Capítulo 08 — Módulo civil: estructuras](../08-modulo-civil-estructuras/README.md): otras herramientas de Ingeniería Civil.
+- [Capítulo 10 — Capítulo siguiente: eléctrica básica](../10-modulo-electrica-basica/README.md).
 - [Capítulo 18 — Solución de problemas y FAQ](../18-solucion-de-problemas-y-faq/README.md): solución de errores frecuentes.
 
 ## 2. Cómo abrir las herramientas
@@ -102,17 +103,17 @@ La herramienta permite calcular la carga crítica de una columna antes de que se
 
 El cálculo utiliza la fórmula de Euler:
 
-\[
+$$
 P_{cr}=\frac{\pi^2EI}{(KL)^2}
-\]
+$$
 
 Donde:
 
-- \(P_{cr}\): carga crítica de pandeo, expresada en Newtons (N).
-- \(E\): módulo de elasticidad del material, expresado en Pa.
-- \(I\): momento de inercia de la sección transversal, expresado en m⁴.
-- \(L\): longitud de la columna, expresada en metros (m).
-- \(K\): factor de longitud efectiva, según las condiciones de apoyo.
+- $P_{cr}$: carga crítica de pandeo, expresada en Newtons (N).
+- $E$: módulo de elasticidad del material, expresado en Pa.
+- $I$: momento de inercia de la sección transversal, expresado en m⁴.
+- $L$: longitud de la columna, expresada en metros (m).
+- $K$: factor de longitud efectiva, según las condiciones de apoyo.
 
 ### 3.2 Condiciones de apoyo
 
@@ -132,7 +133,7 @@ El factor K modifica la longitud efectiva de la columna y, por tanto, influye di
 Para utilizar la herramienta desde la aplicación gráfica:
 
 1. Abrir la aplicación de ChuspaCalc.
-2. Seleccionar la herramienta **Carga Crítica de Euler**.
+2. En el menú **Carrera → Ingeniería Civil**, seleccionar **Carga Crítica de Euler**.
 3. Introducir el módulo de elasticidad del material en Pa.
 4. Introducir el momento de inercia en m⁴.
 5. Introducir la longitud de la columna en metros.
@@ -149,30 +150,32 @@ Se desea calcular la carga crítica de una columna de acero con las siguientes c
 | Parámetro | Valor |
 |---|---:|
 | Módulo de elasticidad (E) | 200 × 10⁹ Pa |
-| Momento de inercia (I) | 8.33 × 10⁻⁶ m⁴ |
-| Longitud (L) | 3 m |
+| Momento de inercia (I) | 1 × 10⁻⁴ m⁴ |
+| Longitud (L) | 4 m |
 | Condición de apoyo | Biarticulada |
 | Factor K | 1.0 |
 
 Aplicando la fórmula de Euler:
 
-\[
-P_{cr}=\frac{\pi^2(200\times10^9)(8.33\times10^{-6})}{(1.0\times3)^2}
-\]
+$$
+P_{cr}=\frac{\pi^2(200\times10^9)(1\times10^{-4})}{(1.0\times4)^2}
+$$
 
 **Resultado obtenido:**
 
-\[
-P_{cr}=1.8270\times10^6\ N
-\]
+$$
+P_{cr}=1.2337\times10^7\ N
+$$
 
-La carga crítica calculada es aproximadamente 1.827.000 N.
+La carga crítica calculada es aproximadamente 12.337.000 N (la aplicación muestra 1.2337e+07).
 
 ### 3.5 Resultado en la aplicación gráfica
 
 La siguiente imagen muestra el resultado obtenido al introducir los valores del ejemplo anterior:
 
-![Resultado de la herramienta de Euler](img/euler-biarticulada.png)
+![Ventana de Carga Crítica de Euler con E = 200e9, I = 1e-4, L = 4 y resultado 1.2337e+07 N](./captura-01-euler-biarticulada.png)
+
+En la captura se ven los campos de módulo de elasticidad, momento de inercia y longitud, la condición de apoyo, los botones **Calcular** y **Limpiar**, y el resultado 1.2337e+07 en **Carga crítica (N)**.
 
 ## 4. Combinación de cargas (LRFD y ASD)
 
@@ -187,8 +190,8 @@ Se consideran dos métodos de combinación:
 
 Donde:
 
-- \(D\): carga muerta o permanente.
-- \(L\): carga viva o variable.
+- $D$: carga muerta o permanente.
+- $L$: carga viva o variable.
 
 ### 4.2 Métodos de combinación
 
@@ -196,23 +199,23 @@ Donde:
 
 La combinación implementada utiliza la siguiente expresión:
 
-\[
+$$
 U=1.2D+1.6L
-\]
+$$
 
 Donde:
 
-- \(U\): carga última combinada.
-- \(D\): carga muerta.
-- \(L\): carga viva.
+- $U$: carga última combinada.
+- $D$: carga muerta.
+- $L$: carga viva.
 
 **b) Método ASD**
 
 La combinación básica implementada utiliza:
 
-\[
+$$
 U=D+L
-\]
+$$
 
 Este método suma directamente las cargas muerta y viva.
 
@@ -225,13 +228,13 @@ La herramienta gráfica permite realizar la combinación de cargas mediante el m
 Para utilizarla:
 
 1. Abrir la aplicación gráfica de ChuspaCalc.
-2. Seleccionar la herramienta **Combinación de cargas**.
+2. En el menú **Carrera → Ingeniería Civil**, seleccionar **Combinación de cargas**.
 3. Introducir el valor de la carga muerta (D), en kN.
 4. Introducir el valor de la carga viva (L), en kN.
 5. Presionar el botón **Calcular**.
 6. Revisar el resultado de la combinación en kN.
 
-La aplicación también dispone de un botón **Limpiar** para borrar los valores introducidos y realizar un nuevo cálculo.
+Para un nuevo cálculo, cambia los valores y presiona **Calcular** otra vez.
 
 ### 4.4 Ejemplo práctico
 
@@ -246,41 +249,41 @@ Se desea calcular la combinación de cargas de una estructura que presenta los s
 
 Aplicando la fórmula:
 
-\[
+$$
 U=1.2D+1.6L
-\]
+$$
 
 Reemplazando los valores:
 
-\[
+$$
 U=1.2(100)+1.6(50)
-\]
+$$
 
-\[
+$$
 U=120+80
-\]
+$$
 
-\[
+$$
 \boxed{U=200\ kN}
-\]
+$$
 
 **b) Cálculo mediante ASD**
 
 Aplicando la fórmula:
 
-\[
+$$
 U=D+L
-\]
+$$
 
 Reemplazando los valores:
 
-\[
+$$
 U=100+50
-\]
+$$
 
-\[
+$$
 \boxed{U=150\ kN}
-\]
+$$
 
 **Resultados obtenidos:**
 
@@ -293,7 +296,9 @@ U=100+50
 
 La siguiente imagen muestra el resultado obtenido en la aplicación gráfica utilizando el método LRFD y los valores del ejemplo anterior:
 
-![Resultado de la combinación de cargas LRFD](img/combinacion-cargas-lrfd.png)
+![Ventana de Combinación de cargas con 100 kN de carga muerta, 50 kN de carga viva y resultado de 200 kN](./captura-02-combinacion-cargas.png)
+
+En la captura se ven los campos **Carga muerta** (100,00 kN) y **Carga viva** (50,00 kN), el botón **Calcular** y el texto «Carga última de diseño: 200.00 kN».
 
 ### 4.6 Consideraciones y limitaciones
 
@@ -320,44 +325,38 @@ Los parámetros calculados son:
 
 La pendiente se calcula mediante la diferencia entre la elevación final y la elevación inicial, dividida entre la distancia horizontal:
 
-\[
+$$
 P=\frac{H_f-H_i}{D}\times100
-\]
+$$
 
 Donde:
 
-- \(P\): pendiente expresada en porcentaje (%).
-- \(H_f\): elevación final, en metros.
-- \(H_i\): elevación inicial, en metros.
-- \(D\): distancia horizontal, en metros.
+- $P$: pendiente expresada en porcentaje (%).
+- $H_f$: elevación final, en metros.
+- $H_i$: elevación inicial, en metros.
+- $D$: distancia horizontal, en metros.
 
 **b) Cálculo del peralte**
 
-La herramienta utiliza la siguiente expresión:
-
-\[
-e=\frac{v^2}{127R}-f
-\]
+La herramienta convierte la velocidad de km/h a m/s y aplica:
 
 Donde:
 
-- \(e\): peralte calculado.
-- \(v\): velocidad de diseño, en km/h.
-- \(R\): radio de la curva horizontal, en metros.
-- \(f\): factor de fricción lateral.
+- $e$: peralte calculado.
+- $v$: velocidad de diseño, en km/h.
+- $R$: radio de la curva horizontal, en metros.
+- $f$: factor de fricción lateral.
 
-La velocidad se convierte internamente de km/h a m/s para realizar el cálculo físico equivalente:
-
-\[
+$$
 e=\frac{(v/3.6)^2}{9.81R}-f
-\]
+$$
 
 ### 5.3 Uso de la herramienta gráfica
 
 Para utilizar la herramienta:
 
 1. Abrir la aplicación gráfica de ChuspaCalc.
-2. Seleccionar la herramienta **Diseño Vial**.
+2. En el menú **Carrera → Ingeniería Civil**, seleccionar **Diseño Vial**.
 3. Introducir la elevación inicial, en metros.
 4. Introducir la elevación final, en metros.
 5. Introducir la distancia horizontal, en metros.
@@ -386,41 +385,41 @@ Se desea calcular la pendiente de un tramo de carretera y el peralte de una curv
 
 Aplicando la fórmula:
 
-\[
+$$
 P=\frac{H_f-H_i}{D}\times100
-\]
+$$
 
 Reemplazando los valores:
 
-\[
+$$
 P=\frac{105-100}{200}\times100
-\]
+$$
 
-\[
+$$
 P=\frac{5}{200}\times100
-\]
+$$
 
-\[
+$$
 \boxed{P=2.50\%}
-\]
+$$
 
 **b) Cálculo del peralte**
 
 Aplicando la fórmula:
 
-\[
+$$
 e=\frac{(v/3.6)^2}{9.81R}-f
-\]
+$$
 
 Reemplazando los valores:
 
-\[
+$$
 e=\frac{(60/3.6)^2}{9.81(120)}-0.15
-\]
+$$
 
-\[
+$$
 \boxed{e\approx0.0860}
-\]
+$$
 
 **Resultados obtenidos:**
 
@@ -433,7 +432,9 @@ e=\frac{(60/3.6)^2}{9.81(120)}-0.15
 
 La siguiente imagen muestra el resultado obtenido al introducir los valores del ejemplo anterior:
 
-![Resultado de la herramienta de Diseño Vial](img/diseno-vial-calculo.png)
+![Ventana de Diseño Vial con pendiente 2.50 % y peralte 0.0860](./captura-03-diseno-vial.png)
+
+En la captura se ven los seis campos de datos, los botones **Calcular** y **Limpiar**, y el resultado «PENDIENTE: 2.50% | PERALTE: 0.0860».
 
 ### 5.6 Consideraciones y limitaciones
 
@@ -470,64 +471,64 @@ Estas funciones permiten trabajar con:
 
 Permite calcular el área de una sección rectangular mediante su base y altura.
 
-\[
+$$
 A=b\times h
-\]
+$$
 
 Donde:
 
-- \(A\): área de la sección.
-- \(b\): base.
-- \(h\): altura.
+- $A$: área de la sección.
+- $b$: base.
+- $h$: altura.
 
 **b) Área circular**
 
 Calcula el área de una sección circular a partir de su radio.
 
-\[
+$$
 A=\pi r^2
-\]
+$$
 
 Donde:
 
-- \(A\): área circular.
-- \(r\): radio de la sección.
+- $A$: área circular.
+- $r$: radio de la sección.
 
 **c) Área circular hueca**
 
 Permite calcular el área de una sección circular que tiene un espacio vacío en su interior.
 
-\[
+$$
 A=\pi(R^2-r^2)
-\]
+$$
 
 Donde:
 
-- \(R\): radio exterior.
-- \(r\): radio interior.
+- $R$: radio exterior.
+- $r$: radio interior.
 
 **d) Área de perfil I**
 
 Calcula el área de un perfil estructural tipo I mediante la suma de las áreas de sus dos alas y su alma.
 
-\[
+$$
 A=2(b_a e_a)+h_a e_a'
-\]
+$$
 
 Donde:
 
-- \(b_a\): ancho de las alas.
-- \(e_a\): espesor de las alas.
-- \(h_a\): altura del alma.
-- \(e_a'\): espesor del alma.
+- $b_a$: ancho de las alas.
+- $e_a$: espesor de las alas.
+- $h_a$: altura del alma.
+- $e_a'$: espesor del alma.
 
 **e) Área de perfil T**
 
 Calcula el área de un perfil tipo T mediante la suma del área del ala y del alma.
 
-\[
+$$
 A=b_a e_a+h_a e_a'
-\]
+$$
 
 ### 6.3 Momento de inercia y radio de giro
 
@@ -535,15 +536,15 @@ A=b_a e_a+h_a e_a'
 
 La función permite calcular el momento de inercia de un rectángulo respecto a su eje centroidal horizontal:
 
-\[
+$$
 I=\frac{bh^3}{12}
-\]
+$$
 
 Donde:
 
-- \(I\): momento de inercia.
-- \(b\): base.
-- \(h\): altura.
+- $I$: momento de inercia.
+- $b$: base.
+- $h$: altura.
 
 **b) Momento de inercia de perfil I**
 
@@ -551,30 +552,30 @@ La función calcula el momento de inercia de un perfil I considerando el alma, l
 
 Para ello utiliza el teorema de ejes paralelos:
 
-\[
+$$
 I=I_{\text{alma}}+2(I_{\text{ala}}+A_{\text{ala}}d^2)
-\]
+$$
 
 Donde:
 
-- \(I_{\text{alma}}\): momento de inercia del alma.
-- \(I_{\text{ala}}\): momento de inercia de una de las alas.
-- \(A_{\text{ala}}\): área de una de las alas.
-- \(d\): distancia entre el centroide del ala y el eje centroidal del perfil.
+- $I_{\text{alma}}$: momento de inercia del alma.
+- $I_{\text{ala}}$: momento de inercia de una de las alas.
+- $A_{\text{ala}}$: área de una de las alas.
+- $d$: distancia entre el centroide del ala y el eje centroidal del perfil.
 
 **c) Radio de giro**
 
 Permite calcular el radio de giro de una sección a partir de su momento de inercia y su área:
 
-\[
+$$
 r_g=\sqrt{\frac{I}{A}}
-\]
+$$
 
 Donde:
 
-- \(r_g\): radio de giro.
-- \(I\): momento de inercia.
-- \(A\): área de la sección.
+- $r_g$: radio de giro.
+- $I$: momento de inercia.
+- $A$: área de la sección.
 
 ### 6.4 Ejemplo práctico
 
@@ -587,45 +588,45 @@ Se desea calcular el área, el momento de inercia y el radio de giro de una secc
 
 **a) Cálculo del área**
 
-\[
+$$
 A=b\times h
-\]
+$$
 
-\[
+$$
 A=0.20\times0.40
-\]
+$$
 
-\[
+$$
 \boxed{A=0.08\ m^2}
-\]
+$$
 
 **b) Cálculo del momento de inercia**
 
-\[
+$$
 I=\frac{bh^3}{12}
-\]
+$$
 
-\[
+$$
 I=\frac{0.20(0.40)^3}{12}
-\]
+$$
 
-\[
+$$
 \boxed{I=0.00106667\ m^4}
-\]
+$$
 
 **c) Cálculo del radio de giro**
 
-\[
+$$
 r_g=\sqrt{\frac{I}{A}}
-\]
+$$
 
-\[
+$$
 r_g=\sqrt{\frac{0.00106667}{0.08}}
-\]
+$$
 
-\[
+$$
 \boxed{r_g\approx0.11547\ m}
-\]
+$$
 
 **Resultados obtenidos:**
 
@@ -681,16 +682,16 @@ Este método permite estimar el volumen de terreno comprendido entre dos seccion
 
 La fórmula utilizada es:
 
-\[
+$$
 V=\frac{A_1+A_2}{2}\times L
-\]
+$$
 
 Donde:
 
-- \(V\): volumen de terreno, expresado en m³.
-- \(A_1\): área de la primera sección transversal, expresada en m².
-- \(A_2\): área de la segunda sección transversal, expresada en m².
-- \(L\): distancia entre las dos secciones, expresada en metros.
+- $V$: volumen de terreno, expresado en m³.
+- $A_1$: área de la primera sección transversal, expresada en m².
+- $A_2$: área de la segunda sección transversal, expresada en m².
+- $L$: distancia entre las dos secciones, expresada en metros.
 
 ### 7.3 Ejemplo práctico: volumen por áreas extremas
 
@@ -704,23 +705,23 @@ Se desea calcular el volumen de terreno entre dos secciones transversales con lo
 
 Aplicando la fórmula:
 
-\[
+$$
 V=\frac{A_1+A_2}{2}\times L
-\]
+$$
 
 Reemplazando los valores:
 
-\[
+$$
 V=\frac{12+18}{2}\times20
-\]
+$$
 
-\[
+$$
 V=15\times20
-\]
+$$
 
-\[
+$$
 \boxed{V=300\ m^3}
-\]
+$$
 
 **Resultado obtenido:** el volumen estimado de terreno es de 300 m³.
 
@@ -730,16 +731,16 @@ Esta función permite calcular el volumen de una excavación con forma de prisma
 
 La fórmula utilizada es:
 
-\[
+$$
 V=L\times A\times P
-\]
+$$
 
 Donde:
 
-- \(V\): volumen de excavación, expresado en m³.
-- \(L\): longitud de la excavación, en metros.
-- \(A\): ancho de la excavación, en metros.
-- \(P\): profundidad de la excavación, en metros.
+- $V$: volumen de excavación, expresado en m³.
+- $L$: longitud de la excavación, en metros.
+- $A$: ancho de la excavación, en metros.
+- $P$: profundidad de la excavación, en metros.
 
 ### 7.5 Ejemplo práctico: volumen de excavación
 
@@ -753,19 +754,19 @@ Se desea calcular el volumen de una excavación rectangular con las siguientes d
 
 Aplicando la fórmula:
 
-\[
+$$
 V=L\times A\times P
-\]
+$$
 
 Reemplazando los valores:
 
-\[
+$$
 V=10\times4\times2.5
-\]
+$$
 
-\[
+$$
 \boxed{V=100\ m^3}
-\]
+$$
 
 **Resultado obtenido:** el volumen de excavación es de 100 m³.
 
@@ -851,7 +852,7 @@ Las funciones del módulo civil realizan diferentes comprobaciones sobre los dat
 El módulo civil contiene herramientas de cálculo básico y presenta las siguientes limitaciones:
 
 - La herramienta de Euler utiliza la fórmula clásica de pandeo y no contempla todos los factores que intervienen en el diseño real de una columna.
-- La combinación LRFD implementada utiliza la expresión simplificada \(U=1.2D+1.6L\).
+- La combinación LRFD implementada utiliza la expresión simplificada $U=1.2D+1.6L$.
 - La combinación ASD está disponible como función de Python, pero no cuenta con una ventana gráfica independiente.
 - Los factores de mayoración de la función LRFD no cuentan actualmente con una validación específica para comprobar que sean positivos.
 - El diseño vial realiza cálculos básicos de pendiente y peralte, pero no constituye un diseño geométrico vial completo.
@@ -920,7 +921,7 @@ Para consultar el funcionamiento y las pruebas del módulo civil, se pueden revi
 | `src/chuspacalc/modulos/civil/` | Contiene las funciones y módulos de cálculo civil. |
 | `tests/` | Contiene las pruebas automatizadas del proyecto. |
 | `tests/reportes/ejecucion-modulo-civil-pandeo-vial-terreno.md` | Contiene los casos de prueba manuales, sus resultados y las observaciones identificadas. |
-| `docs/usuario/09-modulo-civil-pandeo-vial-terreno/img/` | Contiene las capturas utilizadas en este capítulo. |
+| `docs/usuario/09-modulo-civil-pandeo-vial-terreno/` | Contiene las capturas utilizadas en este capítulo. |
 
 ### 9.3 Recomendaciones finales
 
