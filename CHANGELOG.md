@@ -147,6 +147,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - refactor(minimo_comun_multiplo): validación de argumentos enteros (rechazo de bool, float, NaN, infinitos y tipos no numéricos) mediante ErrorValidacion y anotaciones de tipo completas (#2008).
 - refactor(rango_estadistico): validación de listas, elementos no numéricos, NaN, infinitos y resultados desbordados mediante ErrorValidacion y anotaciones de tipo completas (#1972).
 - refactor(figuras_compuestas): validación de parámetros numéricos finitos y positivos mediante ErrorValidacion y anotaciones de tipo completas en herramienta_figuras_compuestas (#1982).
+- refactor(herramienta_correccion_fp): validar parámetros numéricos y rangos mediante ErrorValidacion y completar anotaciones de tipo (#1960).
 
 ### Security
 - security(evaluators): sustitución de evaluación dinámica insegura por evaluadores matemáticos y lógicos con listas blancas y límites de complejidad
