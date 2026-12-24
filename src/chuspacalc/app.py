@@ -30,13 +30,12 @@ def main() -> None:
     3. Descubre las herramientas disponibles.
     4. Crea la ventana principal.
     5. Crea el cargador de herramientas.
-    6. Conecta los atajos de herramientas recientes.
-    7. Construye el menú dinámico.
-    8. Conecta el menú Acerca de.
-    9. Muestra la ventana e inicia el event loop.
+    6. Construye el menú dinámico.
+    7. Conecta el menú Acerca de.
+    8. Muestra la ventana e inicia el event loop.
 
     Returns:
-        None. El proceso termina con sys.exit al cerrar la aplicación
+        None. El proceso termina con `sys.exit` al cerrar la aplicación
         (código 0) o si ocurre un error fatal al arrancar (código 1).
     """
     configurar_logging()
@@ -118,9 +117,9 @@ def main() -> None:
 
 def despachar() -> None:
     """
-        Elige la interfaz según los argumentos de la línea de comandos.
+    Elige la interfaz según los argumentos de la línea de comandos.
 
-       El ejecutable empaquetado se construye desde este módulo: con argumentos
+    El ejecutable empaquetado se construye desde este módulo: con argumentos
     ejecuta la CLI (por ejemplo ``--version`` o ``listar``) y sin ellos abre
     la interfaz gráfica.
     """
