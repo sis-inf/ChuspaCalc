@@ -12,6 +12,7 @@ from typing import NamedTuple
 
 import argcomplete
 
+from chuspacalc import __version__
 from chuspacalc.core.herramienta import Herramienta
 from chuspacalc.core.registry import (
     buscar_por_nombre,
@@ -127,9 +128,6 @@ def verificar_entorno() -> None:
             "    pip install PySide6"
         )
         sys.exit(1)
-
-
-__version__ = "0.1.0"
 
 
 def ejecutar_herramienta(args: argparse.Namespace) -> None:
