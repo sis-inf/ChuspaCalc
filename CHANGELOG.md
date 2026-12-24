@@ -39,6 +39,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - feat(conversor_bases): agregado conversor entre sistemas numéricos
 - feat(viga): agregado módulo de cálculo para vigas
 - feat(error_validacion): agregados validadores numericos (tipo, finitud, no cero y rango)
+- feat(atajos): permite abrir las últimas nueve herramientas utilizadas mediante Ctrl+1 a Ctrl+9.
 
 ### Changed
 - refactor(herramienta_complemento_a_2): la herramienta convierte los errores de rango y formato a ErrorValidacion, valida los campos vacíos y prueba los límites por ancho de bits (#2025).
