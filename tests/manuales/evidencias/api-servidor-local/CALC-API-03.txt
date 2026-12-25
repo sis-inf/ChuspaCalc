@@ -1,0 +1,11 @@
+$ curl -sS -i -X POST http://localhost:8000/calcular/ley-ohm -H "Content-Type: application/json" -d '{"voltaje": 12, "resistencia": 4}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Fri, 25 Dec 2026 23:15:28 GMT
+Content-Type: application/json
+
+{"herramienta": "ley-ohm", "parametros": {"voltaje": 12, "resistencia": 4}, "resultado": null}
+[código de salida: 0]
+
+--- Consola del servidor ---
+127.0.0.1 - - [25/Dec/2026 19:15:28] "POST /calcular/ley-ohm HTTP/1.1" 200 -

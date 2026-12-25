@@ -1,0 +1,10 @@
+$ curl -sS -i -X POST http://localhost:8000/calcular/conversion-bases -H "Content-Type: application/json" --data-binary ''
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Fri, 25 Dec 2026 23:15:31 GMT
+
+
+[código de salida: 0]
+
+--- Consola del servidor ---
+127.0.0.1 - - [25/Dec/2026 19:15:31] "POST /calcular/conversion-bases HTTP/1.1" 400 -
