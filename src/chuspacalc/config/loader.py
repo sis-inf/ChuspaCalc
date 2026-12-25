@@ -78,7 +78,11 @@ def load_font_scale() -> float:
     try:
         config = load(str(config_path))
         scale = config.get("font_scale", DEFAULT_FONT_SCALE)
-        if scale in FONT_SCALE_OPTIONS:
+        if (
+            isinstance(scale, (int, float))
+            and not isinstance(scale, bool)
+            and scale in FONT_SCALE_OPTIONS
+        ):
             return float(scale)
         return DEFAULT_FONT_SCALE
     except (FileNotFoundError, yaml.YAMLError):
@@ -95,7 +99,11 @@ def save_font_scale(scale: float) -> None:
     Raises:
         ValueError: Si la escala no es una de las opciones válidas.
     """
-    if scale not in FONT_SCALE_OPTIONS:
+    if (
+        not isinstance(scale, (int, float))
+        or isinstance(scale, bool)
+        or scale not in FONT_SCALE_OPTIONS
+    ):
         raise ValueError(
             f"Escala inválida: {scale}. Opciones válidas: {FONT_SCALE_OPTIONS}"
         )
