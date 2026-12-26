@@ -1,0 +1,29 @@
+$ curl -sS -i -X POST http://localhost:8000/otra-ruta -H "Content-Type: application/json" -d '{}'
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Fri, 25 Dec 2026 23:15:30 GMT
+
+
+[código de salida: 0]
+
+$ curl -sS -i -X POST http://localhost:8000/calcular -H "Content-Type: application/json" -d '{}'
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Fri, 25 Dec 2026 23:15:30 GMT
+
+
+[código de salida: 0]
+
+$ curl -sS -i -X POST http://localhost:8000/calcular/conversion-bases -H "Content-Type: application/json" -d '{"valor": "255", "base_origen": 10, "base_destino": 2}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Fri, 25 Dec 2026 23:15:30 GMT
+Content-Type: application/json
+
+{"herramienta": "conversion-bases", "parametros": {"valor": "255", "base_origen": 10, "base_destino": 2}, "resultado": null}
+[código de salida: 0]
+
+--- Consola del servidor ---
+127.0.0.1 - - [25/Dec/2026 19:15:30] "POST /otra-ruta HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 19:15:30] "POST /calcular HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 19:15:30] "POST /calcular/conversion-bases HTTP/1.1" 200 -

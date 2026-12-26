@@ -1,0 +1,11 @@
+$ python -m chuspacalc.api.servidor_local
+Servidor iniciado en http://localhost:8000
+
+$ ss -ltnp | grep 8000
+LISTEN 0      5                                   127.0.0.1:8000       0.0.0.0:*    users:(("python",pid=5763,fd=3)) 
+[código de salida: 0]
+
+$ curl -sS -i http://<IP-LAN>:8000/
+curl: (7) Failed to connect to <IP-LAN> port 8000 after 0 ms: Couldn't connect to server
+[código de salida: 7]
+
