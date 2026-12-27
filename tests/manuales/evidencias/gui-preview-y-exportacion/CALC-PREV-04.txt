@@ -1,0 +1,4 @@
+id | nombre | edad
+1  | Ana    | 21
+2  | Carlos | 25
+3  | Maria  | 22
