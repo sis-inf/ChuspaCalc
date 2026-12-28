@@ -1,0 +1,11 @@
+$ curl -sS -i -X POST http://localhost:8000/calcular/suma -H 'Content-Type: application/json' -d '{"a":2,"b":3}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 28 Dec 2026 10:08:56 GMT
+Content-Type: application/json
+
+{"herramienta": "suma", "parametros": {"a": 2, "b": 3}, "resultado": null}
+[código de salida: 0]
+
+--- Consola del servidor ---
+127.0.0.1 - - [28/Dec/2026 06:08:56] "POST /calcular/suma HTTP/1.1" 200 -

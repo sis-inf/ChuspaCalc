@@ -1,0 +1,28 @@
+$ python -c "from chuspacalc.io.exportador_json import exportar_resultado; exportar_resultado({'valor':1}, '', True)"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<repo>/src/chuspacalc/io/exportador_json.py", line 89, in exportar_resultado
+    ruta = _validar_ruta(ruta_archivo)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/src/chuspacalc/io/exportador_json.py", line 36, in _validar_ruta
+    raise ErrorValidacion("La ruta del archivo no puede estar vacía")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: La ruta del archivo no puede estar vacía
+
+[código de salida: 1]
+
+$ ls /tmp/chuspacalc-fuera.json
+ls: no se puede acceder a '/tmp/chuspacalc-fuera.json': No existe el archivo o el directorio
+
+[código de salida: 2]
+
+$ python -c "from chuspacalc.io.exportador_json import exportar_resultado; exportar_resultado({'valor':1}, '/tmp/chuspacalc-fuera.json', True)"
+
+[código de salida: 0]
+
+$ ls -l /tmp/chuspacalc-fuera.json | cut -d' ' -f1,5-; cat /tmp/chuspacalc-fuera.json
+-rw-rw-r-- 16 dic 28 06:08 /tmp/chuspacalc-fuera.json
+{
+  "valor": 1
+}
+[código de salida: 0]
+
