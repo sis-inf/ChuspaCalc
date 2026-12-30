@@ -1,0 +1,10 @@
+$ cat ~/.config/chuspacalc/config.yaml
+font_scale: [1.0
+
+[código de salida: 0]
+
+$ python -c "from chuspacalc.config.loader import load_font_scale; print(load_font_scale())"
+1.0
+
+[código de salida: 0]
+

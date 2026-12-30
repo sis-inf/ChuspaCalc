@@ -1,0 +1,15 @@
+$ cat config-raiz-lista.yaml
+- font_scale
+- 1.5
+
+[código de salida: 0]
+
+$ python -c "from chuspacalc.config.loader import load; print(load('config-raiz-lista.yaml'))"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<repo>/src/chuspacalc/config/loader.py", line 59, in load
+    raise yaml.YAMLError(
+yaml.error.YAMLError: La raíz del archivo de configuración config-raiz-lista.yaml debe ser un mapa, se recibió list
+
+[código de salida: 1]
+

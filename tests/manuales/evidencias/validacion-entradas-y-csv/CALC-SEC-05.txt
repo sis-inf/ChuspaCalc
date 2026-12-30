@@ -1,0 +1,21 @@
+$ cat formula-csv.csv
+nombre,valor
+prueba_igual,"=1+1"
+prueba_mas,"+SUM(1,1)"
+prueba_menos,"-1+2"
+prueba_arroba,"@SUM(1,1)"
+
+[código de salida: 0]
+
+$ python -c "from chuspacalc.io.csv_parser import parse_csv; print(parse_csv('formula-csv.csv'))"
+[{'nombre': 'prueba_igual', 'valor': '=1+1'}, {'nombre': 'prueba_mas', 'valor': '+SUM(1,1)'}, {'nombre': 'prueba_menos', 'valor': '-1+2'}, {'nombre': 'prueba_arroba', 'valor': '@SUM(1,1)'}]
+
+[código de salida: 0]
+
+Búsqueda del flujo CSV de la aplicación (paso 4):
+$ git grep -nE 'parse_csv|csv\.(writer|DictWriter)|DialogoPreviewExportacion' -- src
+src/chuspacalc/io/csv_parser.py:49:def parse_csv(
+src/chuspacalc/ui/dialogo_preview_exportacion.py:16:class DialogoPreviewExportacion(QDialog):
+
+[código de salida: 0]
+

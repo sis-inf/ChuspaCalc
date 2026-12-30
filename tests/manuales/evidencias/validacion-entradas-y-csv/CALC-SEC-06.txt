@@ -1,0 +1,12 @@
+$ cat csv-valido.csv
+nombre,valor
+beta,10
+alfa,20
+
+[código de salida: 0]
+
+$ python -c "from chuspacalc.io.csv_parser import parse_csv; print(parse_csv('csv-valido.csv'))"
+[{'nombre': 'beta', 'valor': '10'}, {'nombre': 'alfa', 'valor': '20'}]
+
+[código de salida: 0]
+
