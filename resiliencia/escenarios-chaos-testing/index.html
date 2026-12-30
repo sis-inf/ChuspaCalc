@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Escenarios de Chaos Testing - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#escenarios-de-chaos-testing" class="nav-link">Escenarios de Chaos Testing</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#objetivo" class="nav-link">Objetivo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#alcance-y-reglas-generales" class="nav-link">Alcance y reglas generales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#1-configuracion-yaml-corrupta" class="nav-link">1. Configuración YAML corrupta</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-configuracion-yaml-con-raiz-incorrecta" class="nav-link">2. Configuración YAML con raíz incorrecta</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-archivo-de-configuracion-protegido-contra-escritura" class="nav-link">3. Archivo de configuración protegido contra escritura</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-historial-de-calculos-en-memoria" class="nav-link">4. Historial de cálculos en memoria</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-plataforma-qt-invalida" class="nav-link">5. Plataforma Qt inválida</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-fallo-en-la-capa-de-escritura-de-exportaciones" class="nav-link">6. Fallo en la capa de escritura de exportaciones</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-csv-malformado-de-exactamente-10-mib" class="nav-link">7. CSV malformado de exactamente 10 MiB</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#8-puerto-8000-ocupado" class="nav-link">8. Puerto 8000 ocupado</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#9-csv-con-bytes-no-validos-en-utf-8-y-contenido-valido-en-latin-1" class="nav-link">9. CSV con bytes no válidos en UTF-8 y contenido válido en Latin-1</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#10-escala-de-fuente-fuera-de-las-opciones-admitidas" class="nav-link">10. Escala de fuente fuera de las opciones admitidas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#resultados-aceptables" class="nav-link">Resultados aceptables</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="escenarios-de-chaos-testing">Escenarios de Chaos Testing</h1>
+<h2 id="objetivo">Objetivo</h2>
+<p>Este documento define pruebas controladas para comprobar cómo ChuspaCalc se comporta ante fallos del entorno. Las pruebas deben ejecutarse localmente, sin afectar archivos personales ni datos reales.</p>
+<blockquote>
+<p>Ejecuta los comandos desde la raíz del repositorio y conserva abierta la misma terminal de PowerShell hasta completar la restauración de cada prueba. Los escenarios que modifican la configuración guardan primero una copia para poder recuperarla.</p>
+</blockquote>
+<h2 id="alcance-y-reglas-generales">Alcance y reglas generales</h2>
+<p>Los escenarios cubren configuración YAML, permisos de archivos, entorno gráfico, exportación, archivos CSV, servidor HTTP local y escala de fuente.</p>
+<p>Antes de empezar:</p>
+<pre><code class="language-powershell">git rev-parse HEAD
+python --version
+</code></pre>
+<p>Si el proyecto utiliza un entorno virtual, actívalo antes de ejecutar los comandos. Después de cada escenario, realiza los pasos de restauración indicados.</p>
+<h2 id="1-configuracion-yaml-corrupta">1. Configuración YAML corrupta</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/config/loader.py</code>, funciones <code>load()</code> y <code>load_font_scale()</code>.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<p>El comando guarda una copia de la configuración si ya existe. Si la copia de seguridad indicada ya existe, detente y no la sobrescribas.</p>
+<pre><code class="language-powershell">$configDir = Join-Path $env:USERPROFILE &quot;.config\chuspacalc&quot;
+New-Item -ItemType Directory -Force $configDir | Out-Null
+$config = Join-Path $configDir &quot;config.yaml&quot;
+$backup = Join-Path $env:TEMP &quot;chuspacalc-chaos-s1-config.yaml&quot;
+$hadConfig = Test-Path $config
+
+if (Test-Path $backup) {
+    throw &quot;Ya existe una copia de seguridad: $backup. Consérvala y elige otro nombre antes de continuar.&quot;
+}
+if ($hadConfig) {
+    Copy-Item $config $backup
+}
+
+Set-Content $config &quot;font_scale: [&quot;
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li><code>load()</code> rechaza el YAML malformado.</li>
+<li><code>load_font_scale()</code> captura el error de YAML y devuelve la escala predeterminada <code>1.0</code>.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.config.loader import load_font_scale; print(load_font_scale())&quot;
+</code></pre>
+<p>Debe mostrarse:</p>
+<pre><code class="language-text">1.0
+</code></pre>
+<p><strong>Restauración:</strong></p>
+<pre><code class="language-powershell">if ($hadConfig) {
+    Copy-Item $backup $config -Force
+    Remove-Item $backup -Force
+} else {
+    Remove-Item $config -Force -ErrorAction SilentlyContinue
+}
+</code></pre>
+<h2 id="2-configuracion-yaml-con-raiz-incorrecta">2. Configuración YAML con raíz incorrecta</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/config/loader.py</code>.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<p>El comando guarda una copia de la configuración si ya existe. Si la copia de seguridad indicada ya existe, detente y no la sobrescribas.</p>
+<pre><code class="language-powershell">$configDir = Join-Path $env:USERPROFILE &quot;.config\chuspacalc&quot;
+New-Item -ItemType Directory -Force $configDir | Out-Null
+$config = Join-Path $configDir &quot;config.yaml&quot;
+$backup = Join-Path $env:TEMP &quot;chuspacalc-chaos-s2-config.yaml&quot;
+$hadConfig = Test-Path $config
+
+if (Test-Path $backup) {
+    throw &quot;Ya existe una copia de seguridad: $backup. Consérvala y elige otro nombre antes de continuar.&quot;
+}
+if ($hadConfig) {
+    Copy-Item $config $backup
+}
+
+Set-Content $config &quot;- 1.0`n- 1.25&quot;
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li><code>load()</code> rechaza el contenido porque su raíz es una lista y no un diccionario.</li>
+<li><code>load_font_scale()</code> devuelve la escala predeterminada <code>1.0</code>.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.config.loader import load_font_scale; print(load_font_scale())&quot;
+</code></pre>
+<p>Debe mostrarse:</p>
+<pre><code class="language-text">1.0
+</code></pre>
+<p><strong>Restauración:</strong></p>
+<pre><code class="language-powershell">if ($hadConfig) {
+    Copy-Item $backup $config -Force
+    Remove-Item $backup -Force
+} else {
+    Remove-Item $config -Force -ErrorAction SilentlyContinue
+}
+</code></pre>
+<h2 id="3-archivo-de-configuracion-protegido-contra-escritura">3. Archivo de configuración protegido contra escritura</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/config/loader.py</code>, función <code>save_font_scale()</code>.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<p>El comando guarda una copia de la configuración si ya existe. Si la copia de seguridad indicada ya existe, detente y no la sobrescribas.</p>
+<pre><code class="language-powershell">$configDir = Join-Path $env:USERPROFILE &quot;.config\chuspacalc&quot;
+New-Item -ItemType Directory -Force $configDir | Out-Null
+$config = Join-Path $configDir &quot;config.yaml&quot;
+$backup = Join-Path $env:TEMP &quot;chuspacalc-chaos-s3-config.yaml&quot;
+$hadConfig = Test-Path $config
+
+if (Test-Path $backup) {
+    throw &quot;Ya existe una copia de seguridad: $backup. Consérvala y elige otro nombre antes de continuar.&quot;
+}
+if ($hadConfig) {
+    Copy-Item $config $backup
+}
+
+Set-Content $config &quot;font_scale: 1.0&quot;
+Set-ItemProperty $config -Name IsReadOnly -Value $true
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li><code>save_font_scale(1.25)</code> intenta abrir el archivo para escribir.</li>
+<li>Si Windows deniega la escritura por el atributo de solo lectura, la llamada falla con un error de acceso o permisos.</li>
+<li>La operación no debe presentarse como guardada correctamente.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.config.loader import save_font_scale; save_font_scale(1.25)&quot;
+</code></pre>
+<p>La prueba es válida si la llamada falla por permisos. Si la escritura se completa, el entorno no impidió la escritura y la prueba no es concluyente.</p>
+<p><strong>Restauración:</strong></p>
+<p>Quita primero el atributo de solo lectura y restaura la copia original, si existía:</p>
+<pre><code class="language-powershell">Set-ItemProperty $config -Name IsReadOnly -Value $false -ErrorAction SilentlyContinue
+
+if ($hadConfig) {
+    Copy-Item $backup $config -Force
+    Remove-Item $backup -Force
+} else {
+    Remove-Item $config -Force -ErrorAction SilentlyContinue
+}
+</code></pre>
+<h2 id="4-historial-de-calculos-en-memoria">4. Historial de cálculos en memoria</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/core/historial.py</code>.</p>
+<p><strong>Comportamiento real:</strong> el historial funciona en memoria; mantiene como máximo 20 entradas y no escribe en archivos.</p>
+<p><strong>Inyección y verificación:</strong></p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.core.historial import Historial; h=Historial(); h.agregar_calculo('prueba', {'x': 1}, {'y': 2}); print(h.obtener_ultimo())&quot;
+</code></pre>
+<p>Debe mostrarse la entrada recién agregada. Para comprobar el límite:</p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.core.historial import Historial; h=Historial(); [(h.agregar_calculo(str(i), {'i': i}, {'resultado': i})) for i in range(25)]; print(len(h.obtener_historial()))&quot;
+</code></pre>
+<p>Debe mostrarse:</p>
+<pre><code class="language-text">20
+</code></pre>
+<p><strong>Restauración:</strong></p>
+<p>No se modifican archivos. La instancia de historial de la prueba es temporal y desaparece al terminar el proceso de Python.</p>
+<h2 id="5-plataforma-qt-invalida">5. Plataforma Qt inválida</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/app.py</code>.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<pre><code class="language-powershell">$plataformaAnterior = $env:QT_QPA_PLATFORM
+$teniaPlataforma = Test-Path Env:QT_QPA_PLATFORM
+
+$env:QT_QPA_PLATFORM = &quot;plataforma-inexistente&quot;
+python -m chuspacalc.app
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li>Qt no puede iniciar con una plataforma inexistente.</li>
+<li>La aplicación termina con un error relacionado con la plataforma no disponible.</li>
+<li>No se debe mostrar la aplicación como iniciada correctamente.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<p>Observa la salida de la terminal. La prueba se limita a verificar el error de inicio de Qt; no asume que se muestre un diálogo si la plataforma gráfica no puede iniciarse.</p>
+<p><strong>Restauración:</strong></p>
+<pre><code class="language-powershell">if ($teniaPlataforma) {
+    $env:QT_QPA_PLATFORM = $plataformaAnterior
+} else {
+    Remove-Item Env:QT_QPA_PLATFORM -ErrorAction SilentlyContinue
+}
+</code></pre>
+<h2 id="6-fallo-en-la-capa-de-escritura-de-exportaciones">6. Fallo en la capa de escritura de exportaciones</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/utils/helpers.py</code>, función <code>exportar_a_archivo()</code>.</p>
+<p>Los exportadores Markdown y LaTeX generan texto; la escritura se realiza por separado. Esta prueba invoca la función real de escritura de ChuspaCalc y usa un directorio temporal como destino de archivo.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<pre><code class="language-powershell">$destino = Join-Path $env:TEMP &quot;chuspacalc-chaos-destino&quot;
+New-Item -ItemType Directory -Force $destino | Out-Null
+
+python -c &quot;from chuspacalc.utils.helpers import exportar_a_archivo; exportar_a_archivo('contenido de prueba', r'$destino')&quot;
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li><code>exportar_a_archivo()</code> intenta abrir el directorio como si fuera un archivo.</li>
+<li>La escritura falla con una excepción <code>OSError</code> o una excepción derivada, como <code>IsADirectoryError</code> o <code>PermissionError</code>.</li>
+<li>La aplicación no debe informar que el archivo se exportó correctamente.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<p>Observa la excepción producida por el comando anterior. Esta prueba verifica la capa de escritura real, no solo la generación de contenido Markdown.</p>
+<p><strong>Restauración:</strong></p>
+<pre><code class="language-powershell">Remove-Item $destino -Recurse -Force -ErrorAction SilentlyContinue
+</code></pre>
+<h2 id="7-csv-malformado-de-exactamente-10-mib">7. CSV malformado de exactamente 10 MiB</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/io/csv_parser.py</code>.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<p>El archivo se crea fuera del repositorio, mide exactamente 10 MiB y termina con una fila que tiene más campos que el encabezado.</p>
+<pre><code class="language-powershell">$ruta = Join-Path $env:TEMP &quot;chuspacalc-chaos.csv&quot;
+
+@'
+import pathlib
+import sys
+
+ruta = pathlib.Path(sys.argv[1])
+objetivo = 10 * 1024 * 1024
+datos = bytearray(b&quot;a,b\n&quot;)
+fila_valida = b&quot;1,x\n&quot;
+fila_malformada = b&quot;1,2,3\n&quot;
+
+while len(datos) + len(fila_valida) + len(fila_malformada) &lt;= objetivo:
+    datos.extend(fila_valida)
+
+restante = objetivo - len(datos) - len(fila_malformada)
+if restante &lt; 4:
+    raise RuntimeError(&quot;No se pudo completar el tamaño solicitado&quot;)
+
+datos.extend(b&quot;1,&quot; + b&quot;x&quot; * (restante - 3) + b&quot;\n&quot;)
+datos.extend(fila_malformada)
+ruta.write_bytes(datos)
+
+print(f&quot;Tamaño creado: {ruta.stat().st_size} bytes&quot;)
+print(f&quot;Tamaño esperado: {objetivo} bytes&quot;)
+'@ | python - $ruta
+</code></pre>
+<p>Comprueba que ambos tamaños sean <code>10485760</code> bytes.</p>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li>El parser lee las filas con encabezado y valida su cantidad de campos.</li>
+<li>La última fila contiene tres campos, aunque el encabezado tiene dos.</li>
+<li><code>parse_csv()</code> eleva <code>ValueError</code> indicando la fila problemática y los campos esperados y encontrados.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.io.csv_parser import parse_csv; parse_csv(r'$ruta')&quot;
+</code></pre>
+<p>Debe producir un <code>ValueError</code> que indique que se esperaban 2 campos y se encontraron 3. El número de fila debe corresponder a la última fila del archivo.</p>
+<p><strong>Restauración:</strong></p>
+<pre><code class="language-powershell">Remove-Item $ruta -Force -ErrorAction SilentlyContinue
+</code></pre>
+<h2 id="8-puerto-8000-ocupado">8. Puerto 8000 ocupado</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/api/servidor_local.py</code>.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<p>En la primera terminal, inicia un servidor temporal que ocupe el puerto:</p>
+<pre><code class="language-powershell">python -m http.server 8000
+</code></pre>
+<p>En una segunda terminal, intenta iniciar el servidor de ChuspaCalc:</p>
+<pre><code class="language-powershell">python -m chuspacalc.api.servidor_local
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li>El servidor de ChuspaCalc no puede enlazar el puerto 8000 mientras está ocupado.</li>
+<li>El inicio informa del error de puerto ocupado.</li>
+<li>La aplicación no debe indicar que el servidor inició correctamente.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<p>En Windows, comprueba que existe un proceso escuchando en el puerto:</p>
+<pre><code class="language-powershell">netstat -ano | findstr &quot;:8000&quot;
+</code></pre>
+<p><strong>Restauración:</strong></p>
+<ol>
+<li>Detén <code>python -m http.server 8000</code> con <code>Ctrl+C</code> en la primera terminal.</li>
+<li>Vuelve a iniciar el servidor de ChuspaCalc:</li>
+</ol>
+<p><code>powershell
+   python -m chuspacalc.api.servidor_local</code></p>
+<ol>
+<li>Detén el servidor de ChuspaCalc con <code>Ctrl+C</code> al terminar.</li>
+</ol>
+<h2 id="9-csv-con-bytes-no-validos-en-utf-8-y-contenido-valido-en-latin-1">9. CSV con bytes no válidos en UTF-8 y contenido válido en Latin-1</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/io/csv_parser.py</code>.</p>
+<p>El parser reintenta con Latin-1 si falla la decodificación con la codificación solicitada. Por eso, esta prueba usa un byte que no es válido en esa posición de UTF-8, pero que representa <code>ñ</code> en Latin-1. El contenido resultante es un CSV válido.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<pre><code class="language-powershell">$ruta = Join-Path $env:TEMP &quot;chuspacalc-latin1.csv&quot;
+
+[IO.File]::WriteAllBytes(
+    $ruta,
+    [byte[]](0x6E, 0x6F, 0x6D, 0x62, 0x72, 0x65, 0x0A, 0x50, 0x65, 0xF1, 0x61, 0x0A)
+)
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li>La primera lectura con UTF-8 falla al decodificar el byte <code>0xF1</code>.</li>
+<li><code>parse_csv()</code> reintenta con Latin-1.</li>
+<li>El parser devuelve el registro <code>{"nombre": "Peña"}</code>.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.io.csv_parser import parse_csv; print(parse_csv(r'$ruta'))&quot;
+</code></pre>
+<p>Debe mostrarse:</p>
+<pre><code class="language-text">[{'nombre': 'Peña'}]
+</code></pre>
+<p><strong>Restauración:</strong></p>
+<pre><code class="language-powershell">Remove-Item $ruta -Force -ErrorAction SilentlyContinue
+</code></pre>
+<h2 id="10-escala-de-fuente-fuera-de-las-opciones-admitidas">10. Escala de fuente fuera de las opciones admitidas</h2>
+<p><strong>Módulo relacionado:</strong> <code>src/chuspacalc/config/loader.py</code>, función <code>save_font_scale()</code>.</p>
+<p>La escala se valida antes de escribir la configuración. Esta prueba conserva una copia del archivo original para poder restaurarlo exactamente.</p>
+<p><strong>Inyección del fallo:</strong></p>
+<pre><code class="language-powershell">$configDir = Join-Path $env:USERPROFILE &quot;.config\chuspacalc&quot;
+New-Item -ItemType Directory -Force $configDir | Out-Null
+$config = Join-Path $configDir &quot;config.yaml&quot;
+$backup = Join-Path $env:TEMP &quot;chuspacalc-chaos-s10-config.yaml&quot;
+$hadConfig = Test-Path $config
+
+if (Test-Path $backup) {
+    throw &quot;Ya existe una copia de seguridad: $backup. Consérvala y elige otro nombre antes de continuar.&quot;
+}
+if ($hadConfig) {
+    Copy-Item $config $backup
+}
+
+python -c &quot;from chuspacalc.config.loader import save_font_scale; save_font_scale(2.5)&quot;
+</code></pre>
+<p><strong>Comportamiento esperado:</strong></p>
+<ul>
+<li><code>save_font_scale(2.5)</code> eleva <code>ValueError</code>.</li>
+<li>El mensaje indica que la escala es inválida y enumera las opciones permitidas.</li>
+<li>La llamada rechazada no debe guardar <code>1.0</code> ni reemplazar la configuración existente.</li>
+</ul>
+<p><strong>Verificación:</strong></p>
+<pre><code class="language-powershell">python -c &quot;from chuspacalc.config.loader import save_font_scale; save_font_scale(2.5)&quot;
+</code></pre>
+<p>Debe producir una excepción <code>ValueError</code> cuyo mensaje contiene <code>Escala inválida</code>.</p>
+<p><strong>Restauración:</strong></p>
+<p>Restaura la copia exacta si había configuración antes de la prueba; si no había, elimina cualquier archivo que pudiera haberse creado.</p>
+<pre><code class="language-powershell">if ($hadConfig) {
+    Copy-Item $backup $config -Force
+    Remove-Item $backup -Force
+} else {
+    Remove-Item $config -Force -ErrorAction SilentlyContinue
+}
+</code></pre>
+<h2 id="resultados-aceptables">Resultados aceptables</h2>
+<p>Una prueba pasa si:</p>
+<ul>
+<li>el fallo se reproduce de forma controlada;</li>
+<li>el comportamiento observado coincide con el módulo real invocado;</li>
+<li>la aplicación no informa como exitosa una operación que falló;</li>
+<li>los archivos originales se restauran cuando una prueba los modifica;</li>
+<li>los archivos temporales se eliminan al terminar.</li>
+</ul>
+<p>Una prueba falla si:</p>
+<ul>
+<li>no se reproduce el fallo esperado;</li>
+<li>se pierden o sobrescriben datos originales;</li>
+<li>se reporta éxito cuando la operación no se completó;</li>
+<li>no se puede restaurar el entorno de prueba.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

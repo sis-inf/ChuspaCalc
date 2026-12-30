@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 03 — Modo CLI y comandos - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-03-modo-cli-y-comandos" class="nav-link">Capítulo 03 — Modo CLI y comandos</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas" class="nav-link">1. Propósito y qué aprenderás</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-paso-a-paso" class="nav-link">2. Explicación paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-navegacion-del-manual" class="nav-link">5. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-03-modo-cli-y-comandos">Capítulo 03 — Modo CLI y comandos</h1>
+<h2 id="1-proposito-y-que-aprenderas">1. Propósito y qué aprenderás</h2>
+<p>En este capítulo usarás ChuspaCalc desde la terminal, sin abrir la ventana gráfica. Es útil para obtener un resultado rápido, repetir un cálculo o guardar la salida en formato JSON para otros programas.</p>
+<p><strong>Al terminar sabrás:</strong></p>
+<ul>
+<li>Escribir un comando de ChuspaCalc con la sintaxis correcta.</li>
+<li>Ver la ayuda y la versión del programa.</li>
+<li>Listar las herramientas disponibles y filtrarlas por carrera.</li>
+<li>Calcular con una herramienta indicando sus datos como opciones.</li>
+<li>Obtener el resultado en formato JSON.</li>
+<li>Entender los mensajes de error y los códigos de salida.</li>
+</ul>
+<p><strong>Requisitos previos:</strong></p>
+<ul>
+<li>Haber completado el <a href="../01-instalacion-y-primer-inicio/">Capítulo 01</a>: ChuspaCalc instalado y entorno virtual activo.</li>
+<li>Tener una terminal abierta en la carpeta del proyecto.</li>
+</ul>
+<blockquote>
+<p><strong>Nota:</strong> en Windows PowerShell, si ves letras raras como <code>├¡</code> en lugar de tildes, escribe <code>$env:PYTHONIOENCODING = "utf-8"</code> antes de ejecutar los comandos. Vale solo para esa ventana.</p>
+</blockquote>
+<h2 id="2-explicacion-paso-a-paso">2. Explicación paso a paso</h2>
+<h3 id="21-sintaxis-general">2.1 Sintaxis general</h3>
+<p>Todos los comandos empiezan igual:</p>
+<pre><code class="language-text">python -m chuspacalc [--json] &lt;comando o herramienta&gt; [opciones]
+</code></pre>
+<ul>
+<li><strong>Comandos propios:</strong> <code>listar</code>, <code>version</code> e <code>interactivo</code>.</li>
+<li><strong>Herramientas:</strong> se escriben por su nombre exacto, por ejemplo <code>Ley de Ohm</code>.</li>
+<li><strong>Nombres con espacios:</strong> escríbelos entre comillas (<code>"Ley de Ohm"</code>). Sin comillas, la terminal los toma como varias palabras y el comando falla.</li>
+<li><strong>Tildes y mayúsculas:</strong> cuentan. Escribe <code>Calculadora científica</code>, no <code>calculadora cientifica</code>.</li>
+</ul>
+<h3 id="22-ver-la-ayuda">2.2 Ver la ayuda</h3>
+<pre><code class="language-text">python -m chuspacalc --help
+</code></pre>
+<p>Muestra la descripción general, las opciones disponibles (<code>--help</code>, <code>--version</code>, <code>--json</code>) y una línea por cada comando y herramienta.</p>
+<p>Para ver las opciones de una herramienta, añade <code>--help</code> después de su nombre:</p>
+<pre><code class="language-text">python -m chuspacalc &quot;Ley de Ohm&quot; --help
+</code></pre>
+<p>Verás las tres opciones de esa herramienta: <code>--voltaje</code>, <code>--corriente</code> y <code>--resistencia</code>.</p>
+<h3 id="23-ver-la-version">2.3 Ver la versión</h3>
+<pre><code class="language-text">python -m chuspacalc --version
+</code></pre>
+<p>Resultado:</p>
+<pre><code class="language-text">chuspacalc 0.1.0
+</code></pre>
+<p>También puedes escribir <code>-v</code> en lugar de <code>--version</code>.</p>
+<p>Para un informe más completo (versiones de ChuspaCalc, Python y PySide6, y el sistema operativo) usa:</p>
+<pre><code class="language-text">python -m chuspacalc version
+</code></pre>
+<h3 id="24-listar-las-herramientas">2.4 Listar las herramientas</h3>
+<pre><code class="language-text">python -m chuspacalc listar
+</code></pre>
+<p>Muestra todas las herramientas agrupadas por carrera, con su nombre y una descripción breve. Para ver una sola carrera, añade <code>--carrera</code> con su código: <code>civil</code>, <code>electrica</code>, <code>geometria</code>, <code>matematicas</code> o <code>sistemas</code>.</p>
+<pre><code class="language-text">python -m chuspacalc listar --carrera electrica
+</code></pre>
+<p><img alt="Terminal con la salida del comando listar filtrado por la carrera eléctrica" src="captura-01-listar.png" /></p>
+<p><em>Captura 1: la salida de <code>listar --carrera electrica</code>.</em></p>
+<p><strong>Qué ves en pantalla:</strong></p>
+<ul>
+<li>Una línea en blanco y luego el título <strong>Ingeniería Eléctrica</strong>, subrayado con una línea de guiones.</li>
+<li>Cuatro filas, una por herramienta: <code>Conversión de unidades eléctricas</code>, <code>Divisor de tensión</code>, <code>Ley de Ohm</code> y <code>Potencia Trifásica</code>. Cada una lleva su descripción a la derecha.</li>
+<li>Los nombres de la primera columna son los que debes copiar en tus comandos.</li>
+</ul>
+<p>El código de carrera no distingue mayúsculas (<code>ELECTRICA</code> funciona igual). Si escribes un código que no existe, el programa muestra los disponibles:</p>
+<pre><code class="language-text">No se encontraron herramientas para la carrera 'xyz'.
+Carreras disponibles: civil, electrica, geometria, matematicas, sistemas
+</code></pre>
+<h3 id="25-calcular-con-una-herramienta">2.5 Calcular con una herramienta</h3>
+<p>Escribe el nombre de la herramienta y, después, sus datos como opciones. Hoy el modo CLI <strong>calcula</strong> con tres herramientas:</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Opciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ley de Ohm</code></td>
+<td><code>--voltaje</code>, <code>--corriente</code>, <code>--resistencia</code> (indica exactamente dos)</td>
+</tr>
+<tr>
+<td><code>Conversión de bases</code></td>
+<td><code>--numero</code> y <code>--base-origen</code> (obligatorias)</td>
+</tr>
+<tr>
+<td><code>Calculadora científica</code></td>
+<td><code>--expresion</code> (obligatoria) y <code>--modo-angular</code> (<code>Radianes</code> o <code>Grados</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Con las demás herramientas, el comando solo muestra su nombre y su descripción. Por ejemplo:</p>
+<pre><code class="language-text">python -m chuspacalc &quot;Divisor de tensión&quot;
+</code></pre>
+<pre><code class="language-text">Divisor de tensión: Calcula el voltaje de salida o las resistencias necesarias en un divisor de tensión.
+</code></pre>
+<p>Si escribes una herramienta con cálculo sin ninguna opción, recibes su descripción y un recordatorio:</p>
+<pre><code class="language-text">Ley de Ohm: Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.
+Usa --help para consultar las opciones de cálculo.
+</code></pre>
+<blockquote>
+<p><strong>Nota:</strong> para dar un número que empieza con signo menos, escribe el signo pegado con <code>=</code>: <code>--numero=-FF</code>.</p>
+</blockquote>
+<h3 id="26-salida-en-formato-json">2.6 Salida en formato JSON</h3>
+<p>Añade <code>--json</code> <strong>antes</strong> del nombre de la herramienta para recibir el resultado como un documento JSON, fácil de leer por otros programas:</p>
+<pre><code class="language-text">python -m chuspacalc --json &quot;Ley de Ohm&quot; --voltaje 12 --resistencia 4
+</code></pre>
+<p>El documento tiene tres partes: <code>herramienta</code> (cuál se usó), <code>parametros</code> (los datos que diste) y <code>resultado</code>. Los símbolos especiales aparecen codificados; por ejemplo, la letra Ω se muestra como <code>Ω</code>. Es normal y los programas que leen JSON la convierten solos.</p>
+<h3 id="27-errores-y-codigos-de-salida">2.7 Errores y códigos de salida</h3>
+<p>Al terminar, cada comando deja un <strong>código de salida</strong> que indica cómo le fue. Para verlo, escribe <code>echo $LASTEXITCODE</code> en PowerShell o <code>echo $?</code> en Bash.</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significa</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Todo salió bien.</td>
+<td>Un cálculo correcto o <code>listar</code>.</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Los datos no son válidos para el cálculo.</td>
+<td><code>Error en Ley de Ohm: La resistencia no puede ser cero</code></td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>El comando está mal escrito o faltan opciones.</td>
+<td><code>Error: faltan opciones de cálculo: --base-origen.</code></td>
+</tr>
+<tr>
+<td><code>130</code></td>
+<td>Cancelaste con <code>Ctrl+C</code>.</td>
+<td><code>Operación cancelada por el usuario.</code></td>
+</tr>
+</tbody>
+</table>
+<p>Los mensajes de error aparecen en pantalla y, si rediriges la salida a un archivo, no se mezclan con el resultado.</p>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-calcular-la-corriente-con-la-ley-de-ohm">Ejemplo 1: calcular la corriente con la Ley de Ohm</h3>
+<p><strong>Datos:</strong> voltaje de <code>12</code> V y resistencia de <code>4</code> Ω. Se quiere la corriente.</p>
+<ol>
+<li>Abre la terminal en la carpeta del proyecto y activa el entorno virtual.</li>
+<li>Escribe el comando, sin la opción <code>--corriente</code>, porque es la que se calcula:</li>
+</ol>
+<p><code>text
+   python -m chuspacalc "Ley de Ohm" --voltaje 12 --resistencia 4</code></p>
+<ol>
+<li>Pulsa Enter.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<pre><code class="language-text">{'voltaje': 12.0, 'unidad_v': 'V', 'corriente': 3.0, 'unidad_i': 'A', 'resistencia': 4.0, 'unidad_r': 'Ω'}
+</code></pre>
+<p><img alt="Terminal con el cálculo de la Ley de Ohm con voltaje 12 y resistencia 4 en formato texto" src="captura-02-ley-de-ohm-texto.png" /></p>
+<p><em>Captura 2: cálculo de la Ley de Ohm en formato texto.</em></p>
+<p><strong>Qué ves en pantalla:</strong> el comando que escribiste y, debajo, una sola línea entre llaves con las tres magnitudes y su unidad. La corriente es <code>3.0</code> A. El valor <code>12.0</code> y <code>4.0</code> son tus mismos datos.</p>
+<ol>
+<li>Para obtener lo mismo en JSON, añade <code>--json</code> antes del nombre:</li>
+</ol>
+<p><code>text
+   python -m chuspacalc --json "Ley de Ohm" --voltaje 12 --resistencia 4</code></p>
+<p><code>json
+   {
+     "herramienta": "Ley de Ohm",
+     "parametros": {
+       "voltaje": 12.0,
+       "resistencia": 4.0
+     },
+     "resultado": {
+       "voltaje": 12.0,
+       "unidad_v": "V",
+       "corriente": 3.0,
+       "unidad_i": "A",
+       "resistencia": 4.0,
+       "unidad_r": "Ω"
+     }
+   }</code></p>
+<p><img alt="Terminal con la salida JSON de la Ley de Ohm con las partes herramienta, parametros y resultado" src="captura-03-json.png" /></p>
+<p><em>Captura 3: la misma operación con <code>--json</code>.</em></p>
+<p><strong>Qué ves en pantalla:</strong> un bloque con sangría que empieza con <code>{</code> y termina con <code>}</code>. Dentro están <code>herramienta</code>, <code>parametros</code> (solo los dos datos que escribiste) y <code>resultado</code> (las tres magnitudes con sus unidades).</p>
+<h3 id="ejemplo-2-convertir-un-numero-hexadecimal-negativo">Ejemplo 2: convertir un número hexadecimal negativo</h3>
+<p><strong>Datos:</strong> el número <code>-FF</code>, escrito en base <code>16</code>.</p>
+<ol>
+<li>Escribe el comando. El signo va pegado con <code>=</code>:</li>
+</ol>
+<p><code>text
+   python -m chuspacalc "Conversión de bases" --numero=-FF --base-origen 16</code></p>
+<ol>
+<li>Pulsa Enter.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<pre><code class="language-text">{'decimal': '-255', 'binario': '-11111111', 'octal': '-377', 'hexadecimal': '-FF'}
+</code></pre>
+<p>El número se muestra en las cuatro bases.</p>
+<h3 id="ejemplo-3-una-expresion-en-la-calculadora-cientifica">Ejemplo 3: una expresión en la calculadora científica</h3>
+<p><strong>Datos:</strong> la expresión <code>2+3*4</code>.</p>
+<pre><code class="language-text">python -m chuspacalc &quot;Calculadora científica&quot; --expresion &quot;2+3*4&quot;
+</code></pre>
+<p><strong>Resultado exacto:</strong></p>
+<pre><code class="language-text">14.0
+</code></pre>
+<p>La multiplicación se resuelve antes que la suma. Escribe la expresión entre comillas.</p>
+<h3 id="ejemplo-4-leer-un-error-de-validacion">Ejemplo 4: leer un error de validación</h3>
+<p><strong>Datos:</strong> solo el voltaje, sin segundo dato.</p>
+<ol>
+<li>Escribe:</li>
+</ol>
+<p><code>text
+   python -m chuspacalc "Ley de Ohm" --voltaje 12</code></p>
+<ol>
+<li>Consulta el código de salida con <code>echo $LASTEXITCODE</code>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<pre><code class="language-text">Error en Ley de Ohm: Debe proporcionar exactamente dos parámetros
+</code></pre>
+<p>El código de salida es <code>1</code>.</p>
+<p><img alt="Terminal con el mensaje de error de la Ley de Ohm cuando se indica un solo dato" src="captura-04-error-validacion.png" /></p>
+<p><em>Captura 4: el error cuando se indica un solo dato.</em></p>
+<p><strong>Qué ves en pantalla:</strong> una sola línea que empieza con <code>Error en</code>, seguida del nombre de la herramienta y la causa. No aparece ningún resultado.</p>
+<p><strong>Cómo corregirlo:</strong> añade un segundo dato, por ejemplo <code>--resistencia 4</code>.</p>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invalid choice: 'Ley'</code> o un error de argumentos al escribir <code>Ley de Ohm</code></td>
+<td>El nombre tiene espacios y no lo escribiste entre comillas.</td>
+<td>Escribe <code>"Ley de Ohm"</code> entre comillas.</td>
+</tr>
+<tr>
+<td><code>invalid choice: 'noexiste'</code> seguido de la lista de herramientas (código <code>2</code>)</td>
+<td>El nombre está mal escrito o le faltan tildes.</td>
+<td>Copia el nombre tal como aparece en <code>listar</code>.</td>
+</tr>
+<tr>
+<td><code>Error en Ley de Ohm: Debe proporcionar exactamente dos parámetros</code></td>
+<td>Indicaste uno o los tres datos.</td>
+<td>Indica exactamente dos; el que falta es el que se calcula.</td>
+</tr>
+<tr>
+<td><code>Error en Ley de Ohm: La resistencia no puede ser cero</code></td>
+<td>Dividir entre una resistencia de cero no tiene resultado.</td>
+<td>Usa una resistencia distinta de cero.</td>
+</tr>
+<tr>
+<td><code>argument --voltaje: invalid float value: 'abc'</code></td>
+<td>Escribiste texto donde se espera un número.</td>
+<td>Escribe solo números, con punto para los decimales.</td>
+</tr>
+<tr>
+<td><code>Error: faltan opciones de cálculo: --base-origen.</code></td>
+<td>A <code>Conversión de bases</code> le falta una opción obligatoria.</td>
+<td>Añade <code>--base-origen</code> con la base del número (por ejemplo <code>16</code>).</td>
+</tr>
+<tr>
+<td>El comando solo muestra el nombre y la descripción de la herramienta</td>
+<td>Esa herramienta aún no calcula desde la terminal.</td>
+<td>Usa la ventana gráfica (Capítulo 02).</td>
+</tr>
+<tr>
+<td>Aparecen letras raras en lugar de tildes</td>
+<td>Tu terminal de Windows no usa UTF-8.</td>
+<td>Escribe <code>$env:PYTHONIOENCODING = "utf-8"</code> y repite el comando.</td>
+</tr>
+<tr>
+<td><code>python</code> no se reconoce o falta <code>chuspacalc</code></td>
+<td>El entorno virtual no está activo.</td>
+<td>Actívalo como se explica en el Capítulo 01.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Escribe <code>--help</code> después del nombre de una herramienta para ver sus opciones exactas.</li>
+<li>Usa <code>listar</code> para copiar el nombre exacto en lugar de escribirlo de memoria.</li>
+<li>Usa <code>--json</code> cuando otro programa vaya a leer el resultado.</li>
+</ul>
+<h2 id="5-navegacion-del-manual">5. Navegación del manual</h2>
+<ul>
+<li>Índice del manual: <a href="../">../README.md</a></li>
+<li>Capítulo anterior: <a href="../02-interfaz-grafica-principal/">02 — Interfaz gráfica principal</a></li>
+<li>Capítulo siguiente: <a href="../04-modo-interactivo-repl/">04 — Modo interactivo (REPL)</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

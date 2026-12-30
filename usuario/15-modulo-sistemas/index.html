@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 15 — Módulo de Sistemas - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-15-modulo-de-sistemas" class="nav-link">Capítulo 15 — Módulo de Sistemas</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas-en-este-capitulo" class="nav-link">1. Propósito y qué aprenderás en este capítulo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-detallada-paso-a-paso" class="nav-link">2. Explicación detallada paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-limitaciones-actuales" class="nav-link">5. Limitaciones actuales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-navegacion-del-manual" class="nav-link">6. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-15-modulo-de-sistemas">Capítulo 15 — Módulo de Sistemas</h1>
+<blockquote>
+<p><strong>Nota sobre este capítulo:</strong> en la versión actual de ChuspaCalc, la carrera <strong>Ingeniería de Sistemas e Informática</strong> tiene <strong>5 herramientas</strong>: Complemento a 2, Conversión de bases, Mapas de Karnaugh, Tabla ASCII y Tablas de verdad. Las herramientas de subredes, paridad y color <strong>no aparecen en la interfaz</strong>. Más detalles en la sección <a href="#5-limitaciones-actuales">Limitaciones actuales</a>.</p>
+</blockquote>
+<h2 id="1-proposito-y-que-aprenderas-en-este-capitulo">1. Propósito y qué aprenderás en este capítulo</h2>
+<p>El módulo de Sistemas reúne herramientas para trabajar con números en distintas bases, lógica booleana y códigos de caracteres.</p>
+<p>En este capítulo aprenderás a:</p>
+<ol>
+<li>Convertir números entre decimal, binario, octal y hexadecimal.</li>
+<li>Pasar un número con signo a complemento a 2 y volver a decimal.</li>
+<li>Generar la tabla de verdad de una expresión booleana.</li>
+<li>Simplificar una expresión con un mapa de Karnaugh.</li>
+<li>Consultar el código ASCII de un carácter y listar rangos de la tabla.</li>
+</ol>
+<p><strong>Requisitos previos</strong></p>
+<ul>
+<li>Tener ChuspaCalc instalado y funcionando (capítulo 01).</li>
+<li>Conocer la ventana principal y sus menús (capítulo 02).</li>
+</ul>
+<p><strong>Cómo abrir cada herramienta.</strong> Hay dos caminos, los dos llevan a la misma pantalla:</p>
+<ul>
+<li><strong>Carrera → Ingeniería de Sistemas e Informática →</strong> nombre de la herramienta.</li>
+<li><strong>Herramientas →</strong> nombre de la herramienta (están al final de la lista).</li>
+</ul>
+<h2 id="2-explicacion-detallada-paso-a-paso">2. Explicación detallada paso a paso</h2>
+<h3 id="21-conversion-de-bases">2.1 Conversión de bases</h3>
+<p>Ruta: <strong>Carrera → Ingeniería de Sistemas e Informática → Conversión de bases</strong>.</p>
+<p><img alt="Herramienta Conversión de bases con el valor 255 convertido: Binario 11111111, Octal 377 y Hexadecimal FF" src="captura-01-conversion-bases.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Cuatro campos: <strong>Decimal</strong>, <strong>Binario</strong>, <strong>Octal</strong> y <strong>Hexadecimal</strong>. Vacíos, muestran un ejemplo en gris: <code>Ej: 255</code>, <code>Ej: 11111111</code>, <code>Ej: 377</code> y <code>Ej: FF</code>.</li>
+<li>Dos botones: <strong>Convertir</strong> y <strong>Limpiar</strong>.</li>
+<li>En la captura se escribió <code>255</code> en Decimal y se presionó Convertir: los otros tres campos se llenaron solos.</li>
+</ul>
+<p><strong>Cómo se usa:</strong></p>
+<ol>
+<li>Escribe el número en <strong>un solo campo</strong>, el que corresponda a su base.</li>
+<li>Presiona <strong>Convertir</strong>. También convierte al presionar Enter o al cambiar de campo.</li>
+<li>Los otros tres campos se llenan con el resultado.</li>
+<li>Presiona <strong>Limpiar</strong> para empezar de nuevo.</li>
+</ol>
+<p><strong>Formato de entrada:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué puedes escribir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decimal</td>
+<td>Dígitos del 0 al 9.</td>
+</tr>
+<tr>
+<td>Binario</td>
+<td>Solo <code>0</code> y <code>1</code>.</td>
+</tr>
+<tr>
+<td>Octal</td>
+<td>Dígitos del 0 al 7.</td>
+</tr>
+<tr>
+<td>Hexadecimal</td>
+<td>Dígitos del 0 al 9 y letras de la A a la F.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Puedes poner un signo <code>+</code> o <code>-</code> al inicio.</li>
+<li><strong>No</strong> se aceptan prefijos como <code>0b</code> o <code>0x</code>: escribe solo los dígitos.</li>
+<li>Si vacías un campo y conviertes, los demás se limpian.</li>
+<li>El hexadecimal calculado por el programa sale en mayúsculas (<code>FF</code>). Si tú escribes <code>ff</code> en minúsculas, ese campo se queda tal cual lo escribiste, y los demás se llenan igual (255, 11111111 y 377).</li>
+</ul>
+<h3 id="22-complemento-a-2">2.2 Complemento a 2</h3>
+<p>Ruta: <strong>Carrera → Ingeniería de Sistemas e Informática → Complemento a 2</strong>.</p>
+<p><img alt="Herramienta Complemento a 2 con 8 bits: el decimal -5 convertido a 11111011" src="captura-02-complemento-a-2.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Arriba, el selector <strong>Bits:</strong> con las opciones 4, 8, 16 y 32. Por defecto está en <strong>4</strong>.</li>
+<li>Debajo, una etiqueta con el rango permitido. Con 4 bits dice «Rango con 4 bits: -8 a 7», y con 8 bits dice «Rango con 8 bits: -128 a 127».</li>
+<li>La sección <strong>Número decimal</strong> con el botón <strong>Decimal → Complemento a 2</strong>.</li>
+<li>La sección <strong>Número binario</strong> con el botón <strong>Complemento a 2 → Decimal</strong>.</li>
+<li>Los cuadros de resultado son de solo lectura: no se escribe en ellos.</li>
+</ul>
+<p><strong>Cómo se usa:</strong></p>
+<ol>
+<li>Elige primero la cantidad de <strong>Bits</strong>.</li>
+<li>Para pasar a binario: escribe un decimal (ejemplo <code>-5</code>) y presiona <strong>Decimal → Complemento a 2</strong>.</li>
+<li>Para volver a decimal: escribe un binario con <strong>exactamente</strong> esa cantidad de bits (ejemplo <code>11111011</code> con 8 bits) y presiona <strong>Complemento a 2 → Decimal</strong>.</li>
+</ol>
+<h3 id="23-tablas-de-verdad">2.3 Tablas de verdad</h3>
+<p>Ruta: <strong>Carrera → Ingeniería de Sistemas e Informática → Tablas de verdad</strong>.</p>
+<p><img alt="Herramienta Tablas de verdad con la expresión A AND (B OR C) y su tabla de 8 filas" src="captura-03-tablas-de-verdad.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Arriba, el texto de ayuda con los operadores aceptados y el ejemplo <code>A AND (B OR C)</code>.</li>
+<li>Un campo para escribir la expresión y el botón <strong>Generar tabla</strong>.</li>
+<li>La tabla generada: una columna por cada variable (A, B, C) y una última columna <strong>Resultado</strong>, con 8 filas.</li>
+<li>Abajo, el botón <strong>Copiar tabla al portapapeles</strong>. Está en gris hasta que generas una tabla. Al usarlo, muestra «Tabla copiada al portapapeles.».</li>
+</ul>
+<p><strong>Cómo escribir la expresión:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Cómo se escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y (AND)</td>
+<td><code>AND</code>, <code>&amp;</code>, <code>*</code> o <code>∧</code></td>
+</tr>
+<tr>
+<td>O (OR)</td>
+<td><code>OR</code>, <code>\|</code>, <code>+</code> o <code>∨</code></td>
+</tr>
+<tr>
+<td>NO (NOT)</td>
+<td><code>NOT</code>, <code>!</code>, <code>~</code> o <code>¬</code></td>
+</tr>
+<tr>
+<td>O exclusivo (XOR)</td>
+<td><code>XOR</code> o <code>^</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Las variables son letras <strong>mayúsculas</strong> de la A a la Z, hasta <strong>4 variables</strong>.</li>
+<li>Las únicas constantes permitidas son <code>0</code> y <code>1</code>.</li>
+<li>Usa paréntesis para agrupar, como en <code>A AND (B OR C)</code>.</li>
+</ul>
+<h3 id="24-mapas-de-karnaugh">2.4 Mapas de Karnaugh</h3>
+<p>Ruta: <strong>Carrera → Ingeniería de Sistemas e Informática → Mapas de Karnaugh</strong>.</p>
+<p><img alt="Herramienta Mapas de Karnaugh con 3 variables y minterms 0,1,2,5,6,7: tabla de una fila y expresión simplificada A'B' + AC + BC'" src="captura-05-mapas-de-karnaugh.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Un selector <strong>N° variables (2-4):</strong>, que por defecto está en 3.</li>
+<li>Un campo <strong>Minterms</strong> donde escribes los números separados por comas.</li>
+<li>El botón <strong>Generar Mapa</strong>.</li>
+<li>Una tabla de <strong>una sola fila</strong> con una columna por cada minterm, en orden (columna 1 = minterm 0, columna 2 = minterm 1, y así). Vale <code>1</code> si escribiste ese minterm y <code>0</code> si no.</li>
+<li>Debajo de la tabla, la línea <strong>Expresión simplificada:</strong>.</li>
+</ul>
+<p><strong>Cómo leer la expresión:</strong></p>
+<ul>
+<li><code>A</code> es la variable más significativa.</li>
+<li>El apóstrofo significa «no»: <code>A'</code> es «no A».</li>
+<li>La suma <code>+</code> separa los términos: <code>A'B' + AC</code> significa «(no A y no B) o (A y C)».</li>
+<li>Si la salida es <code>0</code>, la función siempre es falsa. Si es <code>1</code>, siempre es verdadera.</li>
+<li>Los minterms fuera del rango de las variables elegidas se ignoran sin avisar.</li>
+</ul>
+<h3 id="25-tabla-ascii">2.5 Tabla ASCII</h3>
+<p>Ruta: <strong>Carrera → Ingeniería de Sistemas e Informática → Tabla ASCII</strong>.</p>
+<p><img alt="Herramienta Tabla ASCII con el rango 65 a 70 listado en la tabla inferior" src="captura-04-tabla-ascii.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Tres secciones y el botón <strong>Limpiar todo</strong> al final.</li>
+<li><strong>Carácter → ASCII:</strong> escribe un solo carácter (también acepta el espacio) y presiona <strong>Convertir</strong>. Muestra Decimal, Hex, Octal y Binario.</li>
+<li><strong>Código ASCII → Carácter:</strong> escribe un código de 0 a 127 y presiona <strong>Convertir</strong>. Muestra el carácter, Hex, Octal y Binario.</li>
+<li><strong>Listar rango ASCII:</strong> escribe <strong>Desde</strong> y <strong>Hasta</strong> (de 0 a 127) y presiona <strong>Listar</strong>. Llena una tabla con las columnas Carácter, Decimal, Hexadecimal, Octal y Binario.</li>
+<li>En esta herramienta, Hex, Octal y Binario salen <strong>con prefijo</strong>: <code>0x</code>, <code>0o</code> y <code>0b</code>. Es distinto a Conversión de bases, donde salen sin prefijo.</li>
+<li>En la parte baja de la ventana aparece un texto que empieza con «Herramienta activa:». Es un aviso interno del programa y puedes ignorarlo.</li>
+</ul>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-convertir-255-a-todas-las-bases">Ejemplo 1 — Convertir 255 a todas las bases</h3>
+<p><strong>Datos:</strong> decimal <code>255</code>.</p>
+<ol>
+<li>Abre <strong>Carrera → Ingeniería de Sistemas e Informática → Conversión de bases</strong>.</li>
+<li>Escribe <code>255</code> en el campo <strong>Decimal</strong>.</li>
+<li>Presiona <strong>Convertir</strong>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binario</td>
+<td><code>11111111</code></td>
+</tr>
+<tr>
+<td>Octal</td>
+<td><code>377</code></td>
+</tr>
+<tr>
+<td>Hexadecimal</td>
+<td><code>FF</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplo-2-el-numero-5-en-complemento-a-2-con-8-bits">Ejemplo 2 — El número -5 en complemento a 2 con 8 bits</h3>
+<p><strong>Datos:</strong> decimal <code>-5</code>, con 8 bits.</p>
+<ol>
+<li>Abre <strong>Carrera → Ingeniería de Sistemas e Informática → Complemento a 2</strong>.</li>
+<li>En <strong>Bits:</strong> elige <strong>8</strong>. La etiqueta dice «Rango con 8 bits: -128 a 127».</li>
+<li>En <strong>Número decimal</strong> escribe <code>-5</code>.</li>
+<li>Presiona <strong>Decimal → Complemento a 2</strong>. El resultado es <code>11111011</code>.</li>
+<li>Para comprobar, en <strong>Número binario</strong> escribe <code>11111011</code> y presiona <strong>Complemento a 2 → Decimal</strong>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dirección</th>
+<th>Entrada</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decimal → Complemento a 2</td>
+<td><code>-5</code></td>
+<td><code>11111011</code></td>
+</tr>
+<tr>
+<td>Complemento a 2 → Decimal</td>
+<td><code>11111011</code></td>
+<td><code>-5</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplo-3-tabla-de-verdad-de-a-and-b-or-c">Ejemplo 3 — Tabla de verdad de A AND (B OR C)</h3>
+<p><strong>Datos:</strong> expresión <code>A AND (B OR C)</code>.</p>
+<ol>
+<li>Abre <strong>Carrera → Ingeniería de Sistemas e Informática → Tablas de verdad</strong>.</li>
+<li>Escribe <code>A AND (B OR C)</code> en el campo.</li>
+<li>Presiona <strong>Generar tabla</strong>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>El resultado vale 1 solo cuando A es 1 y, además, B o C es 1.</p>
+<h3 id="ejemplo-4-simplificar-con-un-mapa-de-karnaugh">Ejemplo 4 — Simplificar con un mapa de Karnaugh</h3>
+<p><strong>Datos:</strong> 3 variables y minterms <code>0,1,2,5,6,7</code>.</p>
+<ol>
+<li>Abre <strong>Carrera → Ingeniería de Sistemas e Informática → Mapas de Karnaugh</strong>.</li>
+<li>Deja <strong>N° variables</strong> en 3.</li>
+<li>En <strong>Minterms</strong> escribe <code>0,1,2,5,6,7</code>.</li>
+<li>Presiona <strong>Generar Mapa</strong>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<ul>
+<li>Tabla (una fila, columnas 1 a 8): <code>1, 1, 1, 0, 0, 1, 1, 1</code>. Valen 0 solo los minterms 3 y 4.</li>
+<li>Expresión simplificada: <code>A'B' + AC + BC'</code></li>
+</ul>
+<h3 id="ejemplo-5-ver-el-codigo-ascii-de-un-caracter-y-de-un-rango">Ejemplo 5 — Ver el código ASCII de un carácter y de un rango</h3>
+<p><strong>Datos:</strong> carácter <code>A</code>, código <code>97</code> y rango 65 a 70.</p>
+<ol>
+<li>Abre <strong>Carrera → Ingeniería de Sistemas e Informática → Tabla ASCII</strong>.</li>
+<li>En <strong>Carácter → ASCII</strong> escribe <code>A</code> y presiona <strong>Convertir</strong>.</li>
+<li>En <strong>Código ASCII → Carácter</strong> escribe <code>97</code> y presiona su <strong>Convertir</strong>.</li>
+<li>En <strong>Listar rango ASCII</strong> escribe <code>65</code> en <strong>Desde</strong> y <code>70</code> en <strong>Hasta</strong>, y presiona <strong>Listar</strong>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Consulta</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carácter <code>A</code></td>
+<td>Decimal: 65  Hex: 0x41  Octal: 0o101  Binario: 0b1000001</td>
+</tr>
+<tr>
+<td>Código <code>97</code></td>
+<td>Carácter: 'a'  Hex: 0x61  Octal: 0o141  Binario: 0b1100001</td>
+</tr>
+</tbody>
+</table>
+<p>La tabla del rango 65 a 70 tiene 6 filas. Las primeras cinco son:</p>
+<table>
+<thead>
+<tr>
+<th>Carácter</th>
+<th>Decimal</th>
+<th>Hexadecimal</th>
+<th>Octal</th>
+<th>Binario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>65</td>
+<td>0x41</td>
+<td>0o101</td>
+<td>0b1000001</td>
+</tr>
+<tr>
+<td>B</td>
+<td>66</td>
+<td>0x42</td>
+<td>0o102</td>
+<td>0b1000010</td>
+</tr>
+<tr>
+<td>C</td>
+<td>67</td>
+<td>0x43</td>
+<td>0o103</td>
+<td>0b1000011</td>
+</tr>
+<tr>
+<td>D</td>
+<td>68</td>
+<td>0x44</td>
+<td>0o104</td>
+<td>0b1000100</td>
+</tr>
+<tr>
+<td>E</td>
+<td>69</td>
+<td>0x45</td>
+<td>0o105</td>
+<td>0b1000101</td>
+</tr>
+</tbody>
+</table>
+<p>La sexta fila corresponde a <code>F</code> (código 70). La tabla de la ventana muestra cinco filas a la vez: baja con la rueda del mouse para ver la última.</p>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<p>Los mensajes aparecen en rojo debajo de los botones de cada herramienta.</p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Mensaje o síntoma</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escribiste un dígito que no existe en esa base (por ejemplo <code>12</code> en Binario).</td>
+<td>«Valor inválido para base 2: «12»»</td>
+<td>Usa solo <code>0</code> y <code>1</code> en Binario, 0 a 7 en Octal.</td>
+</tr>
+<tr>
+<td>Escribiste <code>0b101</code> o <code>0xFF</code> en Conversión de bases.</td>
+<td>Aparece «Valor inválido para base N»</td>
+<td>Quita el prefijo y escribe solo los dígitos: <code>101</code> o <code>FF</code>.</td>
+</tr>
+<tr>
+<td>Un decimal no cabe en los bits elegidos (por ejemplo <code>200</code> con 8 bits).</td>
+<td>«El número debe estar entre -128 y 127.»</td>
+<td>Elige más bits en <strong>Bits:</strong> o usa un número dentro del rango que indica la etiqueta.</td>
+</tr>
+<tr>
+<td>El binario no tiene la cantidad exacta de bits, o tiene otros dígitos.</td>
+<td>«Debe ingresar exactamente 8 bits.» o «Solo se permiten 0 y 1.» (con 8 bits elegidos)</td>
+<td>Completa con ceros a la izquierda hasta tener los bits elegidos, y usa solo <code>0</code> y <code>1</code>.</td>
+</tr>
+<tr>
+<td>Presionaste <strong>Generar tabla</strong> sin escribir nada.</td>
+<td>«Ingrese una expresión booleana.»</td>
+<td>Escribe una expresión como <code>A AND (B OR C)</code>.</td>
+</tr>
+<tr>
+<td>La expresión tiene más de 4 variables, o letras minúsculas.</td>
+<td>Un aviso que pide simplificar a 4 variables o usar letras mayúsculas A-Z</td>
+<td>Usa hasta 4 variables y escríbelas en mayúscula.</td>
+</tr>
+<tr>
+<td>Presionaste <strong>Generar Mapa</strong> sin minterms.</td>
+<td>«Ingresa minterms ej: 0,1,3»</td>
+<td>Escribe los minterms separados por comas, como <code>0,1,3</code>. La tabla anterior se queda en pantalla.</td>
+</tr>
+<tr>
+<td>En Listar rango pusiste <strong>Desde</strong> mayor que <strong>Hasta</strong>.</td>
+<td>«inicio no puede ser mayor que fin»</td>
+<td>Escribe el número menor en <strong>Desde</strong> y el mayor en <strong>Hasta</strong>.</td>
+</tr>
+<tr>
+<td>Un código o rango está fuera de 0 a 127.</td>
+<td>Aviso de código o rango fuera de rango</td>
+<td>Usa solo números de 0 a 127.</td>
+</tr>
+<tr>
+<td>Escribiste más de un carácter en <strong>Carácter → ASCII</strong>.</td>
+<td>Aviso de que debe ser un solo carácter</td>
+<td>Escribe un solo carácter.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>En Complemento a 2, elige primero los <strong>Bits</strong> y después escribe los números: la etiqueta del rango te dice qué valores caben.</li>
+<li>En Tablas de verdad, usa el botón <strong>Copiar tabla al portapapeles</strong> para pasar la tabla a otro programa.</li>
+<li>En Karnaugh, recuerda que la tabla es una sola fila en orden de minterm, no la cuadrícula clásica de los libros.</li>
+</ul>
+<h2 id="5-limitaciones-actuales">5. Limitaciones actuales</h2>
+<p>El código de ChuspaCalc incluye herramientas de <strong>subredes, paridad y color</strong>, pero <strong>no están registradas en la interfaz</strong>, así que no se pueden abrir desde los menús. Por eso este capítulo documenta solo las 5 herramientas disponibles.</p>
+<p>Evidencia: el comando <code>python -m chuspacalc listar --carrera sistemas</code> lista solo estas herramientas para Ingeniería de Sistemas e Informática:</p>
+<p><img alt="Terminal con el comando listar --carrera sistemas y las cinco herramientas disponibles: Complemento a 2, Conversión de bases, Mapas de Karnaugh, Tabla ASCII y Tablas de verdad" src="captura-06-listar-sistemas.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>El comando escrito en la terminal.</li>
+<li>Debajo, el título <strong>Ingeniería de Sistemas e Informática</strong> y una lista de cinco herramientas, cada una con una descripción corta: Complemento a 2, Conversión de bases, Mapas de Karnaugh, Tabla ASCII y Tablas de verdad.</li>
+<li>No aparece ninguna herramienta de subredes, paridad ni color.</li>
+</ul>
+<h2 id="6-navegacion-del-manual">6. Navegación del manual</h2>
+<ul>
+<li><a href="../">Índice del manual</a></li>
+<li><a href="../14-modulo-matematicas-avanzadas/README.md">Capítulo anterior: 14 — Módulo de Matemáticas avanzadas</a></li>
+<li><a href="../16-modulos-fisica-mecanica-topografia/">Capítulo siguiente: 16 — Módulos de Física, Mecánica y Topografía</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

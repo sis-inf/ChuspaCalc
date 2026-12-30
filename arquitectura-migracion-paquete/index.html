@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Arquitectura y cierre de migración del paquete escuadra a chuspacalc - ChuspaCalc</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#arquitectura-y-cierre-de-migracion-del-paquete-escuadra-a-chuspacalc" class="nav-link">Arquitectura y cierre de migración del paquete escuadra a chuspacalc</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-objetivo-y-alcance" class="nav-link">1. Objetivo y alcance</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-estado-actual-de-los-namespaces" class="nav-link">2. Estado actual de los namespaces</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-referencias-historicas-identificadas" class="nav-link">3. Referencias históricas identificadas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-riesgos-de-retirar-srcescuadra-antes-de-completar-la-migracion" class="nav-link">4. Riesgos de retirar src/escuadra/ antes de completar la migración</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-procedimiento-verificable-antes-de-retirar-el-namespace-historico" class="nav-link">5. Procedimiento verificable antes de retirar el namespace histórico</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-politica-propuesta-de-alias-y-deprecacion" class="nav-link">6. Política propuesta de alias y deprecación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-conclusion" class="nav-link">7. Conclusión</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="arquitectura-y-cierre-de-migracion-del-paquete-escuadra-a-chuspacalc">Arquitectura y cierre de migración del paquete <code>escuadra</code> a <code>chuspacalc</code></h1>
+<h2 id="1-objetivo-y-alcance">1. Objetivo y alcance</h2>
+<p>Este documento registra el estado de la migración del namespace histórico <code>escuadra</code> al namespace canónico <code>chuspacalc</code>, identifica las dependencias antiguas encontradas en la rama <code>dev</code> y propone verificaciones para retirar la compatibilidad histórica sin romper el proyecto.</p>
+<p>La presencia de una referencia no implica por sí sola una dependencia activa en tiempo de ejecución. Cada coincidencia debe clasificarse y validarse antes de eliminarla.</p>
+<h2 id="2-estado-actual-de-los-namespaces">2. Estado actual de los namespaces</h2>
+<h3 id="21-namespace-canonico-srcchuspacalc">2.1. Namespace canónico: <code>src/chuspacalc/</code></h3>
+<p><code>chuspacalc</code> es el namespace principal del proyecto. <code>pyproject.toml</code> declara el paquete de distribución como <code>chuspacalc</code>, y el punto de entrada de consola es <code>chuspacalc.cli:main</code>. La aplicación gráfica tiene como punto de entrada <code>src/chuspacalc/app.py</code>.</p>
+<p>El archivo <code>src/chuspacalc/modulos/__init__.py</code> también incorpora una ruta de búsqueda para los módulos estudiantiles que todavía residen en el árbol histórico.</p>
+<h3 id="22-namespace-historico-srcescuadra">2.2. Namespace histórico: <code>src/escuadra/</code></h3>
+<p><code>src/escuadra/__init__.py</code> implementa un mecanismo de compatibilidad temporal. Su documentación indica que las importaciones <code>escuadra.*</code> se redirigen a <code>chuspacalc.*</code> mediante un buscador de módulos (<code>MetaPathFinder</code>) y un cargador.</p>
+<p>Por tanto, <code>src/escuadra/</code> todavía proporciona el alias de compatibilidad y aloja módulos estudiantiles heredados.</p>
+<h3 id="23-modulos-estudiantiles-que-permanecen-en-el-arbol-historico">2.3. Módulos estudiantiles que permanecen en el árbol histórico</h3>
+<p>El archivo <code>chuspacalc.spec</code> enumera explícitamente estos archivos bajo <code>src/escuadra/modulos/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Archivos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estadística</td>
+<td><code>amplitud_intervalo.py</code>, <code>frecuencia_relativa.py</code>, <code>puntuacion_z.py</code></td>
+</tr>
+<tr>
+<td>Física</td>
+<td><code>aceleracion_centripeta.py</code>, <code>impulso.py</code>, <code>velocidad_angular.py</code></td>
+</tr>
+<tr>
+<td>Química</td>
+<td><code>formula_empirica.py</code>, <code>fraccion_molar.py</code>, <code>reactivo_limitante.py</code>, <code>vida_media.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>El mismo archivo los incorpora como datos de PyInstaller. Además, <code>src/chuspacalc/modulos/__init__.py</code> busca <code>src/escuadra/modulos</code> y añade esa ubicación a la ruta de búsqueda cuando existe.</p>
+<p>Estos elementos deben migrarse o recibir una ubicación definitiva antes de eliminar el directorio histórico.</p>
+<h2 id="3-referencias-historicas-identificadas">3. Referencias históricas identificadas</h2>
+<h3 id="31-configuracion-de-paquetes-pyprojecttoml">3.1. Configuración de paquetes: <code>pyproject.toml</code></h3>
+<p>La configuración actual incluye ambos namespaces:</p>
+<pre><code class="language-toml">[tool.setuptools.packages.find]
+where = [&quot;src&quot;]
+include = [&quot;chuspacalc*&quot;, &quot;escuadra*&quot;]
+</code></pre>
+<p>La entrada <code>escuadra*</code> permite que el paquete histórico siga formando parte de los paquetes descubiertos por setuptools. No debe retirarse hasta que se haya decidido y probado la eliminación del alias.</p>
+<h3 id="32-compatibilidad-de-importaciones-srcescuadra__init__py">3.2. Compatibilidad de importaciones: <code>src/escuadra/__init__.py</code></h3>
+<p>Este archivo mantiene la redirección de importaciones antiguas hacia el namespace canónico. Su eliminación rompería cualquier consumidor que todavía importe módulos como <code>escuadra.modulos...</code>.</p>
+<h3 id="33-descubrimiento-de-modulos-srcchuspacalcmodulos__init__py">3.3. Descubrimiento de módulos: <code>src/chuspacalc/modulos/__init__.py</code></h3>
+<p>Este archivo localiza <code>src/escuadra/modulos</code> y extiende la ruta de búsqueda. La dependencia desaparecerá cuando los módulos heredados se hayan trasladado y se haya validado su descubrimiento desde <code>chuspacalc</code>.</p>
+<h3 id="34-pruebas-referencias-encontradas-en-tests">3.4. Pruebas: referencias encontradas en <code>tests/</code></h3>
+<p>Se identificaron importaciones del namespace histórico en:</p>
+<ul>
+<li><code>tests/modulos/test_columna_pandeo.py</code></li>
+<li><code>tests/modulos/test_deflexion_viga.py</code></li>
+<li><code>tests/modulos/test_electrica_monofasica_no_finitos.py</code></li>
+</ul>
+<p>Las pruebas anteriores importan módulos mediante <code>escuadra</code> y son consumidoras del alias histórico. Deben migrarse o conservarse como pruebas específicas de compatibilidad mientras la política de deprecación esté vigente.</p>
+<p>También se identificó <code>tests/modulos/test_modulos_estudiantiles_integrados.py</code>. Esta prueba importa los módulos estudiantiles mediante <code>chuspacalc.modulos</code> y comprueba sus resultados y validaciones. Además, verifica que las importaciones mediante <code>escuadra.modulos</code> y <code>chuspacalc.modulos</code> resuelvan al mismo objeto de módulo.</p>
+<p>Las pruebas <code>tests/modulos/test_conversor_presion.py</code> y <code>tests/modulos/test_carga_distribuida.py</code> utilizan el namespace canónico <code>chuspacalc</code> y, por tanto, no se consideran consumidoras del alias histórico.</p>
+<h3 id="35-compilacion-chuspacalcspec">3.5. Compilación: <code>chuspacalc.spec</code></h3>
+<p>El archivo de PyInstaller:</p>
+<ul>
+<li>Incluye rutas físicas de módulos situados bajo <code>src/escuadra/modulos/</code>.</li>
+<li>Utiliza <code>collect_submodules("chuspacalc.modulos")</code> en <code>hiddenimports</code>.</li>
+<li>Incluye los módulos estudiantiles históricos como datos de la aplicación empaquetada.</li>
+</ul>
+<p>Aunque los imports ocultos utilizan el namespace canónico <code>chuspacalc</code>, todavía existen rutas de datos que apuntan a <code>src/escuadra/modulos/</code>.</p>
+<p>No basta con cambiar los imports Python: también deben actualizarse las rutas de datos utilizadas por PyInstaller.</p>
+<h3 id="36-script-de-compilacion-build_apppy">3.6. Script de compilación: <code>build_app.py</code></h3>
+<p>El script declara:</p>
+<pre><code class="language-python">SPEC_CANDIDATOS = (&quot;chuspacalc.spec&quot;, &quot;escuadra.spec&quot;)
+</code></pre>
+<p>Esto mantiene <code>escuadra.spec</code> como nombre alternativo histórico. Antes de retirar esa alternativa debe confirmarse que <code>chuspacalc.spec</code> es el único archivo de especificación requerido por el flujo de compilación y que las automatizaciones usan el nombre canónico.</p>
+<h2 id="4-riesgos-de-retirar-srcescuadra-antes-de-completar-la-migracion">4. Riesgos de retirar <code>src/escuadra/</code> antes de completar la migración</h2>
+<ol>
+<li><strong>Imports rotos:</strong> pruebas, scripts, extensiones o consumidores externos que importen <code>escuadra.*</code> podrían fallar con <code>ModuleNotFoundError</code>.</li>
+<li><strong>Módulos estudiantiles inaccesibles:</strong> los módulos que todavía viven en <code>src/escuadra/modulos/</code> dejarían de estar disponibles si se elimina el directorio sin trasladarlos.</li>
+<li><strong>Pruebas fallidas:</strong> las pruebas que importan el namespace histórico y la comprobación de compatibilidad del alias dejarían de pasar.</li>
+<li><strong>Empaquetado incompleto:</strong> PyInstaller podría no encontrar archivos de datos o rutas que actualmente apuntan a <code>src/escuadra/</code>.</li>
+<li><strong>Instalación inconsistente:</strong> mantener <code>escuadra*</code> en setuptools después de retirar el paquete, o eliminarlo antes de migrar sus consumidores, dejaría una configuración incoherente.</li>
+<li><strong>Compatibilidad externa desconocida:</strong> usuarios o scripts externos al repositorio podrían seguir utilizando el namespace antiguo.</li>
+</ol>
+<h2 id="5-procedimiento-verificable-antes-de-retirar-el-namespace-historico">5. Procedimiento verificable antes de retirar el namespace histórico</h2>
+<p>Las siguientes comprobaciones deben ejecutarse desde la raíz del repositorio, en una rama que contenga la migración correspondiente.</p>
+<h3 id="paso-1-inventariar-todas-las-referencias">Paso 1. Inventariar todas las referencias</h3>
+<p>Buscar en código fuente, pruebas, scripts y configuración:</p>
+<pre><code class="language-bash">rg -n --hidden -g '!.git' 'escuadra' src tests pyproject.toml build_app.py chuspacalc.spec
+</code></pre>
+<p>Clasificar cada coincidencia como importación funcional, mecanismo de compatibilidad, ruta de módulo o archivo de datos, configuración de empaquetado, prueba de compatibilidad o comentario/documentación histórica.</p>
+<p>No es suficiente buscar únicamente <code>import escuadra</code>: también existen rutas de archivos y nombres de paquetes.</p>
+<h3 id="paso-2-migrar-los-consumidores-internos">Paso 2. Migrar los consumidores internos</h3>
+<p>Actualizar los imports de pruebas y scripts internos para utilizar <code>chuspacalc</code> cuando corresponda. Antes de cambiar cada import, comprobar que el módulo equivalente existe bajo el namespace canónico y conserva la misma API.</p>
+<p>Los módulos estudiantiles que siguen en <code>src/escuadra/modulos/</code> deben trasladarse al destino acordado dentro de <code>src/chuspacalc/modulos/</code> antes de retirar su ruta histórica.</p>
+<h3 id="paso-3-actualizar-el-descubrimiento-de-modulos-y-el-empaquetado">Paso 3. Actualizar el descubrimiento de módulos y el empaquetado</h3>
+<p>Cuando los módulos hayan sido trasladados:</p>
+<ul>
+<li>Eliminar de <code>src/chuspacalc/modulos/__init__.py</code> la extensión de ruta hacia <code>src/escuadra/modulos</code>.</li>
+<li>Actualizar <code>chuspacalc.spec</code> para utilizar las nuevas rutas físicas.</li>
+<li>Revisar los <code>hiddenimports</code> reales de <code>chuspacalc.spec</code> y mantener el descubrimiento de módulos mediante <code>collect_submodules("chuspacalc.modulos")</code>, actualizándolo solo si cambia la ubicación de los módulos.</li>
+<li>Revisar <code>build_app.py</code> y retirar <code>escuadra.spec</code> como alternativa cuando el flujo oficial utilice exclusivamente <code>chuspacalc.spec</code>.</li>
+<li>Actualizar <code>pyproject.toml</code> para dejar de descubrir <code>escuadra*</code> cuando el alias ya no forme parte de la distribución.</li>
+</ul>
+<h3 id="paso-4-ejecutar-pruebas-de-compatibilidad-y-regresion">Paso 4. Ejecutar pruebas de compatibilidad y regresión</h3>
+<p>Durante la migración, ejecutar primero las pruebas de los módulos afectados:</p>
+<pre><code class="language-bash">python -m pytest tests/modulos/
+</code></pre>
+<p>Después ejecutar la suite completa:</p>
+<pre><code class="language-bash">python -m pytest
+</code></pre>
+<p>Si se retira el alias, actualizar o retirar la prueba de compatibilidad únicamente como parte del cambio que formaliza esa retirada. No se debe borrar una prueba para ocultar una regresión.</p>
+<h3 id="paso-5-validar-imports-canonicos">Paso 5. Validar imports canónicos</h3>
+<p>Comprobar que el namespace principal se importa correctamente:</p>
+<pre><code class="language-bash">python -c &quot;import chuspacalc; print(chuspacalc.__name__)&quot;
+</code></pre>
+<p>Para cada módulo trasladado, ejecutar una comprobación de importación con su ruta canónica real. La validación debe cubrir todos los módulos que antes se descubrían desde <code>src/escuadra/modulos/</code>.</p>
+<h3 id="paso-6-validar-la-aplicacion-empaquetada">Paso 6. Validar la aplicación empaquetada</h3>
+<p>Ejecutar el flujo de compilación documentado por el proyecto utilizando <code>chuspacalc.spec</code>.</p>
+<p>Comprobar que PyInstaller termina sin errores, que la aplicación empaquetada inicia, que los módulos estudiantiles trasladados se pueden cargar y que no quedan rutas de datos ni imports ocultos que apunten a <code>src/escuadra/</code>.</p>
+<h3 id="paso-7-repetir-la-busqueda-global">Paso 7. Repetir la búsqueda global</h3>
+<p>Volver a ejecutar:</p>
+<pre><code class="language-bash">rg -n --hidden -g '!.git' 'escuadra' .
+</code></pre>
+<p>Cada coincidencia restante debe tener una justificación explícita. Antes de eliminar el directorio, no deben quedar imports funcionales, rutas de empaquetado ni dependencias de ejecución sin resolver.</p>
+<h3 id="condicion-para-autorizar-la-retirada">Condición para autorizar la retirada</h3>
+<p>La retirada solo podrá aprobarse cuando:</p>
+<ul>
+<li>Los módulos heredados tengan una ubicación canónica y estén incluidos en el empaquetado.</li>
+<li>Las pruebas y scripts internos ya no dependan del alias antiguo, salvo pruebas deliberadas de compatibilidad durante el periodo de deprecación.</li>
+<li>La suite completa pase.</li>
+<li>La aplicación empaquetada funcione.</li>
+<li>La búsqueda global no encuentre dependencias funcionales sin resolver.</li>
+<li>Los mantenedores hayan aprobado la retirada del alias.</li>
+</ul>
+<h2 id="6-politica-propuesta-de-alias-y-deprecacion">6. Política propuesta de alias y deprecación</h2>
+<p>Se propone una retirada gradual para evitar cambios incompatibles inesperados.</p>
+<h3 id="etapa-1-congelacion-del-namespace-antiguo">Etapa 1. Congelación del namespace antiguo</h3>
+<ul>
+<li><code>chuspacalc</code> será el único namespace recomendado para código nuevo.</li>
+<li>No se añadirán nuevos módulos ni imports bajo <code>escuadra</code>.</li>
+<li>Se mantendrá el alias existente mientras haya dependencias internas o externas conocidas.</li>
+</ul>
+<h3 id="etapa-2-migracion-interna">Etapa 2. Migración interna</h3>
+<ul>
+<li>Trasladar los módulos heredados al namespace canónico.</li>
+<li>Actualizar pruebas, scripts, configuración y empaquetado.</li>
+<li>Verificar que la aplicación funcione sin depender de las rutas históricas.</li>
+</ul>
+<h3 id="etapa-3-deprecacion-anunciada">Etapa 3. Deprecación anunciada</h3>
+<ul>
+<li>Documentar que <code>escuadra</code> está obsoleto y que debe utilizarse <code>chuspacalc</code>.</li>
+<li>Mantener temporalmente el alias para consumidores que todavía necesiten compatibilidad.</li>
+<li>Acordar con los mantenedores la duración del periodo y la versión de retirada; este documento no fija una fecha sin una decisión del proyecto.</li>
+</ul>
+<h3 id="etapa-4-retirada-en-un-cambio-independiente">Etapa 4. Retirada en un cambio independiente</h3>
+<ul>
+<li>Una vez cumplidas las condiciones de retirada, eliminar el mecanismo de alias y los archivos históricos que ya hayan sido migrados.</li>
+<li>Retirar <code>escuadra*</code> de <code>pyproject.toml</code>.</li>
+<li>Eliminar las rutas antiguas de <code>chuspacalc.spec</code> y <code>build_app.py</code>.</li>
+<li>Ejecutar nuevamente las pruebas y la compilación.</li>
+<li>Comunicar la retirada en las notas de versión.</li>
+</ul>
+<p>La retirada definitiva no forma parte de este documento ni debe realizarse como consecuencia automática de su aprobación.</p>
+<h2 id="7-conclusion">7. Conclusión</h2>
+<p>La migración hacia <code>chuspacalc</code> está parcialmente consolidada: el namespace canónico ya es el principal, pero <code>src/escuadra/</code> continúa siendo necesario para el alias de compatibilidad y para alojar módulos estudiantiles que el empaquetado y el descubrimiento de módulos todavía utilizan.</p>
+<p>Por tanto, no es seguro eliminar <code>src/escuadra/</code> en el estado documentado.</p>
+<p>El cierre de la migración requiere trasladar los módulos heredados, actualizar las pruebas y los scripts, corregir las referencias de instalación y empaquetado, y superar las verificaciones descritas. La retirada del alias debe realizarse posteriormente, en un cambio independiente y aprobado por los mantenedores.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

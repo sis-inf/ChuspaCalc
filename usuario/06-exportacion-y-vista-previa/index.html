@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 06 — Vista previa, exportación e importación CSV - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-06-vista-previa-exportacion-e-importacion-csv" class="nav-link">Capítulo 06 — Vista previa, exportación e importación CSV</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#proposito-y-que-aprenderas" class="nav-link">Propósito y qué aprenderás</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#explicacion-paso-a-paso" class="nav-link">Explicación paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#ejemplos-completos" class="nav-link">Ejemplos completos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#errores-frecuentes-y-consejos" class="nav-link">Errores frecuentes y consejos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#limitaciones-conocidas" class="nav-link">Limitaciones conocidas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#navegacion-del-manual" class="nav-link">Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-06-vista-previa-exportacion-e-importacion-csv">Capítulo 06 — Vista previa, exportación e importación CSV</h1>
+<h2 id="proposito-y-que-aprenderas">Propósito y qué aprenderás</h2>
+<p>Este capítulo explica cómo revisar un resultado antes de exportarlo, cómo elegir entre los formatos JSON, LaTeX y Markdown, cómo guardar el archivo y cómo leer datos desde un archivo CSV.</p>
+<p>Al terminar sabrás:</p>
+<ul>
+<li>Usar la ventana <strong>Vista previa de exportación</strong>.</li>
+<li>Elegir el formato adecuado para cada uso.</li>
+<li>Guardar resultados en un archivo.</li>
+<li>Preparar un CSV de entrada y resolver problemas de codificación (UTF-8).</li>
+</ul>
+<p><strong>Requisitos previos:</strong> tener ChuspaCalc instalado (capítulo 01) y saber hacer un cálculo (por ejemplo, la Ley de Ohm).</p>
+<blockquote>
+<p><strong>Nota sobre el estado actual.</strong> En la versión actual de <code>dev</code>, la ventana de vista previa y los exportadores todavía <strong>no están integrados en la interfaz principal</strong>. Se usan como componentes independientes desde Python, y las capturas de este capítulo se obtuvieron ejecutándolos por separado. Los ejemplos incluyen el código necesario.</p>
+</blockquote>
+<h2 id="explicacion-paso-a-paso">Explicación paso a paso</h2>
+<h3 id="1-la-ventana-de-vista-previa">1. La ventana de vista previa</h3>
+<p>La ventana se titula <strong>Vista previa de exportación [FORMATO]</strong> (por ejemplo, <code>[CSV]</code>, <code>[LATEX]</code> o <code>[MARKDOWN]</code>). Muestra el contenido en un cuadro de solo lectura con letra de ancho fijo. Los botones son:</p>
+<table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ver crudo</strong> / <strong>Ver preliminar</strong></td>
+<td>Cambia entre el texto original y la vista preliminar. El nombre del botón cambia según la vista activa.</td>
+</tr>
+<tr>
+<td><strong>Copiar</strong></td>
+<td>Copia al portapapeles el texto que se ve en ese momento.</td>
+</tr>
+<tr>
+<td><strong>Cancelar</strong></td>
+<td>Cierra la ventana sin exportar.</td>
+</tr>
+<tr>
+<td><strong>Confirmar exportación</strong></td>
+<td>Cierra la ventana confirmando la exportación.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Qué es la vista preliminar.</strong> Si el contenido es una tabla (Markdown o datos separados por coma, punto y coma o tabulador), la ventana la muestra con las columnas alineadas. Cualquier otro contenido (por ejemplo, un texto LaTeX o un Markdown con títulos) se muestra tal cual, sin cambios.</p>
+<h3 id="2-cuando-elegir-cada-formato">2. Cuándo elegir cada formato</h3>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Úsalo cuando…</th>
+<th>Qué obtienes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JSON</strong></td>
+<td>Quieres guardar los datos para otro programa o reutilizarlos.</td>
+<td>Un archivo <code>.json</code> con los valores.</td>
+</tr>
+<tr>
+<td><strong>LaTeX</strong></td>
+<td>Preparas un informe o tesis.</td>
+<td>Una tabla <code>tabular</code> y, si lo indicas, una fórmula.</td>
+</tr>
+<tr>
+<td><strong>Markdown</strong></td>
+<td>Quieres documentación legible en GitHub o en notas.</td>
+<td>Texto con títulos y tablas.</td>
+</tr>
+</tbody>
+</table>
+<p>JSON se guarda directamente en un archivo. Markdown y LaTeX <strong>devuelven texto</strong>; para guardarlos hay que escribirlos en un archivo (ver el siguiente apartado).</p>
+<h3 id="3-como-guardar-los-archivos">3. Cómo guardar los archivos</h3>
+<ul>
+<li><strong>JSON:</strong> <code>exportar_resultado(datos, ruta)</code> guarda un resultado y <code>exportar_lista(lista, ruta)</code> guarda una lista. Si el archivo ya existe, da el error <code>FileExistsError</code>. Para reemplazarlo, agrega <code>sobreescribir=True</code>.</li>
+<li><strong>Markdown y LaTeX:</strong> usa <code>exportar_a_archivo(contenido, ruta)</code> (en <code>chuspacalc.utils.helpers</code>). Crea las carpetas que falten y guarda en UTF-8. <strong>Ojo:</strong> si el archivo existe, lo reemplaza sin avisar. El Ejemplo 3 muestra el recorrido completo: abrir la vista previa, confirmar y guardar.</li>
+</ul>
+<h3 id="4-estructura-de-un-csv-de-entrada">4. Estructura de un CSV de entrada</h3>
+<ul>
+<li>La <strong>primera fila</strong> son los encabezados (nombres de columna).</li>
+<li>Cada encabezado debe tener nombre y <strong>no repetirse</strong>.</li>
+<li>Todas las filas deben tener <strong>el mismo número de campos</strong> que los encabezados.</li>
+<li>Por defecto el separador es la <strong>coma</strong>. Si tu archivo usa punto y coma, indícalo con <code>delimiter=";"</code>.</li>
+</ul>
+<p>Ejemplo válido:</p>
+<pre><code>medicion,voltaje,corriente
+M1,12,2
+M2,24,3
+M3,5,0.5
+</code></pre>
+<p>La lectura entrega cada fila como un diccionario, y <strong>todos los valores llegan como texto</strong> (por ejemplo, <code>'12'</code>). Para calcular hay que convertirlos con <code>float()</code>.</p>
+<h3 id="5-codificacion-utf-8-y-archivos-de-excel">5. Codificación UTF-8 y archivos de Excel</h3>
+<p>El lector prueba primero UTF-8 y, si falla, reintenta con Latin-1. Por eso un archivo con <code>ñ</code> o tildes guardado en Latin-1 se lee bien.</p>
+<p>Los CSV guardados desde Excel como "CSV UTF-8" pueden traer una marca invisible (BOM) al inicio. En ese caso el primer encabezado se lee como <code>'\ufeffmedicion'</code> y no coincide con <code>medicion</code>. Solución: leer con <code>encoding="utf-8-sig"</code>:</p>
+<pre><code class="language-python">filas = parse_csv(ruta, encoding=&quot;utf-8-sig&quot;)
+</code></pre>
+<h2 id="ejemplos-completos">Ejemplos completos</h2>
+<h3 id="ejemplo-1-exportar-un-resultado-de-la-ley-de-ohm">Ejemplo 1 — Exportar un resultado de la Ley de Ohm</h3>
+<p><strong>Datos de entrada:</strong> voltaje = 12 V, corriente = 2 A.</p>
+<p><strong>Pasos:</strong></p>
+<ol>
+<li>Calcula la resistencia.</li>
+<li>Genera el texto Markdown y el LaTeX.</li>
+<li>Guarda el JSON.</li>
+<li>Revisa el texto en la ventana de vista previa.</li>
+</ol>
+<pre><code class="language-python">from chuspacalc.io.exportador_json import exportar_resultado
+from chuspacalc.io.exportador_latex import exportar_tabla as latex_tabla
+from chuspacalc.io.exportador_markdown import exportar_markdown
+from chuspacalc.modulos.electrica.ley_ohm import calcular_ohm
+
+parametros = {&quot;voltaje&quot;: 12, &quot;corriente&quot;: 2}
+ohm = calcular_ohm(**parametros)
+
+md = exportar_markdown(
+    &quot;Ley de Ohm&quot;, parametros, ohm[&quot;resistencia&quot;],
+    descripcion=&quot;Resistencia calculada&quot;, unidad=&quot;Ω&quot;,
+)
+latex = latex_tabla(parametros, ohm[&quot;resistencia&quot;], formula=r&quot;R = \frac{V}{I}&quot;)
+exportar_resultado(ohm, &quot;ley_ohm.json&quot;)
+</code></pre>
+<p><strong>Resultado Markdown:</strong></p>
+<pre><code class="language-text"># Ley de Ohm
+
+## 📥 Parámetros de entrada
+
+| Parámetro | Valor |
+|-----------|-------|
+| voltaje | 12 |
+| corriente | 2 |
+
+## 📤 Resultado
+
+**Resistencia calculada**
+
+```
+6.0 Ω
+```
+</code></pre>
+<p><strong>Resultado LaTeX:</strong></p>
+<pre><code>\begin{tabular}{|l|l|}
+\hline
+Parámetro &amp; Valor \\
+\hline
+voltaje &amp; 12 \\
+corriente &amp; 2 \\
+\hline
+Resultado &amp; 6.0 \\
+\hline
+\end{tabular}
+
+\[
+R = \frac{V}{I}
+\]
+</code></pre>
+<p><strong>Resultado JSON (<code>ley_ohm.json</code>):</strong></p>
+<pre><code class="language-json">{
+  &quot;voltaje&quot;: 12,
+  &quot;unidad_v&quot;: &quot;V&quot;,
+  &quot;corriente&quot;: 2,
+  &quot;unidad_i&quot;: &quot;A&quot;,
+  &quot;resistencia&quot;: 6.0,
+  &quot;unidad_r&quot;: &quot;Ω&quot;
+}
+</code></pre>
+<p><strong>Capturas:</strong></p>
+<p><img alt="Ventana &quot;Vista previa de exportación [MARKDOWN]&quot; con el texto Markdown de la Ley de Ohm en el cuadro de texto y los botones Ver crudo, Copiar, Cancelar y Confirmar exportación" src="captura-01-vista-previa-markdown.png" /></p>
+<p><em>Captura 01.</em> La ventana muestra en el título el formato <code>[MARKDOWN]</code>. El cuadro central muestra el texto Markdown de la Ley de Ohm: el título <code># Ley de Ohm</code>, la sección de parámetros con su tabla (voltaje 12, corriente 2) y la sección de resultado con <code>**Resistencia calculada**</code> y el valor <code>6.0 Ω</code> dentro de un bloque de código. Como ese texto incluye títulos y no es solo una tabla, la vista preliminar lo muestra sin cambios. Abajo, a la izquierda, están <strong>Ver crudo</strong> y <strong>Copiar</strong>; a la derecha, <strong>Cancelar</strong> y <strong>Confirmar exportación</strong>.</p>
+<p><img alt="Ventana &quot;Vista previa de exportación [LATEX]&quot; con la tabla tabular y la fórmula de la Ley de Ohm" src="captura-02-salida-latex.png" /></p>
+<p><em>Captura 02.</em> Muestra el texto LaTeX generado: la tabla con los parámetros y el resultado, seguida de la fórmula <code>R = \frac{V}{I}</code>. Es el texto que se pega en un documento LaTeX.</p>
+<h3 id="ejemplo-2-leer-un-csv-calcular-y-exportar">Ejemplo 2 — Leer un CSV, calcular y exportar</h3>
+<p><strong>Datos de entrada</strong> (<code>mediciones.csv</code>):</p>
+<pre><code>medicion,voltaje,corriente
+M1,12,2
+M2,24,3
+M3,5,0.5
+</code></pre>
+<p><strong>Pasos:</strong></p>
+<ol>
+<li>Lee el archivo con <code>parse_csv</code>.</li>
+<li>Convierte voltaje y corriente a número y calcula la resistencia de cada fila.</li>
+<li>Guarda la lista de resultados en JSON.</li>
+<li>Arma una tabla Markdown con los resultados.</li>
+</ol>
+<pre><code class="language-python">from chuspacalc.io.csv_parser import parse_csv
+from chuspacalc.io.exportador_json import exportar_lista
+from chuspacalc.io.exportador_markdown import exportar_tabla
+from chuspacalc.modulos.electrica.ley_ohm import calcular_ohm
+
+filas = parse_csv(&quot;mediciones.csv&quot;)
+
+resultados = []
+for fila in filas:
+    r = calcular_ohm(voltaje=float(fila[&quot;voltaje&quot;]), corriente=float(fila[&quot;corriente&quot;]))
+    resultados.append({&quot;medicion&quot;: fila[&quot;medicion&quot;], &quot;resistencia&quot;: r[&quot;resistencia&quot;], &quot;unidad&quot;: r[&quot;unidad_r&quot;]})
+
+exportar_lista(resultados, &quot;resistencias.json&quot;)
+tabla = exportar_tabla(
+    &quot;Resistencias calculadas&quot;,
+    [&quot;Medición&quot;, &quot;Resistencia (Ω)&quot;],
+    [[r[&quot;medicion&quot;], r[&quot;resistencia&quot;]] for r in resultados],
+)
+</code></pre>
+<p><strong>Resultado:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th>Voltaje</th>
+<th>Corriente</th>
+<th>Resistencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>12 V</td>
+<td>2 A</td>
+<td>6.0 Ω</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>24 V</td>
+<td>3 A</td>
+<td>8.0 Ω</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>5 V</td>
+<td>0.5 A</td>
+<td>10.0 Ω</td>
+</tr>
+</tbody>
+</table>
+<p>El archivo <code>resistencias.json</code> contiene una lista con un objeto por medición (<code>medicion</code>, <code>resistencia</code>, <code>unidad</code>).</p>
+<p><img alt="Ventana &quot;Vista previa de exportación [CSV]&quot; con las mediciones M1, M2 y M3 en columnas alineadas" src="captura-03-csv-procesado.png" /></p>
+<p><em>Captura 03.</em> El título indica <code>[CSV]</code>. El cuadro muestra el CSV como tabla con las columnas <code>medicion</code>, <code>voltaje</code> y <code>corriente</code> alineadas y separadas por <code>|</code>, con las tres filas M1, M2 y M3. Esto es la vista preliminar; con <strong>Ver crudo</strong> se ve el texto original con comas.</p>
+<h3 id="ejemplo-3-abrir-la-vista-previa-y-guardar-en-markdown-y-latex-de-principio-a-fin">Ejemplo 3 — Abrir la vista previa y guardar en Markdown y LaTeX (de principio a fin)</h3>
+<p>Este ejemplo abre la ventana de vista previa para el resultado de la Ley de Ohm, deja que decidas si exportar y, solo si confirmas, guarda los archivos <code>ley_ohm.md</code> y <code>ley_ohm.tex</code>.</p>
+<p><strong>Datos de entrada:</strong> voltaje = 12 V, corriente = 2 A.</p>
+<p><strong>Requisitos:</strong> ChuspaCalc instalado (capítulo 01) y una terminal PowerShell.</p>
+<p><strong>Pasos:</strong></p>
+<ol>
+<li>Abre PowerShell.</li>
+<li>Crea el archivo <code>ejemplo_exportacion.py</code> con este comando (copia y pega el bloque completo):</li>
+</ol>
+<pre><code class="language-powershell">@'
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding=&quot;utf-8&quot;)
+
+from PySide6.QtWidgets import QApplication
+
+from chuspacalc.io.exportador_latex import exportar_tabla as latex_tabla
+from chuspacalc.io.exportador_markdown import exportar_markdown
+from chuspacalc.modulos.electrica.ley_ohm import calcular_ohm
+from chuspacalc.ui.dialogo_preview_exportacion import DialogoPreviewExportacion
+from chuspacalc.utils.helpers import exportar_a_archivo
+
+carpeta = Path(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;exportacion_ejemplo&quot;)
+app = QApplication([])
+
+parametros = {&quot;voltaje&quot;: 12, &quot;corriente&quot;: 2}
+ohm = calcular_ohm(**parametros)
+
+md = exportar_markdown(
+    &quot;Ley de Ohm&quot;, parametros, ohm[&quot;resistencia&quot;],
+    descripcion=&quot;Resistencia calculada&quot;, unidad=&quot;Ω&quot;,
+)
+latex = latex_tabla(parametros, ohm[&quot;resistencia&quot;], formula=r&quot;R = \frac{V}{I}&quot;)
+
+for formato, contenido, nombre in (
+    (&quot;markdown&quot;, md, &quot;ley_ohm.md&quot;),
+    (&quot;latex&quot;, latex, &quot;ley_ohm.tex&quot;),
+):
+    dialogo = DialogoPreviewExportacion(formato, contenido)
+    if dialogo.mostrar():
+        ruta = carpeta / nombre
+        exportar_a_archivo(contenido, ruta)
+        print(f&quot;[GUARDADO] {formato}: {ruta}&quot;)
+    else:
+        print(f&quot;[CANCELADO] {formato}: no se guardó nada&quot;)
+'@ | Set-Content -Encoding utf8 ejemplo_exportacion.py
+</code></pre>
+<ol>
+<li>Ejecútalo indicando la carpeta donde quieres guardar los archivos (se crea si no existe):</li>
+</ol>
+<pre><code class="language-powershell">python ejemplo_exportacion.py mi_exportacion
+</code></pre>
+<ol>
+<li>Se abre la ventana <strong>Vista previa de exportación [MARKDOWN]</strong>. El programa espera hasta que pulses un botón:</li>
+<li>Revisa el texto del cuadro.</li>
+<li>Pulsa <strong>Ver crudo</strong> o <strong>Ver preliminar</strong> para cambiar de vista. En Markdown y LaTeX el texto es el mismo en ambas, porque no son tablas simples.</li>
+<li>Pulsa <strong>Copiar</strong> si quieres copiar el texto al portapapeles.</li>
+<li>Pulsa <strong>Confirmar exportación</strong> para guardar, o <strong>Cancelar</strong> para no guardar.</li>
+<li>Al cerrarse, se abre la ventana <strong>Vista previa de exportación [LATEX]</strong>. Repite el paso anterior.</li>
+<li>En la terminal verás una línea por formato. Si confirmaste los dos:</li>
+</ol>
+<pre><code>[GUARDADO] markdown: mi_exportacion\ley_ohm.md
+[GUARDADO] latex: mi_exportacion\ley_ohm.tex
+</code></pre>
+<p>Si pulsaste <strong>Cancelar</strong> en alguno, verás <code>[CANCELADO] ...: no se guardó nada</code> y ese archivo no se crea.</p>
+<ol>
+<li>Comprueba los archivos:</li>
+</ol>
+<pre><code class="language-powershell">Get-ChildItem mi_exportacion
+Get-Content mi_exportacion\ley_ohm.md -Encoding UTF8
+Get-Content mi_exportacion\ley_ohm.tex -Encoding UTF8
+</code></pre>
+<p><strong>Resultado:</strong> <code>ley_ohm.md</code> contiene el texto Markdown y <code>ley_ohm.tex</code> el texto LaTeX del Ejemplo 1, sin cambios.</p>
+<p><strong>Importante:</strong> si ya existe un archivo con ese nombre en la carpeta, se reemplaza sin avisar. Cambia el nombre de la carpeta para conservar versiones anteriores.</p>
+<h2 id="errores-frecuentes-y-consejos">Errores frecuentes y consejos</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué ves</th>
+<th>Cómo resolverlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV con punto y coma (típico de Excel en español)</td>
+<td>Una sola columna, por ejemplo <code>{'medicion;voltaje': 'M1;12'}</code>, sin ningún aviso</td>
+<td>Leer con <code>parse_csv(ruta, delimiter=";")</code></td>
+</tr>
+<tr>
+<td>Primer encabezado con carácter invisible (BOM)</td>
+<td>Encabezado <code>'\ufeffmedicion'</code></td>
+<td>Leer con <code>encoding="utf-8-sig"</code></td>
+</tr>
+<tr>
+<td>Fila con menos campos que los encabezados</td>
+<td><code>ValueError: Fila 2: se esperaban 3 campos y se encontraron 2</code></td>
+<td>Completar o corregir esa fila en el CSV</td>
+</tr>
+<tr>
+<td>Encabezado repetido</td>
+<td><code>ValueError: Fila 1: el encabezado 'a' está duplicado</code></td>
+<td>Renombrar una de las columnas</td>
+</tr>
+<tr>
+<td>Archivo que no existe</td>
+<td><code>FileNotFoundError</code></td>
+<td>Revisar la ruta y el nombre del archivo</td>
+</tr>
+<tr>
+<td>Exportar JSON a un archivo existente</td>
+<td><code>FileExistsError</code></td>
+<td>Cambiar el nombre o agregar <code>sobreescribir=True</code></td>
+</tr>
+<tr>
+<td>Guardar Markdown o LaTeX sobre un archivo existente</td>
+<td>No hay aviso: se reemplaza</td>
+<td>Revisar el nombre antes de guardar</td>
+</tr>
+<tr>
+<td>Valores del CSV usados como número</td>
+<td>Los valores llegan como texto</td>
+<td>Convertir con <code>float()</code> antes de calcular</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Revisa siempre la vista previa antes de confirmar.</li>
+<li>En LaTeX, nombres como <code>v_entrada</code> se escriben como <code>v\_entrada</code> automáticamente, pero la <strong>fórmula</strong> se copia tal cual: debes escribirla ya en sintaxis LaTeX.</li>
+<li>Si el contenido de la vista previa no se ve como tabla, es porque no cumple el formato: en Markdown, todas las líneas deben empezar con <code>|</code>; en datos separados, debe haber al menos dos líneas con el mismo número de columnas.</li>
+</ul>
+<h2 id="limitaciones-conocidas">Limitaciones conocidas</h2>
+<ul>
+<li>La ventana de vista previa y los exportadores todavía no están conectados a la interfaz principal; se usan de forma independiente.</li>
+<li>Los separadores que se detectan en la vista previa son tabulador, punto y coma y coma.</li>
+</ul>
+<h2 id="navegacion-del-manual">Navegación del manual</h2>
+<ul>
+<li><a href="../">Índice del manual</a></li>
+<li><a href="../05-historial-comparacion-y-estadisticas/">Capítulo anterior: 05 — Historial, comparación y estadísticas</a></li>
+<li><a href="../07-servidor-http-local/">Capítulo siguiente: 07 — Servidor HTTP local</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

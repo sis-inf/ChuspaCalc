@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Benchmarking competitivo de ChuspaCalc - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#benchmarking-competitivo-de-chuspacalc" class="nav-link">Benchmarking competitivo de ChuspaCalc</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#introduccion" class="nav-link">Introducción</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#metodologia" class="nav-link">Metodología</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#alternativas-evaluadas" class="nav-link">Alternativas evaluadas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#matriz-comparativa" class="nav-link">Matriz comparativa</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#analisis-por-alternativa" class="nav-link">Análisis por alternativa</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#fortalezas-diferenciales-de-chuspacalc" class="nav-link">Fortalezas diferenciales de ChuspaCalc</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#brechas-frente-a-la-competencia" class="nav-link">Brechas frente a la competencia</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#oportunidades-accionables" class="nav-link">Oportunidades accionables</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#conclusion" class="nav-link">Conclusión</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#nota-de-vigencia" class="nav-link">Nota de vigencia</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="benchmarking-competitivo-de-chuspacalc">Benchmarking competitivo de ChuspaCalc</h1>
+<h2 id="introduccion">Introducción</h2>
+<p>Este documento compara <strong>ChuspaCalc</strong> con alternativas que estudiantes y profesionales de ingeniería usan habitualmente para resolver cálculos. Su objetivo es identificar dónde ChuspaCalc ya aporta valor diferencial y qué brechas conviene priorizar en el roadmap.</p>
+<p>Complementa a <a href="../../comparacion-herramientas/"><code>comparacion-herramientas.md</code></a>, que compara ChuspaCalc únicamente con WolframAlpha y con calculadoras web. Este análisis amplía la comparación a siete alternativas y la ordena en una matriz de criterios objetivos.</p>
+<ul>
+<li><strong>Fecha de revisión:</strong> 3 de diciembre de 2026.</li>
+<li><strong>Alcance:</strong> herramientas de cálculo para ingeniería usadas en cursos de grado y en tareas profesionales básicas.</li>
+</ul>
+<h2 id="metodologia">Metodología</h2>
+<ul>
+<li>Los datos de ChuspaCalc provienen del código y de la documentación del repositorio (<code>README.md</code>, <code>LICENSE</code>, <code>docs/limitaciones.md</code>, <code>docs/cli-referencia.md</code>, <code>docs/exportar-latex.md</code>, <code>docs/exportar-markdown.md</code>, <code>docs/api.md</code> y el módulo <code>src/chuspacalc/io/</code>).</li>
+<li>Los datos de las alternativas provienen de las páginas oficiales de cada producto y de información pública a la fecha de revisión.</li>
+<li>Los costos y las condiciones comerciales cambian con frecuencia. Antes de tomar una decisión basada en ellos, deben verificarse en la página oficial de cada proveedor.</li>
+<li>Las celdas con <strong>"No nativa"</strong> indican que la función no forma parte del producto base, aunque pueda lograrse con código, complementos o herramientas externas.</li>
+</ul>
+<h2 id="alternativas-evaluadas">Alternativas evaluadas</h2>
+<table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calculadora científica de escritorio</td>
+<td>SpeedCrunch</td>
+</tr>
+<tr>
+<td>Hoja de cálculo</td>
+<td>Microsoft Excel y LibreOffice Calc</td>
+</tr>
+<tr>
+<td>Entorno numérico</td>
+<td>MATLAB y GNU Octave</td>
+</tr>
+<tr>
+<td>Motor de conocimiento en línea</td>
+<td>WolframAlpha</td>
+</tr>
+<tr>
+<td>Calculadoras web</td>
+<td>Calculadoras de sitios como Calculator.net o Symbolab</td>
+</tr>
+</tbody>
+</table>
+<h2 id="matriz-comparativa">Matriz comparativa</h2>
+<h3 id="tabla-1-licencia-costo-plataforma-uso-offline-e-interfaz">Tabla 1. Licencia, costo, plataforma, uso offline e interfaz</h3>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Licencia</th>
+<th>Costo</th>
+<th>Plataforma</th>
+<th>Uso offline</th>
+<th>GUI / CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ChuspaCalc</strong></td>
+<td>Código abierto (MIT)</td>
+<td>Gratuito</td>
+<td>Windows, Linux y macOS (escritorio). Sin soporte móvil</td>
+<td>Sí, una vez instalada</td>
+<td>GUI (PySide6) y CLI (subcomandos, modo interactivo, modo batch). API local HTTP</td>
+</tr>
+<tr>
+<td>SpeedCrunch</td>
+<td>Software libre (GPL)</td>
+<td>Gratuito</td>
+<td>Windows, Linux y macOS</td>
+<td>Sí</td>
+<td>Solo GUI, orientada al teclado</td>
+</tr>
+<tr>
+<td>Microsoft Excel</td>
+<td>Propietaria</td>
+<td>De pago (suscripción Microsoft 365 o licencia de escritorio)</td>
+<td>Windows, macOS, web y móvil</td>
+<td>Sí en escritorio. La versión web requiere conexión</td>
+<td>GUI. Automatización mediante scripts</td>
+</tr>
+<tr>
+<td>LibreOffice Calc</td>
+<td>Software libre (MPL 2.0)</td>
+<td>Gratuito</td>
+<td>Windows, Linux y macOS</td>
+<td>Sí</td>
+<td>GUI. Conversión por línea de comandos en modo sin interfaz</td>
+</tr>
+<tr>
+<td>MATLAB</td>
+<td>Propietaria</td>
+<td>De pago (licencias estándar, académica y estudiantil). Existe MATLAB Online básico gratuito con 20 horas al mes</td>
+<td>Windows, Linux y macOS. Versión en línea y móvil</td>
+<td>Sí en escritorio. MATLAB Online requiere conexión</td>
+<td>GUI (entorno de escritorio) y línea de comandos</td>
+</tr>
+<tr>
+<td>GNU Octave</td>
+<td>Software libre (GPLv3)</td>
+<td>Gratuito</td>
+<td>Windows, Linux, macOS y BSD</td>
+<td>Sí</td>
+<td>GUI y CLI (intérprete interactivo y scripts)</td>
+</tr>
+<tr>
+<td>WolframAlpha</td>
+<td>Propietaria</td>
+<td>Uso básico gratuito. Los pasos detallados requieren el plan Pro (de pago)</td>
+<td>Web y aplicaciones móviles</td>
+<td>No, requiere conexión</td>
+<td>GUI web con lenguaje natural. API de pago</td>
+</tr>
+<tr>
+<td>Calculadoras web</td>
+<td>Propietarias en general</td>
+<td>Gratuitas, con publicidad o con funciones de pago</td>
+<td>Navegador</td>
+<td>No, requieren conexión</td>
+<td>Solo GUI web</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tabla-2-exportacion-extensibilidad-y-capacidades-de-calculo">Tabla 2. Exportación, extensibilidad y capacidades de cálculo</h3>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Exportación (LaTeX / JSON / otros)</th>
+<th>Extensibilidad</th>
+<th>Paso a paso</th>
+<th>Cálculo simbólico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ChuspaCalc</strong></td>
+<td>LaTeX y Markdown desde la GUI. JSON como salida del CLI (<code>--json</code>) y de la API local</td>
+<td>Alta: arquitectura modular, nuevos módulos sin tocar el núcleo, código auditable</td>
+<td>Depende de cada herramienta</td>
+<td>No, orientada a cálculo numérico</td>
+</tr>
+<tr>
+<td>SpeedCrunch</td>
+<td>Sin exportación estructurada documentada. Guarda y restaura sesiones</td>
+<td>Baja: variables y funciones definidas por el usuario, sin API de complementos documentada</td>
+<td>No</td>
+<td>Limitado</td>
+</tr>
+<tr>
+<td>Microsoft Excel</td>
+<td>CSV, PDF y formatos propios. LaTeX: no nativa. JSON: importación con Power Query y exportación mediante scripts</td>
+<td>Alta: macros (VBA), Office Scripts, complementos y funciones personalizadas</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>LibreOffice Calc</td>
+<td>CSV, PDF y HTML. LaTeX y JSON: no nativas</td>
+<td>Alta: macros (Basic, Python), extensiones y API UNO</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>MATLAB</td>
+<td>Live Editor exporta a PDF, Word, HTML y LaTeX. JSON mediante <code>jsonencode</code> y <code>jsondecode</code></td>
+<td>Muy alta: lenguaje propio, toolboxes y apps</td>
+<td>No de forma general</td>
+<td>Sí, con Symbolic Math Toolbox (de pago)</td>
+</tr>
+<tr>
+<td>GNU Octave</td>
+<td>LaTeX: no nativa. JSON mediante funciones del lenguaje</td>
+<td>Muy alta: lenguaje compatible con gran parte de MATLAB y paquetes</td>
+<td>No</td>
+<td>Limitado, mediante paquetes</td>
+</tr>
+<tr>
+<td>WolframAlpha</td>
+<td>Pro permite descargar datos y resultados (por ejemplo PDF). LaTeX: no nativa</td>
+<td>Nula sobre su funcionamiento interno. Ofrece API de pago</td>
+<td>Sí, en el plan Pro</td>
+<td>Sí, amplio</td>
+</tr>
+<tr>
+<td>Calculadoras web</td>
+<td>Generalmente ninguna</td>
+<td>Nula</td>
+<td>Según el sitio. A menudo en plan de pago</td>
+<td>Según el sitio</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analisis-por-alternativa">Análisis por alternativa</h2>
+<p><strong>SpeedCrunch</strong> es la comparación más directa como calculadora de escritorio libre y gratuita. Es rápida y de alta precisión, pero es una calculadora de expresiones y no organiza herramientas por carrera ni exporta resultados estructurados.</p>
+<p><strong>Excel y LibreOffice Calc</strong> dominan el trabajo con tablas y datos. Son muy extensibles, pero cada cálculo de ingeniería debe construirse con fórmulas, el procedimiento no queda documentado y no ofrecen exportación LaTeX nativa.</p>
+<p><strong>MATLAB y GNU Octave</strong> son los entornos más potentes para cálculo numérico y simbólico. Exigen programar, tienen una curva de aprendizaje alta y, en el caso de MATLAB, un costo de licencia. Para un cálculo puntual como la ley de Ohm o una conversión de bases resultan desproporcionados.</p>
+<p><strong>WolframAlpha</strong> destaca por el cálculo simbólico, el lenguaje natural y los pasos detallados. Requiere conexión, enviar las consultas a servidores externos y un plan de pago para ver los procedimientos completos.</p>
+<p><strong>Calculadoras web</strong> resuelven un problema puntual sin instalar nada, pero están dispersas, cambian de interfaz entre sitios, dependen de la conexión y suelen incluir publicidad.</p>
+<h2 id="fortalezas-diferenciales-de-chuspacalc">Fortalezas diferenciales de ChuspaCalc</h2>
+<ol>
+<li><strong>Combinación única de licencia libre, gratuidad y uso offline.</strong> Entre las alternativas, solo SpeedCrunch y GNU Octave también son libres y gratuitas, pero ninguna reúne herramientas de ingeniería organizadas por carrera.</li>
+<li><strong>Herramientas dedicadas por carrera con una interfaz consistente.</strong> El usuario no construye fórmulas ni escribe código, a diferencia de las hojas de cálculo y de MATLAB u Octave.</li>
+<li><strong>Tres vías de uso sobre el mismo núcleo:</strong> GUI, CLI (con modo interactivo y batch) y API local HTTP. Esto facilita la automatización y la integración con otros programas.</li>
+<li><strong>Exportación orientada a informes académicos.</strong> LaTeX y Markdown desde la GUI, y JSON desde el CLI y la API, algo que las calculadoras de escritorio y web no ofrecen.</li>
+<li><strong>Privacidad y auditabilidad.</strong> Los cálculos se ejecutan localmente y el código puede revisarse, a diferencia de WolframAlpha y de las calculadoras web.</li>
+<li><strong>Extensibilidad pensada para estudiantes.</strong> Existe una guía para agregar módulos (<code>docs/como-agregar-modulo.md</code>) y un contrato de resultado uniforme.</li>
+</ol>
+<h2 id="brechas-frente-a-la-competencia">Brechas frente a la competencia</h2>
+<table>
+<thead>
+<tr>
+<th>Brecha</th>
+<th>Frente a quién</th>
+<th>Evidencia en ChuspaCalc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin cálculo simbólico</td>
+<td>WolframAlpha, MATLAB</td>
+<td>Orientada a cálculo numérico</td>
+</tr>
+<tr>
+<td>Precisión numérica estándar de punto flotante</td>
+<td>SpeedCrunch (alta precisión), MATLAB</td>
+<td><code>docs/limitaciones.md</code>, módulo Matemáticas</td>
+</tr>
+<tr>
+<td>Sin análisis fasorial ni números complejos</td>
+<td>MATLAB, Octave</td>
+<td><code>docs/limitaciones.md</code>, módulo Eléctrica</td>
+</tr>
+<tr>
+<td>Módulo Civil limitado a vigas simplemente apoyadas</td>
+<td>MATLAB y software especializado</td>
+<td><code>docs/limitaciones.md</code>, módulo Civil</td>
+</tr>
+<tr>
+<td>El procedimiento paso a paso depende de cada herramienta</td>
+<td>WolframAlpha Pro</td>
+<td>Sin estándar común</td>
+</tr>
+<tr>
+<td>Exportación JSON no verificada en la GUI. Existe <code>exportador_json.py</code>, pero no se encontró referencia a él en el resto de <code>src/</code></td>
+<td>MATLAB, Excel</td>
+<td>Búsqueda en <code>src/chuspacalc</code></td>
+</tr>
+<tr>
+<td>Sin soporte móvil ni web</td>
+<td>WolframAlpha, calculadoras web, Excel</td>
+<td><code>docs/limitaciones.md</code> (sin plan a corto o mediano plazo)</td>
+</tr>
+<tr>
+<td>Catálogo y comunidad reducidos</td>
+<td>Todas las alternativas consolidadas</td>
+<td><code>docs/comparacion-herramientas.md</code></td>
+</tr>
+<tr>
+<td>Sin colaboración ni sincronización en la nube</td>
+<td>Excel, MATLAB Online</td>
+<td><code>docs/limitaciones.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="oportunidades-accionables">Oportunidades accionables</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Oportunidad</th>
+<th>Esfuerzo estimado</th>
+<th>Brecha que cierra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Verificar y conectar <code>exportador_json.py</code> al diálogo de exportación de la GUI, junto a LaTeX y Markdown</td>
+<td>Bajo</td>
+<td>Exportación JSON en GUI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Definir un formato común de "procedimiento paso a paso" dentro del contrato de resultado uniforme y adoptarlo módulo por módulo</td>
+<td>Medio</td>
+<td>Paso a paso</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Publicar una guía de interoperabilidad: usar <code>--json</code> y la API local desde Excel, Octave o scripts propios</td>
+<td>Bajo</td>
+<td>Interoperabilidad con herramientas dominantes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ampliar el módulo Eléctrica con números complejos e impedancias (análisis fasorial básico)</td>
+<td>Medio</td>
+<td>Análisis fasorial</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ofrecer una opción de mayor precisión numérica en el módulo Matemáticas</td>
+<td>Medio</td>
+<td>Precisión numérica</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ampliar el módulo Civil (por ejemplo, vigas continuas)</td>
+<td>Alto</td>
+<td>Cobertura estructural</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mantener visible en la documentación la guía de contribución y los issues <code>good first issue</code> para crecer el catálogo</td>
+<td>Bajo</td>
+<td>Catálogo y comunidad</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No se recomienda priorizar ahora:</strong> el soporte móvil o web y el cálculo simbólico completo. El primero está descartado a corto y mediano plazo en <code>docs/limitaciones.md</code>, y el segundo compite directamente con WolframAlpha y MATLAB, donde ChuspaCalc no tiene ventaja.</p>
+<h2 id="conclusion">Conclusión</h2>
+<p>ChuspaCalc no busca reemplazar a MATLAB, a WolframAlpha ni a las hojas de cálculo. Su ventaja está en ser una herramienta <strong>libre, gratuita, offline y modular</strong>, con herramientas de ingeniería ya preparadas, usable por GUI, CLI y API, y con exportación pensada para informes. Las prioridades de menor esfuerzo y mayor impacto son conectar la exportación JSON a la GUI, estandarizar el paso a paso y documentar la interoperabilidad con las herramientas que los usuarios ya tienen.</p>
+<h2 id="nota-de-vigencia">Nota de vigencia</h2>
+<p>La información de las alternativas puede cambiar. Este documento debe revisarse en cada versión mayor de ChuspaCalc o al menos una vez al año.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

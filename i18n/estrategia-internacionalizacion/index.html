@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Estrategia de internacionalización (ES/EN) para GUI y CLI - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#estrategia-de-internacionalizacion-esen-para-gui-y-cli" class="nav-link">Estrategia de internacionalización (ES/EN) para GUI y CLI</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-contexto-y-objetivo" class="nav-link">1. Contexto y objetivo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-estructura-de-catalogos-json" class="nav-link">2. Estructura de catálogos JSON</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-convencion-de-claves-jerarquicas" class="nav-link">3. Convención de claves jerárquicas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-funcion-tclave-kwargs" class="nav-link">4. Función t(clave, **kwargs)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-deteccion-de-idioma" class="nav-link">5. Detección de idioma</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-fallback-a-espanol" class="nav-link">6. Fallback a español</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-cobertura-por-componente" class="nav-link">7. Cobertura por componente</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#8-separadores-decimales-y-formato-numerico" class="nav-link">8. Separadores decimales y formato numérico</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#9-politica-sobre-unidades-del-si" class="nav-link">9. Política sobre unidades del SI</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#10-pruebas-y-control-de-calidad" class="nav-link">10. Pruebas y control de calidad</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#11-plan-de-adopcion-por-fases" class="nav-link">11. Plan de adopción por fases</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#12-decisiones-y-riesgos" class="nav-link">12. Decisiones y riesgos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="estrategia-de-internacionalizacion-esen-para-gui-y-cli">Estrategia de internacionalización (ES/EN) para GUI y CLI</h1>
+<blockquote>
+<p>Estado: propuesta de diseño · Issue: <a href="https://github.com/sis-inf/ChuspaCalc/issues/2431">#2431</a>
+Idiomas objetivo: español (<code>es</code>, idioma base) e inglés (<code>en</code>).</p>
+</blockquote>
+<h2 id="1-contexto-y-objetivo">1. Contexto y objetivo</h2>
+<p>ChuspaCalc tiene hoy todos sus textos fijos en español, escritos directamente en el código:</p>
+<ul>
+<li><strong>GUI (PySide6):</strong> títulos, botones y mensajes en <code>src/chuspacalc/ui/</code> (por ejemplo <code>mensajes.py</code> usa <code>"Error de validación"</code>, <code>"Parámetros inválidos"</code> y los botones <code>"Sí"</code>/<code>"No"</code>) y etiquetas en cada <code>herramienta_*.py</code>.</li>
+<li><strong>CLI:</strong> <code>argparse</code> en <code>src/chuspacalc/cli.py</code> (<code>description</code>, <code>help</code>) y mensajes con <code>print(...)</code>, como <code>"Error en {herramienta}: ..."</code>.</li>
+<li><strong>Validación:</strong> las excepciones de <code>ErrorValidacion</code> y sus subclases (<code>ErrorCIDR</code>, <code>ErrorDivisionPorCero</code>, etc.) llevan el mensaje ya redactado en español.</li>
+</ul>
+<p>El objetivo es habilitar inglés <strong>sin duplicar lógica</strong>: la GUI y la CLI consumen el mismo catálogo y la misma función <code>t()</code>.</p>
+<p><strong>Fuera de alcance de esta propuesta:</strong> traducir la documentación de <code>docs/</code>, renombrar herramientas o subcomandos, y soportar idiomas de derecha a izquierda.</p>
+<h2 id="2-estructura-de-catalogos-json">2. Estructura de catálogos JSON</h2>
+<p>Un archivo por idioma, dentro del paquete:</p>
+<pre><code class="language-text">src/chuspacalc/i18n/
+├── __init__.py      # t(), detectar_idioma(), set_idioma()
+├── es.json          # idioma base (fuente de verdad)
+└── en.json
+</code></pre>
+<ul>
+<li>Codificación UTF-8. Los archivos JSON deben incluirse como <em>package data</em> en <code>pyproject.toml</code> y en <code>chuspacalc.spec</code> (PyInstaller), porque de lo contrario no estarán en los ejecutables.</li>
+<li>El JSON se escribe <strong>anidado</strong> para que sea legible. Al cargarlo se <strong>aplana</strong> a claves con puntos (<code>validacion.fuera_de_rango</code>).</li>
+<li>Los textos usan marcadores <code>{nombre}</code> de <code>str.format</code>.</li>
+</ul>
+<p>Ejemplo de <code>es.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;validacion&quot;: {
+    &quot;titulo&quot;: &quot;Error de validación&quot;,
+    &quot;fuera_de_rango&quot;: &quot;El valor de {campo} debe estar entre {minimo} y {maximo} {unidad}.&quot;
+  },
+  &quot;cli&quot;: {
+    &quot;error_herramienta&quot;: &quot;Error en {herramienta}: {detalle}&quot;
+  }
+}
+</code></pre>
+<p>Y su par <code>en.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;validacion&quot;: {
+    &quot;titulo&quot;: &quot;Validation error&quot;,
+    &quot;fuera_de_rango&quot;: &quot;The value of {campo} must be between {minimo} and {maximo} {unidad}.&quot;
+  },
+  &quot;cli&quot;: {
+    &quot;error_herramienta&quot;: &quot;Error in {herramienta}: {detalle}&quot;
+  }
+}
+</code></pre>
+<h2 id="3-convencion-de-claves-jerarquicas">3. Convención de claves jerárquicas</h2>
+<p>Formato: <code>&lt;superficie&gt;.&lt;área&gt;.&lt;elemento&gt;[.&lt;parte&gt;]</code></p>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caracteres</td>
+<td>Minúsculas, <code>snake_case</code>, sin tildes ni espacios. Se separan niveles con <code>.</code>.</td>
+</tr>
+<tr>
+<td>Superficie (1.er nivel)</td>
+<td><code>comun</code>, <code>gui</code>, <code>cli</code>, <code>validacion</code>, <code>herramientas</code>, <code>unidades</code>.</td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td><code>herramientas.&lt;id_herramienta&gt;.&lt;elemento&gt;</code>, por ejemplo <code>herramientas.divisor_tension.etiqueta_vout</code>.</td>
+</tr>
+<tr>
+<td>Nombre por función, no por texto</td>
+<td><code>gui.botones.calcular</code>, no <code>gui.botones.boton_calcular_resultado</code>. Si el texto cambia, la clave no.</td>
+</tr>
+<tr>
+<td>Partes comunes</td>
+<td><code>.titulo</code>, <code>.mensaje</code>, <code>.ayuda</code>, <code>.etiqueta</code>, <code>.placeholder</code>.</td>
+</tr>
+<tr>
+<td>Plurales</td>
+<td>Dos claves hermanas <code>.uno</code> y <code>.otros</code>; se elige con <code>count</code>.</td>
+</tr>
+<tr>
+<td>Compartidos</td>
+<td>Lo que se repite (Aceptar, Cancelar, Sí, No) va en <code>comun.*</code>.</td>
+</tr>
+<tr>
+<td>Los datos no se traducen</td>
+<td>Claves de <code>--json</code>, nombres de campos exportados y claves de <code>config.yaml</code> quedan fijos.</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplos reales de claves que saldrían del código actual:</p>
+<table>
+<thead>
+<tr>
+<th>Texto actual</th>
+<th>Clave propuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"Parámetros inválidos"</code> (<code>mensajes.py</code>)</td>
+<td><code>validacion.titulo_parametros</code></td>
+</tr>
+<tr>
+<td><code>"Error de cálculo"</code> (<code>mensajes.py</code>)</td>
+<td><code>validacion.titulo_calculo</code></td>
+</tr>
+<tr>
+<td><code>"Sí"</code> / <code>"No"</code> (<code>confirmar</code>)</td>
+<td><code>comun.si</code> / <code>comun.no</code></td>
+</tr>
+<tr>
+<td><code>"Muestra la salida en formato JSON"</code> (<code>cli.py</code>)</td>
+<td><code>cli.ayuda.json</code></td>
+</tr>
+<tr>
+<td><code>"Herramientas de cálculo de ingeniería civil y eléctrica."</code></td>
+<td><code>cli.descripcion</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-funcion-tclave-kwargs">4. Función <code>t(clave, **kwargs)</code></h2>
+<pre><code class="language-python">from chuspacalc.i18n import t, set_idioma
+
+set_idioma(&quot;en&quot;)
+t(&quot;validacion.fuera_de_rango&quot;, campo=&quot;R1&quot;, minimo=0, maximo=1000, unidad=&quot;Ω&quot;)
+# -&gt; &quot;The value of R1 must be between 0 and 1000 Ω.&quot;
+
+set_idioma(&quot;es&quot;)
+t(&quot;validacion.titulo&quot;)
+# -&gt; &quot;Error de validación&quot;
+</code></pre>
+<p>Implementación de referencia para <code>src/chuspacalc/i18n/__init__.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Internacionalización de ChuspaCalc.&quot;&quot;&quot;
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+from functools import lru_cache
+from pathlib import Path
+
+IDIOMA_BASE = &quot;es&quot;
+IDIOMAS_SOPORTADOS = (&quot;es&quot;, &quot;en&quot;)
+_DIR = Path(__file__).parent
+_registro = logging.getLogger(__name__)
+_idioma_actual = IDIOMA_BASE
+
+
+def _aplanar(arbol: dict, prefijo: str = &quot;&quot;) -&gt; dict[str, str]:
+    plano: dict[str, str] = {}
+    for nombre, valor in arbol.items():
+        clave = f&quot;{prefijo}.{nombre}&quot; if prefijo else nombre
+        if isinstance(valor, dict):
+            plano.update(_aplanar(valor, clave))
+        else:
+            plano[clave] = valor
+    return plano
+
+
+@lru_cache(maxsize=None)
+def _catalogo(idioma: str) -&gt; dict[str, str]:
+    with (_DIR / f&quot;{idioma}.json&quot;).open(encoding=&quot;utf-8&quot;) as f:
+        return _aplanar(json.load(f))
+
+
+def normalizar_idioma(valor: str | None) -&gt; str | None:
+    &quot;&quot;&quot;'en_US.UTF-8' -&gt; 'en'. Devuelve None si no está soportado.&quot;&quot;&quot;
+    if not valor:
+        return None
+    codigo = re.split(r&quot;[_.@-]&quot;, valor.strip().lower())[0]
+    return codigo if codigo in IDIOMAS_SOPORTADOS else None
+
+
+def detectar_idioma(flag=None, config=None, entorno=None) -&gt; str:
+    &quot;&quot;&quot;Aplica el orden de prioridad de la sección 5.&quot;&quot;&quot;
+    entorno = os.environ if entorno is None else entorno
+    candidatos = [
+        flag,
+        entorno.get(&quot;CHUSPACALC_LANG&quot;),
+        config,
+        entorno.get(&quot;LC_ALL&quot;),
+        entorno.get(&quot;LC_MESSAGES&quot;),
+        entorno.get(&quot;LANG&quot;),
+    ]
+    for candidato in candidatos:
+        idioma = normalizar_idioma(candidato)
+        if idioma:
+            return idioma
+    return IDIOMA_BASE
+
+
+def set_idioma(idioma: str) -&gt; None:
+    global _idioma_actual
+    _idioma_actual = idioma if idioma in IDIOMAS_SOPORTADOS else IDIOMA_BASE
+
+
+def t(clave: str, **kwargs) -&gt; str:
+    &quot;&quot;&quot;Devuelve el texto de `clave` en el idioma activo (con fallback a es).&quot;&quot;&quot;
+    for idioma in (_idioma_actual, IDIOMA_BASE):
+        plantilla = _catalogo(idioma).get(clave)
+        if plantilla is not None:
+            break
+    else:
+        _registro.warning(&quot;Clave i18n inexistente: %s&quot;, clave)
+        return clave
+    try:
+        return plantilla.format(**kwargs)
+    except (KeyError, IndexError):
+        _registro.warning(&quot;Parámetros inválidos para %s: %s&quot;, clave, kwargs)
+        return plantilla
+</code></pre>
+<blockquote>
+<p>Esta implementación se probó con catálogos de ejemplo: <code>LANG=en_US.UTF-8</code> da <code>en</code>, <code>LANG=C</code> da <code>es</code>, el flag gana sobre <code>LANG</code>, y una clave que falta en <code>en.json</code> cae al español.</p>
+</blockquote>
+<h2 id="5-deteccion-de-idioma">5. Detección de idioma</h2>
+<p>Orden de prioridad (gana el primero que dé un idioma soportado):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Fuente</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Flag de CLI <code>--lang</code></td>
+<td><code>chuspacalc --lang en listar</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Variable <code>CHUSPACALC_LANG</code></td>
+<td><code>CHUSPACALC_LANG=en chuspacalc listar</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Clave <code>language</code> en <code>~/.config/chuspacalc/config.yaml</code></td>
+<td><code>language: en</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Variables del sistema <code>LC_ALL</code>, <code>LC_MESSAGES</code>, <code>LANG</code></td>
+<td><code>LANG=en_US.UTF-8</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Idioma base</td>
+<td><code>es</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>config.yaml</code> ya existe (guarda <code>font_scale</code> en <code>config/loader.py</code>). Se agregarían <code>load_language()</code> y <code>save_language()</code> con el mismo patrón, validando contra <code>IDIOMAS_SOPORTADOS</code>.</li>
+<li>Valores no soportados (<code>fr_FR</code>, <code>C</code>, <code>POSIX</code>) se ignoran y se pasa a la siguiente fuente.</li>
+<li><strong>CLI:</strong> el idioma debe resolverse <strong>antes</strong> de construir el <code>ArgumentParser</code>, porque <code>help=</code> y <code>description=</code> se evalúan al construirlo. Se hace un pre-análisis rápido de <code>--lang</code> en <code>sys.argv</code>.</li>
+<li><strong>GUI:</strong> se resuelve al arrancar, antes de crear la ventana principal. En la primera versión, cambiar de idioma desde la configuración <strong>requiere reiniciar</strong> la aplicación.</li>
+</ul>
+<h2 id="6-fallback-a-espanol">6. Fallback a español</h2>
+<p>Cadena de resolución para cada llamada a <code>t()</code>:</p>
+<ol>
+<li>Catálogo del idioma activo.</li>
+<li>Catálogo <code>es</code> (idioma base).</li>
+<li>La propia clave como texto (visible y fácil de detectar), más un <code>warning</code> en el registro.</li>
+</ol>
+<p>Garantías:</p>
+<ul>
+<li>Una traducción incompleta <strong>nunca rompe</strong> la aplicación: muestra español.</li>
+<li>Un marcador mal escrito en la traducción (<code>{campo}</code> ausente en los argumentos) devuelve la plantilla sin formatear en lugar de lanzar una excepción.</li>
+<li><code>es.json</code> es la fuente de verdad: toda clave nueva se crea primero en <code>es.json</code>.</li>
+</ul>
+<h2 id="7-cobertura-por-componente">7. Cobertura por componente</h2>
+<h3 id="71-gui-pyside6">7.1 GUI PySide6</h3>
+<ul>
+<li>Todos los textos visibles pasan por <code>t()</code>: <code>setText</code>, <code>setWindowTitle</code>, <code>setToolTip</code>, <code>setPlaceholderText</code>, títulos de <code>QMessageBox</code> y botones.</li>
+<li>Se usa <code>t()</code> y <strong>no</strong> el sistema <code>tr()</code>/archivos <code>.ts</code> de Qt, para compartir un único catálogo con la CLI.</li>
+<li><code>confirmar()</code> en <code>mensajes.py</code> deja de tener <code>"Sí"</code> y <code>"No"</code> fijos y usa <code>t("comun.si")</code> y <code>t("comun.no")</code>.</li>
+<li>Los diálogos estándar de Qt (por ejemplo <code>QFileDialog</code>) se traducen cargando un <code>QTranslator</code> con <code>qtbase_&lt;idioma&gt;</code> desde <code>QLibraryInfo</code> al arrancar.</li>
+<li>Los textos con valores se arman con marcadores, nunca concatenando cadenas, porque el orden de las palabras cambia entre idiomas.</li>
+</ul>
+<h3 id="72-cli">7.2 CLI</h3>
+<ul>
+<li><code>help=</code> y <code>description=</code> de <code>argparse</code> pasan por <code>t()</code>.</li>
+<li><strong>Los nombres de subcomandos y flags no se traducen</strong> (<code>listar</code>, <code>version</code>, <code>--carrera</code>, nombres de herramientas). Son identificadores estables para scripts, autocompletado y <code>--json</code>.</li>
+<li>Mensajes de error: <code>print(t("cli.error_herramienta", herramienta=..., detalle=...), file=sys.stderr)</code>.</li>
+<li>Argparse genera algunos textos propios (<code>usage:</code>, <code>error:</code>); en la primera versión quedan en el idioma de Python y no se traducen.</li>
+<li>El modo interactivo (<code>cli_interactivo.py</code>) traduce sus indicaciones, como <code>"Debe ser decimal"</code>.</li>
+</ul>
+<h3 id="73-mensajes-de-validacion">7.3 Mensajes de validación</h3>
+<p>Hoy el texto va dentro de la excepción, así que quien la captura solo ve una cadena en español. La propuesta es separar <strong>qué pasó</strong> de <strong>cómo se muestra</strong>:</p>
+<pre><code class="language-python"># Antes
+raise ErrorValidacion(&quot;El valor de R1 debe estar entre 0 y 1000 Ω.&quot;)
+
+# Después
+raise ErrorValidacion(&quot;validacion.fuera_de_rango&quot;,
+                      campo=&quot;R1&quot;, minimo=0, maximo=1000, unidad=&quot;Ω&quot;)
+</code></pre>
+<ul>
+<li><code>ErrorValidacion</code> guarda <code>clave</code> y <code>parametros</code>; <code>str(excepcion)</code> devuelve <code>t(clave, **parametros)</code> en el idioma activo.</li>
+<li><code>mostrar_error_contextualizado</code> usa <code>t("validacion.titulo_parametros")</code>, etc., en lugar de textos fijos.</li>
+<li><strong>Migración compatible:</strong> si <code>ErrorValidacion</code> recibe un texto que no es una clave del catálogo, lo muestra tal cual. Así los módulos se migran uno a uno sin romper nada.</li>
+<li>La lógica de <code>modulos/</code> y <code>math/</code> no importa nada de Qt ni de <code>argparse</code>; solo <code>i18n</code>.</li>
+</ul>
+<h2 id="8-separadores-decimales-y-formato-numerico">8. Separadores decimales y formato numérico</h2>
+<table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valores internos, <code>--json</code>, exportaciones, historial, <code>config.yaml</code></td>
+<td>Siempre punto decimal (<code>3.14</code>), independiente del idioma.</td>
+</tr>
+<tr>
+<td>Mostrar números al usuario (GUI y CLI)</td>
+<td><code>es</code>: coma decimal (<code>3,14</code>). <code>en</code>: punto (<code>3.14</code>).</td>
+</tr>
+<tr>
+<td>Entrada del usuario</td>
+<td>Se aceptan <code>3,14</code> y <code>3.14</code>. Con ambos signos juntos (<code>1.234,56</code> o <code>1,234.56</code>) se interpreta como decimal el último que aparece.</td>
+</tr>
+<tr>
+<td>Separador de miles</td>
+<td>No se usa por defecto, para evitar ambigüedad.</td>
+</tr>
+<tr>
+<td>Mecanismo</td>
+<td>Funciones propias <code>formatear_numero(valor, decimales)</code> y <code>parsear_numero(texto)</code> en <code>i18n</code>, basadas en el idioma activo.</td>
+</tr>
+</tbody>
+</table>
+<p>Por qué no <code>locale.setlocale</code>: cambia el estado global del proceso, depende de que el sistema operativo tenga instalada esa configuración regional (frecuente en contenedores y ejecutables PyInstaller) y se comporta distinto entre Windows, Linux y macOS.</p>
+<p>Cuando se migre <code>_formatear_resultado</code> (por ejemplo en <code>herramienta_divisor_tension.py</code>, que usa <code>f"{valor:.2f}"</code>), pasará por <code>formatear_numero</code>. En campos de entrada de PySide6 se debe validar con <code>parsear_numero</code>, no con <code>float()</code> directo.</p>
+<h2 id="9-politica-sobre-unidades-del-si">9. Política sobre unidades del SI</h2>
+<ol>
+<li><strong>Los símbolos SI no se traducen:</strong> <code>V</code>, <code>A</code>, <code>Ω</code>, <code>W</code>, <code>Hz</code>, <code>m</code>, <code>kg</code>, <code>Pa</code>, <code>°C</code>. Son iguales en español e inglés y no van al catálogo.</li>
+<li>Se escriben con espacio después del número: <code>12,5 V</code>, <code>12.5 V</code>.</li>
+<li><strong>Los nombres largos sí se traducen</strong> y viven en <code>unidades.nombre.&lt;id&gt;</code>: <code>voltio</code>/<code>volt</code>, <code>ohmio</code>/<code>ohm</code>, <code>vatio</code>/<code>watt</code>.</li>
+<li>Los cálculos se hacen siempre en unidades SI y la conversión es solo de presentación.</li>
+<li>Unidades no SI que ya existen en alguna herramienta (por ejemplo, de ingeniería civil) se mantienen donde hoy se usan, mostrando el SI primero. Esta propuesta no agrega unidades nuevas.</li>
+<li>Prefijos SI (<code>k</code>, <code>M</code>, <code>m</code>, <code>µ</code>) iguales en ambos idiomas.</li>
+</ol>
+<h2 id="10-pruebas-y-control-de-calidad">10. Pruebas y control de calidad</h2>
+<p>Pruebas propuestas en <code>tests/</code>:</p>
+<ul>
+<li><strong>Paridad de claves:</strong> toda clave de <code>en.json</code> existe en <code>es.json</code>, y viceversa (con una lista explícita de excepciones temporales).</li>
+<li><strong>Paridad de marcadores:</strong> los <code>{marcadores}</code> de cada clave son los mismos en ambos idiomas.</li>
+<li><strong>Fallback:</strong> una clave solo presente en <code>es.json</code> devuelve el texto en español con idioma <code>en</code>.</li>
+<li><strong>Detección:</strong> casos de <code>en_US.UTF-8</code>, <code>es_BO.UTF-8</code>, <code>C</code>, valor vacío, flag y variable de entorno.</li>
+<li><strong>Números:</strong> <code>formatear_numero</code> y <code>parsear_numero</code> ida y vuelta en ambos idiomas.</li>
+<li><strong>Regla de estilo:</strong> un chequeo (ruff o prueba simple) que avise de textos en español fijos en <code>ui/</code> y <code>cli.py</code> una vez migrados.</li>
+</ul>
+<h2 id="11-plan-de-adopcion-por-fases">11. Plan de adopción por fases</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Crear <code>i18n/</code> (<code>t()</code>, detección, <code>es.json</code>) y el flag <code>--lang</code>. Sin cambios visibles.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Migrar <code>ui/mensajes.py</code> y los mensajes comunes de la CLI.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Migrar <code>ErrorValidacion</code> y los módulos de validación, uno por uno.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Migrar las herramientas (<code>herramientas.&lt;id&gt;.*</code>), empezando por una piloto.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Publicar <code>en.json</code> completo y pruebas de paridad en CI.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-decisiones-y-riesgos">12. Decisiones y riesgos</h2>
+<ul>
+<li><strong>JSON propio en lugar de <code>gettext</code>:</strong> más simple para contribuidores y reutilizable en GUI y CLI. A cambio, no hay herramientas de traducción listas ni plurales avanzados. Si el proyecto crece a más idiomas, se puede reevaluar.</li>
+<li><strong>Reinicio para cambiar de idioma:</strong> simplifica la GUI; se puede mejorar después con un evento de "retraducir".</li>
+<li><strong>Riesgo de claves huérfanas o duplicadas:</strong> se mitiga con las pruebas de paridad y la regla de claves por función.</li>
+<li><strong>Riesgo de ejecutables sin catálogos:</strong> se mitiga incluyendo los JSON en <code>pyproject.toml</code> y <code>chuspacalc.spec</code> y una prueba que cargue ambos catálogos desde el ejecutable.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

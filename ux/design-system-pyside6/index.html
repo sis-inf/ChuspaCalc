@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Design System y tokens QSS de la interfaz PySide6 - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#design-system-y-tokens-qss-de-la-interfaz-pyside6" class="nav-link">Design System y tokens QSS de la interfaz PySide6</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-punto-de-partida-estado-actual-de-la-interfaz" class="nav-link">1. Punto de partida: estado actual de la interfaz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-principios" class="nav-link">2. Principios</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-tokens-de-color" class="nav-link">3. Tokens de color</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-tipografia" class="nav-link">4. Tipografía</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-espaciado" class="nav-link">5. Espaciado</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-anatomia-de-un-formulario-de-herramienta" class="nav-link">6. Anatomía de un formulario de herramienta</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-reglas-de-componentes" class="nav-link">7. Reglas de componentes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#8-qss-de-referencia" class="nav-link">8. QSS de referencia</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#9-verificacion" class="nav-link">9. Verificación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#10-adopcion-gradual-fuera-del-alcance-de-este-documento" class="nav-link">10. Adopción gradual (fuera del alcance de este documento)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="design-system-y-tokens-qss-de-la-interfaz-pyside6">Design System y tokens QSS de la interfaz PySide6</h1>
+<blockquote>
+<p><strong>Issue:</strong> #2411 · <strong>Alcance:</strong> diseño de experiencia de usuario (UX)</p>
+<p>Este documento define los tokens visuales (color, tipografía y espaciado), las reglas de los componentes principales y un bloque QSS de referencia para la interfaz de ChuspaCalc.
+Es una <strong>guía de referencia</strong>: no modifica el código. Su adopción en <code>src/chuspacalc/ui/</code> corresponde a issues posteriores.
+Se apoya en <a href="../../auditoria-accesibilidad-gui/"><code>../auditoria-accesibilidad-gui.md</code></a>.
+<strong>Fecha de revisión:</strong> 3 de diciembre de 2026.</p>
+</blockquote>
+<h2 id="1-punto-de-partida-estado-actual-de-la-interfaz">1. Punto de partida: estado actual de la interfaz</h2>
+<p>Hallazgos verificados en el código al redactar este documento:</p>
+<table>
+<thead>
+<tr>
+<th>Observación</th>
+<th>Dónde</th>
+<th>Consecuencia para el diseño</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No existe ningún archivo <code>.qss</code> ni <code>.css</code> en el repositorio</td>
+<td>Todo el repositorio</td>
+<td>El QSS de este documento es una propuesta nueva y no contradice un tema existente</td>
+</tr>
+<tr>
+<td>La escala de fuente global admite solo <code>1.0</code>, <code>1.25</code> y <code>1.5</code> (por defecto <code>1.0</code>)</td>
+<td><code>config/loader.py</code> (<code>FONT_SCALE_OPTIONS</code>)</td>
+<td>La escala tipográfica debe expresarse como <strong>múltiplos de la fuente base</strong></td>
+</tr>
+<tr>
+<td><code>app.py</code> multiplica el tamaño de la fuente base por <code>load_font_scale()</code> y la aplica con <code>app.setFont</code></td>
+<td><code>app.py</code></td>
+<td>Todo texto que herede la fuente de la aplicación crece con la escala</td>
+</tr>
+<tr>
+<td>El título del encabezado fija <code>setPointSize(14)</code> en valores absolutos</td>
+<td><code>ui/widget_herramienta.py</code></td>
+<td>Ese texto <strong>no</strong> crece con la escala (hallazgo 1 de la auditoría)</td>
+</tr>
+<tr>
+<td>El encabezado usa el fondo fijo <code>#EAEAEA</code> sin definir color de texto</td>
+<td><code>ui/widget_herramienta.py</code></td>
+<td>Con un tema oscuro del sistema, el texto heredado podría tener contraste insuficiente (hallazgo 3 de la auditoría)</td>
+</tr>
+<tr>
+<td>Al menos 14 herramientas pintan sus errores con <code>setStyleSheet("color: red;")</code></td>
+<td><code>modulos/*/herramienta_*.py</code></td>
+<td>Falta un estilo de error único. El rojo puro <code>#FF0000</code> no cumple WCAG AA (ver sección 3.4)</td>
+</tr>
+<tr>
+<td>Los errores se muestran por dos canales: etiqueta en línea y <code>QMessageBox</code></td>
+<td><code>ui/mensajes.py</code> y herramientas</td>
+<td>Las reglas de la sección 7.3 ordenan cuándo usar cada canal</td>
+</tr>
+<tr>
+<td>Las herramientas usan <code>QLineEdit</code> para casi todas las entradas numéricas y <code>QDoubleSpinBox</code> en la combinación de cargas</td>
+<td><code>modulos/**/herramienta_*.py</code></td>
+<td>Las reglas de campos numéricos cubren ambos controles</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-principios">2. Principios</h2>
+<ol>
+<li><strong>Un solo origen de verdad.</strong> Cada color, tamaño y espacio se define como un token con nombre, no como un valor suelto en cada archivo.</li>
+<li><strong>Contraste suficiente siempre.</strong> Todo texto cumple WCAG 2.1 nivel AA y todo borde o indicador de foco cumple 3:1.</li>
+<li><strong>El color nunca es el único mensaje.</strong> Un error se identifica por texto y color a la vez.</li>
+<li><strong>La tipografía escala con la preferencia del usuario.</strong> Ningún tamaño de texto se fija en valores absolutos.</li>
+<li><strong>Fondo y texto se definen juntos.</strong> Si un estilo fija un color de fondo, fija también el color del texto, para evitar combinaciones ilegibles con temas del sistema.</li>
+</ol>
+<h2 id="3-tokens-de-color">3. Tokens de color</h2>
+<h3 id="31-criterios-wcag-aa-aplicados">3.1 Criterios WCAG AA aplicados</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Relación mínima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto normal (menos de 18 pt, o menos de 14 pt en negrita)</td>
+<td>4.5:1</td>
+</tr>
+<tr>
+<td>Texto grande (18 pt o más, o 14 pt o más en negrita)</td>
+<td>3:1</td>
+</tr>
+<tr>
+<td>Bordes de campos, iconos e indicador de foco (componentes de interfaz)</td>
+<td>3:1</td>
+</tr>
+</tbody>
+</table>
+<p>Los controles deshabilitados están exentos de estos mínimos, pero conviene mantenerlos legibles.</p>
+<h3 id="32-tema-claro-referencia">3.2 Tema claro (referencia)</h3>
+<p>Las relaciones de contraste se calcularon con la fórmula de luminancia relativa de WCAG 2.1 (ver sección 9).</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Uso</th>
+<th>Sobre</th>
+<th>Contraste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color-fondo</code></td>
+<td><code>#FFFFFF</code></td>
+<td>Fondo de ventana y campos</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>color-superficie</code></td>
+<td><code>#F3F4F6</code></td>
+<td>Campos de solo lectura, paneles</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>color-encabezado</code></td>
+<td><code>#EAEAEA</code></td>
+<td>Encabezado de herramienta (valor actual)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>color-texto</code></td>
+<td><code>#1F2933</code></td>
+<td>Texto principal</td>
+<td><code>color-fondo</code></td>
+<td>14.76:1</td>
+</tr>
+<tr>
+<td><code>color-texto</code></td>
+<td><code>#1F2933</code></td>
+<td>Texto principal</td>
+<td><code>color-superficie</code></td>
+<td>13.41:1</td>
+</tr>
+<tr>
+<td><code>color-texto</code></td>
+<td><code>#1F2933</code></td>
+<td>Texto principal</td>
+<td><code>color-encabezado</code></td>
+<td>12.26:1</td>
+</tr>
+<tr>
+<td><code>color-texto-secundario</code></td>
+<td><code>#4B5563</code></td>
+<td>Ayudas y descripciones</td>
+<td><code>color-fondo</code></td>
+<td>7.56:1</td>
+</tr>
+<tr>
+<td><code>color-texto-secundario</code></td>
+<td><code>#4B5563</code></td>
+<td>Ayudas y descripciones</td>
+<td><code>color-encabezado</code></td>
+<td>6.28:1</td>
+</tr>
+<tr>
+<td><code>color-primario</code></td>
+<td><code>#1D4ED8</code></td>
+<td>Acción principal, foco</td>
+<td><code>color-fondo</code></td>
+<td>6.70:1</td>
+</tr>
+<tr>
+<td><code>color-texto-sobre-primario</code></td>
+<td><code>#FFFFFF</code></td>
+<td>Texto en botón primario</td>
+<td><code>color-primario</code></td>
+<td>6.70:1</td>
+</tr>
+<tr>
+<td><code>color-exito</code></td>
+<td><code>#166534</code></td>
+<td>Confirmaciones</td>
+<td><code>color-fondo</code></td>
+<td>7.13:1</td>
+</tr>
+<tr>
+<td><code>color-advertencia</code></td>
+<td><code>#92400E</code></td>
+<td>Avisos</td>
+<td><code>color-fondo</code></td>
+<td>7.09:1</td>
+</tr>
+<tr>
+<td><code>color-error</code></td>
+<td><code>#B91C1C</code></td>
+<td>Errores</td>
+<td><code>color-fondo</code></td>
+<td>6.47:1</td>
+</tr>
+<tr>
+<td><code>color-error</code></td>
+<td><code>#B91C1C</code></td>
+<td>Errores</td>
+<td><code>color-superficie</code></td>
+<td>5.88:1</td>
+</tr>
+<tr>
+<td><code>color-error</code></td>
+<td><code>#B91C1C</code></td>
+<td>Errores</td>
+<td><code>color-encabezado</code></td>
+<td>5.38:1</td>
+</tr>
+<tr>
+<td><code>color-borde</code></td>
+<td><code>#6B7280</code></td>
+<td>Borde de campos y botones</td>
+<td><code>color-fondo</code></td>
+<td>4.83:1</td>
+</tr>
+<tr>
+<td><code>color-foco</code></td>
+<td><code>#1F2933</code></td>
+<td>Indicador de foco en botones primarios</td>
+<td><code>color-fondo</code></td>
+<td>14.76:1</td>
+</tr>
+</tbody>
+</table>
+<p>Todos los pares de texto superan 4.5:1 y todos los bordes superan 3:1.</p>
+<h3 id="33-tema-oscuro-referencia">3.3 Tema oscuro (referencia)</h3>
+<p>Mismos nombres de token con valores alternativos, para aplicaciones o sistemas con tema oscuro.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Sobre</th>
+<th>Contraste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color-fondo</code></td>
+<td><code>#111827</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>color-superficie</code></td>
+<td><code>#1F2937</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>color-texto</code></td>
+<td><code>#F3F4F6</code></td>
+<td><code>color-fondo</code></td>
+<td>16.12:1</td>
+</tr>
+<tr>
+<td><code>color-texto</code></td>
+<td><code>#F3F4F6</code></td>
+<td><code>color-superficie</code></td>
+<td>13.34:1</td>
+</tr>
+<tr>
+<td><code>color-texto-secundario</code></td>
+<td><code>#9CA3AF</code></td>
+<td><code>color-fondo</code></td>
+<td>6.99:1</td>
+</tr>
+<tr>
+<td><code>color-primario</code></td>
+<td><code>#93C5FD</code></td>
+<td><code>color-fondo</code></td>
+<td>9.84:1</td>
+</tr>
+<tr>
+<td><code>color-texto-sobre-primario</code></td>
+<td><code>#111827</code></td>
+<td><code>color-primario</code></td>
+<td>9.84:1</td>
+</tr>
+<tr>
+<td><code>color-exito</code></td>
+<td><code>#86EFAC</code></td>
+<td><code>color-fondo</code></td>
+<td>12.63:1</td>
+</tr>
+<tr>
+<td><code>color-advertencia</code></td>
+<td><code>#FCD34D</code></td>
+<td><code>color-fondo</code></td>
+<td>12.30:1</td>
+</tr>
+<tr>
+<td><code>color-error</code></td>
+<td><code>#FCA5A5</code></td>
+<td><code>color-fondo</code></td>
+<td>9.35:1</td>
+</tr>
+<tr>
+<td><code>color-error</code></td>
+<td><code>#FCA5A5</code></td>
+<td><code>color-superficie</code></td>
+<td>7.73:1</td>
+</tr>
+<tr>
+<td><code>color-borde</code></td>
+<td><code>#9CA3AF</code></td>
+<td><code>color-fondo</code></td>
+<td>6.99:1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-valor-que-se-reemplaza">3.4 Valor que se reemplaza</h3>
+<p>Los errores actuales usan <code>color: red</code>, es decir <code>#FF0000</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Combinación</th>
+<th>Contraste</th>
+<th>Resultado WCAG AA (texto normal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#FF0000</code> sobre <code>#FFFFFF</code></td>
+<td>4.00:1</td>
+<td>No cumple</td>
+</tr>
+<tr>
+<td><code>#FF0000</code> sobre <code>#EAEAEA</code></td>
+<td>3.32:1</td>
+<td>No cumple</td>
+</tr>
+<tr>
+<td><code>#B91C1C</code> (<code>color-error</code>) sobre <code>#FFFFFF</code></td>
+<td>6.47:1</td>
+<td>Cumple</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-reglas-de-uso-del-color">3.5 Reglas de uso del color</h3>
+<ul>
+<li>Usar siempre el token por su función, no por su apariencia. Los colores de éxito, advertencia y error no se usan como decoración.</li>
+<li>Un estado se comunica con color <strong>y</strong> texto (por ejemplo el prefijo "Error:"), nunca solo con color.</li>
+<li>No combinar tokens que no figuren en las tablas de contraste. Si se necesita un par nuevo, calcular su relación primero.</li>
+</ul>
+<h2 id="4-tipografia">4. Tipografía</h2>
+<h3 id="41-escala-relativa">4.1 Escala relativa</h3>
+<p>La fuente base es la fuente de la aplicación <strong>después</strong> de aplicar <code>load_font_scale()</code>. Cada nivel es un múltiplo de esa base, de modo que toda la jerarquía crece junto con la preferencia del usuario.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Múltiplo</th>
+<th>Uso</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texto-caption</code></td>
+<td>0.85</td>
+<td>Notas al pie, textos secundarios cortos</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td><code>texto-cuerpo</code></td>
+<td>1.00</td>
+<td>Etiquetas, campos, ayudas, botones</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td><code>texto-subtitulo</code></td>
+<td>1.15</td>
+<td>Títulos de sección dentro de una herramienta</td>
+<td>Negrita</td>
+</tr>
+<tr>
+<td><code>texto-titulo</code></td>
+<td>1.40</td>
+<td>Nombre de la herramienta en el encabezado</td>
+<td>Negrita</td>
+</tr>
+</tbody>
+</table>
+<p>El múltiplo <code>1.40</code> reproduce el título actual de 14 pt cuando la fuente base mide 10 pt.</p>
+<h3 id="42-resultado-con-cada-escala-de-load_font_scale">4.2 Resultado con cada escala de <code>load_font_scale</code></h3>
+<p>Ejemplo con una fuente base de 10 pt (el valor real depende del sistema operativo):</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Escala 1.0</th>
+<th>Escala 1.25</th>
+<th>Escala 1.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texto-caption</code></td>
+<td>8.5 pt</td>
+<td>10.6 pt</td>
+<td>12.8 pt</td>
+</tr>
+<tr>
+<td><code>texto-cuerpo</code></td>
+<td>10.0 pt</td>
+<td>12.5 pt</td>
+<td>15.0 pt</td>
+</tr>
+<tr>
+<td><code>texto-subtitulo</code></td>
+<td>11.5 pt</td>
+<td>14.4 pt</td>
+<td>17.3 pt</td>
+</tr>
+<tr>
+<td><code>texto-titulo</code></td>
+<td>14.0 pt</td>
+<td>17.5 pt</td>
+<td>21.0 pt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-como-aplicarla-en-codigo">4.3 Cómo aplicarla en código</h3>
+<p>QSS no calcula tamaños relativos a la fuente de la aplicación de forma fiable, por lo que los tamaños se aplican en Python partiendo de la fuente de la aplicación:</p>
+<pre><code class="language-python">from PySide6.QtGui import QFont
+from PySide6.QtWidgets import QApplication
+
+MULTIPLOS_TEXTO = {
+    &quot;caption&quot;: 0.85,
+    &quot;cuerpo&quot;: 1.00,
+    &quot;subtitulo&quot;: 1.15,
+    &quot;titulo&quot;: 1.40,
+}
+
+
+def fuente_token(nombre: str, negrita: bool = False) -&gt; QFont:
+    &quot;&quot;&quot;Devuelve la fuente de un token partiendo de la fuente de la aplicación.&quot;&quot;&quot;
+    fuente = QFont(QApplication.font())
+    fuente.setPointSizeF(fuente.pointSizeF() * MULTIPLOS_TEXTO[nombre])
+    fuente.setBold(negrita)
+    return fuente
+</code></pre>
+<p>Con este patrón el título de <code>WidgetHerramienta</code> usaría <code>fuente_token("titulo", negrita=True)</code> en lugar de <code>setPointSize(14)</code>.</p>
+<h3 id="44-reglas">4.4 Reglas</h3>
+<ul>
+<li>No fijar tamaños en puntos ni píxeles absolutos. Partir siempre de la fuente de la aplicación.</li>
+<li>La negrita y la cursiva se reservan para jerarquía y énfasis, no para comunicar estados.</li>
+<li>Ningún texto de interfaz baja de <code>texto-caption</code>.</li>
+</ul>
+<h2 id="5-espaciado">5. Espaciado</h2>
+<h3 id="51-escala">5.1 Escala</h3>
+<p>Rejilla base de 4 px.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>espacio-1</code></td>
+<td>4 px</td>
+<td>Separación mínima entre elementos relacionados</td>
+</tr>
+<tr>
+<td><code>espacio-2</code></td>
+<td>8 px</td>
+<td>Separación entre etiqueta y campo, relleno interno de campos</td>
+</tr>
+<tr>
+<td><code>espacio-3</code></td>
+<td>12 px</td>
+<td>Separación entre filas de formulario, relleno de encabezado</td>
+</tr>
+<tr>
+<td><code>espacio-4</code></td>
+<td>16 px</td>
+<td>Separación entre grupos, márgenes de ventana</td>
+</tr>
+<tr>
+<td><code>espacio-5</code></td>
+<td>24 px</td>
+<td>Separación entre secciones</td>
+</tr>
+<tr>
+<td><code>espacio-6</code></td>
+<td>32 px</td>
+<td>Separación entre bloques principales</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-valores-actuales-de-referencia">5.2 Valores actuales de referencia</h3>
+<table>
+<thead>
+<tr>
+<th>Valor actual</th>
+<th>Dónde</th>
+<th>Propuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setSpacing(10)</code></td>
+<td><code>herramienta_ley_ohm.py</code></td>
+<td><code>espacio-3</code> (12 px)</td>
+</tr>
+<tr>
+<td>Relleno de 10 px en el encabezado</td>
+<td><code>widget_herramienta.py</code></td>
+<td><code>espacio-3</code> (12 px)</td>
+</tr>
+<tr>
+<td>Radio de borde de 5 px en el encabezado</td>
+<td><code>widget_herramienta.py</code></td>
+<td>6 px (reutilizado como <code>radio-borde</code>)</td>
+</tr>
+<tr>
+<td>Etiquetas con <code>setFixedWidth(120)</code></td>
+<td><code>herramienta_ley_ohm.py</code></td>
+<td>Ver sección 5.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-anchos-que-deben-acompanar-la-fuente">5.3 Anchos que deben acompañar la fuente</h3>
+<p>Los espacios en píxeles no crecen con la escala de fuente. Un ancho fijo de 120 px para etiquetas como "Resistencia (Ω)" puede quedar corto con la escala 1.5. Verificación pendiente: probar cada formulario con las tres escalas. Regla propuesta: calcular el ancho de etiqueta con <code>fontMetrics().horizontalAdvance(texto)</code> o usar un <code>QFormLayout</code>, que ajusta el ancho a la etiqueta más larga.</p>
+<h3 id="54-otros-valores">5.4 Otros valores</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>radio-borde</code></td>
+<td>4 px (controles) y 6 px (paneles)</td>
+<td>Esquinas redondeadas</td>
+</tr>
+<tr>
+<td><code>alto-minimo-control</code></td>
+<td>24 px de contenido</td>
+<td>Campos y botones, para facilitar el clic y el toque</td>
+</tr>
+<tr>
+<td><code>grosor-borde</code></td>
+<td>1 px normal, 2 px en foco o error</td>
+<td>Bordes de campos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-anatomia-de-un-formulario-de-herramienta">6. Anatomía de un formulario de herramienta</h2>
+<p>Todas las herramientas parten de <code>WidgetHerramienta</code>, que aporta el encabezado, el separador, el área de contenido y el botón de copiar. Dentro del área de contenido, el patrón de la Ley de Ohm es la referencia.</p>
+<pre><code class="language-text">┌────────────────────────────────────────────┐
+│ Ley de Ohm                       (título)  │  Encabezado: nombre + descripción
+│ Calcula voltaje, corriente o resistencia…  │
+├────────────────────────────────────────────┤  Separador
+│ Ingresa dos valores y deja vacío el        │  1. Ayuda (texto-cuerpo, secundario)
+│ tercero para calcularlo.                   │
+│ Voltaje (V)      [ Dejar vacío para calc ] │  2. Filas: etiqueta + campo
+│ Corriente (A)    [ Dejar vacío para calc ] │
+│ Resistencia (Ω)  [ Dejar vacío para calc ] │
+│ [ Calcular ]  [ Limpiar ]                  │  3. Acciones
+│ Potencia (W):    [ —                     ] │  4. Resultado (solo lectura)
+│ Error: «abc» no es un número válido.       │  5. Mensaje de error en línea
+├────────────────────────────────────────────┤
+│ [ Copiar resultado ]                       │  Acción base de la clase
+└────────────────────────────────────────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Contenido</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encabezado</td>
+<td>Nombre de la herramienta y descripción de una frase</td>
+<td>Nombre con <code>texto-titulo</code>; descripción con <code>color-texto-secundario</code></td>
+</tr>
+<tr>
+<td>Ayuda</td>
+<td>Una o dos frases que explican cómo completar el formulario</td>
+<td>Siempre visible, con ajuste de línea</td>
+</tr>
+<tr>
+<td>Filas de entrada</td>
+<td>Etiqueta con unidad entre paréntesis y un campo</td>
+<td>La unidad va en la etiqueta, no dentro del campo</td>
+</tr>
+<tr>
+<td>Acciones</td>
+<td>Acción principal y acción secundaria</td>
+<td>Ver sección 7.1</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td>Campos de solo lectura con marcador "—" mientras no hay cálculo</td>
+<td>Ver sección 7.4</td>
+</tr>
+<tr>
+<td>Error en línea</td>
+<td>Etiqueta con el estilo de error</td>
+<td>Ver sección 7.3</td>
+</tr>
+<tr>
+<td>Copiar resultado</td>
+<td>Botón secundario al final</td>
+<td>Reservado para <code>WidgetHerramienta</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-reglas-de-componentes">7. Reglas de componentes</h2>
+<h3 id="71-botones">7.1 Botones</h3>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Cuándo usarla</th>
+<th>Estilo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primario</td>
+<td>Una sola acción principal por formulario (por ejemplo "Calcular")</td>
+<td>Fondo <code>color-primario</code>, texto <code>color-texto-sobre-primario</code></td>
+</tr>
+<tr>
+<td>Secundario</td>
+<td>Acciones de apoyo ("Limpiar", "Copiar resultado", "Cancelar")</td>
+<td>Fondo <code>color-fondo</code>, texto <code>color-texto</code>, borde <code>color-borde</code></td>
+</tr>
+</tbody>
+</table>
+<p>Reglas:</p>
+<ul>
+<li>Máximo <strong>un botón primario</strong> visible por formulario o diálogo.</li>
+<li>Orden de izquierda a derecha: primario primero y luego secundarios, salvo en diálogos de confirmación donde la acción de cierre va a la derecha.</li>
+<li>Etiqueta con verbo en infinitivo y de una a tres palabras ("Calcular", "Limpiar", "Exportar").</li>
+<li>Alto mínimo de 24 px de contenido más el relleno.</li>
+<li>El botón primario se marca como predeterminado con <code>setDefault(True)</code> para que <code>Enter</code> ejecute la acción principal (hallazgo 7 de la auditoría).</li>
+<li>Cada botón con icono o etiqueta ambigua lleva <code>setToolTip(...)</code> y un nombre accesible (<code>setAccessibleName(...)</code>).</li>
+<li>Estados obligatorios: normal, hover, presionado, foco visible y deshabilitado. El foco se distingue por un borde de 2 px, no solo por color de fondo.</li>
+</ul>
+<h3 id="72-campos-numericos">7.2 Campos numéricos</h3>
+<ul>
+<li>La etiqueta indica magnitud y unidad: <code>Voltaje (V)</code>, <code>Resistencia (Ω)</code>.</li>
+<li>Cada campo tiene un nombre accesible igual a su etiqueta y un <code>setBuddy</code> desde la etiqueta, para que el lector de pantalla y el mnemónico funcionen (hallazgo 4 de la auditoría).</li>
+<li>Marcador de posición breve y orientado a la acción ("Dejar vacío para calcular", "Ingrese el valor numérico"). El marcador <strong>no sustituye</strong> a la etiqueta.</li>
+<li>Los campos de resultado son de solo lectura con fondo <code>color-superficie</code> y marcador "—".</li>
+<li>Un campo con valor inválido se marca con borde de 2 px en <code>color-error</code> <strong>y</strong> muestra el mensaje en línea (regla 7.3). El borde solo no basta.</li>
+<li>Se acepta el separador decimal con punto. La validación rechaza texto no numérico, valores no finitos y fuera de rango, con el mensaje de la sección 7.3.</li>
+<li>Al limpiar el formulario se borran valores, resultado y mensaje de error.</li>
+<li>Para entradas con rango acotado y pocos decimales puede usarse <code>QDoubleSpinBox</code>; sigue el mismo estilo que <code>QLineEdit</code>.</li>
+</ul>
+<h3 id="73-mensajes-de-error">7.3 Mensajes de error</h3>
+<p><strong>Elegir el canal</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Canal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un campo tiene un valor inválido o falta un dato</td>
+<td>Mensaje <strong>en línea</strong> bajo el formulario</td>
+</tr>
+<tr>
+<td>Falla el cálculo o ocurre un error inesperado</td>
+<td>Cuadro de diálogo mediante <code>mensajes.py</code></td>
+</tr>
+<tr>
+<td>Hay que confirmar una acción destructiva</td>
+<td><code>confirmar(...)</code> con botones "Sí" y "No"</td>
+</tr>
+</tbody>
+</table>
+<p><code>mostrar_error_contextualizado</code> ya aplica este criterio por tipo de excepción: <code>ErrorParametros</code> se muestra como advertencia ("Parámetros inválidos"), <code>ErrorCalculo</code> y <code>ErrorValidacion</code> como error con una sugerencia para corregir, y cualquier otra excepción como "Error inesperado".</p>
+<p><strong>Redactar el mensaje</strong></p>
+<ul>
+<li>Estructura: <code>Error: &lt;qué ocurrió&gt;. &lt;cómo corregirlo&gt;</code> cuando la corrección no es evidente.</li>
+<li>Citar el valor problemático cuando ayude: <code>Error: «abc» no es un número válido.</code></li>
+<li>Lenguaje claro, sin códigos internos ni nombres de excepciones.</li>
+<li>Siempre el prefijo "Error:" en los mensajes en línea, para que el estado no dependa del color.</li>
+</ul>
+<p><strong>Mostrarlo</strong></p>
+<ul>
+<li>Etiqueta con <code>role="error"</code>, <code>color-error</code> y <code>setWordWrap(True)</code>, ubicada bajo las acciones y los resultados.</li>
+<li>Se borra al iniciar un nuevo cálculo y al limpiar.</li>
+<li>Máximo un mensaje de error visible a la vez por formulario.</li>
+<li>Reemplaza todos los usos de <code>setStyleSheet("color: red;")</code>.</li>
+</ul>
+<h3 id="74-estados-vacios">7.4 Estados vacíos</h3>
+<p>Un estado vacío explica qué falta y cuál es el siguiente paso, en una o dos frases.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué mostrar</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resultado aún no calculado</td>
+<td>Marcador "—" en el campo de solo lectura</td>
+<td>Potencia (W): <code>—</code></td>
+</tr>
+<tr>
+<td>Formulario sin datos</td>
+<td>Texto de ayuda visible sobre cómo empezar</td>
+<td>"Ingresa dos valores y deja vacío el tercero para calcularlo."</td>
+</tr>
+<tr>
+<td>Historial sin cálculos</td>
+<td>Mensaje breve y la acción que lo llena</td>
+<td>"Aún no hay cálculos. Usa una herramienta y aparecerá aquí."</td>
+</tr>
+<tr>
+<td>Estadísticas sin datos</td>
+<td>Mensaje que explica cuándo habrá información</td>
+<td>"Todavía no hay datos de uso."</td>
+</tr>
+<tr>
+<td>Vista previa sin contenido</td>
+<td>Mensaje que explica qué falta</td>
+<td>"No hay resultado para exportar. Realiza un cálculo primero."</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas:</p>
+<ul>
+<li>Texto en <code>color-texto-secundario</code>, nunca en <code>color-error</code>: un estado vacío no es un error.</li>
+<li>No dejar áreas en blanco sin explicación.</li>
+<li>Los textos de ejemplo de esta tabla son propuestas de redacción para el equipo.</li>
+</ul>
+<h2 id="8-qss-de-referencia">8. QSS de referencia</h2>
+<p>El siguiente bloque implementa el tema claro de la sección 3.2. QSS no admite variables, por lo que cada valor lleva un comentario con el nombre de su token. Para el tema oscuro basta sustituir los valores según la sección 3.3.</p>
+<pre><code class="language-css">/* ChuspaCalc - tema claro de referencia */
+
+QWidget {
+    background-color: #FFFFFF;      /* color-fondo */
+    color: #1F2933;                 /* color-texto */
+}
+
+QLabel {
+    background-color: transparent;
+}
+
+QLabel[role=&quot;descripcion&quot;],
+QLabel[role=&quot;ayuda&quot;] {
+    color: #4B5563;                 /* color-texto-secundario */
+}
+
+QLabel[role=&quot;descripcion&quot;] {
+    font-style: italic;
+}
+
+QLabel[role=&quot;titulo&quot;],
+QLabel[role=&quot;subtitulo&quot;] {
+    font-weight: bold;
+}
+
+QLabel[role=&quot;error&quot;] {
+    color: #B91C1C;                 /* color-error */
+    font-weight: bold;
+}
+
+QLabel[role=&quot;exito&quot;] {
+    color: #166534;                 /* color-exito */
+}
+
+QLabel[role=&quot;advertencia&quot;] {
+    color: #92400E;                 /* color-advertencia */
+}
+
+QFrame#encabezadoHerramienta {
+    background-color: #EAEAEA;      /* color-encabezado */
+    border-radius: 6px;             /* radio-borde (panel) */
+    padding: 12px;                  /* espacio-3 */
+}
+
+QLineEdit,
+QDoubleSpinBox {
+    background-color: #FFFFFF;      /* color-fondo */
+    color: #1F2933;                 /* color-texto */
+    border: 1px solid #6B7280;      /* color-borde */
+    border-radius: 4px;             /* radio-borde (control) */
+    padding: 4px 8px;               /* espacio-1 / espacio-2 */
+    min-height: 24px;               /* alto-minimo-control */
+}
+
+QLineEdit:focus,
+QDoubleSpinBox:focus {
+    border: 2px solid #1D4ED8;      /* color-primario como foco */
+}
+
+QLineEdit[invalid=&quot;true&quot;],
+QDoubleSpinBox[invalid=&quot;true&quot;] {
+    border: 2px solid #B91C1C;      /* color-error */
+}
+
+QLineEdit:read-only {
+    background-color: #F3F4F6;      /* color-superficie */
+}
+
+QPushButton {
+    background-color: #FFFFFF;      /* color-fondo */
+    color: #1F2933;                 /* color-texto */
+    border: 1px solid #6B7280;      /* color-borde */
+    border-radius: 4px;
+    padding: 6px 16px;
+    min-height: 24px;
+}
+
+QPushButton:hover {
+    background-color: #F3F4F6;
+}
+
+QPushButton:pressed {
+    background-color: #E5E7EB;
+}
+
+QPushButton:focus {
+    border: 2px solid #1D4ED8;      /* foco visible */
+}
+
+QPushButton[variant=&quot;primary&quot;] {
+    background-color: #1D4ED8;      /* color-primario */
+    color: #FFFFFF;                 /* color-texto-sobre-primario */
+    border: 1px solid #1D4ED8;
+}
+
+QPushButton[variant=&quot;primary&quot;]:hover {
+    background-color: #1E40AF;
+}
+
+QPushButton[variant=&quot;primary&quot;]:pressed {
+    background-color: #1E3A8A;
+}
+
+QPushButton[variant=&quot;primary&quot;]:focus {
+    border: 2px solid #1F2933;      /* color-foco */
+}
+
+QPushButton:disabled {
+    background-color: #F3F4F6;
+    color: #6B7280;
+    border: 1px solid #D1D5DB;
+}
+</code></pre>
+<h3 id="81-como-usar-las-propiedades">8.1 Cómo usar las propiedades</h3>
+<p>Los selectores <code>[role="..."]</code>, <code>[variant="..."]</code> y <code>[invalid="true"]</code> dependen de propiedades dinámicas que se asignan en código:</p>
+<pre><code class="language-python">etiqueta_error.setProperty(&quot;role&quot;, &quot;error&quot;)
+boton_calcular.setProperty(&quot;variant&quot;, &quot;primary&quot;)
+campo.setProperty(&quot;invalid&quot;, True)
+
+# Al cambiar una propiedad con la ventana ya visible, repintar el widget:
+campo.style().unpolish(campo)
+campo.style().polish(campo)
+</code></pre>
+<p>La hoja de estilo se aplica una sola vez, al arrancar, con <code>app.setStyleSheet(...)</code>, de modo que ninguna herramienta necesite su propio <code>setStyleSheet</code>.</p>
+<h3 id="82-pares-de-contraste-de-los-estados-del-boton">8.2 Pares de contraste de los estados del botón</h3>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Texto</th>
+<th>Fondo</th>
+<th>Contraste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secundario en reposo</td>
+<td><code>#1F2933</code></td>
+<td><code>#FFFFFF</code></td>
+<td>14.76:1</td>
+</tr>
+<tr>
+<td>Secundario con hover</td>
+<td><code>#1F2933</code></td>
+<td><code>#F3F4F6</code></td>
+<td>13.41:1</td>
+</tr>
+<tr>
+<td>Secundario presionado</td>
+<td><code>#1F2933</code></td>
+<td><code>#E5E7EB</code></td>
+<td>11.92:1</td>
+</tr>
+<tr>
+<td>Primario en reposo</td>
+<td><code>#FFFFFF</code></td>
+<td><code>#1D4ED8</code></td>
+<td>6.70:1</td>
+</tr>
+<tr>
+<td>Primario con hover</td>
+<td><code>#FFFFFF</code></td>
+<td><code>#1E40AF</code></td>
+<td>8.72:1</td>
+</tr>
+<tr>
+<td>Primario presionado</td>
+<td><code>#FFFFFF</code></td>
+<td><code>#1E3A8A</code></td>
+<td>10.36:1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-verificacion">9. Verificación</h2>
+<ul>
+<li><strong>Contraste:</strong> las relaciones se calcularon con la fórmula de luminancia relativa de WCAG 2.1: <code>(L1 + 0.05) / (L2 + 0.05)</code>, con <code>L1</code> la luminancia mayor. Pueden recalcularse con cualquier verificador de contraste WCAG.</li>
+<li><strong>QSS:</strong> el bloque de la sección 8 se redactó siguiendo la sintaxis de las hojas de estilo de Qt. Antes de adoptarlo debe cargarse en la aplicación y comprobarse que no aparecen advertencias de análisis (<code>Could not parse stylesheet</code>) en la consola.</li>
+<li><strong>Escalas de fuente:</strong> probar cada herramienta con <code>font_scale</code> en <code>1.0</code>, <code>1.25</code> y <code>1.5</code>.</li>
+</ul>
+<h3 id="lista-de-revision-para-nuevas-pantallas">Lista de revisión para nuevas pantallas</h3>
+<ul>
+<li>[ ] Todos los colores provienen de los tokens y los pares figuran en las tablas de contraste.</li>
+<li>[ ] Ningún tamaño de fuente está fijado en valores absolutos.</li>
+<li>[ ] Hay un único botón primario, con <code>setDefault(True)</code>.</li>
+<li>[ ] Cada campo tiene etiqueta con unidad, nombre accesible y <code>setBuddy</code>.</li>
+<li>[ ] Los errores usan <code>role="error"</code>, prefijo "Error:" y no dependen solo del color.</li>
+<li>[ ] Los estados vacíos explican el siguiente paso.</li>
+<li>[ ] La pantalla se ve completa con las tres escalas de fuente.</li>
+</ul>
+<h2 id="10-adopcion-gradual-fuera-del-alcance-de-este-documento">10. Adopción gradual (fuera del alcance de este documento)</h2>
+<p>Este documento no modifica código. Se sugiere abordar en issues separados:</p>
+<ol>
+<li>Crear un archivo de tema con el QSS y aplicarlo en <code>app.py</code>.</li>
+<li>Reemplazar <code>setStyleSheet("color: red;")</code> por la propiedad <code>role="error"</code> en las herramientas.</li>
+<li>Usar <code>fuente_token</code> en <code>WidgetHerramienta</code> y <code>setProperty("variant", "primary")</code> en los botones principales.</li>
+<li>Añadir un selector de escala de fuente en la interfaz (hallazgo 2 de la auditoría).</li>
+</ol></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

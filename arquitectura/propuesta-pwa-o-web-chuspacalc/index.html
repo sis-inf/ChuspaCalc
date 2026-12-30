@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Propuesta técnica: versión web/PWA de ChuspaCalc para el aula - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#propuesta-tecnica-version-webpwa-de-chuspacalc-para-el-aula" class="nav-link">Propuesta técnica: versión web/PWA de ChuspaCalc para el aula</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-contexto-y-problema" class="nav-link">1. Contexto y problema</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-estado-actual-verificado-en-dev" class="nav-link">2. Estado actual verificado en dev</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-criterios-de-evaluacion" class="nav-link">3. Criterios de evaluación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-opcion-a-pwa-api-http" class="nav-link">4. Opción A: PWA + API HTTP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-opcion-b-ejecucion-en-el-cliente-con-pyodide" class="nav-link">5. Opción B: ejecución en el cliente con Pyodide</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-comparacion" class="nav-link">6. Comparación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-compatibilidad-de-los-modulos-con-pyodide" class="nav-link">7. Compatibilidad de los módulos con Pyodide</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#8-recomendacion" class="nav-link">8. Recomendación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#9-plan-incremental" class="nav-link">9. Plan incremental</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#10-riesgos-y-mitigaciones" class="nav-link">10. Riesgos y mitigaciones</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#11-decisiones-pendientes-para-el-equipo" class="nav-link">11. Decisiones pendientes para el equipo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#12-referencias" class="nav-link">12. Referencias</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="propuesta-tecnica-version-webpwa-de-chuspacalc-para-el-aula">Propuesta técnica: versión web/PWA de ChuspaCalc para el aula</h1>
+<p><strong>Estado:</strong> propuesta para discusión del equipo
+<strong>Alcance:</strong> evaluar cómo exponer los módulos de cálculo de <code>src/chuspacalc/modulos/</code> en teléfonos y tabletas, donde no se puede instalar PySide6.</p>
+<h2 id="1-contexto-y-problema">1. Contexto y problema</h2>
+<p>ChuspaCalc es hoy una aplicación de escritorio (PySide6) con CLI, REPL y un servidor HTTP local. Muchos estudiantes asisten a clase con teléfono o tableta y no pueden instalar PySide6 ni Python. Se necesita una forma de usar las herramientas de cálculo desde el navegador del móvil, idealmente también con poca o ninguna conexión.</p>
+<p>Se evalúan dos arquitecturas:</p>
+<ul>
+<li><strong>Opción A:</strong> frontend PWA que consume una API HTTP (local o institucional).</li>
+<li><strong>Opción B:</strong> ejecución 100 % en el cliente con Pyodide (Python compilado a WebAssembly), reutilizando los módulos Python puros.</li>
+</ul>
+<h2 id="2-estado-actual-verificado-en-dev">2. Estado actual verificado en <code>dev</code></h2>
+<p>Hallazgos obtenidos revisando el código (análisis estático de imports, sin ejecutar en Pyodide):</p>
+<table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulos en <code>src/chuspacalc/modulos/</code></td>
+<td>118 archivos <code>.py</code> (sin contar <code>__init__.py</code>)</td>
+</tr>
+<tr>
+<td>Con PySide6</td>
+<td>21, todos envoltorios <code>herramienta_*.py</code> que heredan de <code>Herramienta</code></td>
+</tr>
+<tr>
+<td>Sin PySide6</td>
+<td>97</td>
+</tr>
+<tr>
+<td>Dependencias de terceros en los 97</td>
+<td>Ninguna: solo biblioteca estándar y otros módulos del proyecto</td>
+</tr>
+<tr>
+<td>Uso de <code>os</code>, <code>subprocess</code>, <code>threading</code>, <code>socket</code>, <code>sqlite3</code>, <code>open()</code> en <code>modulos/</code> y <code>math/</code></td>
+<td>No se encontró</td>
+</tr>
+<tr>
+<td><code>chuspacalc.core.herramienta</code></td>
+<td>Importa <code>PySide6.QtWidgets</code>; el registry (<code>core/registry.py</code>) importa la clase base</td>
+</tr>
+<tr>
+<td>Servidor local (<code>api/servidor_local.py</code>)</td>
+<td>Solo <code>POST /calcular/&lt;herramienta&gt;</code>; responde <code>resultado: null</code> (no calcula todavía); no envía cabeceras CORS; sin autenticación; escucha en <code>localhost</code></td>
+</tr>
+<tr>
+<td>CLI <code>--json</code></td>
+<td>No ejecuta herramientas por un fallo de importación del nombre (issue #2480)</td>
+</tr>
+</tbody>
+</table>
+<p>Consecuencias directas:</p>
+<ol>
+<li>La <strong>lógica de cálculo ya está separada de la interfaz</strong>: los módulos puros no dependen de Qt.</li>
+<li>Lo que <strong>bloquea</strong> reutilizarla fuera del escritorio es el <strong>catálogo de herramientas</strong> (registry y metadatos), que pasa por clases con PySide6.</li>
+<li>La API HTTP actual es un esqueleto: sirve para el contrato, no para producción.</li>
+</ol>
+<h2 id="3-criterios-de-evaluacion">3. Criterios de evaluación</h2>
+<ul>
+<li>Esfuerzo de desarrollo y mantenimiento.</li>
+<li>Uso sin conexión (offline).</li>
+<li>Rendimiento y tiempo de arranque en móviles de gama media/baja.</li>
+<li>Arquitectura y acoplamiento con el código existente.</li>
+<li>Seguridad, privacidad y costos operativos.</li>
+</ul>
+<h2 id="4-opcion-a-pwa-api-http">4. Opción A: PWA + API HTTP</h2>
+<h3 id="arquitectura">Arquitectura</h3>
+<pre><code class="language-mermaid">flowchart LR
+    M[Móvil / tableta&lt;br/&gt;PWA en el navegador] -- HTTPS + JSON --&gt; API[API HTTP&lt;br/&gt;local o institucional]
+    API --&gt; N[Núcleo de cálculo&lt;br/&gt;modulos/ Python puro]
+</code></pre>
+<p>La PWA muestra formularios y envía los parámetros a <code>POST /calcular/&lt;herramienta&gt;</code>. El servidor ejecuta el módulo Python y devuelve JSON.</p>
+<h3 id="pros">Pros</h3>
+<ul>
+<li>El código Python no cambia de entorno: se ejecuta con CPython real, sin límites de WebAssembly.</li>
+<li>La PWA es liviana: solo HTML, CSS y JavaScript.</li>
+<li>Un único punto de despliegue y de actualización del cálculo.</li>
+<li>Útil también para otros clientes (CLI remota, integraciones, herramientas para LLM).</li>
+</ul>
+<h3 id="contras">Contras</h3>
+<ul>
+<li><strong>Sin red no hay cálculo.</strong> La PWA puede cachear la interfaz, pero cada cálculo necesita al servidor.</li>
+<li>Un teléfono no puede usar el <code>localhost</code> de otro equipo: hace falta un servidor accesible en la red del aula, y <strong>HTTPS</strong> para instalar la PWA y usar service workers (el contexto seguro solo exime a <code>localhost</code>).</li>
+<li>Trabajo pendiente en la API: implementar el cálculo real (hoy devuelve <code>null</code>), CORS, autenticación o límites de uso, catálogo de herramientas (GET), validación y manejo de errores, y despliegue con monitoreo.</li>
+<li>Costo y mantenimiento de un servidor institucional; es un punto único de falla en horas de clase.</li>
+<li>Latencia y carga concentrada si muchos estudiantes calculan a la vez.</li>
+</ul>
+<h2 id="5-opcion-b-ejecucion-en-el-cliente-con-pyodide">5. Opción B: ejecución en el cliente con Pyodide</h2>
+<h3 id="arquitectura_1">Arquitectura</h3>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph Navegador del móvil
+      UI[PWA&lt;br/&gt;formularios] &lt;--&gt; W[Web Worker]
+      W --&gt; P[Pyodide&lt;br/&gt;Python en WebAssembly]
+      P --&gt; N[Wheel puro de chuspacalc&lt;br/&gt;modulos/ sin PySide6]
+    end
+    SW[Service worker&lt;br/&gt;caché offline] -.-&gt; UI
+    SW -.-&gt; P
+</code></pre>
+<p>La PWA carga Pyodide en un Web Worker, instala un wheel Python puro con los módulos de cálculo y llama a las funciones directamente. No hay servidor de cálculo: basta con hosting estático.</p>
+<p>Según la documentación oficial de Pyodide, <code>micropip</code> instala wheels de Python puro desde una URL propia (el nombre debe seguir PEP 427) y la distribución se puede alojar en un servidor propio con tipo MIME WASM y CORS correctos.</p>
+<h3 id="pros_1">Pros</h3>
+<ul>
+<li><strong>Funciona offline</strong> una vez cacheados Pyodide y el wheel.</li>
+<li>Sin servidor de cálculo: solo hosting estático con HTTPS; costo bajo y sin punto único de falla.</li>
+<li>Escala sola: el cálculo corre en el dispositivo de cada estudiante.</li>
+<li>Aprovecha el código existente sin reescribirlo en JavaScript.</li>
+<li>Privacidad: los datos de entrada no salen del dispositivo.</li>
+</ul>
+<h3 id="contras_1">Contras</h3>
+<ul>
+<li><strong>Primera carga pesada.</strong> La distribución completa de Pyodide supera los 200 MB; el conjunto mínimo (núcleo) es mucho menor, pero su tamaño real debe medirse (fase 0). Hay que cachearlo bien para que solo se pague una vez.</li>
+<li>Arranque en frío de varios segundos en móviles de gama baja y consumo de memoria mayor que una página normal (por validar).</li>
+<li>Depuración más compleja (Python dentro de un Worker).</li>
+<li>Los módulos deben ser portables a WebAssembly: sin hilos, sin sistema de archivos real, sin extensiones C no disponibles para Emscripten. Los módulos puros revisados cumplen esto a nivel de imports, pero falta probarlos.</li>
+<li>Requiere desacoplar el catálogo de herramientas de PySide6 (sección 7).</li>
+</ul>
+<h2 id="6-comparacion">6. Comparación</h2>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>A: PWA + API</th>
+<th>B: Pyodide en el cliente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esfuerzo inicial</td>
+<td>Medio-alto (API real, CORS, auth, despliegue)</td>
+<td>Medio (empaquetado, catálogo sin Qt, Worker)</td>
+</tr>
+<tr>
+<td>Mantenimiento</td>
+<td>Servidor + frontend</td>
+<td>Solo frontend y wheel; hosting estático</td>
+</tr>
+<tr>
+<td>Uso offline</td>
+<td>Solo la interfaz; el cálculo no</td>
+<td>Completo tras la primera carga</td>
+</tr>
+<tr>
+<td>Primera carga</td>
+<td>Rápida</td>
+<td>Lenta (descarga de Pyodide)</td>
+</tr>
+<tr>
+<td>Rendimiento por cálculo</td>
+<td>Bueno (CPython en servidor), más latencia de red</td>
+<td>Bueno tras arrancar; más lento que CPython nativo</td>
+</tr>
+<tr>
+<td>Carga con muchos usuarios</td>
+<td>Se concentra en el servidor</td>
+<td>Distribuida en los dispositivos</td>
+</tr>
+<tr>
+<td>Seguridad y privacidad</td>
+<td>Hay que proteger la API; los datos viajan</td>
+<td>Superficie menor; los datos quedan en el dispositivo</td>
+</tr>
+<tr>
+<td>Costo operativo</td>
+<td>Servidor institucional</td>
+<td>Hosting estático</td>
+</tr>
+<tr>
+<td>Encaje con el código actual</td>
+<td>Reutiliza <code>modulos/</code>; la API está incompleta</td>
+<td>Reutiliza <code>modulos/</code>; exige separar el catálogo de PySide6</td>
+</tr>
+<tr>
+<td>Riesgo técnico principal</td>
+<td>Disponibilidad y red en el aula</td>
+<td>Peso y tiempo de arranque en móviles</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-compatibilidad-de-los-modulos-con-pyodide">7. Compatibilidad de los módulos con Pyodide</h2>
+<h3 id="criterio-de-clasificacion">Criterio de clasificación</h3>
+<p>Un módulo se considera <strong>candidato a Pyodide</strong> si:</p>
+<ol>
+<li>No importa PySide6.</li>
+<li>No usa dependencias de terceros (solo biblioteca estándar y módulos del proyecto).</li>
+<li>No usa sistema de archivos, hilos, procesos ni sockets.</li>
+</ol>
+<p>Es un análisis estático de imports; <strong>no</strong> se ejecutó cada módulo en Pyodide. La fase 0 debe confirmarlo con pruebas.</p>
+<h3 id="resultado-por-paquete">Resultado por paquete</h3>
+<table>
+<thead>
+<tr>
+<th>Paquete <code>modulos/</code></th>
+<th>Candidatos (sin PySide6)</th>
+<th>Envoltorios con PySide6 (excluidos)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>civil</code></td>
+<td>14</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>electrica</code></td>
+<td>11</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>electricidad</code></td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>estadistica</code></td>
+<td>6</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>fisica</code></td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>geometria</code></td>
+<td>12</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>investigacion_operativa</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>matematicas</code></td>
+<td>19</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>mecanica</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>quimica</code></td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>sistemas</code></td>
+<td>9</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>topografia</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>97</strong></td>
+<td><strong>21</strong></td>
+</tr>
+</tbody>
+</table>
+<p>También es puro <code>chuspacalc/math/sistemas_lineales_nxn.py</code> (solo <code>math</code>, <code>collections.abc</code> y <code>error_validacion</code>).</p>
+<h3 id="puntos-de-atencion">Puntos de atención</h3>
+<ul>
+<li>Los 21 archivos <code>herramienta_*.py</code> con PySide6 <strong>no</strong> son portables: son la capa de interfaz de escritorio. La web debe tener su propia capa de interfaz.</li>
+<li><code>chuspacalc/modulos/__init__.py</code> usa <code>pathlib</code> para añadir al <code>__path__</code> la carpeta heredada <code>src/escuadra/modulos</code> si existe. En <code>dev</code> esa carpeta no existe (<code>src/escuadra</code> solo contiene <code>__init__.py</code>) y el código está protegido con <code>is_dir()</code>, por lo que no debería afectar; la fase 0 debe confirmarlo en el wheel.</li>
+<li>Muchos módulos importan <code>chuspacalc.modulos.matematicas</code> (por ejemplo <code>error_validacion</code>); ese paquete es puro y debe ir en el mismo wheel.</li>
+<li>Cuatro archivos <code>herramienta_*.py</code> no importan PySide6 (<code>herramienta_circuitos_rc_rl</code>, <code>herramienta_correccion_fp</code>, <code>herramienta_calculadora_subred</code>, <code>herramienta_codigo_paridad</code>); hay que revisar si dependen de algo más antes de incluirlos.</li>
+<li>Hay módulos con el mismo nombre en <code>electrica</code> y <code>electricidad</code> (por ejemplo <code>divisor_tension.py</code>). Conviene definir qué versión se publica para no duplicar herramientas en la web.</li>
+</ul>
+<h3 id="bloqueo-principal-el-catalogo-de-herramientas">Bloqueo principal: el catálogo de herramientas</h3>
+<p><code>core/registry.py</code> descubre las herramientas importando clases que heredan de <code>Herramienta</code>, y esa clase base importa PySide6. En Pyodide no se podrá usar tal cual. Se necesita un <strong>catálogo independiente de la interfaz</strong>, por ejemplo un archivo JSON generado en la construcción con nombre, carrera, descripción y parámetros de cada herramienta, más una función <code>ejecutar(herramienta, parametros)</code> sin dependencias de Qt. El mismo catálogo serviría a la Opción A (endpoint de listado) y al contrato <code>ResultadoCalculo</code> ya documentado en <code>docs/contrato-resultado-uniforme.md</code>.</p>
+<h2 id="8-recomendacion">8. Recomendación</h2>
+<p>Adoptar la <strong>Opción B (Pyodide)</strong> como camino principal para el aula y dejar la <strong>Opción A</strong> como complemento opcional:</p>
+<ul>
+<li>En clase la conectividad es incierta; el uso offline pesa más que el tiempo de la primera carga.</li>
+<li>No requiere operar un servidor institucional ni protegerlo.</li>
+<li>Los 97 módulos candidatos están listos a nivel de dependencias.</li>
+<li>El desacople del catálogo respecto de PySide6 beneficia también a la API (A), a la CLI y a futuras integraciones.</li>
+</ul>
+<p>La Opción A se justifica más adelante si se quiere compartir resultados, centralizar datos o ejecutar cálculos que no corran bien en el navegador. La decisión final corresponde al equipo; esta recomendación depende de los resultados de la fase 0.</p>
+<h2 id="9-plan-incremental">9. Plan incremental</h2>
+<h3 id="fase-0-validacion-tecnica-spike">Fase 0: validación técnica (spike)</h3>
+<ul>
+<li>Empaquetar un subconjunto de módulos puros como wheel y cargarlo en Pyodide.</li>
+<li>Ejecutar los tests existentes de esos módulos dentro de Pyodide (en Node o en el navegador).</li>
+<li>Medir tamaño de descarga, tiempo de arranque en frío y memoria en al menos un móvil de gama baja y uno medio.</li>
+<li><strong>Salida:</strong> informe con cifras reales y lista de módulos que no funcionan.</li>
+</ul>
+<h3 id="fase-1-desacople-del-catalogo">Fase 1: desacople del catálogo</h3>
+<ul>
+<li>Definir el catálogo de herramientas sin dependencias de PySide6 (metadatos y parámetros).</li>
+<li>Añadir una función de ejecución uniforme que devuelva el contrato <code>ResultadoCalculo</code> (hoy solo está documentado en <code>docs/contrato-resultado-uniforme.md</code>; no hay una clase con ese nombre en <code>src/</code>).</li>
+<li>Verificar que CLI y escritorio siguen funcionando con el mismo catálogo.</li>
+<li><strong>Salida:</strong> paquete importable sin PySide6, con pruebas.</li>
+</ul>
+<h3 id="fase-2-prototipo-pwa-minimo">Fase 2: prototipo PWA mínimo</h3>
+<ul>
+<li>Interfaz móvil con 3 a 5 herramientas representativas (por ejemplo Ley de Ohm, conversión de bases, cálculo de áreas).</li>
+<li>Pyodide en un Web Worker; formularios generados desde el catálogo.</li>
+<li>Hosting estático con HTTPS (por ejemplo GitHub Pages) para pruebas.</li>
+<li><strong>Salida:</strong> demostración utilizable en un teléfono real.</li>
+</ul>
+<h3 id="fase-3-offline-e-instalacion">Fase 3: offline e instalación</h3>
+<ul>
+<li>Manifest y service worker con caché versionada de Pyodide, wheel y recursos.</li>
+<li>Estrategia de actualización (avisar cuando hay nueva versión).</li>
+<li>Prueba sin conexión en modo avión.</li>
+<li><strong>Salida:</strong> PWA instalable que funciona sin red tras la primera visita.</li>
+</ul>
+<h3 id="fase-4-cobertura-ampliada">Fase 4: cobertura ampliada</h3>
+<ul>
+<li>Incorporar el resto de los módulos candidatos, por paquete, con pruebas por herramienta.</li>
+<li>Accesibilidad móvil (tamaños táctiles, lector de pantalla) y mensajes de error claros.</li>
+<li>Decidir qué hacer con módulos duplicados o heredados.</li>
+</ul>
+<h3 id="fase-5-opcional-api-institucional">Fase 5 (opcional): API institucional</h3>
+<ul>
+<li>Completar la API (cálculo real, CORS, autenticación, listado de herramientas) si el equipo necesita cálculo en servidor.</li>
+<li>Reutilizar el mismo catálogo y contrato de la fase 1.</li>
+</ul>
+<h2 id="10-riesgos-y-mitigaciones">10. Riesgos y mitigaciones</h2>
+<table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descarga inicial demasiado pesada para redes del aula</td>
+<td>Medir en fase 0; alojar el núcleo propio; precargar en casa o en la red del aula; caché agresiva</td>
+</tr>
+<tr>
+<td>Móviles de gama baja con poca memoria</td>
+<td>Cargar solo lo necesario; probar en dispositivos reales antes de comprometer cobertura</td>
+</tr>
+<tr>
+<td>Un módulo falla en WebAssembly</td>
+<td>Pruebas automáticas dentro de Pyodide por módulo; lista de excluidos documentada</td>
+</tr>
+<tr>
+<td>Divergencia entre escritorio y web</td>
+<td>Un único catálogo y un único contrato de resultado; pruebas compartidas</td>
+</tr>
+<tr>
+<td>Actualizaciones que dejan versiones viejas en caché</td>
+<td>Versionar el wheel y la caché; aviso de actualización</td>
+</tr>
+<tr>
+<td>Cambios de versión de Pyodide</td>
+<td>Fijar versión; actualizar de forma planificada</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-decisiones-pendientes-para-el-equipo">11. Decisiones pendientes para el equipo</h2>
+<ol>
+<li>¿Se prioriza el uso offline (Opción B) o la centralización en servidor (Opción A)?</li>
+<li>¿Qué herramientas entran en el primer prototipo?</li>
+<li>¿Dónde se alojará la versión web (hosting estático institucional o público)?</li>
+<li>¿Qué versión se publica cuando hay módulos repetidos entre <code>electrica</code> y <code>electricidad</code>?</li>
+<li>¿Qué dispositivos mínimos hay que soportar?</li>
+</ol>
+<h2 id="12-referencias">12. Referencias</h2>
+<ul>
+<li>Pyodide, descarga y despliegue: <a href="https://pyodide.org/en/stable/usage/downloading-and-deploying.html">https://pyodide.org/en/stable/usage/downloading-and-deploying.html</a></li>
+<li>Pyodide, carga de paquetes y <code>micropip</code>: <a href="https://pyodide.org/en/stable/usage/loading-packages.html">https://pyodide.org/en/stable/usage/loading-packages.html</a></li>
+<li>MDN, Progressive Web Apps: <a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps">https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps</a></li>
+<li>En este repositorio: <code>src/chuspacalc/modulos/</code>, <code>src/chuspacalc/core/registry.py</code>, <code>src/chuspacalc/core/herramienta.py</code>, <code>src/chuspacalc/api/servidor_local.py</code>, <code>docs/contrato-resultado-uniforme.md</code>.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

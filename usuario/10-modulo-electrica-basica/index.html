@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 10 — Módulo eléctrica: básica - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-10-modulo-electrica-basica" class="nav-link">Capítulo 10 — Módulo eléctrica: básica</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas-en-este-capitulo" class="nav-link">1. Propósito y qué aprenderás en este capítulo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-detallada-paso-a-paso" class="nav-link">2. Explicación detallada paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-navegacion-del-manual" class="nav-link">5. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-10-modulo-electrica-basica">Capítulo 10 — Módulo eléctrica: básica</h1>
+<h2 id="1-proposito-y-que-aprenderas-en-este-capitulo">1. Propósito y qué aprenderás en este capítulo</h2>
+<p>Este capítulo explica las herramientas básicas de Ingeniería Eléctrica de ChuspaCalc: la Ley de Ohm, el divisor de tensión, la resistencia equivalente de circuitos en serie y en paralelo, y la caída de tensión en un conductor. Para cada una verás qué calcula, en qué unidad se escribe cada dato, qué valores se aceptan y cómo leer el resultado.</p>
+<p><strong>Al terminar sabrás:</strong></p>
+<ul>
+<li>Calcular el voltaje, la corriente o la resistencia con la Ley de Ohm, desde la ventana y desde la terminal.</li>
+<li>Calcular la tensión de salida de un divisor de tensión, o la resistencia que necesitas para obtener una tensión concreta.</li>
+<li>Obtener la resistencia equivalente de varias resistencias en serie o en paralelo.</li>
+<li>Saber si la caída de tensión de un cable está dentro del límite admisible.</li>
+<li>Reconocer los mensajes de error más comunes y corregirlos.</li>
+</ul>
+<p><strong>Requisitos previos:</strong></p>
+<ul>
+<li>Haber completado el <a href="../01-instalacion-y-primer-inicio/">Capítulo 01</a>: ChuspaCalc instalado y entorno virtual activo.</li>
+<li>Conocer la <a href="../02-interfaz-grafica-principal/">interfaz gráfica principal</a> y el <a href="../03-modo-cli-y-comandos/">modo CLI</a>.</li>
+<li>Conocer, a nivel básico, qué son el voltaje, la corriente y la resistencia.</li>
+</ul>
+<blockquote>
+<p><strong>Nota importante:</strong> solo la <strong>Ley de Ohm</strong> y el <strong>Divisor de tensión</strong> tienen ventana propia, en el menú <strong>Carrera &gt; Ingeniería Eléctrica</strong>. Los cálculos de <strong>serie/paralelo</strong> y de <strong>caída de tensión</strong> no tienen botón ni subcomando: se piden escribiendo una línea de Python en la terminal, como se explica en las secciones 2.6 y 2.7.</p>
+</blockquote>
+<h2 id="2-explicacion-detallada-paso-a-paso">2. Explicación detallada paso a paso</h2>
+<h3 id="21-como-abrir-las-herramientas">2.1 Cómo abrir las herramientas</h3>
+<p>Con el entorno virtual activo, abre la ventana de ChuspaCalc con:</p>
+<pre><code class="language-text">python -m chuspacalc.app
+</code></pre>
+<p>En la barra de menús (<strong>Archivo</strong>, <strong>Carrera</strong>, <strong>Herramientas</strong>, <strong>Ayuda</strong>) entra en <strong>Carrera &gt; Ingeniería Eléctrica</strong> y elige <strong>Ley de Ohm</strong> o <strong>Divisor de tensión</strong>. El formulario de la herramienta aparece en el centro de la ventana.</p>
+<blockquote>
+<p><strong>Nota:</strong> en Windows, si PowerShell no deja activar el entorno virtual («la ejecución de scripts está deshabilitada en este sistema»), escribe primero <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code>. Solo afecta a esa ventana de PowerShell.</p>
+</blockquote>
+<h3 id="22-unidades">2.2 Unidades</h3>
+<p>Escribe todos los datos en estas unidades. ChuspaCalc <strong>no convierte unidades</strong>: usa el número tal como lo escribes.</p>
+<table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Símbolo</th>
+<th>Unidad</th>
+<th>Equivalencias útiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltaje o tensión</td>
+<td>V</td>
+<td>voltios (V)</td>
+<td>1 kV = 1 000 V</td>
+</tr>
+<tr>
+<td>Corriente</td>
+<td>I</td>
+<td>amperios (A)</td>
+<td>1 mA = 0.001 A</td>
+</tr>
+<tr>
+<td>Resistencia</td>
+<td>R</td>
+<td>ohmios (Ω)</td>
+<td>1 kΩ = 1 000 Ω</td>
+</tr>
+<tr>
+<td>Potencia (resultado)</td>
+<td>P</td>
+<td>vatios (W)</td>
+<td>1 kW = 1 000 W</td>
+</tr>
+<tr>
+<td>Longitud de un cable</td>
+<td>L</td>
+<td>metros (m)</td>
+<td>1 km = 1 000 m</td>
+</tr>
+<tr>
+<td>Sección de un cable</td>
+<td>S</td>
+<td>milímetros cuadrados (mm²)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Advertencia:</strong> usa <strong>punto</strong> para los decimales (<code>0.5</code>, no <code>0,5</code>). Si escribes <code>2,2k</code> o <code>2k2</code> en lugar de <code>2200</code>, el valor no se acepta.</p>
+</blockquote>
+<h3 id="23-ley-de-ohm-ventana">2.3 Ley de Ohm (ventana)</h3>
+<p>La Ley de Ohm relaciona las tres magnitudes: <strong>V = I × R</strong>. Conociendo dos de ellas, ChuspaCalc calcula la tercera y, además, la potencia <strong>P = V × I</strong>.</p>
+<p>En la ventana verás:</p>
+<ul>
+<li>La ayuda «Ingresa dos valores y deja vacío el tercero para calcularlo.»</li>
+<li>Tres casillas: <strong>Voltaje (V)</strong>, <strong>Corriente (A)</strong> y <strong>Resistencia (Ω)</strong>. Cuando están vacías muestran el texto gris «Dejar vacío para calcular».</li>
+<li>Los botones <strong>Calcular</strong> y <strong>Limpiar</strong>.</li>
+<li>La casilla <strong>Potencia (W):</strong>, que solo muestra el resultado (no se puede escribir en ella).</li>
+</ul>
+<p><strong>Cómo usarla:</strong></p>
+<ol>
+<li>Escribe dos de las tres magnitudes.</li>
+<li>Deja <strong>vacía</strong> la que quieres calcular.</li>
+<li>Pulsa <strong>Calcular</strong>. Las tres casillas se rellenan con los valores finales y la potencia aparece en <strong>Potencia (W):</strong>. Los resultados se redondean a 4 decimales.</li>
+<li>Pulsa <strong>Limpiar</strong> para borrar todo y empezar otro cálculo.</li>
+</ol>
+<p><strong>Validaciones:</strong> si algo no es correcto, aparece un mensaje en <strong>rojo</strong> debajo de la potencia:</p>
+<table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Error: «abc» no es un número válido.</code></td>
+<td>Escribiste letras u otro texto que no es un número.</td>
+</tr>
+<tr>
+<td><code>Error: el valor de V debe ser positivo.</code> (o de <code>I</code>, o de <code>R</code>)</td>
+<td>Escribiste un número negativo.</td>
+</tr>
+<tr>
+<td><code>Deja vacío el campo que deseas calcular.</code></td>
+<td>Llenaste las tres casillas.</td>
+</tr>
+<tr>
+<td><code>Ingresa exactamente dos valores.</code></td>
+<td>Llenaste una sola casilla o ninguna.</td>
+</tr>
+</tbody>
+</table>
+<p>Tampoco se puede dividir entre cero: la resistencia no puede ser 0 cuando calculas la corriente, ni la corriente puede ser 0 cuando calculas la resistencia.</p>
+<p><img alt="Ventana de ChuspaCalc con la herramienta Ley de Ohm: voltaje 12.0, corriente 3.0 calculada, resistencia 4.0 y potencia 36.0 W" src="captura-01-ley-de-ohm.png" /></p>
+<p><em>Captura 1: herramienta Ley de Ohm con un resultado.</em></p>
+<p><strong>Qué ves en pantalla:</strong></p>
+<ul>
+<li>Arriba, la barra de título <strong>ChuspaCalc</strong> y los menús <strong>Archivo</strong>, <strong>Carrera</strong>, <strong>Herramientas</strong> y <strong>Ayuda</strong>.</li>
+<li>Debajo, la frase de ayuda «Ingresa dos valores y deja vacío el tercero para calcularlo.».</li>
+<li>Las tres casillas ya calculadas: <strong>Voltaje (V)</strong> <code>12.0</code>, <strong>Corriente (A)</strong> <code>3.0</code> y <strong>Resistencia (Ω)</strong> <code>4.0</code>. Se escribieron 12 y 4, se dejó la corriente vacía y ChuspaCalc calculó 3 A.</li>
+<li>Los botones <strong>Calcular</strong> y <strong>Limpiar</strong>, uno junto al otro.</li>
+<li>Abajo, <strong>Potencia (W):</strong> <code>36.0</code>, es decir, 12 V × 3 A = 36 W.</li>
+</ul>
+<h3 id="24-ley-de-ohm-terminal">2.4 Ley de Ohm (terminal)</h3>
+<p>La Ley de Ohm también tiene un subcomando en el CLI. El nombre lleva espacios, así que va <strong>entre comillas</strong>. Indica solo las <strong>dos</strong> magnitudes que conoces:</p>
+<pre><code class="language-text">python -m chuspacalc &quot;Ley de Ohm&quot; --voltaje 12 --resistencia 4
+</code></pre>
+<p>Resultado:</p>
+<pre><code class="language-text">{'voltaje': 12.0, 'unidad_v': 'V', 'corriente': 3.0, 'unidad_i': 'A', 'resistencia': 4.0, 'unidad_r': 'Ω'}
+</code></pre>
+<p>Las opciones son <code>--voltaje</code> (V), <code>--corriente</code> (A) y <code>--resistencia</code> (Ω). La magnitud que no escribes es la que se calcula. En la terminal no se muestra la potencia.</p>
+<blockquote>
+<p><strong>Nota:</strong> en PowerShell, si ves letras raras en lugar de <code>Ω</code>, escribe antes <code>$env:PYTHONIOENCODING = "utf-8"</code>.</p>
+</blockquote>
+<h3 id="25-divisor-de-tension-ventana">2.5 Divisor de tensión (ventana)</h3>
+<p>Un divisor de tensión son dos resistencias en serie, <strong>R1</strong> y <strong>R2</strong>, conectadas a una tensión de entrada <strong>V_in</strong>. Entre las dos resistencias se obtiene una tensión de salida menor, <strong>V_out</strong>:</p>
+<p><strong>V_out = V_in × R2 / (R1 + R2)</strong></p>
+<p>En la ventana verás:</p>
+<ul>
+<li>Una <strong>lista desplegable</strong> con tres modos:</li>
+<li>«Calcular V_out conociendo V_in, R1 y R2»</li>
+<li>«Calcular R2 conociendo V_in, V_out y R1»</li>
+<li>«Calcular R1 conociendo V_in, V_out y R2»</li>
+<li>Un pequeño esquema del circuito: <code>V_in ─[R1]─┬─[R2]─ GND</code>, con <code>V_out</code> en el punto de unión.</li>
+<li>Cuatro casillas: <strong>V_in (V)</strong>, <strong>V_out (V)</strong>, <strong>R1 (Ω)</strong> y <strong>R2 (Ω)</strong>.</li>
+<li>El botón <strong>Calcular</strong>.</li>
+</ul>
+<p><strong>Cómo usarla:</strong></p>
+<ol>
+<li>Elige el modo en la lista desplegable. La casilla del valor que se va a calcular queda <strong>bloqueada</strong> (no se puede escribir en ella).</li>
+<li>Escribe los otros tres valores.</li>
+<li>Pulsa <strong>Calcular</strong>. El resultado aparece en la casilla bloqueada, con <strong>2 decimales</strong>.</li>
+</ol>
+<p><strong>Validaciones:</strong> si algo no es correcto, se abre una ventana titulada <strong>Error</strong> con la explicación. Ciérrala con <strong>OK</strong>, corrige el dato y vuelve a calcular. Las reglas son:</p>
+<ul>
+<li>R1 y R2 deben ser <strong>mayores que cero</strong>.</li>
+<li>Todas las casillas que usa el modo deben tener un número. Si alguna queda vacía o tiene texto, aparece el aviso de error.</li>
+<li>Para calcular R2: <code>V_in debe ser mayor que V_out.</code></li>
+<li>Para calcular R1: <code>V_out debe ser mayor que cero.</code> y <code>V_out no puede ser mayor que V_in.</code></li>
+</ul>
+<p>En el CLI, <code>python -m chuspacalc "Divisor de tensión"</code> solo muestra la descripción de la herramienta; el cálculo se hace en la ventana.</p>
+<p><img alt="Ventana de ChuspaCalc con la herramienta Divisor de tensión: V_in 12, R1 1000, R2 2000 y V_out calculado 8.00" src="captura-02-divisor-tension.png" /></p>
+<p><em>Captura 2: Divisor de tensión calculando V_out.</em></p>
+<p><strong>Qué ves en pantalla:</strong></p>
+<ul>
+<li>Arriba, la lista desplegable con el modo «Calcular V_out conociendo V_in, R1 y R2».</li>
+<li>Debajo, el esquema del circuito con <code>V_in</code>, <code>[R1]</code>, <code>[R2]</code>, <code>GND</code> y la salida <code>V_out</code>.</li>
+<li>Las casillas: <strong>V_in (V)</strong> <code>12</code>, <strong>V_out (V)</strong> <code>8.00</code> (el resultado), <strong>R1 (Ω)</strong> <code>1000</code> y <strong>R2 (Ω)</strong> <code>2000</code>.</li>
+<li>El botón <strong>Calcular</strong> a todo lo ancho.</li>
+<li>En la barra inferior, el texto «Herramienta activa: HerramientaDivisorTension», que indica qué herramienta está abierta.</li>
+</ul>
+<p>El resultado se comprueba así: 12 × 2000 / (1000 + 2000) = 12 × 2/3 = 8 V.</p>
+<h3 id="26-resistencias-en-serie-y-en-paralelo-terminal">2.6 Resistencias en serie y en paralelo (terminal)</h3>
+<p>Estos cálculos no tienen ventana. Se escriben en la terminal, con el entorno virtual activo y en <strong>una sola línea</strong>.</p>
+<p><strong>En serie</strong> (las resistencias se suman: R = R1 + R2 + …):</p>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.electrica.circuito_serie_paralelo import resistencia_serie; print(resistencia_serie(100, 220, 330))&quot;
+</code></pre>
+<p><strong>En paralelo</strong> (1/R = 1/R1 + 1/R2 + …):</p>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.electrica.circuito_serie_paralelo import resistencia_paralelo; print(resistencia_paralelo(100, 220, 330))&quot;
+</code></pre>
+<ul>
+<li>Escribe los valores en <strong>ohmios</strong>, separados por comas, entre los paréntesis.</li>
+<li>Se necesitan <strong>al menos 2 resistencias</strong>, y todas deben ser <strong>mayores que 0</strong>.</li>
+<li>El resultado es un solo número, en ohmios.</li>
+</ul>
+<p>También existe otro cálculo de paralelo que recibe los valores dentro de <strong>corchetes</strong> (una lista):</p>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.electricidad.resistencia_paralelo import calcular_resistencia_paralelo; print(calcular_resistencia_paralelo([100, 100]))&quot;
+</code></pre>
+<p>Con este, los corchetes son obligatorios y la lista no puede estar vacía.</p>
+<p><img alt="Terminal PowerShell con tres cálculos: resistencia en serie 650.0, resistencia en paralelo 56.89655172413793 y paralelo con lista 50.0" src="captura-03-serie-paralelo.png" /></p>
+<p><em>Captura 3: resistencias en serie y en paralelo calculadas en la terminal.</em></p>
+<p><strong>Qué ves en pantalla:</strong></p>
+<ul>
+<li>La ventana de <strong>Windows PowerShell</strong> con el entorno activo: cada línea empieza con <code>(.venv)</code>.</li>
+<li>Primer comando: <code>resistencia_serie(100, 220, 330)</code>. Debajo aparece <code>650.0</code>: 100 + 220 + 330 = 650 Ω.</li>
+<li>Segundo comando: <code>resistencia_paralelo(100, 220, 330)</code>. Debajo aparece <code>56.89655172413793</code>: unos 56.9 Ω, menos que la resistencia más pequeña, como ocurre siempre en paralelo.</li>
+<li>Tercer comando: <code>calcular_resistencia_paralelo([100, 100])</code>. Debajo aparece <code>50.0</code>: dos resistencias iguales en paralelo dan la mitad de una de ellas.</li>
+<li>Los comandos largos se ven partidos en dos líneas solo por el ancho de la ventana; se escriben en una sola.</li>
+</ul>
+<h3 id="27-caida-de-tension-en-un-conductor-terminal">2.7 Caída de tensión en un conductor (terminal)</h3>
+<p>Calcula cuántos voltios se pierden en un cable de ida y vuelta (circuito monofásico) e indica si la pérdida es aceptable:</p>
+<p><strong>ΔV = 2 × ρ × L × I / S</strong></p>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.electrica.caida_tension import calcular_caida; print(calcular_caida(30, 10, 4))&quot;
+</code></pre>
+<p>Los datos van en este orden:</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Significado</th>
+<th>Unidad</th>
+<th>Restricción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>longitud</code></td>
+<td>Largo del cable (solo ida)</td>
+<td>m</td>
+<td>Mayor que 0</td>
+</tr>
+<tr>
+<td><code>corriente</code></td>
+<td>Corriente que circula</td>
+<td>A</td>
+<td>Mayor que 0</td>
+</tr>
+<tr>
+<td><code>seccion</code></td>
+<td>Sección del cable</td>
+<td>mm²</td>
+<td>Mayor que 0</td>
+</tr>
+<tr>
+<td><code>material</code> (opcional)</td>
+<td><code>'cobre'</code> (por omisión) o <code>'aluminio'</code></td>
+<td>—</td>
+<td>Solo esos dos valores</td>
+</tr>
+<tr>
+<td><code>tension</code> (opcional)</td>
+<td>Tensión de referencia</td>
+<td>V</td>
+<td>Mayor que 0; por omisión 220</td>
+</tr>
+<tr>
+<td><code>factor_potencia</code> (opcional)</td>
+<td>Factor de potencia de la carga</td>
+<td>—</td>
+<td>Entre 0 y 1; por omisión 1</td>
+</tr>
+</tbody>
+</table>
+<p>Para indicar un dato opcional, escríbelo con su nombre, por ejemplo <code>calcular_caida(30, 10, 4, material='aluminio')</code>.</p>
+<p>El resultado muestra <code>caida_v</code> (voltios perdidos), <code>porcentaje</code> (respecto a la tensión de referencia), <code>admisible</code> (<code>True</code> si la caída es del 3 % o menos; <code>False</code> si la supera) y <code>tension_v</code> (la tensión de referencia usada).</p>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-corriente-y-potencia-de-una-carga-de-4-a-12-v-ventana">Ejemplo 1: corriente y potencia de una carga de 4 Ω a 12 V (ventana)</h3>
+<p><strong>Datos:</strong> una resistencia de 4 Ω conectada a 12 V. ¿Qué corriente circula y qué potencia consume?</p>
+<ol>
+<li>Activa el entorno virtual y ejecuta <code>python -m chuspacalc.app</code>.</li>
+<li>Abre <strong>Carrera &gt; Ingeniería Eléctrica &gt; Ley de Ohm</strong>.</li>
+<li>En <strong>Voltaje (V)</strong> escribe <code>12</code>.</li>
+<li>Deja <strong>Corriente (A)</strong> vacía.</li>
+<li>En <strong>Resistencia (Ω)</strong> escribe <code>4</code>.</li>
+<li>Pulsa <strong>Calcular</strong>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong> Voltaje <code>12.0</code>, Corriente <code>3.0</code>, Resistencia <code>4.0</code> y Potencia (W) <code>36.0</code>.</p>
+<p><strong>Cómo leerlo:</strong> circulan 3 A y la carga consume 36 W. (Ver la Captura 1.)</p>
+<p><strong>El mismo cálculo en la terminal:</strong></p>
+<pre><code class="language-text">python -m chuspacalc &quot;Ley de Ohm&quot; --voltaje 12 --resistencia 4
+</code></pre>
+<pre><code class="language-text">{'voltaje': 12.0, 'unidad_v': 'V', 'corriente': 3.0, 'unidad_i': 'A', 'resistencia': 4.0, 'unidad_r': 'Ω'}
+</code></pre>
+<h3 id="ejemplo-2-tension-de-salida-de-un-divisor-ventana">Ejemplo 2: tensión de salida de un divisor (ventana)</h3>
+<p><strong>Datos:</strong> una fuente de 12 V con R1 = 1000 Ω y R2 = 2000 Ω. ¿Qué tensión sale entre las dos resistencias?</p>
+<ol>
+<li>Con la ventana abierta, entra en <strong>Carrera &gt; Ingeniería Eléctrica &gt; Divisor de tensión</strong>.</li>
+<li>En la lista desplegable deja «Calcular V_out conociendo V_in, R1 y R2».</li>
+<li>En <strong>V_in (V)</strong> escribe <code>12</code>.</li>
+<li>En <strong>R1 (Ω)</strong> escribe <code>1000</code>.</li>
+<li>En <strong>R2 (Ω)</strong> escribe <code>2000</code>.</li>
+<li>Pulsa <strong>Calcular</strong>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong> en <strong>V_out (V)</strong> aparece <code>8.00</code>.</p>
+<p><strong>Cómo leerlo:</strong> la salida es de 8 V, dos tercios de la entrada, porque R2 es dos tercios de la resistencia total. (Ver la Captura 2.)</p>
+<p><strong>Para obtener una tensión concreta:</strong> si necesitas 5 V a partir de 12 V con R1 = 1000 Ω, elige «Calcular R2 conociendo V_in, V_out y R1», escribe V_in <code>12</code>, V_out <code>5</code> y R1 <code>1000</code>, y pulsa <strong>Calcular</strong>. En <strong>R2 (Ω)</strong> aparece <code>714.29</code>.</p>
+<h3 id="ejemplo-3-tres-resistencias-en-serie-y-en-paralelo-terminal">Ejemplo 3: tres resistencias en serie y en paralelo (terminal)</h3>
+<p><strong>Datos:</strong> resistencias de 100 Ω, 220 Ω y 330 Ω.</p>
+<ol>
+<li>Abre la terminal en la carpeta del proyecto y activa el entorno virtual.</li>
+<li>Para la conexión en serie, escribe y pulsa Enter:</li>
+</ol>
+<p><code>text
+   python -c "from chuspacalc.modulos.electrica.circuito_serie_paralelo import resistencia_serie; print(resistencia_serie(100, 220, 330))"</code></p>
+<ol>
+<li>Para la conexión en paralelo, escribe y pulsa Enter:</li>
+</ol>
+<p><code>text
+   python -c "from chuspacalc.modulos.electrica.circuito_serie_paralelo import resistencia_paralelo; print(resistencia_paralelo(100, 220, 330))"</code></p>
+<p><strong>Resultado exacto:</strong></p>
+<pre><code class="language-text">650.0
+56.89655172413793
+</code></pre>
+<p><strong>Cómo leerlo:</strong> en serie la resistencia total es de 650 Ω; en paralelo baja a unos 56.9 Ω. (Ver la Captura 3.)</p>
+<h3 id="ejemplo-4-caida-de-tension-en-un-cable-de-cobre-terminal">Ejemplo 4: caída de tensión en un cable de cobre (terminal)</h3>
+<p><strong>Datos:</strong> un cable de cobre de 30 m y 4 mm² que lleva 10 A, en una instalación de 220 V.</p>
+<ol>
+<li>Escribe y pulsa Enter:</li>
+</ol>
+<p><code>text
+   python -c "from chuspacalc.modulos.electrica.caida_tension import calcular_caida; print(calcular_caida(30, 10, 4))"</code></p>
+<p><strong>Resultado exacto:</strong></p>
+<pre><code class="language-text">{'caida_v': 2.58, 'porcentaje': 1.1727, 'admisible': True, 'tension_v': 220.0}
+</code></pre>
+<p><strong>Cómo leerlo:</strong> el cable pierde 2.58 V, un 1.17 % de 220 V. Como no pasa del 3 %, la caída es <strong>admisible</strong> (<code>True</code>).</p>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ingresa exactamente dos valores.</code> (Ley de Ohm)</td>
+<td>Llenaste solo una casilla o ninguna.</td>
+<td>Escribe dos magnitudes y deja vacía la tercera.</td>
+</tr>
+<tr>
+<td><code>Deja vacío el campo que deseas calcular.</code> (Ley de Ohm)</td>
+<td>Llenaste las tres casillas.</td>
+<td>Pulsa <strong>Limpiar</strong> y escribe solo dos valores.</td>
+</tr>
+<tr>
+<td><code>Error: el valor de R debe ser positivo.</code> (Ley de Ohm)</td>
+<td>Escribiste un número negativo.</td>
+<td>Escribe el valor sin signo menos.</td>
+</tr>
+<tr>
+<td>Ventana <strong>Error</strong> al calcular el divisor</td>
+<td>Una casilla necesaria está vacía, tiene texto, o R1/R2 valen 0 o menos.</td>
+<td>Revisa que las tres casillas del modo tengan números y que las resistencias sean positivas.</td>
+</tr>
+<tr>
+<td><code>V_in debe ser mayor que V_out.</code> (divisor)</td>
+<td>Pediste una salida igual o mayor que la entrada.</td>
+<td>Un divisor solo <strong>reduce</strong> la tensión: usa una V_out menor que V_in.</td>
+</tr>
+<tr>
+<td><code>ErrorValidacion: Se requieren al menos 2 resistencias.</code></td>
+<td>En serie o paralelo escribiste una sola resistencia.</td>
+<td>Escribe dos o más valores separados por comas.</td>
+</tr>
+<tr>
+<td><code>ErrorValidacion: Todas las resistencias deben ser mayores que 0 (...)</code></td>
+<td>Alguna resistencia vale 0 o es negativa.</td>
+<td>Revisa el valor indicado entre paréntesis.</td>
+</tr>
+<tr>
+<td><code>ErrorValidacion: Las resistencias deben proporcionarse en una lista.</code></td>
+<td>Usaste <code>calcular_resistencia_paralelo</code> sin corchetes.</td>
+<td>Escribe los valores entre corchetes: <code>([100, 100])</code>.</td>
+</tr>
+<tr>
+<td><code>ValueError: Material '...' no reconocido...</code> (caída de tensión)</td>
+<td>Escribiste un material distinto de cobre o aluminio.</td>
+<td>Usa <code>'cobre'</code> o <code>'aluminio'</code>.</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'chuspacalc'</code>, o la ventana no se abre</td>
+<td>El entorno virtual no está activo.</td>
+<td>Actívalo como en el Capítulo 01.</td>
+</tr>
+<tr>
+<td>«la ejecución de scripts está deshabilitada» al activar el entorno</td>
+<td>Política de seguridad de PowerShell.</td>
+<td>Ejecuta <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code> y vuelve a activarlo.</td>
+</tr>
+<tr>
+<td><code>chuspacalc: error: argument herramienta: invalid choice: 'Ley' ...</code> en el CLI</td>
+<td>Escribiste <code>Ley de Ohm</code> sin comillas.</td>
+<td>Pon el nombre entre comillas: <code>"Ley de Ohm"</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>En la terminal, cuando hay un error aparecen varias líneas de aviso: la <strong>última línea</strong> es la que explica la causa.</p>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Antes de calcular, convierte todo a V, A, Ω, m y mm² (por ejemplo, 2.2 kΩ = 2200 Ω).</li>
+<li>Comprueba el resultado con una cuenta rápida: en serie el total siempre es mayor que la resistencia más grande; en paralelo, siempre menor que la más pequeña.</li>
+<li>En el divisor de tensión, V_out siempre debe quedar entre 0 y V_in.</li>
+<li>Si la caída de tensión sale <code>admisible: False</code>, prueba con una sección mayor: al doblar la sección, la caída se reduce a la mitad.</li>
+</ul>
+<h2 id="5-navegacion-del-manual">5. Navegación del manual</h2>
+<ul>
+<li>Índice del manual: <a href="../">../README.md</a></li>
+<li>Capítulo anterior: <a href="../09-modulo-civil-pandeo-vial-terreno/">09 — Módulo civil: pandeo, vial y terreno</a></li>
+<li>Capítulo siguiente: <a href="../11-modulo-electrica-potencia-ac/">11 — Módulo eléctrica: potencia AC</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

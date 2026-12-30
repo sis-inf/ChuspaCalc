@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 09 — Módulo civil: pandeo, diseño vial y terreno - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-09-modulo-civil-pandeo-diseno-vial-y-terreno" class="nav-link">Capítulo 09 — Módulo civil: pandeo, diseño vial y terreno</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas" class="nav-link">1. Propósito y qué aprenderás</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#navegacion-del-manual" class="nav-link">Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-como-abrir-las-herramientas" class="nav-link">2. Cómo abrir las herramientas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-carga-critica-de-euler-pandeo-de-columnas" class="nav-link">3. Carga crítica de Euler (pandeo de columnas)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-combinacion-de-cargas-lrfd-y-asd" class="nav-link">4. Combinación de cargas (LRFD y ASD)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-diseno-vial" class="nav-link">5. Diseño vial</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-calculo-de-areas-y-propiedades-geometricas" class="nav-link">6. Cálculo de áreas y propiedades geométricas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-calculo-de-volumenes-de-terreno-y-excavacion" class="nav-link">7. Cálculo de volúmenes de terreno y excavación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#8-errores-frecuentes-validaciones-y-limitaciones" class="nav-link">8. Errores frecuentes, validaciones y limitaciones</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#9-conclusiones-y-documentacion-complementaria" class="nav-link">9. Conclusiones y documentación complementaria</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-09-modulo-civil-pandeo-diseno-vial-y-terreno">Capítulo 09 — Módulo civil: pandeo, diseño vial y terreno</h1>
+<h2 id="1-proposito-y-que-aprenderas">1. Propósito y qué aprenderás</h2>
+<p>Este capítulo explica las herramientas y funciones de cálculo de Ingeniería Civil disponibles en ChuspaCalc para estudiar el pandeo de columnas, combinar cargas, calcular parámetros básicos de diseño vial, obtener propiedades geométricas de secciones y estimar volúmenes de movimiento de tierras.</p>
+<p>Al terminar sabrás:</p>
+<ul>
+<li>Calcular la carga crítica de pandeo de una columna mediante la fórmula de Euler.</li>
+<li>Identificar cómo influye la condición de apoyo en la carga crítica.</li>
+<li>Obtener combinaciones simplificadas de cargas mediante LRFD y ASD.</li>
+<li>Calcular la pendiente entre dos puntos y el peralte básico de una curva horizontal.</li>
+<li>Calcular áreas de secciones rectangulares, circulares y perfiles I y T.</li>
+<li>Calcular el momento de inercia de secciones y el radio de giro.</li>
+<li>Estimar volúmenes mediante el método de áreas extremas promedio y excavaciones rectangulares.</li>
+<li>Reconocer los errores de entrada y las limitaciones de las herramientas.</li>
+</ul>
+<p><strong>Requisitos previos:</strong></p>
+<ul>
+<li>Haber instalado ChuspaCalc y tener el entorno virtual activo.</li>
+<li>Conocer la interfaz gráfica principal.</li>
+<li>Tener conocimientos básicos de estructuras, geometría y movimiento de tierras.</li>
+</ul>
+<blockquote>
+<p><strong>Importante:</strong> este módulo contiene tres herramientas gráficas: Carga Crítica de Euler, Combinación de cargas y Diseño Vial. Las funciones de áreas, secciones, terreno y excavación se utilizan desde Python en la terminal; no tienen una ventana independiente en el menú.</p>
+</blockquote>
+<h2 id="navegacion-del-manual">Navegación del manual</h2>
+<p>Este capítulo forma parte del <a href="../">Manual de Usuario de ChuspaCalc</a>.</p>
+<p>Para complementar su contenido, puedes consultar:</p>
+<ul>
+<li><a href="../03-modo-cli-y-comandos/">Capítulo 03 — Modo CLI y comandos</a>: uso de ChuspaCalc desde la terminal.</li>
+<li><a href="../08-modulo-civil-estructuras/">Capítulo 08 — Módulo civil: estructuras</a>: otras herramientas de Ingeniería Civil.</li>
+<li><a href="../10-modulo-electrica-basica/">Capítulo 10 — Capítulo siguiente: eléctrica básica</a>.</li>
+<li><a href="../18-solucion-de-problemas-y-faq/">Capítulo 18 — Solución de problemas y FAQ</a>: solución de errores frecuentes.</li>
+</ul>
+<h2 id="2-como-abrir-las-herramientas">2. Cómo abrir las herramientas</h2>
+<h3 id="21-abrir-la-aplicacion-grafica">2.1 Abrir la aplicación gráfica</h3>
+<p>Desde la raíz del proyecto, activa el entorno virtual y ejecuta:</p>
+<pre><code class="language-bash">source .venv/Scripts/activate
+PYTHONPATH=src python -m chuspacalc.app
+</code></pre>
+<h3 id="22-consultar-las-herramientas-civiles-disponibles">2.2 Consultar las herramientas civiles disponibles</h3>
+<p>Para consultar las herramientas registradas en la carrera Civil, ejecuta el siguiente comando desde la raíz del proyecto:</p>
+<pre><code class="language-bash">PYTHONPATH=src python -m chuspacalc listar --carrera civil
+</code></pre>
+<p>Actualmente se muestran las siguientes herramientas:</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carga Crítica de Euler</td>
+<td>Calcula la carga crítica de pandeo de una columna.</td>
+</tr>
+<tr>
+<td>Combinación de Cargas</td>
+<td>Permite realizar la combinación de cargas estructurales mediante LRFD.</td>
+</tr>
+<tr>
+<td>Diseño Vial</td>
+<td>Calcula la pendiente y el peralte de una curva vial.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-consideraciones-generales">2.3 Consideraciones generales</h3>
+<ul>
+<li>Ejecutar los comandos desde la carpeta raíz del proyecto.</li>
+<li>Tener instalado Python y las dependencias necesarias.</li>
+<li>Activar el entorno virtual antes de ejecutar la aplicación.</li>
+<li>Utilizar valores numéricos válidos y respetar las unidades indicadas.</li>
+<li>Las capturas incluidas en esta documentación corresponden a pruebas realizadas en la aplicación gráfica.</li>
+</ul>
+<h3 id="24-consulta-de-las-herramientas-desde-la-terminal-cli">2.4 Consulta de las herramientas desde la terminal (CLI)</h3>
+<p>Las herramientas civiles también aparecen en el listado de comandos de ChuspaCalc. Sin embargo, su presencia en la CLI no significa que permitan ejecutar cálculos mediante argumentos desde la terminal.</p>
+<p>Para consultar las herramientas disponibles en la carrera Civil, ejecuta:</p>
+<pre><code class="language-bash">PYTHONPATH=src python -m chuspacalc listar --carrera civil
+</code></pre>
+<p>También puedes consultar la descripción de cada herramienta:</p>
+<pre><code class="language-bash">PYTHONPATH=src python -m chuspacalc &quot;Carga Crítica de Euler&quot;
+PYTHONPATH=src python -m chuspacalc &quot;Combinación de cargas&quot;
+PYTHONPATH=src python -m chuspacalc &quot;Diseño Vial&quot;
+</code></pre>
+<p>Estos comandos muestran el nombre y la descripción de cada herramienta.</p>
+<p><strong>Importante:</strong> actualmente, los cálculos de Carga Crítica de Euler, Combinación de cargas y Diseño Vial se realizan desde la aplicación gráfica. La CLI permite consultar estas herramientas, pero no ejecutar sus cálculos mediante parámetros.</p>
+<p>Para conocer el funcionamiento general de la línea de comandos y las herramientas que sí permiten realizar cálculos desde ella, consulta el <a href="../03-modo-cli-y-comandos/">Capítulo 03 — Modo CLI y comandos</a>.</p>
+<h2 id="3-carga-critica-de-euler-pandeo-de-columnas">3. Carga crítica de Euler (pandeo de columnas)</h2>
+<h3 id="31-que-calcula">3.1 ¿Qué calcula?</h3>
+<p>La herramienta permite calcular la carga crítica de una columna antes de que se produzca el fenómeno de pandeo.</p>
+<p>El cálculo utiliza la fórmula de Euler:</p>
+<p>$$
+P_{cr}=\frac{\pi^2EI}{(KL)^2}
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$P_{cr}$: carga crítica de pandeo, expresada en Newtons (N).</li>
+<li>$E$: módulo de elasticidad del material, expresado en Pa.</li>
+<li>$I$: momento de inercia de la sección transversal, expresado en m⁴.</li>
+<li>$L$: longitud de la columna, expresada en metros (m).</li>
+<li>$K$: factor de longitud efectiva, según las condiciones de apoyo.</li>
+</ul>
+<h3 id="32-condiciones-de-apoyo">3.2 Condiciones de apoyo</h3>
+<p>La herramienta contempla cuatro condiciones de apoyo:</p>
+<table>
+<thead>
+<tr>
+<th>Condición de apoyo</th>
+<th style="text-align: right;">Factor K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biarticulada</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr>
+<td>Empotrada - libre</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr>
+<td>Empotrada - empotrada</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td>Empotrada - articulada</td>
+<td style="text-align: right;">0.7</td>
+</tr>
+</tbody>
+</table>
+<p>El factor K modifica la longitud efectiva de la columna y, por tanto, influye directamente en el valor de la carga crítica.</p>
+<h3 id="33-uso-de-la-herramienta">3.3 Uso de la herramienta</h3>
+<p>Para utilizar la herramienta desde la aplicación gráfica:</p>
+<ol>
+<li>Abrir la aplicación de ChuspaCalc.</li>
+<li>En el menú <strong>Carrera → Ingeniería Civil</strong>, seleccionar <strong>Carga Crítica de Euler</strong>.</li>
+<li>Introducir el módulo de elasticidad del material en Pa.</li>
+<li>Introducir el momento de inercia en m⁴.</li>
+<li>Introducir la longitud de la columna en metros.</li>
+<li>Seleccionar la condición de apoyo correspondiente.</li>
+<li>Presionar el botón <strong>Calcular</strong>.</li>
+<li>Revisar el resultado obtenido en Newtons (N).</li>
+</ol>
+<p>Para realizar una nueva operación, se puede utilizar el botón <strong>Limpiar</strong>.</p>
+<h3 id="34-ejemplo-practico">3.4 Ejemplo práctico</h3>
+<p>Se desea calcular la carga crítica de una columna de acero con las siguientes características:</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo de elasticidad (E)</td>
+<td style="text-align: right;">200 × 10⁹ Pa</td>
+</tr>
+<tr>
+<td>Momento de inercia (I)</td>
+<td style="text-align: right;">1 × 10⁻⁴ m⁴</td>
+</tr>
+<tr>
+<td>Longitud (L)</td>
+<td style="text-align: right;">4 m</td>
+</tr>
+<tr>
+<td>Condición de apoyo</td>
+<td style="text-align: right;">Biarticulada</td>
+</tr>
+<tr>
+<td>Factor K</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+</tbody>
+</table>
+<p>Aplicando la fórmula de Euler:</p>
+<p>$$
+P_{cr}=\frac{\pi^2(200\times10^9)(1\times10^{-4})}{(1.0\times4)^2}
+$$</p>
+<p><strong>Resultado obtenido:</strong></p>
+<p>$$
+P_{cr}=1.2337\times10^7\ N
+$$</p>
+<p>La carga crítica calculada es aproximadamente 12.337.000 N (la aplicación muestra 1.2337e+07).</p>
+<h3 id="35-resultado-en-la-aplicacion-grafica">3.5 Resultado en la aplicación gráfica</h3>
+<p>La siguiente imagen muestra el resultado obtenido al introducir los valores del ejemplo anterior:</p>
+<p><img alt="Ventana de Carga Crítica de Euler con E = 200e9, I = 1e-4, L = 4 y resultado 1.2337e+07 N" src="captura-01-euler-biarticulada.png" /></p>
+<p>En la captura se ven los campos de módulo de elasticidad, momento de inercia y longitud, la condición de apoyo, los botones <strong>Calcular</strong> y <strong>Limpiar</strong>, y el resultado 1.2337e+07 en <strong>Carga crítica (N)</strong>.</p>
+<h2 id="4-combinacion-de-cargas-lrfd-y-asd">4. Combinación de cargas (LRFD y ASD)</h2>
+<h3 id="41-que-calcula">4.1 ¿Qué calcula?</h3>
+<p>La herramienta permite realizar combinaciones básicas de cargas estructurales para estimar los efectos de las cargas permanentes y variables sobre una estructura.</p>
+<p>Se consideran dos métodos de combinación:</p>
+<ul>
+<li><strong>LRFD (Load and Resistance Factor Design):</strong> utiliza factores de mayoración para las cargas.</li>
+<li><strong>ASD (Allowable Stress Design):</strong> utiliza una combinación básica de cargas sin factores de mayoración.</li>
+</ul>
+<p>Donde:</p>
+<ul>
+<li>$D$: carga muerta o permanente.</li>
+<li>$L$: carga viva o variable.</li>
+</ul>
+<h3 id="42-metodos-de-combinacion">4.2 Métodos de combinación</h3>
+<p><strong>a) Método LRFD</strong></p>
+<p>La combinación implementada utiliza la siguiente expresión:</p>
+<p>$$
+U=1.2D+1.6L
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$U$: carga última combinada.</li>
+<li>$D$: carga muerta.</li>
+<li>$L$: carga viva.</li>
+</ul>
+<p><strong>b) Método ASD</strong></p>
+<p>La combinación básica implementada utiliza:</p>
+<p>$$
+U=D+L
+$$</p>
+<p>Este método suma directamente las cargas muerta y viva.</p>
+<p><strong>Importante:</strong> estas expresiones corresponden a las combinaciones simplificadas implementadas en ChuspaCalc y no representan todas las combinaciones exigidas por las normas de diseño estructural.</p>
+<h3 id="43-uso-de-la-herramienta-grafica">4.3 Uso de la herramienta gráfica</h3>
+<p>La herramienta gráfica permite realizar la combinación de cargas mediante el método LRFD.</p>
+<p>Para utilizarla:</p>
+<ol>
+<li>Abrir la aplicación gráfica de ChuspaCalc.</li>
+<li>En el menú <strong>Carrera → Ingeniería Civil</strong>, seleccionar <strong>Combinación de cargas</strong>.</li>
+<li>Introducir el valor de la carga muerta (D), en kN.</li>
+<li>Introducir el valor de la carga viva (L), en kN.</li>
+<li>Presionar el botón <strong>Calcular</strong>.</li>
+<li>Revisar el resultado de la combinación en kN.</li>
+</ol>
+<p>Para un nuevo cálculo, cambia los valores y presiona <strong>Calcular</strong> otra vez.</p>
+<h3 id="44-ejemplo-practico">4.4 Ejemplo práctico</h3>
+<p>Se desea calcular la combinación de cargas de una estructura que presenta los siguientes valores:</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carga muerta (D)</td>
+<td style="text-align: right;">100 kN</td>
+</tr>
+<tr>
+<td>Carga viva (L)</td>
+<td style="text-align: right;">50 kN</td>
+</tr>
+</tbody>
+</table>
+<p><strong>a) Cálculo mediante LRFD</strong></p>
+<p>Aplicando la fórmula:</p>
+<p>$$
+U=1.2D+1.6L
+$$</p>
+<p>Reemplazando los valores:</p>
+<p>$$
+U=1.2(100)+1.6(50)
+$$</p>
+<p>$$
+U=120+80
+$$</p>
+<p>$$
+\boxed{U=200\ kN}
+$$</p>
+<p><strong>b) Cálculo mediante ASD</strong></p>
+<p>Aplicando la fórmula:</p>
+<p>$$
+U=D+L
+$$</p>
+<p>Reemplazando los valores:</p>
+<p>$$
+U=100+50
+$$</p>
+<p>$$
+\boxed{U=150\ kN}
+$$</p>
+<p><strong>Resultados obtenidos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th style="text-align: right;">Carga combinada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LRFD</td>
+<td style="text-align: right;">200 kN</td>
+</tr>
+<tr>
+<td>ASD</td>
+<td style="text-align: right;">150 kN</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-resultado-en-la-aplicacion-grafica">4.5 Resultado en la aplicación gráfica</h3>
+<p>La siguiente imagen muestra el resultado obtenido en la aplicación gráfica utilizando el método LRFD y los valores del ejemplo anterior:</p>
+<p><img alt="Ventana de Combinación de cargas con 100 kN de carga muerta, 50 kN de carga viva y resultado de 200 kN" src="captura-02-combinacion-cargas.png" /></p>
+<p>En la captura se ven los campos <strong>Carga muerta</strong> (100,00 kN) y <strong>Carga viva</strong> (50,00 kN), el botón <strong>Calcular</strong> y el texto «Carga última de diseño: 200.00 kN».</p>
+<h3 id="46-consideraciones-y-limitaciones">4.6 Consideraciones y limitaciones</h3>
+<ul>
+<li>Los valores de carga deben introducirse en kN cuando se utiliza la interfaz gráfica.</li>
+<li>Las cargas deben ser valores numéricos no negativos.</li>
+<li>La herramienta gráfica implementa la combinación LRFD.</li>
+<li>El método ASD está disponible como función de cálculo desde Python, pero no cuenta con una ventana independiente en la aplicación gráfica.</li>
+<li>Las combinaciones implementadas son simplificadas y no sustituyen un análisis estructural completo ni la aplicación de todas las combinaciones de una normativa específica.</li>
+</ul>
+<h2 id="5-diseno-vial">5. Diseño vial</h2>
+<h3 id="51-que-calcula">5.1 ¿Qué calcula?</h3>
+<p>La herramienta de Diseño Vial permite realizar cálculos básicos relacionados con el diseño geométrico de una vía, considerando la pendiente longitudinal del terreno y el peralte de una curva horizontal.</p>
+<p>Los parámetros calculados son:</p>
+<ul>
+<li><strong>Pendiente:</strong> representa la inclinación del terreno entre dos puntos.</li>
+<li><strong>Peralte:</strong> representa la inclinación transversal que se aplica en una curva horizontal para ayudar a contrarrestar el efecto de la fuerza centrífuga sobre los vehículos.</li>
+</ul>
+<h3 id="52-formulas-utilizadas">5.2 Fórmulas utilizadas</h3>
+<p><strong>a) Cálculo de la pendiente</strong></p>
+<p>La pendiente se calcula mediante la diferencia entre la elevación final y la elevación inicial, dividida entre la distancia horizontal:</p>
+<p>$$
+P=\frac{H_f-H_i}{D}\times100
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$P$: pendiente expresada en porcentaje (%).</li>
+<li>$H_f$: elevación final, en metros.</li>
+<li>$H_i$: elevación inicial, en metros.</li>
+<li>$D$: distancia horizontal, en metros.</li>
+</ul>
+<p><strong>b) Cálculo del peralte</strong></p>
+<p>La herramienta convierte la velocidad de km/h a m/s y aplica:</p>
+<p>Donde:</p>
+<ul>
+<li>$e$: peralte calculado.</li>
+<li>$v$: velocidad de diseño, en km/h.</li>
+<li>$R$: radio de la curva horizontal, en metros.</li>
+<li>$f$: factor de fricción lateral.</li>
+</ul>
+<p>$$
+e=\frac{(v/3.6)^2}{9.81R}-f
+$$</p>
+<h3 id="53-uso-de-la-herramienta-grafica">5.3 Uso de la herramienta gráfica</h3>
+<p>Para utilizar la herramienta:</p>
+<ol>
+<li>Abrir la aplicación gráfica de ChuspaCalc.</li>
+<li>En el menú <strong>Carrera → Ingeniería Civil</strong>, seleccionar <strong>Diseño Vial</strong>.</li>
+<li>Introducir la elevación inicial, en metros.</li>
+<li>Introducir la elevación final, en metros.</li>
+<li>Introducir la distancia horizontal, en metros.</li>
+<li>Introducir la velocidad de diseño, en km/h.</li>
+<li>Introducir el radio de la curva, en metros.</li>
+<li>Verificar el factor de fricción lateral (por defecto, 0.15).</li>
+<li>Presionar el botón <strong>Calcular</strong>.</li>
+<li>Revisar los resultados de pendiente y peralte.</li>
+</ol>
+<p>El botón <strong>Limpiar</strong> permite borrar los datos introducidos para realizar un nuevo cálculo.</p>
+<h3 id="54-ejemplo-practico">5.4 Ejemplo práctico</h3>
+<p>Se desea calcular la pendiente de un tramo de carretera y el peralte de una curva horizontal con los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elevación inicial</td>
+<td style="text-align: right;">100 m</td>
+</tr>
+<tr>
+<td>Elevación final</td>
+<td style="text-align: right;">105 m</td>
+</tr>
+<tr>
+<td>Distancia horizontal</td>
+<td style="text-align: right;">200 m</td>
+</tr>
+<tr>
+<td>Velocidad de diseño</td>
+<td style="text-align: right;">60 km/h</td>
+</tr>
+<tr>
+<td>Radio de la curva</td>
+<td style="text-align: right;">120 m</td>
+</tr>
+<tr>
+<td>Factor de fricción lateral</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>a) Cálculo de la pendiente</strong></p>
+<p>Aplicando la fórmula:</p>
+<p>$$
+P=\frac{H_f-H_i}{D}\times100
+$$</p>
+<p>Reemplazando los valores:</p>
+<p>$$
+P=\frac{105-100}{200}\times100
+$$</p>
+<p>$$
+P=\frac{5}{200}\times100
+$$</p>
+<p>$$
+\boxed{P=2.50\%}
+$$</p>
+<p><strong>b) Cálculo del peralte</strong></p>
+<p>Aplicando la fórmula:</p>
+<p>$$
+e=\frac{(v/3.6)^2}{9.81R}-f
+$$</p>
+<p>Reemplazando los valores:</p>
+<p>$$
+e=\frac{(60/3.6)^2}{9.81(120)}-0.15
+$$</p>
+<p>$$
+\boxed{e\approx0.0860}
+$$</p>
+<p><strong>Resultados obtenidos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pendiente</td>
+<td style="text-align: right;">2.50 %</td>
+</tr>
+<tr>
+<td>Peralte</td>
+<td style="text-align: right;">0.0860</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-resultado-en-la-aplicacion-grafica">5.5 Resultado en la aplicación gráfica</h3>
+<p>La siguiente imagen muestra el resultado obtenido al introducir los valores del ejemplo anterior:</p>
+<p><img alt="Ventana de Diseño Vial con pendiente 2.50 % y peralte 0.0860" src="captura-03-diseno-vial.png" /></p>
+<p>En la captura se ven los seis campos de datos, los botones <strong>Calcular</strong> y <strong>Limpiar</strong>, y el resultado «PENDIENTE: 2.50% | PERALTE: 0.0860».</p>
+<h3 id="56-consideraciones-y-limitaciones">5.6 Consideraciones y limitaciones</h3>
+<ul>
+<li>Las elevaciones y la distancia horizontal deben expresarse en metros.</li>
+<li>La distancia horizontal debe ser mayor que cero.</li>
+<li>La velocidad de diseño debe introducirse en km/h.</li>
+<li>El radio de la curva debe ser mayor que cero.</li>
+<li>El factor de fricción lateral tiene un valor predeterminado de 0.15.</li>
+<li>La pendiente puede ser positiva o negativa, dependiendo de si el terreno asciende o desciende.</li>
+<li>El peralte calculado puede resultar negativo cuando los parámetros introducidos producen ese resultado. Esto debe interpretarse como una limitación del cálculo simplificado y no como una recomendación de diseño.</li>
+<li>Los resultados son orientativos y no sustituyen un diseño vial completo conforme a la normativa técnica correspondiente.</li>
+</ul>
+<h2 id="6-calculo-de-areas-y-propiedades-geometricas">6. Cálculo de áreas y propiedades geométricas</h2>
+<h3 id="61-que-calcula">6.1 ¿Qué calcula?</h3>
+<p>ChuspaCalc dispone de funciones para calcular áreas de secciones geométricas y propiedades utilizadas en el análisis de elementos estructurales.</p>
+<p>Estas funciones permiten trabajar con:</p>
+<ul>
+<li>Secciones rectangulares.</li>
+<li>Secciones circulares.</li>
+<li>Secciones circulares huecas.</li>
+<li>Perfiles estructurales tipo I.</li>
+<li>Perfiles estructurales tipo T.</li>
+<li>Momentos de inercia.</li>
+<li>Radios de giro.</li>
+</ul>
+<p><strong>Importante:</strong> estas funciones se utilizan desde Python en la terminal. No cuentan con una ventana independiente en la aplicación gráfica.</p>
+<h3 id="62-calculo-de-areas">6.2 Cálculo de áreas</h3>
+<p><strong>a) Área rectangular</strong></p>
+<p>Permite calcular el área de una sección rectangular mediante su base y altura.</p>
+<p>$$
+A=b\times h
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$A$: área de la sección.</li>
+<li>$b$: base.</li>
+<li>$h$: altura.</li>
+</ul>
+<p><strong>b) Área circular</strong></p>
+<p>Calcula el área de una sección circular a partir de su radio.</p>
+<p>$$
+A=\pi r^2
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$A$: área circular.</li>
+<li>$r$: radio de la sección.</li>
+</ul>
+<p><strong>c) Área circular hueca</strong></p>
+<p>Permite calcular el área de una sección circular que tiene un espacio vacío en su interior.</p>
+<p>$$
+A=\pi(R^2-r^2)
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$R$: radio exterior.</li>
+<li>$r$: radio interior.</li>
+</ul>
+<p><strong>d) Área de perfil I</strong></p>
+<p>Calcula el área de un perfil estructural tipo I mediante la suma de las áreas de sus dos alas y su alma.</p>
+<p>$$
+A=2(b_a e_a)+h_a e_a'
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$b_a$: ancho de las alas.</li>
+<li>$e_a$: espesor de las alas.</li>
+<li>$h_a$: altura del alma.</li>
+<li>$e_a'$: espesor del alma.</li>
+</ul>
+<p><strong>e) Área de perfil T</strong></p>
+<p>Calcula el área de un perfil tipo T mediante la suma del área del ala y del alma.</p>
+<p>$$
+A=b_a e_a+h_a e_a'
+$$</p>
+<h3 id="63-momento-de-inercia-y-radio-de-giro">6.3 Momento de inercia y radio de giro</h3>
+<p><strong>a) Momento de inercia rectangular</strong></p>
+<p>La función permite calcular el momento de inercia de un rectángulo respecto a su eje centroidal horizontal:</p>
+<p>$$
+I=\frac{bh^3}{12}
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$I$: momento de inercia.</li>
+<li>$b$: base.</li>
+<li>$h$: altura.</li>
+</ul>
+<p><strong>b) Momento de inercia de perfil I</strong></p>
+<p>La función calcula el momento de inercia de un perfil I considerando el alma, las dos alas y la distancia de cada ala al eje centroidal.</p>
+<p>Para ello utiliza el teorema de ejes paralelos:</p>
+<p>$$
+I=I_{\text{alma}}+2(I_{\text{ala}}+A_{\text{ala}}d^2)
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$I_{\text{alma}}$: momento de inercia del alma.</li>
+<li>$I_{\text{ala}}$: momento de inercia de una de las alas.</li>
+<li>$A_{\text{ala}}$: área de una de las alas.</li>
+<li>$d$: distancia entre el centroide del ala y el eje centroidal del perfil.</li>
+</ul>
+<p><strong>c) Radio de giro</strong></p>
+<p>Permite calcular el radio de giro de una sección a partir de su momento de inercia y su área:</p>
+<p>$$
+r_g=\sqrt{\frac{I}{A}}
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$r_g$: radio de giro.</li>
+<li>$I$: momento de inercia.</li>
+<li>$A$: área de la sección.</li>
+</ul>
+<h3 id="64-ejemplo-practico">6.4 Ejemplo práctico</h3>
+<p>Se desea calcular el área, el momento de inercia y el radio de giro de una sección rectangular con los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td style="text-align: right;">0.20 m</td>
+</tr>
+<tr>
+<td>Altura</td>
+<td style="text-align: right;">0.40 m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>a) Cálculo del área</strong></p>
+<p>$$
+A=b\times h
+$$</p>
+<p>$$
+A=0.20\times0.40
+$$</p>
+<p>$$
+\boxed{A=0.08\ m^2}
+$$</p>
+<p><strong>b) Cálculo del momento de inercia</strong></p>
+<p>$$
+I=\frac{bh^3}{12}
+$$</p>
+<p>$$
+I=\frac{0.20(0.40)^3}{12}
+$$</p>
+<p>$$
+\boxed{I=0.00106667\ m^4}
+$$</p>
+<p><strong>c) Cálculo del radio de giro</strong></p>
+<p>$$
+r_g=\sqrt{\frac{I}{A}}
+$$</p>
+<p>$$
+r_g=\sqrt{\frac{0.00106667}{0.08}}
+$$</p>
+<p>$$
+\boxed{r_g\approx0.11547\ m}
+$$</p>
+<p><strong>Resultados obtenidos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Área</td>
+<td style="text-align: right;">0.08 m²</td>
+</tr>
+<tr>
+<td>Momento de inercia</td>
+<td style="text-align: right;">0.00106667 m⁴</td>
+</tr>
+<tr>
+<td>Radio de giro</td>
+<td style="text-align: right;">0.11547 m</td>
+</tr>
+</tbody>
+</table>
+<h3 id="65-uso-de-las-funciones-desde-python">6.5 Uso de las funciones desde Python</h3>
+<p>Para utilizar estas funciones, primero activa el entorno virtual desde la raíz del proyecto:</p>
+<pre><code class="language-bash">source .venv/Scripts/activate
+</code></pre>
+<p>Después puedes ejecutar el siguiente ejemplo:</p>
+<pre><code class="language-bash">PYTHONPATH=src python -c &quot;from chuspacalc.modulos.civil.area_seccion import area_rectangular, momento_inercia_rectangular, radio_giro; A=area_rectangular(0.20, 0.40); I=momento_inercia_rectangular(0.20, 0.40); print('Área:', A); print('Momento de inercia:', I); print('Radio de giro:', radio_giro(I, A))&quot;
+</code></pre>
+<p>El comando realiza los tres cálculos utilizando las dimensiones del ejemplo anterior.</p>
+<p><strong>Nota:</strong> los valores de entrada deben expresarse en metros para obtener áreas en m² y momentos de inercia en m⁴.</p>
+<h3 id="66-consideraciones-y-limitaciones">6.6 Consideraciones y limitaciones</h3>
+<ul>
+<li>Las dimensiones deben ser valores numéricos positivos.</li>
+<li>El radio interior de una sección circular hueca debe ser menor que el radio exterior.</li>
+<li>Las funciones trabajan con las dimensiones proporcionadas por el usuario.</li>
+<li>El momento de inercia depende del eje respecto al cual se realiza el cálculo.</li>
+<li>El radio de giro requiere un área positiva y un momento de inercia válido.</li>
+<li>Los resultados corresponden a propiedades geométricas y no representan por sí solos un análisis estructural completo.</li>
+</ul>
+<h2 id="7-calculo-de-volumenes-de-terreno-y-excavacion">7. Cálculo de volúmenes de terreno y excavación</h2>
+<h3 id="71-que-calcula">7.1 ¿Qué calcula?</h3>
+<p>ChuspaCalc dispone de funciones que permiten estimar volúmenes relacionados con el movimiento de tierras y las excavaciones.</p>
+<p>Estas funciones son:</p>
+<ul>
+<li><strong>Volumen por áreas extremas promedio:</strong> calcula el volumen entre dos secciones transversales separadas por una distancia.</li>
+<li><strong>Volumen de excavación rectangular:</strong> calcula el volumen de una excavación a partir de su longitud, ancho y profundidad.</li>
+</ul>
+<p><strong>Importante:</strong> estas funciones se ejecutan desde Python en la terminal y no cuentan con una ventana independiente en la aplicación gráfica.</p>
+<h3 id="72-metodo-de-areas-extremas-promedio">7.2 Método de áreas extremas promedio</h3>
+<p>Este método permite estimar el volumen de terreno comprendido entre dos secciones transversales, utilizando sus áreas y la distancia que las separa.</p>
+<p>La fórmula utilizada es:</p>
+<p>$$
+V=\frac{A_1+A_2}{2}\times L
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$V$: volumen de terreno, expresado en m³.</li>
+<li>$A_1$: área de la primera sección transversal, expresada en m².</li>
+<li>$A_2$: área de la segunda sección transversal, expresada en m².</li>
+<li>$L$: distancia entre las dos secciones, expresada en metros.</li>
+</ul>
+<h3 id="73-ejemplo-practico-volumen-por-areas-extremas">7.3 Ejemplo práctico: volumen por áreas extremas</h3>
+<p>Se desea calcular el volumen de terreno entre dos secciones transversales con los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Área de la primera sección (A₁)</td>
+<td style="text-align: right;">12 m²</td>
+</tr>
+<tr>
+<td>Área de la segunda sección (A₂)</td>
+<td style="text-align: right;">18 m²</td>
+</tr>
+<tr>
+<td>Distancia entre secciones (L)</td>
+<td style="text-align: right;">20 m</td>
+</tr>
+</tbody>
+</table>
+<p>Aplicando la fórmula:</p>
+<p>$$
+V=\frac{A_1+A_2}{2}\times L
+$$</p>
+<p>Reemplazando los valores:</p>
+<p>$$
+V=\frac{12+18}{2}\times20
+$$</p>
+<p>$$
+V=15\times20
+$$</p>
+<p>$$
+\boxed{V=300\ m^3}
+$$</p>
+<p><strong>Resultado obtenido:</strong> el volumen estimado de terreno es de 300 m³.</p>
+<h3 id="74-volumen-de-excavacion-rectangular">7.4 Volumen de excavación rectangular</h3>
+<p>Esta función permite calcular el volumen de una excavación con forma de prisma rectangular.</p>
+<p>La fórmula utilizada es:</p>
+<p>$$
+V=L\times A\times P
+$$</p>
+<p>Donde:</p>
+<ul>
+<li>$V$: volumen de excavación, expresado en m³.</li>
+<li>$L$: longitud de la excavación, en metros.</li>
+<li>$A$: ancho de la excavación, en metros.</li>
+<li>$P$: profundidad de la excavación, en metros.</li>
+</ul>
+<h3 id="75-ejemplo-practico-volumen-de-excavacion">7.5 Ejemplo práctico: volumen de excavación</h3>
+<p>Se desea calcular el volumen de una excavación rectangular con las siguientes dimensiones:</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longitud</td>
+<td style="text-align: right;">10 m</td>
+</tr>
+<tr>
+<td>Ancho</td>
+<td style="text-align: right;">4 m</td>
+</tr>
+<tr>
+<td>Profundidad</td>
+<td style="text-align: right;">2.5 m</td>
+</tr>
+</tbody>
+</table>
+<p>Aplicando la fórmula:</p>
+<p>$$
+V=L\times A\times P
+$$</p>
+<p>Reemplazando los valores:</p>
+<p>$$
+V=10\times4\times2.5
+$$</p>
+<p>$$
+\boxed{V=100\ m^3}
+$$</p>
+<p><strong>Resultado obtenido:</strong> el volumen de excavación es de 100 m³.</p>
+<h3 id="76-uso-de-las-funciones-desde-python">7.6 Uso de las funciones desde Python</h3>
+<p>Para utilizar estas funciones, activa el entorno virtual desde la raíz del proyecto:</p>
+<pre><code class="language-bash">source .venv/Scripts/activate
+</code></pre>
+<p><strong>a) Calcular el volumen por áreas extremas promedio</strong></p>
+<pre><code class="language-bash">PYTHONPATH=src python -c &quot;from chuspacalc.modulos.civil.terreno import volumen_areas_extremas; print(volumen_areas_extremas(12, 18, 20))&quot;
+</code></pre>
+<p>Resultado esperado:</p>
+<pre><code class="language-text">300.0
+</code></pre>
+<p><strong>b) Calcular el volumen de excavación</strong></p>
+<pre><code class="language-bash">PYTHONPATH=src python -c &quot;from chuspacalc.modulos.civil.volumen_excavacion import calcular_volumen_excavacion; print(calcular_volumen_excavacion(10, 4, 2.5))&quot;
+</code></pre>
+<p>Resultado esperado:</p>
+<pre><code class="language-text">100.0
+</code></pre>
+<h3 id="77-consideraciones-y-limitaciones">7.7 Consideraciones y limitaciones</h3>
+<ul>
+<li>Las áreas deben expresarse en m².</li>
+<li>Las longitudes, anchos y profundidades deben expresarse en metros.</li>
+<li>Las áreas no deben ser negativas.</li>
+<li>La distancia entre secciones debe ser mayor que cero.</li>
+<li>Las dimensiones de una excavación deben ser mayores que cero.</li>
+<li>El método de áreas extremas promedio proporciona una estimación del volumen entre dos secciones.</li>
+<li>El cálculo de excavación considera una geometría rectangular uniforme.</li>
+<li>Los resultados no contemplan factores adicionales como esponjamiento, compactación, irregularidades del terreno o pérdidas de material.</li>
+<li>Para proyectos reales se deben realizar mediciones y verificaciones topográficas correspondientes.</li>
+</ul>
+<h2 id="8-errores-frecuentes-validaciones-y-limitaciones">8. Errores frecuentes, validaciones y limitaciones</h2>
+<h3 id="81-errores-frecuentes-al-introducir-datos">8.1 Errores frecuentes al introducir datos</h3>
+<p>Al utilizar las herramientas y funciones de ChuspaCalc pueden presentarse errores cuando los datos introducidos no cumplen las condiciones necesarias para realizar los cálculos.</p>
+<p>Los errores más frecuentes son:</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introducir una longitud igual a cero</td>
+<td>La longitud no permite realizar el cálculo correspondiente.</td>
+<td>Introducir una longitud mayor que cero.</td>
+</tr>
+<tr>
+<td>Introducir valores negativos en dimensiones</td>
+<td>Las dimensiones geométricas no pueden ser negativas.</td>
+<td>Verificar y corregir las dimensiones.</td>
+</tr>
+<tr>
+<td>Utilizar un radio interior mayor o igual al exterior</td>
+<td>La geometría de la sección circular hueca no es válida.</td>
+<td>Introducir un radio interior menor que el exterior.</td>
+</tr>
+<tr>
+<td>Introducir áreas negativas</td>
+<td>Las áreas representan superficies y no deben ser negativas.</td>
+<td>Utilizar valores de área iguales o mayores que cero.</td>
+</tr>
+<tr>
+<td>Introducir valores no numéricos</td>
+<td>El cálculo requiere datos numéricos.</td>
+<td>Introducir números válidos.</td>
+</tr>
+<tr>
+<td>Utilizar unidades incorrectas</td>
+<td>Los resultados pueden ser incorrectos si no se respetan las unidades esperadas.</td>
+<td>Verificar las unidades indicadas en cada herramienta.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-validaciones-de-las-funciones">8.2 Validaciones de las funciones</h3>
+<p>Las funciones del módulo civil realizan diferentes comprobaciones sobre los datos recibidos.</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta o función</th>
+<th>Validaciones principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carga crítica de Euler</td>
+<td>Comprueba que los parámetros numéricos sean válidos y que las dimensiones utilizadas sean positivas.</td>
+</tr>
+<tr>
+<td>Combinación de cargas</td>
+<td>Comprueba que las cargas muerta y viva sean valores numéricos finitos y no negativos.</td>
+</tr>
+<tr>
+<td>Diseño vial</td>
+<td>Comprueba que la distancia horizontal sea positiva y que los datos numéricos sean válidos.</td>
+</tr>
+<tr>
+<td>Áreas y propiedades geométricas</td>
+<td>Comprueba que las dimensiones sean positivas y que el radio interior sea menor que el exterior.</td>
+</tr>
+<tr>
+<td>Volumen por áreas extremas</td>
+<td>Comprueba que las áreas no sean negativas y que la distancia entre secciones sea positiva.</td>
+</tr>
+<tr>
+<td>Volumen de excavación</td>
+<td>Comprueba que las dimensiones sean valores numéricos positivos.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nota:</strong> las validaciones pueden variar entre la interfaz gráfica y las funciones utilizadas directamente desde Python.</p>
+<h3 id="83-limitaciones-conocidas">8.3 Limitaciones conocidas</h3>
+<p>El módulo civil contiene herramientas de cálculo básico y presenta las siguientes limitaciones:</p>
+<ul>
+<li>La herramienta de Euler utiliza la fórmula clásica de pandeo y no contempla todos los factores que intervienen en el diseño real de una columna.</li>
+<li>La combinación LRFD implementada utiliza la expresión simplificada $U=1.2D+1.6L$.</li>
+<li>La combinación ASD está disponible como función de Python, pero no cuenta con una ventana gráfica independiente.</li>
+<li>Los factores de mayoración de la función LRFD no cuentan actualmente con una validación específica para comprobar que sean positivos.</li>
+<li>El diseño vial realiza cálculos básicos de pendiente y peralte, pero no constituye un diseño geométrico vial completo.</li>
+<li>Las funciones de áreas, perfiles, momentos de inercia y radio de giro no cuentan con una interfaz gráfica independiente.</li>
+<li>El cálculo de volúmenes no contempla automáticamente factores de esponjamiento, compactación ni irregularidades del terreno.</li>
+<li>Las herramientas no sustituyen la revisión de un profesional ni la aplicación de las normas técnicas correspondientes a un proyecto real.</li>
+</ul>
+<h3 id="84-recomendaciones-para-evitar-errores">8.4 Recomendaciones para evitar errores</h3>
+<p>Para obtener resultados correctos se recomienda:</p>
+<ol>
+<li>Verificar los datos antes de realizar cada cálculo.</li>
+<li>Utilizar las unidades indicadas en cada herramienta.</li>
+<li>Evitar introducir dimensiones iguales a cero o negativas cuando se requieren valores positivos.</li>
+<li>Comprobar que los radios y las dimensiones correspondan a la geometría de la sección.</li>
+<li>Revisar las fórmulas utilizadas y comparar los resultados con cálculos manuales.</li>
+<li>Utilizar valores de entrada adecuados para el problema que se desea resolver.</li>
+<li>No utilizar los resultados simplificados como único criterio para tomar decisiones en proyectos reales.</li>
+</ol>
+<h3 id="85-resultados-de-las-pruebas-manuales">8.5 Resultados de las pruebas manuales</h3>
+<p>Durante las pruebas manuales del módulo civil se ejecutaron 34 casos de prueba, con los siguientes resultados:</p>
+<table>
+<thead>
+<tr>
+<th>Estado de las pruebas</th>
+<th style="text-align: right;">Cantidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pruebas aprobadas</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>Pruebas fallidas</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Pruebas bloqueadas</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>34</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Las observaciones principales fueron:</p>
+<ul>
+<li><strong>Pruebas fallidas:</strong> se identificaron dos casos relacionados con la falta de validación de los factores de la combinación LRFD.</li>
+<li><strong>Prueba bloqueada:</strong> correspondió a una combinación de cargas sísmicas que todavía no se encuentra implementada.</li>
+</ul>
+<p>Estos resultados permiten identificar aspectos que deben mejorarse en futuras versiones del módulo.</p>
+<h2 id="9-conclusiones-y-documentacion-complementaria">9. Conclusiones y documentación complementaria</h2>
+<h3 id="91-conclusiones">9.1 Conclusiones</h3>
+<p>El módulo civil de ChuspaCalc reúne herramientas y funciones que permiten realizar cálculos básicos relacionados con la ingeniería civil.</p>
+<p>A través de este capítulo se explicó el funcionamiento de las herramientas y los procedimientos necesarios para utilizarlas.</p>
+<p>Los principales aprendizajes son:</p>
+<ul>
+<li>Aplicar la fórmula de Euler para calcular la carga crítica de pandeo de una columna.</li>
+<li>Comprender la influencia de las condiciones de apoyo sobre la carga crítica.</li>
+<li>Realizar combinaciones simplificadas de cargas mediante los métodos LRFD y ASD.</li>
+<li>Calcular la pendiente longitudinal y el peralte básico de una curva horizontal.</li>
+<li>Obtener áreas y propiedades geométricas de diferentes secciones estructurales.</li>
+<li>Calcular momentos de inercia y radios de giro.</li>
+<li>Estimar volúmenes de terreno mediante el método de áreas extremas promedio.</li>
+<li>Calcular volúmenes de excavaciones rectangulares.</li>
+<li>Identificar errores de entrada, validaciones y limitaciones de las funciones.</li>
+</ul>
+<p>Las herramientas facilitan la realización de cálculos básicos y permiten comprobar resultados mediante ejemplos prácticos. Sin embargo, sus resultados deben interpretarse considerando las limitaciones de cada función y las normas técnicas aplicables.</p>
+<h3 id="92-archivos-relacionados">9.2 Archivos relacionados</h3>
+<p>Para consultar el funcionamiento y las pruebas del módulo civil, se pueden revisar los siguientes recursos del proyecto:</p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/chuspacalc/modulos/civil/</code></td>
+<td>Contiene las funciones y módulos de cálculo civil.</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Contiene las pruebas automatizadas del proyecto.</td>
+</tr>
+<tr>
+<td><code>tests/reportes/ejecucion-modulo-civil-pandeo-vial-terreno.md</code></td>
+<td>Contiene los casos de prueba manuales, sus resultados y las observaciones identificadas.</td>
+</tr>
+<tr>
+<td><code>docs/usuario/09-modulo-civil-pandeo-vial-terreno/</code></td>
+<td>Contiene las capturas utilizadas en este capítulo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-recomendaciones-finales">9.3 Recomendaciones finales</h3>
+<ul>
+<li>Consultar las unidades antes de introducir los datos.</li>
+<li>Comprobar los resultados mediante operaciones manuales cuando sea necesario.</li>
+<li>Revisar las condiciones de apoyo y los parámetros utilizados en cada cálculo.</li>
+<li>Mantener actualizada la documentación cuando se incorporen nuevas funciones.</li>
+<li>Realizar pruebas después de modificar el código para comprobar que las herramientas continúen funcionando correctamente.</li>
+</ul>
+<h3 id="94-referencia-a-las-pruebas-del-modulo">9.4 Referencia a las pruebas del módulo</h3>
+<p>Los resultados de las pruebas manuales del módulo civil se encuentran documentados en el informe:</p>
+<p><code>tests/reportes/ejecucion-modulo-civil-pandeo-vial-terreno.md</code></p>
+<p>Este documento contiene los casos ejecutados, los resultados obtenidos y las observaciones identificadas durante la revisión del módulo.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Empaquetado y Distribución de ChuspaCalc (Windows y Linux) - ChuspaCalc</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#empaquetado-y-distribucion-de-chuspacalc-windows-y-linux" class="nav-link">Empaquetado y Distribución de ChuspaCalc (Windows y Linux)</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-preparacion-del-entorno" class="nav-link">1. Preparación del entorno</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-empaquetado-con-build_apppy-y-chuspacalcspec" class="nav-link">2. Empaquetado con build_app.py y chuspacalc.spec</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-compilacion-manual-con-pyinstaller-alternativa" class="nav-link">3. Compilación manual con PyInstaller (alternativa)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-generacion-y-verificacion-de-integridad-sha256sums" class="nav-link">4. Generación y verificación de integridad (SHA256SUMS)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-compatibilidad-del-ejecutable-con-la-cli" class="nav-link">5. Compatibilidad del ejecutable con la CLI</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-checklist-de-validacion-en-maquina-limpia-sin-python" class="nav-link">6. Checklist de validación en máquina limpia sin Python</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-falsos-positivos-de-antivirus" class="nav-link">7. Falsos positivos de antivirus</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="empaquetado-y-distribucion-de-chuspacalc-windows-y-linux">Empaquetado y Distribución de ChuspaCalc (Windows y Linux)</h1>
+<p>Esta guía describe el procedimiento reproducible para generar ejecutables
+independientes (<em>standalone</em>) de <strong>ChuspaCalc</strong> con <strong>PyInstaller</strong>, verificar su
+integridad mediante sumas de comprobación <strong>SHA-256</strong> y validarlos en una máquina
+limpia antes de entregarlos.</p>
+<hr />
+<h2 id="1-preparacion-del-entorno">1. Preparación del entorno</h2>
+<p>Ejecutar los siguientes pasos desde la raíz del repositorio (<code>ChuspaCalc/</code>)
+utilizando <strong>Python 3.10 o superior</strong>. El extra <code>dev</code> de <code>pyproject.toml</code> ya
+incluye <code>pyinstaller&gt;=6</code>, de modo que no hace falta instalarlo por separado.</p>
+<h3 id="11-linux">1.1 Linux</h3>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -e &quot;.[dev]&quot;
+</code></pre>
+<h3 id="12-windows">1.2 Windows</h3>
+<pre><code class="language-bat">python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -e &quot;.[dev]&quot;
+</code></pre>
+<hr />
+<h2 id="2-empaquetado-con-build_apppy-y-chuspacalcspec">2. Empaquetado con <code>build_app.py</code> y <code>chuspacalc.spec</code></h2>
+<p>Esta es la ruta oficial del proyecto: <code>build_app.py</code> envuelve a PyInstaller y le
+pasa el archivo de especificación, de modo que la compilación siempre usa la
+misma configuración.</p>
+<pre><code class="language-bash">python build_app.py
+</code></pre>
+<h3 id="21-que-hace-build_apppy">2.1 Qué hace <code>build_app.py</code></h3>
+<ol>
+<li>Busca el archivo de especificación en la raíz, en orden de preferencia:
+   primero <code>chuspacalc.spec</code> y, como respaldo, el nombre histórico
+   <code>escuadra.spec</code>. Si usa el histórico lo advierte por pantalla.</li>
+<li>Si no encuentra ninguno de los dos, informa el error y termina con código 1.</li>
+<li>Ejecuta <code>python -m PyInstaller &lt;spec&gt;</code> con el intérprete activo, de modo que
+   la compilación ocurre dentro del entorno virtual preparado en el paso 1.</li>
+<li>Al terminar informa si la compilación fue exitosa y deja el artefacto en
+   <code>dist/</code>. Si PyInstaller falla, termina con código 1.</li>
+</ol>
+<p>Salida esperada en una corrida correcta:</p>
+<pre><code class="language-text">📄 Archivo spec seleccionado: chuspacalc.spec
+🚀 Compilando ChuspaCalc con PyInstaller...
+✅ ¡Compilación exitosa!
+📁 El ejecutable se encuentra en: dist/
+</code></pre>
+<h3 id="22-que-define-chuspacalcspec">2.2 Qué define <code>chuspacalc.spec</code></h3>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Punto de entrada</td>
+<td><code>src/chuspacalc/app.py</code></td>
+</tr>
+<tr>
+<td>Nombre del ejecutable</td>
+<td><code>chuspacalc</code></td>
+</tr>
+<tr>
+<td>Modo</td>
+<td>Un solo archivo, con <code>upx=True</code></td>
+</tr>
+<tr>
+<td>Consola</td>
+<td><code>console=False</code></td>
+</tr>
+<tr>
+<td>Imports ocultos</td>
+<td><code>collect_submodules("chuspacalc.modulos")</code> más <code>PySide6.QtCore</code>, <code>QtGui</code> y <code>QtWidgets</code></td>
+</tr>
+</tbody>
+</table>
+<p>El <code>spec</code> incorpora además como <strong>datos</strong> diez módulos estudiantiles que siguen
+viviendo físicamente bajo el namespace histórico <code>src/escuadra/modulos/</code>
+(estadística, física y química). Se incluyen de esa forma para que la extensión
+de <code>chuspacalc.modulos.__path__</code> también funcione dentro del directorio temporal
+que crea la aplicación en modo <em>one-file</em>. Si se agregan módulos nuevos bajo ese
+namespace, hay que sumarlos a la lista <code>modulos_estudiantiles</code> del <code>spec</code> o no
+estarán disponibles en el ejecutable.</p>
+<p>El <code>spec</code> también filtra de los binarios recolectados las copias externas de ICU
+(<code>icuuc.dll</code>, <code>icudt78.dll</code>) que provengan de una distribución ajena presente en
+el <code>PATH</code>. Sin ese filtro, PyInstaller las confunde con la ICU del sistema que
+necesita Qt6Core y produce un ejecutable que falla con <code>ERROR_PROC_NOT_FOUND</code>.
+El filtro es selectivo y no descarta las DLL propias de PySide6.</p>
+<p><strong>Artefacto generado:</strong> <code>dist/chuspacalc</code> en Linux y <code>dist\chuspacalc.exe</code> en
+Windows.</p>
+<p>En Linux, si el binario no queda con permiso de ejecución, asignarlo antes de
+probarlo o distribuirlo:</p>
+<pre><code class="language-bash">chmod +x dist/chuspacalc
+</code></pre>
+<hr />
+<h2 id="3-compilacion-manual-con-pyinstaller-alternativa">3. Compilación manual con PyInstaller (alternativa)</h2>
+<p>Solo cuando se necesite un binario con un nombre o una configuración distinta a
+la del <code>spec</code>. Se recomienda preferir el paso 2, porque la invocación manual no
+incluye los módulos estudiantiles ni el filtro de ICU descritos arriba.</p>
+<h3 id="31-compilacion-en-linux">3.1 Compilación en Linux</h3>
+<pre><code class="language-bash">pyinstaller --noconfirm --clean --onefile --windowed \
+  --name chuspacalc-linux-x86_64 \
+  --paths src \
+  --collect-all PySide6 \
+  src/chuspacalc/app.py
+</code></pre>
+<h3 id="32-compilacion-en-windows">3.2 Compilación en Windows</h3>
+<pre><code class="language-bat">pyinstaller --noconfirm --clean --onefile --windowed ^
+  --name chuspacalc-windows-x86_64 ^
+  --paths src ^
+  --collect-all PySide6 ^
+  src/chuspacalc/app.py
+</code></pre>
+<hr />
+<h2 id="4-generacion-y-verificacion-de-integridad-sha256sums">4. Generación y verificación de integridad (<code>SHA256SUMS</code>)</h2>
+<p>Antes de distribuir los binarios compilados, se debe generar el archivo
+<code>SHA256SUMS</code> dentro de <code>dist/</code> y comprobar que los hashes coincidan exactamente.
+El propio <code>SHA256SUMS</code> <strong>no debe listarse dentro de sí mismo</strong>: su hash cambia al
+escribirlo, por lo que esa línea nunca verificaría y la comprobación fallaría.</p>
+<h3 id="41-en-linux">4.1 En Linux</h3>
+<ol>
+<li>
+<p><strong>Generar <code>SHA256SUMS</code>:</strong>
+   <code>bash
+   cd dist
+   rm -f SHA256SUMS
+   find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' -printf '%P\n' \
+     | sort | xargs -d '\n' sha256sum &gt; SHA256SUMS.tmp
+   mv SHA256SUMS.tmp SHA256SUMS
+   grep -c SHA256SUMS SHA256SUMS   # debe imprimir 0</code>
+   Se escribe primero en un temporal (excluido por el filtro <code>SHA256SUMS*</code>) para
+   que el archivo de sumas nunca aparezca en su propia lista. No usar
+   <code>sha256sum * &gt; SHA256SUMS</code>: al regenerarlo, <code>*</code> incluye el <code>SHA256SUMS</code>
+   anterior, que queda listado con un hash que ya no es válido.</p>
+</li>
+<li>
+<p><strong>Verificar integridad:</strong>
+   <code>bash
+   sha256sum -c SHA256SUMS</code>
+   <em>Salida esperada:</em> <code>chuspacalc: OK</code></p>
+</li>
+</ol>
+<h3 id="42-en-windows">4.2 En Windows</h3>
+<ol>
+<li>
+<p><strong>Generar <code>SHA256SUMS</code>:</strong>
+   <code>powershell
+   cd dist
+   Remove-Item SHA256SUMS -ErrorAction SilentlyContinue
+   $lineas = Get-ChildItem -File | Where-Object Name -notlike 'SHA256SUMS*' |
+     Sort-Object Name | ForEach-Object {
+       '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+     }
+   # Fin de línea LF para que `sha256sum -c` también lo lea en Linux</code>
+   La lista se calcula completa en <code>$lineas</code> antes de crear el archivo, de modo
+   que <code>SHA256SUMS</code> no se incluye a sí mismo. El formato (<code>hash  nombre</code>) es el
+   mismo que produce <code>sha256sum</code>, así que el archivo también se verifica con
+   <code>sha256sum -c</code> en Linux. Para consultar un solo hash a mano puede usarse
+   <code>certutil -hashfile chuspacalc.exe SHA256</code>.</p>
+</li>
+<li>
+<p><strong>Verificar integridad en PowerShell:</strong>
+   <code>powershell
+   Get-FileHash .\chuspacalc.exe -Algorithm SHA256</code>
+   Comparar la cadena obtenida con la publicada en <code>SHA256SUMS</code>. Si difiere, el
+   archivo se corrompió en la transferencia o fue alterado, y no debe
+   ejecutarse.</p>
+</li>
+</ol>
+<p>Publicar siempre el <code>SHA256SUMS</code> junto al binario, nunca dentro del mismo
+archivo comprimido que se descarga, para que la comprobación tenga sentido.</p>
+<hr />
+<h2 id="5-compatibilidad-del-ejecutable-con-la-cli">5. Compatibilidad del ejecutable con la CLI</h2>
+<p>Conviene tener presente que <strong>el ejecutable del <code>spec</code> no es la CLI</strong>. Son dos
+puntos de entrada distintos del mismo paquete:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Interfaz gráfica</th>
+<th>Línea de comandos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo</td>
+<td><code>chuspacalc.app:main</code></td>
+<td><code>chuspacalc.cli:main</code></td>
+</tr>
+<tr>
+<td>Declarado en</td>
+<td><code>chuspacalc.spec</code></td>
+<td><code>[project.scripts]</code> de <code>pyproject.toml</code></td>
+</tr>
+<tr>
+<td>Consola</td>
+<td><code>console=False</code></td>
+<td>requiere consola</td>
+</tr>
+</tbody>
+</table>
+<p>El <code>spec</code> compila <code>src/chuspacalc/app.py</code> con <code>console=False</code>, así que el binario
+abre la ventana de PySide6 y, en Windows, no dispone de consola donde escribir.
+Un <code>chuspacalc.exe --help</code> generado de esa forma no mostrará salida de texto.</p>
+<h3 id="51-verificar-la-cli-instalada">5.1 Verificar la CLI instalada</h3>
+<p>Con el entorno virtual activo, el script de consola que declara <code>pyproject.toml</code>
+queda disponible:</p>
+<pre><code class="language-bash">chuspacalc --help
+</code></pre>
+<p>Debe listar los comandos y las opciones de la interfaz de línea de comandos.</p>
+<h3 id="52-generar-un-ejecutable-de-la-cli">5.2 Generar un ejecutable de la CLI</h3>
+<p>Si la entrega también requiere la CLI como binario independiente, hay que
+compilarla por separado, con consola y desde <code>cli.py</code>:</p>
+<pre><code class="language-bash">pyinstaller --noconfirm --clean --onefile --console \
+  --name chuspacalc-cli \
+  --paths src \
+  --collect-all PySide6 \
+  src/chuspacalc/cli.py
+</code></pre>
+<p>Y comprobar que responde:</p>
+<pre><code class="language-bash">./dist/chuspacalc-cli --help
+</code></pre>
+<h3 id="53-que-verificar-en-cada-entrega">5.3 Qué verificar en cada entrega</h3>
+<ul>
+<li>[ ] El binario gráfico abre la ventana principal sin consola de fondo.</li>
+<li>[ ] <code>chuspacalc --help</code> funciona dentro del entorno virtual.</li>
+<li>[ ] Si se distribuye el binario de CLI, responde a <code>--help</code> y a un cálculo de
+      ejemplo mostrando el resultado en la terminal.</li>
+<li>[ ] Ambos binarios reportan la misma versión del paquete.</li>
+</ul>
+<hr />
+<h2 id="6-checklist-de-validacion-en-maquina-limpia-sin-python">6. Checklist de validación en máquina limpia sin Python</h2>
+<p>El objetivo de esta etapa es confirmar que el ejecutable es realmente
+autocontenido. Una máquina de desarrollo siempre tiene Python, PySide6 y las
+dependencias instaladas, así que un binario incompleto puede funcionar allí y
+fallar en la computadora del estudiante.</p>
+<h3 id="61-preparar-el-entorno-de-prueba">6.1 Preparar el entorno de prueba</h3>
+<p>Sirve cualquiera de estas opciones, siempre que <strong>no tenga Python instalado</strong>:</p>
+<ul>
+<li>Una máquina virtual con una instalación limpia de Windows 10/11 o de Ubuntu.</li>
+<li>Un equipo de laboratorio recién formateado.</li>
+<li>Un contenedor sin Python, para el caso de Linux.</li>
+</ul>
+<p>Verificar que efectivamente no hay intérprete disponible antes de empezar:</p>
+<pre><code class="language-bash">python --version
+python3 --version
+</code></pre>
+<p>Ambos comandos deben fallar con "no se encontró" o equivalente. Si alguno
+responde con una versión, el entorno no sirve como máquina limpia.</p>
+<h3 id="62-checklist-de-validacion">6.2 Checklist de validación</h3>
+<p>Copiar únicamente el ejecutable y el <code>SHA256SUMS</code> a la máquina de prueba, sin el
+repositorio ni el entorno virtual.</p>
+<ul>
+<li>[ ] El hash del archivo copiado coincide con el publicado en <code>SHA256SUMS</code>.</li>
+<li>[ ] El ejecutable arranca con doble clic y también desde la terminal.</li>
+<li>[ ] La ventana principal aparece con sus menús Archivo, Carrera, Herramientas
+      y Ayuda.</li>
+<li>[ ] El menú Carrera y el menú Herramientas se llenan con las herramientas
+      disponibles, lo que confirma que el descubrimiento de módulos funciona
+      dentro del empaquetado.</li>
+<li>[ ] Se abre al menos una herramienta de cada carrera y se ejecuta un cálculo
+      con resultado correcto.</li>
+<li>[ ] Se abre una herramienta de los módulos estudiantiles incluidos como datos
+      en el <code>spec</code> (estadística, física o química), para confirmar que el
+      namespace histórico se resolvió dentro del ejecutable.</li>
+<li>[ ] El botón "Copiar resultado" deja el valor en el portapapeles del sistema.</li>
+<li>[ ] Un dato inválido produce el mensaje de error esperado y la aplicación
+      sigue abierta.</li>
+<li>[ ] El diálogo "Acerca de" muestra la versión correcta.</li>
+<li>[ ] La aplicación no depende de rutas locales del equipo de compilación: no
+      aparecen errores de archivo no encontrado que apunten a carpetas del
+      entorno de desarrollo.</li>
+<li>[ ] Al cerrar, no queda ningún proceso residual en el administrador de tareas.</li>
+<li>[ ] El arranque demora menos de lo tolerable para el usuario; el modo
+      <em>one-file</em> descomprime en un directorio temporal en cada ejecución, de modo
+      que el primer inicio siempre es más lento.</li>
+</ul>
+<p>Si algún punto falla, no se distribuye el binario: se corrige, se recompila y se
+repite la lista completa, porque un cambio en el <code>spec</code> puede afectar puntos ya
+verificados.</p>
+<hr />
+<h2 id="7-falsos-positivos-de-antivirus">7. Falsos positivos de antivirus</h2>
+<p>Los ejecutables generados con PyInstaller son detectados con frecuencia como
+sospechosos por los antivirus, sin que haya nada malicioso en ellos. Esto ocurre
+porque el binario incluye un <em>bootloader</em> que descomprime la aplicación en un
+directorio temporal en cada ejecución, un comportamiento que se parece al de
+ciertos programas maliciosos. El uso de compresión UPX, habilitado en el <code>spec</code>
+con <code>upx=True</code>, aumenta la probabilidad de la detección.</p>
+<h3 id="71-recomendaciones-para-reducir-los-falsos-positivos">7.1 Recomendaciones para reducir los falsos positivos</h3>
+<ul>
+<li><strong>Compilar sin UPX</strong> cuando la detección sea un problema: poner <code>upx=False</code> en
+  el <code>spec</code> o agregar <code>--noupx</code> en la invocación manual. El ejecutable pesa más
+  pero levanta menos alertas.</li>
+<li><strong>Publicar siempre el <code>SHA256SUMS</code></strong>, para que quien descargue pueda comprobar
+  que el archivo es el mismo que se generó.</li>
+<li><strong>Verificar antes de distribuir</strong> subiendo el binario a un servicio de análisis
+  con varios motores y revisando cuántos lo marcan y con qué nombre de amenaza.
+  Pocas detecciones genéricas pueden indicar un falso positivo de PyInstaller,
+  pero eso no lo demuestra: hay que confirmar que el binario se compiló desde el
+  código revisado del repositorio, en una máquina limpia, y que su hash coincide
+  con el publicado. Ante cualquier duda, tratar la alerta como real.</li>
+<li><strong>Firmar digitalmente el ejecutable</strong> si se dispone de un certificado de firma
+  de código. La firma acredita quién publicó el archivo y que no fue modificado,
+  y suele mejorar la reputación en SmartScreen, pero <strong>no garantiza que no haya
+  detecciones</strong>: un ejecutable firmado puede seguir siendo marcado por algún
+  antivirus.</li>
+<li><strong>Mantener PyInstaller actualizado</strong>, porque las firmas de los <em>bootloaders</em>
+  antiguos suelen estar en más listas de detección.</li>
+</ul>
+<h3 id="72-que-informar-a-los-estudiantes">7.2 Qué informar a los estudiantes</h3>
+<p>Conviene acompañar la entrega con una nota breve que explique que la advertencia
+puede aparecer y que indique el hash SHA-256 publicado. <strong>No se debe indicar que
+ignoren la alerta</strong>: primero deben verificar el binario, y solo si se cumplen
+todas estas condiciones pueden continuar:</p>
+<ol>
+<li>El archivo se descargó del canal oficial del proyecto.</li>
+<li>Su hash, calculado con <code>Get-FileHash</code>, coincide con el de <code>SHA256SUMS</code>.</li>
+<li>El antivirus no reporta una amenaza concreta (si la reporta, no ejecutar y
+   avisar al equipo).</li>
+</ol>
+<p>Cumplidas esas condiciones, en la pantalla de SmartScreen se puede elegir
+"Más información" y luego "Ejecutar de todas formas". Si el hash no coincide o
+hay dudas, no ejecutar el archivo y usar la alternativa desde código fuente
+(sección 7.3).</p>
+<h3 id="73-si-el-antivirus-corporativo-bloquea-el-archivo">7.3 Si el antivirus corporativo bloquea el archivo</h3>
+<ul>
+<li>Verificar primero el binario (hash publicado y análisis con varios motores) y
+  solo entonces solicitar a la administración de sistemas una excepción <strong>por
+  hash</strong>, no por nombre de archivo ni por carpeta, que son más fáciles de
+  eludir. Nunca desactivar el antivirus para ejecutar el programa.</li>
+<li>Revisar la cuarentena o el historial del antivirus si el archivo desaparece
+  después de copiarlo: suele haber sido movido allí en silencio. Restaurarlo solo
+  después de comprobar que su hash coincide con el publicado.</li>
+<li>Reportar el falso positivo al fabricante del antivirus; la mayoría tiene un
+  formulario para ello y suelen corregirlo en pocos días.</li>
+<li>Como alternativa provisional, distribuir el proyecto para ejecutarlo desde el
+  código fuente con el entorno virtual del paso 1, en lugar del ejecutable.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

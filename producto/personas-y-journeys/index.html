@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>User Personas y User Journeys de ChuspaCalc - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#user-personas-y-user-journeys-de-chuspacalc" class="nav-link">User Personas y User Journeys de ChuspaCalc</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-resumen-del-producto" class="nav-link">1. Resumen del producto</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-user-personas" class="nav-link">2. User Personas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-user-journeys" class="nav-link">3. User Journeys</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-resumen-de-oportunidades" class="nav-link">4. Resumen de oportunidades</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="user-personas-y-user-journeys-de-chuspacalc">User Personas y User Journeys de ChuspaCalc</h1>
+<blockquote>
+<p><strong>Issue:</strong> #2408 · <strong>Alcance:</strong> gestión de producto</p>
+<p>Las personas son <strong>arquetipos ficticios</strong> basados en el público objetivo del proyecto (estudiantes, docentes y profesionales).
+Los puntos de fricción y las oportunidades son <strong>hipótesis de producto</strong> a validar con usuarios reales.
+Las rutas de módulos se refieren a <code>src/chuspacalc/</code>.</p>
+</blockquote>
+<h2 id="1-resumen-del-producto">1. Resumen del producto</h2>
+<p>ChuspaCalc es una aplicación de escritorio en Python con interfaz PySide6 que reúne herramientas de cálculo de ingeniería. También ofrece CLI y modo interactivo, historial de cálculos y exportación de resultados.</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Módulos principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arranque</td>
+<td><code>__main__.py</code>, <code>app.py</code></td>
+</tr>
+<tr>
+<td>Interfaz gráfica (GUI)</td>
+<td><code>ui/ventana_principal.py</code>, <code>ui/constructor_menu.py</code>, <code>ui/cargador_herramienta.py</code>, <code>ui/widget_herramienta.py</code>, <code>ui/mensajes.py</code></td>
+</tr>
+<tr>
+<td>CLI y modo interactivo</td>
+<td><code>cli.py</code>, <code>cli_interactivo.py</code></td>
+</tr>
+<tr>
+<td>Núcleo</td>
+<td><code>core/registry.py</code>, <code>core/dispatcher.py</code>, <code>core/herramienta.py</code>, <code>core/carrera.py</code></td>
+</tr>
+<tr>
+<td>Historial</td>
+<td><code>core/historial.py</code>, <code>ui/panel_historial.py</code>, <code>ui/dialogo_comparar_historial.py</code>, <code>ui/panel_estadisticas_uso.py</code></td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td><code>io/exportador_json.py</code>, <code>io/exportador_latex.py</code>, <code>io/exportador_markdown.py</code>, <code>io/plantilla_exportacion.py</code>, <code>ui/dialogo_preview_exportacion.py</code></td>
+</tr>
+<tr>
+<td>Herramientas por carrera</td>
+<td><code>modulos/sistemas/</code>, <code>modulos/electrica/</code>, <code>modulos/matematicas/</code>, <code>modulos/civil/</code>, <code>modulos/geometria/</code>, entre otras</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-user-personas">2. User Personas</h2>
+<h3 id="persona-1-camila-estudiante-de-ingenieria">Persona 1 — Camila, estudiante de ingeniería</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Perfil</strong></td>
+<td>20 años, 4.º semestre de Ingeniería en Sistemas. Laptop personal con Windows.</td>
+</tr>
+<tr>
+<td><strong>Contexto técnico</strong></td>
+<td>Python básico; instala programas con asistente, pero evita la terminal.</td>
+</tr>
+<tr>
+<td><strong>Objetivos</strong></td>
+<td>Verificar tareas de conversión de bases y complemento a 2; entender cómo se llega al resultado; revisar cálculos previos al estudiar.</td>
+</tr>
+<tr>
+<td><strong>Frustraciones</strong></td>
+<td>Calculadoras web con anuncios; herramientas que solo dan el resultado; usar varias apps para una tarea.</td>
+</tr>
+<tr>
+<td><strong>Por qué ChuspaCalc</strong></td>
+<td>Una sola ventana, sin conexión, con herramientas de su carrera.</td>
+</tr>
+<tr>
+<td><strong>Cita representativa</strong></td>
+<td>"Si solo me da el número, no aprendo nada para el examen."</td>
+</tr>
+</tbody>
+</table>
+<h3 id="persona-2-dr-ernesto-docente-universitario">Persona 2 — Dr. Ernesto, docente universitario</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Perfil</strong></td>
+<td>45 años, docente de Circuitos Eléctricos. Dicta clases con proyector.</td>
+</tr>
+<tr>
+<td><strong>Contexto técnico</strong></td>
+<td>Usuario avanzado de hojas de cálculo; poco Python; usa equipos del aula.</td>
+</tr>
+<tr>
+<td><strong>Objetivos</strong></td>
+<td>Ejemplificar Ley de Ohm y divisor de tensión en vivo; llevar resultados a guías y presentaciones; reproducir ejemplos entre clases.</td>
+</tr>
+<tr>
+<td><strong>Frustraciones</strong></td>
+<td>Software pesado; interfaces poco legibles en proyector; transcribir resultados a mano.</td>
+</tr>
+<tr>
+<td><strong>Por qué ChuspaCalc</strong></td>
+<td>Herramienta ligera con resultados exportables y reutilizables.</td>
+</tr>
+<tr>
+<td><strong>Cita representativa</strong></td>
+<td>"Necesito mostrar el cálculo en vivo y luego dejarlo en la guía sin reescribirlo."</td>
+</tr>
+</tbody>
+</table>
+<h3 id="persona-3-andres-ingeniero-junior">Persona 3 — Andrés, ingeniero junior</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Perfil</strong></td>
+<td>25 años, ingeniero eléctrico con 1 año de experiencia en una consultora.</td>
+</tr>
+<tr>
+<td><strong>Contexto técnico</strong></td>
+<td>Cómodo con terminal, Git y Python; Linux/macOS.</td>
+</tr>
+<tr>
+<td><strong>Objetivos</strong></td>
+<td>Cálculos rápidos sin abrir la GUI; encadenar potencia trifásica y corrección del factor de potencia; llevar resultados a informes.</td>
+</tr>
+<tr>
+<td><strong>Frustraciones</strong></td>
+<td>Abrir una GUI para un cálculo de segundos; no poder repetir ni automatizar cálculos; formatos de salida poco reutilizables.</td>
+</tr>
+<tr>
+<td><strong>Por qué ChuspaCalc</strong></td>
+<td>Modo CLI/interactivo ágil con herramientas eléctricas.</td>
+</tr>
+<tr>
+<td><strong>Cita representativa</strong></td>
+<td>"Si puedo hacerlo desde la terminal y copiar el resultado, lo uso a diario."</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-user-journeys">3. User Journeys</h2>
+<h3 id="journey-1-camila-resuelve-un-complemento-a-2-en-la-gui-pyside6">Journey 1 — Camila resuelve un complemento a 2 en la GUI (PySide6)</h3>
+<p><strong>Escenario:</strong> convertir <code>-45</code> a binario en complemento a 2 y verificar su tarea.
+<strong>Módulos:</strong> <code>app.py</code>, <code>ui/ventana_principal.py</code>, <code>ui/constructor_menu.py</code>, <code>ui/cargador_herramienta.py</code>, <code>ui/widget_herramienta.py</code>, <code>modulos/sistemas/herramienta_complemento_a_2.py</code>, <code>modulos/sistemas/complemento_a_2.py</code>, <code>modulos/sistemas/herramienta_conversion_bases.py</code>, <code>core/historial.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Acción del usuario</th>
+<th>Punto de fricción</th>
+<th>Oportunidad de mejora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Instalación</td>
+<td>Clona el repositorio, crea el entorno virtual e instala con <code>pip install -e ".[dev]"</code>.</td>
+<td>Exige Git, terminal y Python 3.10+.</td>
+<td>Distribuir un ejecutable (el repo incluye <code>build_app.py</code>) y una guía de instalación para Windows.</td>
+</tr>
+<tr>
+<td>2. Apertura</td>
+<td>Ejecuta <code>python -m chuspacalc</code> y aparece la ventana principal.</td>
+<td>Debe recordar el comando y activar el entorno cada vez.</td>
+<td>Acceso directo o ejecutable de doble clic.</td>
+</tr>
+<tr>
+<td>3. Descubrimiento</td>
+<td>Navega el menú por carrera hasta Sistemas → Complemento a 2.</td>
+<td>Con muchas carreras y herramientas, el menú crece y cuesta encontrar una herramienta.</td>
+<td>Búsqueda rápida y herramientas favoritas en <code>constructor_menu</code>.</td>
+</tr>
+<tr>
+<td>4. Ingreso de datos</td>
+<td>Escribe <code>-45</code> y elige el número de bits.</td>
+<td>No siempre es evidente qué entradas son válidas.</td>
+<td>Validación en línea y mensajes claros (<code>ui/mensajes.py</code>) con ejemplos.</td>
+</tr>
+<tr>
+<td>5. Resultado</td>
+<td>Lee el binario resultante y el procedimiento.</td>
+<td>El nivel de detalle puede variar entre herramientas.</td>
+<td>Estandarizar una sección "Procedimiento" en todas las herramientas.</td>
+</tr>
+<tr>
+<td>6. Verificación</td>
+<td>Abre Conversión de bases para validar el resultado.</td>
+<td>Debe volver a escribir el valor en la otra herramienta.</td>
+<td>Compartir el último resultado entre herramientas relacionadas.</td>
+</tr>
+<tr>
+<td>7. Repaso</td>
+<td>Consulta el historial para revisar cálculos anteriores.</td>
+<td>Un historial largo es difícil de recorrer al estudiar.</td>
+<td>Filtros por herramienta y fecha en <code>ui/panel_historial.py</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="journey-2-andres-calcula-desde-la-terminal-cli-modo-interactivo">Journey 2 — Andrés calcula desde la terminal (CLI / modo interactivo)</h3>
+<p><strong>Escenario:</strong> calcular la potencia trifásica de una carga y luego la corrección del factor de potencia, sin abrir la GUI.
+<strong>Módulos:</strong> <code>__main__.py</code>, <code>cli.py</code>, <code>cli_interactivo.py</code>, <code>core/registry.py</code>, <code>core/dispatcher.py</code>, <code>modulos/electrica/herramienta_potencia_trifasica.py</code>, <code>modulos/electrica/herramienta_correccion_fp.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Acción del usuario</th>
+<th>Punto de fricción</th>
+<th>Oportunidad de mejora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Inicio</td>
+<td>Activa el entorno e inicia el modo interactivo (<code>cli_interactivo.py</code>).</td>
+<td>Debe recordar el comando exacto.</td>
+<td>Entry point corto en <code>pyproject.toml</code> y <code>--help</code> claro.</td>
+</tr>
+<tr>
+<td>2. Exploración</td>
+<td>Lista las herramientas disponibles (<code>core/registry.py</code>).</td>
+<td>Un listado plano de muchas herramientas es difícil de recorrer.</td>
+<td>Listado agrupado por carrera con descripción de una línea.</td>
+</tr>
+<tr>
+<td>3. Cálculo</td>
+<td>Invoca la potencia trifásica con tensión, corriente y factor de potencia.</td>
+<td>Argumentos poco evidentes; errores de tipeo.</td>
+<td>Ejemplos en la ayuda de cada herramienta y errores accionables.</td>
+</tr>
+<tr>
+<td>4. Encadenado</td>
+<td>Usa el resultado en la corrección del factor de potencia.</td>
+<td>Copia y pega el valor a mano.</td>
+<td>Variable de resultado previo o uso del historial dentro del modo interactivo.</td>
+</tr>
+<tr>
+<td>5. Salida</td>
+<td>Lleva el resultado a su informe o script.</td>
+<td>Salida pensada para lectura humana, difícil de procesar.</td>
+<td>Opción de salida estructurada (JSON) reutilizando <code>io/exportador_json.py</code>.</td>
+</tr>
+<tr>
+<td>6. Cierre</td>
+<td>Sale del modo interactivo.</td>
+<td>Puede perder el contexto del cálculo.</td>
+<td>Historial persistente compartido con la GUI (<code>core/historial.py</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="journey-3-dr-ernesto-exporta-resultados-para-una-guia-de-clase">Journey 3 — Dr. Ernesto exporta resultados para una guía de clase</h3>
+<p><strong>Escenario:</strong> calcular un divisor de tensión y aplicar la Ley de Ohm en clase, y llevar los resultados a una guía para sus estudiantes.
+<strong>Módulos:</strong> <code>ui/ventana_principal.py</code>, <code>modulos/electrica/herramienta_ley_ohm.py</code>, <code>modulos/electrica/herramienta_divisor_tension.py</code>, <code>core/historial.py</code>, <code>ui/panel_historial.py</code>, <code>ui/dialogo_preview_exportacion.py</code>, <code>io/plantilla_exportacion.py</code>, <code>io/exportador_markdown.py</code>, <code>io/exportador_latex.py</code>, <code>io/exportador_json.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Acción del usuario</th>
+<th>Punto de fricción</th>
+<th>Oportunidad de mejora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Preparación</td>
+<td>Abre ChuspaCalc en el equipo del aula.</td>
+<td>Dependencias de Python ausentes en equipos compartidos.</td>
+<td>Ejecutable portable para docentes.</td>
+</tr>
+<tr>
+<td>2. Cálculo en vivo</td>
+<td>Resuelve Ley de Ohm y divisor de tensión y lo proyecta.</td>
+<td>Texto pequeño o de bajo contraste en proyector.</td>
+<td>Tamaño de fuente ajustable y modo de alto contraste.</td>
+</tr>
+<tr>
+<td>3. Selección</td>
+<td>Elige en el historial los cálculos que quiere llevar a la guía.</td>
+<td>Puede no ser claro cómo seleccionar varios cálculos a la vez.</td>
+<td>Selección múltiple y agrupación de cálculos por sesión.</td>
+</tr>
+<tr>
+<td>4. Vista previa</td>
+<td>Abre la vista previa de exportación (<code>dialogo_preview_exportacion</code>).</td>
+<td>Debe decidir formato sin saber cuál conviene a su documento.</td>
+<td>Descripción breve de cada formato (Markdown, LaTeX, JSON) y recomendación según uso.</td>
+</tr>
+<tr>
+<td>5. Exportación</td>
+<td>Exporta con la plantilla y el formato elegidos.</td>
+<td>El resultado puede no encajar con su documento (Word, LMS, hoja de cálculo).</td>
+<td>Plantillas personalizables y formatos adicionales (CSV, a partir de <code>io/csv_parser.py</code>).</td>
+</tr>
+<tr>
+<td>6. Distribución</td>
+<td>Comparte la guía con los estudiantes.</td>
+<td>Los estudiantes no saben cómo reproducir el cálculo.</td>
+<td>Incluir en la exportación la herramienta y los datos de entrada para reproducirlo.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-resumen-de-oportunidades">4. Resumen de oportunidades</h2>
+<table>
+<thead>
+<tr>
+<th>Prioridad</th>
+<th>Oportunidad</th>
+<th>Journeys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alta</td>
+<td>Ejecutable/instalador y guía de instalación simplificada</td>
+<td>1, 3</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Orientación sobre formatos de exportación y plantillas personalizables</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Procedimiento paso a paso estandarizado en todas las herramientas</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Encadenar resultados y salida estructurada en CLI/modo interactivo</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Búsqueda y favoritos en el menú; filtros en el historial</td>
+<td>1, 3</td>
+</tr>
+<tr>
+<td>Baja</td>
+<td>Modo de alto contraste y fuente ajustable</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

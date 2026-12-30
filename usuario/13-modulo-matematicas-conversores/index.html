@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 13 — Conversores de unidades - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-13-conversores-de-unidades" class="nav-link">Capítulo 13 — Conversores de unidades</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas-en-este-capitulo" class="nav-link">1. Propósito y qué aprenderás en este capítulo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-detallada-paso-a-paso" class="nav-link">2. Explicación detallada paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-limitaciones-actuales" class="nav-link">5. Limitaciones actuales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-navegacion-del-manual" class="nav-link">6. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-13-conversores-de-unidades">Capítulo 13 — Conversores de unidades</h1>
+<blockquote>
+<p><strong>Estado de este capítulo:</strong> la ventana <strong>Conversión de unidades</strong> (Carrera → Matemáticas) tiene 4 categorías: Longitud, Masa, Tiempo y Temperatura. Los conversores de <strong>presión, energía, velocidad y ángulo</strong> ya existen en el código, pero <strong>todavía no tienen ventana ni comando</strong>: se usan desde Python, en la terminal. El comando de la terminal muestra la herramienta, pero <strong>no recibe datos para convertir</strong>. Los detalles están en la sección <a href="#5-limitaciones-actuales">Limitaciones actuales</a>.</p>
+</blockquote>
+<h2 id="1-proposito-y-que-aprenderas-en-este-capitulo">1. Propósito y qué aprenderás en este capítulo</h2>
+<p>Este capítulo explica cómo pasar un valor de una unidad a otra, por ejemplo de kilómetros a metros o de grados Celsius a Kelvin. En él aprenderás a:</p>
+<ol>
+<li>Usar la ventana de Conversión de unidades.</li>
+<li>Saber qué unidades acepta cada categoría.</li>
+<li>Entender el límite del cero absoluto en temperatura.</li>
+<li>Usar desde Python los conversores que no están en la ventana.</li>
+<li>Reconocer los mensajes de error y cómo solucionarlos.</li>
+</ol>
+<p><strong>Requisitos previos</strong></p>
+<ul>
+<li>Tener ChuspaCalc instalado y funcionando (capítulo 01).</li>
+<li>Para la ventana: abrir el programa con <code>python -m chuspacalc.app</code>.</li>
+<li>Para los conversores de Python: poder abrir una terminal en la carpeta del proyecto. En los ejemplos aparece <code>python</code>; si en tu equipo usas otra ruta, escríbela en su lugar.</li>
+</ul>
+<h2 id="2-explicacion-detallada-paso-a-paso">2. Explicación detallada paso a paso</h2>
+<h3 id="21-unidades-de-la-ventana">2.1 Unidades de la ventana</h3>
+<p>La ventana tiene 4 categorías:</p>
+<table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Unidades que acepta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longitud</td>
+<td><code>m</code>, <code>km</code>, <code>cm</code>, <code>mm</code>, <code>in</code>, <code>ft</code>, <code>mi</code></td>
+</tr>
+<tr>
+<td>Masa</td>
+<td><code>kg</code>, <code>g</code>, <code>lb</code>, <code>oz</code>, <code>t</code></td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td><code>s</code>, <code>min</code>, <code>h</code>, <code>d</code></td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td><code>°C</code>, <code>°F</code>, <code>K</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-como-convertir-en-la-ventana">2.2 Cómo convertir en la ventana</h3>
+<ol>
+<li>Abre el programa con <code>python -m chuspacalc.app</code>.</li>
+<li>En el menú de arriba presiona <strong>Carrera → Matemáticas → Conversión de unidades</strong>.</li>
+<li>En <strong>Categoría</strong> elige la magnitud (Longitud, Masa, Tiempo o Temperatura).</li>
+<li>En <strong>De unidad</strong> elige la unidad en la que tienes el dato.</li>
+<li>En <strong>A unidad</strong> elige la unidad a la que quieres convertir.</li>
+<li>En <strong>Valor</strong> escribe el número. Usa punto como separador decimal (<code>2.5</code>, no <code>2,5</code>).</li>
+<li>Lee el resultado en <strong>Resultado</strong>.</li>
+</ol>
+<p>Puntos importantes:</p>
+<ul>
+<li><strong>No hay botón Calcular.</strong> El resultado aparece solo mientras escribes el valor.</li>
+<li><strong>Si cambias solo la unidad de origen (De unidad) o la de destino (A unidad), el resultado no se actualiza por sí solo.</strong> Para que se actualice, vuelve a introducir el valor en <strong>Valor</strong>.</li>
+<li>El campo <strong>Resultado</strong> es de solo lectura: no se puede escribir en él.</li>
+<li>Al cambiar de categoría, el valor se mantiene y el resultado se borra.</li>
+<li>Al abrir una categoría, <strong>De unidad</strong> queda en la primera unidad de la lista y <strong>A unidad</strong> en la segunda. En Temperatura quedan <code>°C</code> y <code>°F</code>.</li>
+<li>El resultado se redondea a 10 decimales.</li>
+</ul>
+<h3 id="221-captura-1-longitud">2.2.1 Captura 1: longitud</h3>
+<p><img alt="Ventana de Conversión de unidades con Categoría Longitud, De unidad km, A unidad m, Valor 2.5 y Resultado 2500.0" src="captura-01-longitud.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Categoría: <code>Longitud</code>.</li>
+<li>De unidad: <code>km</code>. A unidad: <code>m</code>.</li>
+<li>Valor: <code>2.5</code>.</li>
+<li>Resultado: <code>2500.0</code>.</li>
+</ul>
+<h3 id="222-captura-2-temperatura">2.2.2 Captura 2: temperatura</h3>
+<p><img alt="Ventana de Conversión de unidades con Categoría Temperatura, De unidad °C, A unidad K, Valor 25 y Resultado 298.15" src="captura-02-temperatura.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Categoría: <code>Temperatura</code>.</li>
+<li>De unidad: <code>°C</code>. A unidad: <code>K</code>.</li>
+<li>Valor: <code>25</code>.</li>
+<li>Resultado: <code>298.15</code>.</li>
+</ul>
+<h3 id="23-el-cero-absoluto">2.3 El cero absoluto</h3>
+<p>El cero absoluto es la temperatura más baja posible. No existe nada más frío. Sus valores son:</p>
+<table>
+<thead>
+<tr>
+<th>Escala</th>
+<th>Cero absoluto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kelvin (K)</td>
+<td>0 K</td>
+</tr>
+<tr>
+<td>Celsius (°C)</td>
+<td>−273.15 °C</td>
+</tr>
+<tr>
+<td>Fahrenheit (°F)</td>
+<td>−459.67 °F</td>
+</tr>
+</tbody>
+</table>
+<p>Si escribes una temperatura por debajo de ese límite, la ventana no da resultado y muestra un mensaje en rojo (captura 3).</p>
+<h3 id="231-captura-3-error-por-debajo-del-cero-absoluto">2.3.1 Captura 3: error por debajo del cero absoluto</h3>
+<p><img alt="Ventana de Conversión de unidades con Temperatura, De unidad °C, A unidad K, Valor -300 y un mensaje de error en rojo" src="captura-03-error-cero-absoluto.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Categoría: <code>Temperatura</code>. De unidad: <code>°C</code>. A unidad: <code>K</code>.</li>
+<li>Valor: <code>-300</code>.</li>
+<li>El campo <strong>Resultado</strong> vacío.</li>
+<li>Debajo, en rojo: <code>Error en la conversión: La temperatura no puede ser menor al cero absoluto: -300.0 °C</code>.</li>
+</ul>
+<h3 id="24-conversores-que-se-usan-desde-python">2.4 Conversores que se usan desde Python</h3>
+<p>Estos conversores no están en la ventana. Se usan con un comando de esta forma:</p>
+<pre><code class="language-text">python -c &quot;from RUTA import FUNCION; print(FUNCION(valor, 'unidad_origen', 'unidad_destino'))&quot;
+</code></pre>
+<p>Las rutas empiezan con <code>chuspacalc.modulos.matematicas.</code> seguida del nombre del archivo.</p>
+<table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Archivo → función</th>
+<th>Unidades que acepta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longitud</td>
+<td><code>conversor_longitud</code> → <code>convertir</code></td>
+<td><code>m</code>, <code>cm</code>, <code>mm</code>, <code>km</code>, <code>in</code>, <code>ft</code></td>
+</tr>
+<tr>
+<td>Masa</td>
+<td><code>conversor_masa</code> → <code>convertir_masa</code></td>
+<td><code>kg</code>, <code>g</code>, <code>mg</code>, <code>lb</code>, <code>oz</code>, <code>t</code>, <code>slug</code></td>
+</tr>
+<tr>
+<td>Presión</td>
+<td><code>conversor_presion</code> → <code>convertir_presion</code></td>
+<td><code>Pa</code>, <code>kPa</code>, <code>MPa</code>, <code>bar</code>, <code>mbar</code>, <code>atm</code>, <code>psi</code>, <code>mmHg</code>, <code>torr</code></td>
+</tr>
+<tr>
+<td>Energía</td>
+<td><code>conversor_energia</code> → <code>convertir_energia</code></td>
+<td><code>J</code>, <code>kJ</code>, <code>MJ</code>, <code>Wh</code>, <code>kWh</code>, <code>cal</code>, <code>kcal</code>, <code>BTU</code>, <code>eV</code></td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td><code>conversor_velocidad</code> → <code>convertir_velocidad</code></td>
+<td><code>m/s</code>, <code>km/h</code>, <code>mph</code>, <code>nudos</code>, <code>ft/s</code></td>
+</tr>
+<tr>
+<td>Ángulo</td>
+<td><code>conversor_angulo</code> → <code>convertir_angulo</code></td>
+<td><code>grados</code>, <code>radianes</code>, <code>gradianes</code></td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td><code>conversor_temperatura</code></td>
+<td>funciones <code>celsius_a_fahrenheit</code>, <code>fahrenheit_a_celsius</code>, <code>celsius_a_kelvin</code>, <code>kelvin_a_celsius</code> (solo reciben el valor, sin unidades)</td>
+</tr>
+</tbody>
+</table>
+<p>Puntos importantes:</p>
+<ul>
+<li><strong>Mayúsculas:</strong> en masa, presión, energía y velocidad escribe las unidades exactamente como están en la tabla (<code>kPa</code>, no <code>kpa</code>). En longitud y ángulo se aceptan mayúsculas y espacios.</li>
+<li><strong>Valores negativos:</strong> longitud, masa, presión, energía y velocidad <strong>no aceptan</strong> valores negativos. Ángulo sí los acepta.</li>
+<li><strong>Qué devuelve:</strong> longitud devuelve un diccionario con el valor original, la unidad original, el valor convertido y la unidad de destino. Las demás devuelven solo el número.</li>
+<li><strong>Diferencias con la ventana:</strong> la ventana tiene <code>mi</code> en longitud y acepta valores negativos en longitud y masa; los conversores de Python no. El conversor de masa tiene <code>mg</code> y <code>slug</code>, que la ventana no tiene.</li>
+</ul>
+<h3 id="25-captura-4-el-comando-de-la-terminal">2.5 Captura 4: el comando de la terminal</h3>
+<p>El comando <code>python -m chuspacalc "Conversión de unidades"</code> <strong>muestra la herramienta, pero no convierte</strong>: no recibe ningún dato (su ayuda solo tiene la opción <code>-h</code>). Por eso no hay forma de pasarle un valor ni unidades desde la terminal. Las conversiones se hacen en la ventana (sección 2.2) o desde Python (sección 2.4).</p>
+<p>Hay dos formas de ejecutarlo:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué muestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -m chuspacalc "Conversión de unidades"</code></td>
+<td>El nombre y la descripción de la herramienta.</td>
+</tr>
+<tr>
+<td><code>python -m chuspacalc --json "Conversión de unidades"</code></td>
+<td>La misma información en formato JSON.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Terminal con los comandos python -m chuspacalc &quot;Conversión de unidades&quot; y python -m chuspacalc --json &quot;Conversión de unidades&quot;, cada uno con su salida: la descripción de la herramienta y un JSON con parametros vacío y resultado null" src="captura-04-cli.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>El primer comando, <code>python -m chuspacalc "Conversión de unidades"</code>, y debajo su salida: <code>Conversión de unidades: Convierte valores entre unidades de longitud, masa, tiempo y temperatura.</code></li>
+<li>El segundo comando, <code>python -m chuspacalc --json "Conversión de unidades"</code>, y debajo su salida en JSON:</li>
+<li><code>"herramienta": "Conversi\u00f3n de unidades"</code> (el <code>\u00f3</code> es la letra ó escrita en código).</li>
+<li><code>"parametros": {}</code>, que está vacío porque el comando no recibe datos.</li>
+<li><code>"resultado": null</code>, que significa que no se calculó ninguna conversión.</li>
+</ul>
+<h3 id="26-ejemplos-cotidianos-de-ingenieria">2.6 Ejemplos cotidianos de ingeniería</h3>
+<p>Estos casos usan los mismos datos de los ejemplos del capítulo:</p>
+<ul>
+<li><strong>Longitud de un cable:</strong> si un plano indica un tendido de 2.5 km y necesitas el dato en metros, conviertes de <code>km</code> a <code>m</code> y obtienes <code>2500.0</code>.</li>
+<li><strong>Distancias en millas:</strong> si una ficha técnica da una distancia en millas, la ventana convierte <code>mi</code> a <code>m</code>. Una milla equivale a <code>1609.34</code> m.</li>
+<li><strong>Temperatura de trabajo:</strong> una temperatura ambiente de 25 °C equivale a <code>298.15</code> K. Muchas fórmulas de física y química piden la temperatura en kelvin.</li>
+<li><strong>Peso de una pieza:</strong> una pieza de 2 kg equivale a <code>4.409248840367555</code> lb (conversor de masa en Python).</li>
+<li><strong>Presión de un equipo:</strong> 1 atm equivale a <code>101.325</code> kPa (conversor de presión en Python).</li>
+<li><strong>Energía de la factura de luz:</strong> 1 kWh equivale a <code>3600.0</code> kJ (conversor de energía en Python).</li>
+<li><strong>Velocidad en carretera:</strong> 90 km/h equivalen a <code>25.0</code> m/s (conversor de velocidad en Python).</li>
+<li><strong>Ángulos en cálculos:</strong> 180 grados equivalen a <code>3.141592653589793</code> radianes (conversor de ángulo en Python).</li>
+</ul>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-kilometros-a-metros-ventana">Ejemplo 1 — Kilómetros a metros (ventana)</h3>
+<p><strong>Datos de entrada:</strong> 2.5 km.</p>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Abre el programa con <code>python -m chuspacalc.app</code>.</li>
+<li>Presiona <strong>Carrera → Matemáticas → Conversión de unidades</strong>.</li>
+<li>En <strong>Categoría</strong> deja <code>Longitud</code>.</li>
+<li>En <strong>De unidad</strong> elige <code>km</code> y en <strong>A unidad</strong> elige <code>m</code>.</li>
+<li>En <strong>Valor</strong> escribe <code>2.5</code>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong> <code>2500.0</code> (captura 1).</p>
+<h3 id="ejemplo-2-celsius-a-kelvin-ventana">Ejemplo 2 — Celsius a Kelvin (ventana)</h3>
+<p><strong>Datos de entrada:</strong> 25 °C.</p>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>En <strong>Categoría</strong> elige <code>Temperatura</code>.</li>
+<li>Deja <strong>De unidad</strong> en <code>°C</code>.</li>
+<li>En <strong>A unidad</strong> elige <code>K</code>.</li>
+<li>En <strong>Valor</strong> escribe <code>25</code>.</li>
+</ol>
+<p><strong>Resultado exacto:</strong> <code>298.15</code> (captura 2).</p>
+<h3 id="ejemplo-3-los-conversores-de-python">Ejemplo 3 — Los conversores de Python</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Conversión</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masa</td>
+<td>2 kg a lb</td>
+</tr>
+<tr>
+<td>Presión</td>
+<td>1 atm a kPa</td>
+</tr>
+<tr>
+<td>Energía</td>
+<td>1 kWh a kJ</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>90 km/h a m/s</td>
+</tr>
+<tr>
+<td>Ángulo</td>
+<td>180 grados a radianes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Abre una terminal en la carpeta del proyecto.</li>
+<li>Pega este comando y presiona Enter:</li>
+</ol>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.matematicas.conversor_masa import convertir_masa as M; from chuspacalc.modulos.matematicas.conversor_presion import convertir_presion as P; from chuspacalc.modulos.matematicas.conversor_energia import convertir_energia as E; from chuspacalc.modulos.matematicas.conversor_velocidad import convertir_velocidad as V; from chuspacalc.modulos.matematicas.conversor_angulo import convertir_angulo as A; print(M(2,'kg','lb')); print(P(1,'atm','kPa')); print(E(1,'kWh','kJ')); print(V(90,'km/h','m/s')); print(A(180,'grados','radianes'))&quot;
+</code></pre>
+<ol>
+<li>Lee las cinco líneas que aparecen.</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<table>
+<thead>
+<tr>
+<th>Conversión</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 kg a lb</td>
+<td><code>4.409248840367555</code></td>
+</tr>
+<tr>
+<td>1 atm a kPa</td>
+<td><code>101.325</code></td>
+</tr>
+<tr>
+<td>1 kWh a kJ</td>
+<td><code>3600.0</code></td>
+</tr>
+<tr>
+<td>90 km/h a m/s</td>
+<td><code>25.0</code></td>
+</tr>
+<tr>
+<td>180 grados a radianes</td>
+<td><code>3.141592653589793</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<p><strong>En la ventana</strong></p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué haces</th>
+<th>Mensaje que sale</th>
+<th>Cómo solucionarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperatura bajo el cero absoluto</td>
+<td>Temperatura, °C a K, valor <code>-300</code></td>
+<td><code>Error en la conversión: La temperatura no puede ser menor al cero absoluto: -300.0 °C</code></td>
+<td>Escribe una temperatura igual o mayor que −273.15 °C, −459.67 °F o 0 K.</td>
+</tr>
+<tr>
+<td>Texto en vez de número en Valor</td>
+<td>Escribir <code>abc</code> en <strong>Valor</strong></td>
+<td><code>Error: ingrese un valor numérico válido.</code></td>
+<td>Escribe solo números, con punto decimal.</td>
+</tr>
+<tr>
+<td>El resultado no cambia al elegir otra unidad</td>
+<td>Cambiar solo <strong>De unidad</strong> o <strong>A unidad</strong> sin tocar <strong>Valor</strong></td>
+<td>No sale ningún mensaje: el resultado se queda con la conversión anterior.</td>
+<td>Vuelve a introducir el valor en <strong>Valor</strong> para que el resultado se actualice.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>En los conversores de Python</strong></p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué haces</th>
+<th>Mensaje que sale</th>
+<th>Cómo solucionarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longitud negativa</td>
+<td><code>convertir(-1, 'm', 'km')</code></td>
+<td><code>ErrorValidacion</code>: La longitud no puede ser negativa (valor recibido: -1)</td>
+<td>Escribe un valor de 0 o más.</td>
+</tr>
+<tr>
+<td>Unidad que no existe en longitud</td>
+<td><code>convertir(1, 'm', 'xx')</code></td>
+<td><code>ErrorValidacion</code>: Unidad destino no reconocida: xx</td>
+<td>Usa una unidad de la tabla 2.4.</td>
+</tr>
+<tr>
+<td>Celsius bajo el cero absoluto</td>
+<td><code>celsius_a_kelvin(-300)</code></td>
+<td><code>ErrorValidacion</code>: La temperatura -300.0°C está por debajo del cero absoluto (-273.15°C)</td>
+<td>Escribe una temperatura de −273.15 °C o más.</td>
+</tr>
+<tr>
+<td>Kelvin negativo</td>
+<td><code>kelvin_a_celsius(-1)</code></td>
+<td><code>ErrorValidacion</code>: La temperatura -1.0K no puede ser negativa (cero absoluto es 0K)</td>
+<td>Escribe un valor de 0 K o más.</td>
+</tr>
+<tr>
+<td>Unidad que no existe en masa</td>
+<td><code>convertir_masa(1, 'kg', 'xx')</code></td>
+<td><code>ErrorValidacion</code>: Unidad desconocida: xx. Unidades válidas: ['kg', 'g', 'mg', 'lb', 'oz', 't', 'slug']</td>
+<td>Usa una de las unidades que muestra el mensaje.</td>
+</tr>
+<tr>
+<td>Presión negativa</td>
+<td><code>convertir_presion(-1, 'Pa', 'atm')</code></td>
+<td><code>ErrorValidacion</code>: El valor debe ser mayor o igual a 0</td>
+<td>Escribe un valor de 0 o más.</td>
+</tr>
+<tr>
+<td>Unidad que no existe en energía</td>
+<td><code>convertir_energia(1, 'J', 'xx')</code></td>
+<td><code>ErrorValidacion</code>: Unidad de destino desconocida: xx</td>
+<td>Usa una unidad de la tabla 2.4, con las mayúsculas exactas.</td>
+</tr>
+<tr>
+<td>Velocidad negativa</td>
+<td><code>convertir_velocidad(-5, 'm/s', 'km/h')</code></td>
+<td><code>ErrorValidacion</code>: La velocidad no puede ser negativa</td>
+<td>Escribe un valor de 0 o más.</td>
+</tr>
+<tr>
+<td>Unidad que no existe en ángulo</td>
+<td><code>convertir_angulo(1, 'grados', 'xx')</code></td>
+<td><code>ErrorValidacion</code>: Unidad de destino inválida: xx</td>
+<td>Usa <code>grados</code>, <code>radianes</code> o <code>gradianes</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Usa punto como separador decimal.</li>
+<li>Revisa que <strong>De unidad</strong> y <strong>A unidad</strong> sean las que quieres. Si las dos son iguales, el resultado es el mismo valor.</li>
+<li>Si cambias una unidad, vuelve a escribir el valor para actualizar el resultado.</li>
+<li>En los conversores de Python, escribe las unidades entre comillas y con las mayúsculas exactas de la tabla.</li>
+<li>Si ves <code>ModuleNotFoundError</code>, estás usando un Python que no tiene ChuspaCalc instalado: usa el mismo Python con el que abres el programa.</li>
+</ul>
+<h2 id="5-limitaciones-actuales">5. Limitaciones actuales</h2>
+<ol>
+<li><strong>La ventana solo tiene 4 categorías:</strong> Longitud, Masa, Tiempo y Temperatura. Presión, energía, velocidad y ángulo no aparecen en la ventana.</li>
+<li><strong>El comando de la terminal no convierte.</strong> <code>python -m chuspacalc "Conversión de unidades"</code> muestra el nombre y la descripción de la herramienta, y con <code>--json</code> muestra un JSON con <code>"parametros": {}</code> y <code>"resultado": null</code>. No recibe valores ni unidades (su ayuda solo tiene <code>-h</code>). Por eso las conversiones se hacen en la ventana, y los conversores de presión, energía, velocidad y ángulo se usan desde Python.</li>
+<li><strong>En la ventana, el resultado no se actualiza al cambiar solo una unidad.</strong> Hay que volver a introducir el valor.</li>
+<li><strong>La ventana y los conversores de Python tienen reglas distintas.</strong> Por ejemplo, la ventana tiene <code>mi</code> y acepta valores negativos en longitud y masa, y los conversores de Python no.</li>
+<li><strong>Hay un conversor de longitud extendido</strong> (<code>conversor_longitud_extendido.py</code>) con cuatro unidades más: <code>ua</code>, <code>al</code>, <code>mn</code> y <code>pc</code>. No se usa en la ventana y no se explica en este capítulo.</li>
+</ol>
+<h2 id="6-navegacion-del-manual">6. Navegación del manual</h2>
+<ul>
+<li><a href="../">Índice del manual</a></li>
+<li><a href="../12-modulo-geometria/README.md">Capítulo anterior: 12 — Módulo de Geometría</a></li>
+<li><a href="../14-modulo-matematicas-avanzadas/README.md">Capítulo siguiente: 14 — Módulo de Matemáticas avanzadas</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

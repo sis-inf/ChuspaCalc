@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 16 — Módulos de Física, Mecánica y Topografía - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-16-modulos-de-fisica-mecanica-y-topografia" class="nav-link">Capítulo 16 — Módulos de Física, Mecánica y Topografía</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas-en-este-capitulo" class="nav-link">1. Propósito y qué aprenderás en este capítulo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-detallada-paso-a-paso" class="nav-link">2. Explicación detallada paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-limitaciones-actuales" class="nav-link">5. Limitaciones actuales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-navegacion-del-manual" class="nav-link">6. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-16-modulos-de-fisica-mecanica-y-topografia">Capítulo 16 — Módulos de Física, Mecánica y Topografía</h1>
+<blockquote>
+<p><strong>Estado de este capítulo:</strong> las fórmulas de <strong>Física</strong> (8), la de <strong>Densidad</strong> (Mecánica) y la de <strong>Desnivel</strong> (Topografía) ya existen en el código de ChuspaCalc, pero <strong>todavía no aparecen en la ventana principal ni en el comando <code>listar</code></strong>. Por eso este capítulo las usa desde <strong>Python</strong>, en la terminal, y las capturas son de esa terminal. Los detalles están en la sección <a href="#5-limitaciones-actuales">Limitaciones actuales</a>.</p>
+</blockquote>
+<h2 id="1-proposito-y-que-aprenderas-en-este-capitulo">1. Propósito y qué aprenderás en este capítulo</h2>
+<p>Este capítulo explica diez cálculos sencillos de física, mecánica y topografía. En él aprenderás a:</p>
+<ol>
+<li>Saber qué calcula cada fórmula, qué datos necesita y en qué unidades del Sistema Internacional (SI) se escriben.</li>
+<li>Llamar a cada cálculo desde Python.</li>
+<li>Leer el resultado y reconocer los mensajes de error y cómo solucionarlos.</li>
+</ol>
+<p><strong>Requisitos previos</strong></p>
+<ul>
+<li>Tener ChuspaCalc instalado y funcionando (capítulo 01).</li>
+<li>Poder abrir una terminal en la carpeta del proyecto.</li>
+<li>Usar el Python donde está instalado ChuspaCalc. En los ejemplos aparece como <code>python</code>; si en tu equipo usas otra ruta, escríbela en su lugar.</li>
+</ul>
+<h2 id="2-explicacion-detallada-paso-a-paso">2. Explicación detallada paso a paso</h2>
+<h3 id="21-como-se-usa-cualquier-calculo">2.1 Cómo se usa cualquier cálculo</h3>
+<p>Cada cálculo es una función que recibe números y devuelve un número. Se usa con un comando de esta forma:</p>
+<pre><code class="language-text">python -c &quot;from RUTA import FUNCION; print(FUNCION(dato1, dato2))&quot;
+</code></pre>
+<ul>
+<li>Usa el punto como separador decimal (<code>9.8</code>, no <code>9,8</code>).</li>
+<li>Los datos deben ser números, no texto entre comillas.</li>
+<li>Los datos van en el orden de las tablas de abajo.</li>
+<li>El programa <strong>no convierte unidades</strong> ni las revisa: tú escribes los datos ya en las unidades indicadas y el resultado sale en la unidad de salida de la tabla.</li>
+</ul>
+<h3 id="22-las-8-formulas-de-fisica">2.2 Las 8 fórmulas de Física</h3>
+<p>Las rutas empiezan con <code>chuspacalc.modulos.fisica.</code> seguida del nombre del archivo.</p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Archivo → función</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dilatación lineal</td>
+<td><code>dilatacion_lineal</code> → <code>calcular_dilatacion_lineal</code></td>
+<td>longitud inicial × coeficiente × cambio de temperatura</td>
+</tr>
+<tr>
+<td>Energía cinética</td>
+<td><code>energia_cinetica</code> → <code>calcular_energia_cinetica</code></td>
+<td>(masa × velocidad²) / 2</td>
+</tr>
+<tr>
+<td>Fuerza elástica</td>
+<td><code>fuerza_elastica</code> → <code>calcular_fuerza_elastica</code></td>
+<td>−constante × deformación</td>
+</tr>
+<tr>
+<td>Fuerza peso</td>
+<td><code>fuerza_peso</code> → <code>calcular_fuerza_peso</code></td>
+<td>masa × gravedad</td>
+</tr>
+<tr>
+<td>Presión hidrostática</td>
+<td><code>presion_hidrostatica</code> → <code>calcular_presion_hidrostatica</code></td>
+<td>densidad × gravedad × profundidad</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td><code>torque</code> → <code>calcular_torque</code></td>
+<td>fuerza × distancia × seno(ángulo)</td>
+</tr>
+<tr>
+<td>Trabajo mecánico</td>
+<td><code>trabajo_mecanico</code> → <code>calcular_trabajo_mecanico</code></td>
+<td>fuerza × desplazamiento × coseno(ángulo)</td>
+</tr>
+<tr>
+<td>Velocidad media</td>
+<td><code>velocidad_media</code> → <code>calcular_velocidad_media</code></td>
+<td>desplazamiento / tiempo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unidades de entrada y de salida (SI)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos de entrada, en orden</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dilatación lineal</td>
+<td>longitud inicial (m), coeficiente de dilatación (1/°C), cambio de temperatura (°C)</td>
+<td>variación de longitud (m)</td>
+</tr>
+<tr>
+<td>Energía cinética</td>
+<td>masa (kg), velocidad (m/s)</td>
+<td>energía (J)</td>
+</tr>
+<tr>
+<td>Fuerza elástica</td>
+<td>constante del resorte (N/m), deformación (m)</td>
+<td>fuerza (N)</td>
+</tr>
+<tr>
+<td>Fuerza peso</td>
+<td>masa (kg), gravedad (m/s²)</td>
+<td>fuerza (N)</td>
+</tr>
+<tr>
+<td>Presión hidrostática</td>
+<td>densidad (kg/m³), gravedad (m/s²), profundidad (m)</td>
+<td>presión (Pa)</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td>fuerza (N), distancia (m), ángulo (grados)</td>
+<td>torque (N·m)</td>
+</tr>
+<tr>
+<td>Trabajo mecánico</td>
+<td>fuerza (N), desplazamiento (m), ángulo (grados)</td>
+<td>trabajo (J)</td>
+</tr>
+<tr>
+<td>Velocidad media</td>
+<td>desplazamiento (m), tiempo (s)</td>
+<td>velocidad (m/s)</td>
+</tr>
+</tbody>
+</table>
+<p>Puntos importantes:</p>
+<ul>
+<li><strong>Los ángulos van en grados</strong>, aunque el SI use radianes. Se comprobó con el torque: fuerza 10, distancia 2 y ángulo 90 dan <code>20.0</code>.</li>
+<li><strong>La fuerza elástica sale negativa a propósito:</strong> indica que la fuerza del resorte se opone a la deformación.</li>
+<li>Los valores deben ser finitos. Cada cálculo rechaza además algunos valores, como se ve en la sección 4.</li>
+</ul>
+<h3 id="23-densidad-mecanica">2.3 Densidad (Mecánica)</h3>
+<ul>
+<li>Se importa con <code>from chuspacalc.modulos.mecanica.densidad import calcular_densidad</code>.</li>
+<li>Fórmula: <strong>masa / volumen</strong>.</li>
+<li><strong>Entrada:</strong> masa (kg) y volumen (m³), en ese orden. <strong>Salida:</strong> densidad (kg/m³).</li>
+<li>La masa puede ser 0, pero no negativa. El volumen debe ser mayor que 0.</li>
+</ul>
+<h3 id="24-desnivel-topografia">2.4 Desnivel (Topografía)</h3>
+<ul>
+<li>Se importa con <code>from chuspacalc.modulos.topografia.desnivel import calcular_desnivel</code>.</li>
+<li>Fórmula: <strong>cota final − cota inicial</strong>. Se escribe primero la cota inicial.</li>
+<li><strong>Entrada:</strong> cota inicial (m) y cota final (m). <strong>Salida:</strong> desnivel (m).</li>
+<li>El resultado es positivo si subes y <strong>negativo si bajas</strong>.</li>
+</ul>
+<h3 id="25-captura-1-tres-calculos-de-fisica">2.5 Captura 1: tres cálculos de física</h3>
+<p><img alt="Terminal con el comando que calcula fuerza peso, torque y energía cinética, y debajo tres resultados: 98.0, 20.0 y 45.0" src="captura-01-fisica.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>La terminal con el comando que importa tres funciones de Física y las ejecuta.</li>
+<li>Debajo, tres líneas de resultado:</li>
+<li><code>Fuerza peso: 98.0</code></li>
+<li><code>Torque: 20.0</code></li>
+<li><code>Energia cinetica: 45.0</code></li>
+</ul>
+<h3 id="26-captura-2-densidad-y-desnivel">2.6 Captura 2: densidad y desnivel</h3>
+<p><img alt="Terminal con el comando que calcula densidad y desnivel, y debajo dos resultados: 250.0 y -50" src="captura-02-densidad-desnivel.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>La terminal con el comando que importa Densidad y Desnivel y las ejecuta.</li>
+<li>Debajo, dos líneas de resultado:</li>
+<li><code>Densidad: 250.0</code></li>
+<li><code>Desnivel: -50</code></li>
+</ul>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-peso-torque-y-energia-cinetica">Ejemplo 1 — Peso, torque y energía cinética</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuerza peso</td>
+<td>masa = 10 kg, gravedad = 9.8 m/s²</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td>fuerza = 10 N, distancia = 2 m, ángulo = 90°</td>
+</tr>
+<tr>
+<td>Energía cinética</td>
+<td>masa = 10 kg, velocidad = 3 m/s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Abre una terminal en la carpeta del proyecto.</li>
+<li>Pega este comando y presiona Enter:</li>
+</ol>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.fisica.fuerza_peso import calcular_fuerza_peso as p; from chuspacalc.modulos.fisica.torque import calcular_torque as t; from chuspacalc.modulos.fisica.energia_cinetica import calcular_energia_cinetica as e; print('Fuerza peso:', p(10, 9.8)); print('Torque:', t(10, 2, 90)); print('Energia cinetica:', e(10, 3))&quot;
+</code></pre>
+<ol>
+<li>Lee las tres líneas que aparecen (captura 1).</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuerza peso</td>
+<td><code>98.0</code> N</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td><code>20.0</code> N·m</td>
+</tr>
+<tr>
+<td>Energía cinética</td>
+<td><code>45.0</code> J</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplo-2-densidad-de-un-cuerpo-y-desnivel-entre-dos-puntos">Ejemplo 2 — Densidad de un cuerpo y desnivel entre dos puntos</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Densidad</td>
+<td>masa = 500 kg, volumen = 2 m³</td>
+</tr>
+<tr>
+<td>Desnivel</td>
+<td>cota inicial = 2500 m, cota final = 2450 m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Pega este comando y presiona Enter:</li>
+</ol>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.mecanica.densidad import calcular_densidad as d; from chuspacalc.modulos.topografia.desnivel import calcular_desnivel as h; print('Densidad:', d(500, 2)); print('Desnivel:', h(2500, 2450))&quot;
+</code></pre>
+<ol>
+<li>Lee las dos líneas que aparecen (captura 2).</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Densidad</td>
+<td><code>250.0</code> kg/m³</td>
+</tr>
+<tr>
+<td>Desnivel</td>
+<td><code>-50</code> m (el segundo punto está 50 m más abajo)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplo-3-las-otras-cinco-formulas-de-fisica">Ejemplo 3 — Las otras cinco fórmulas de Física</h3>
+<p>En este ejemplo se calculan, una por una, las cinco fórmulas de Física que no aparecen en los ejemplos 1 y 2: dilatación lineal, fuerza elástica, presión hidrostática, trabajo mecánico y velocidad media.</p>
+<p><strong>3a. Dilatación lineal de una barra</strong></p>
+<ul>
+<li>
+<p><strong>Datos:</strong> longitud inicial = 2 m, coeficiente = 0.000012 1/°C, cambio de temperatura = 50 °C.</p>
+</li>
+<li>
+<p>Pega este comando y presiona Enter:</p>
+</li>
+</ul>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.fisica.dilatacion_lineal import calcular_dilatacion_lineal; print(calcular_dilatacion_lineal(2, 0.000012, 50))&quot;
+</code></pre>
+<ol>
+<li>
+<p>Lee la línea que aparece.</p>
+</li>
+<li>
+<p><strong>Resultado exacto:</strong> <code>0.0012000000000000001</code> m. El valor real es 0.0012 m (1.2 mm); los decimales de más son un redondeo normal del computador.</p>
+</li>
+</ol>
+<p><strong>3b. Fuerza de un resorte</strong></p>
+<ul>
+<li>
+<p><strong>Datos:</strong> constante del resorte = 200 N/m, deformación = 0.1 m.</p>
+</li>
+<li>
+<p>Pega este comando y presiona Enter:</p>
+</li>
+</ul>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.fisica.fuerza_elastica import calcular_fuerza_elastica; print(calcular_fuerza_elastica(200, 0.1))&quot;
+</code></pre>
+<ol>
+<li>
+<p>Lee la línea que aparece.</p>
+</li>
+<li>
+<p><strong>Resultado exacto:</strong> <code>-20.0</code> N. El signo negativo indica que la fuerza se opone a la deformación.</p>
+</li>
+</ol>
+<p><strong>3c. Presión a cierta profundidad</strong></p>
+<ul>
+<li>
+<p><strong>Datos:</strong> densidad = 1000 kg/m³, gravedad = 9.8 m/s², profundidad = 5 m.</p>
+</li>
+<li>
+<p>Pega este comando y presiona Enter:</p>
+</li>
+</ul>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.fisica.presion_hidrostatica import calcular_presion_hidrostatica; print(calcular_presion_hidrostatica(1000, 9.8, 5))&quot;
+</code></pre>
+<ol>
+<li>
+<p>Lee la línea que aparece.</p>
+</li>
+<li>
+<p><strong>Resultado exacto:</strong> <code>49000.0</code> Pa.</p>
+</li>
+</ol>
+<p><strong>3d. Trabajo de una fuerza inclinada</strong></p>
+<ul>
+<li>
+<p><strong>Datos:</strong> fuerza = 10 N, desplazamiento = 5 m, ángulo = 60° (en grados).</p>
+</li>
+<li>
+<p>Pega este comando y presiona Enter:</p>
+</li>
+</ul>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.fisica.trabajo_mecanico import calcular_trabajo_mecanico; print(calcular_trabajo_mecanico(10, 5, 60))&quot;
+</code></pre>
+<ol>
+<li>
+<p>Lee la línea que aparece.</p>
+</li>
+<li>
+<p><strong>Resultado exacto:</strong> <code>25.000000000000007</code> J. El valor real es 25 J; los decimales de más son un redondeo normal del computador.</p>
+</li>
+</ol>
+<p><strong>3e. Velocidad media</strong></p>
+<ul>
+<li>
+<p><strong>Datos:</strong> desplazamiento = 100 m, tiempo = 20 s.</p>
+</li>
+<li>
+<p>Pega este comando y presiona Enter:</p>
+</li>
+</ul>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.fisica.velocidad_media import calcular_velocidad_media; print(calcular_velocidad_media(100, 20))&quot;
+</code></pre>
+<ol>
+<li>
+<p>Lee la línea que aparece.</p>
+</li>
+<li>
+<p><strong>Resultado exacto:</strong> <code>5.0</code> m/s.</p>
+</li>
+</ol>
+<p><strong>Resumen del Ejemplo 3</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos</th>
+<th>Resultado exacto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dilatación lineal</td>
+<td>2 m, 0.000012 1/°C, 50 °C</td>
+<td><code>0.0012000000000000001</code> m</td>
+</tr>
+<tr>
+<td>Fuerza elástica</td>
+<td>200 N/m, 0.1 m</td>
+<td><code>-20.0</code> N</td>
+</tr>
+<tr>
+<td>Presión hidrostática</td>
+<td>1000 kg/m³, 9.8 m/s², 5 m</td>
+<td><code>49000.0</code> Pa</td>
+</tr>
+<tr>
+<td>Trabajo mecánico</td>
+<td>10 N, 5 m, 60°</td>
+<td><code>25.000000000000007</code> J</td>
+</tr>
+<tr>
+<td>Velocidad media</td>
+<td>100 m, 20 s</td>
+<td><code>5.0</code> m/s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<p>Si algún dato no es válido, Python muestra el nombre del error y un mensaje. Estos son los casos probados:</p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué haces</th>
+<th>Mensaje que sale</th>
+<th>Cómo solucionarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masa igual a 0 en Fuerza peso</td>
+<td><code>calcular_fuerza_peso(0, 9.8)</code></td>
+<td><code>ValueError</code>: La masa y la gravedad deben ser positivas.</td>
+<td>Escribe una masa y una gravedad mayores que 0, por ejemplo <code>calcular_fuerza_peso(10, 9.8)</code>.</td>
+</tr>
+<tr>
+<td>Escribir un dato como texto</td>
+<td><code>calcular_fuerza_peso('10', 9.8)</code></td>
+<td><code>TypeError</code>: La masa y la gravedad deben ser numéricas.</td>
+<td>Quita las comillas: escribe <code>10</code>, no <code>'10'</code>.</td>
+</tr>
+<tr>
+<td>Tiempo igual a 0 en Velocidad media</td>
+<td><code>calcular_velocidad_media(100, 0)</code></td>
+<td><code>ValueError</code>: El tiempo debe ser positivo.</td>
+<td>Escribe un tiempo mayor que 0 segundos, por ejemplo <code>calcular_velocidad_media(100, 20)</code>.</td>
+</tr>
+<tr>
+<td>Volumen igual a 0 en Densidad</td>
+<td><code>calcular_densidad(500, 0)</code></td>
+<td><code>ErrorValidacion</code>: El volumen debe ser positivo.</td>
+<td>Escribe un volumen mayor que 0 m³, por ejemplo <code>calcular_densidad(500, 2)</code>.</td>
+</tr>
+<tr>
+<td>Profundidad negativa en Presión hidrostática</td>
+<td><code>calcular_presion_hidrostatica(1000, 9.8, -5)</code></td>
+<td><code>ErrorValidacion</code>: El valor de 'profundidad' no puede ser menor que 0 (valor recibido: -5.0).</td>
+<td>Escribe la profundidad como un número positivo (o 0), por ejemplo <code>calcular_presion_hidrostatica(1000, 9.8, 5)</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Escribe los datos con punto decimal y sin comillas.</li>
+<li>Usa siempre las unidades SI indicadas en la sección 2 en todos los datos de un cálculo.</li>
+<li>Los ángulos se escriben en <strong>grados</strong>, no en radianes.</li>
+<li>No todos los cálculos aceptan el 0: Fuerza peso exige valores mayores que 0, mientras que Presión hidrostática y Densidad (masa) sí aceptan 0.</li>
+<li>Si ves <code>ModuleNotFoundError</code>, estás usando un Python que no tiene ChuspaCalc instalado: usa el mismo Python con el que abres el programa.</li>
+</ul>
+<h2 id="5-limitaciones-actuales">5. Limitaciones actuales</h2>
+<ol>
+<li><strong>No hay menú ni ventana para estas herramientas.</strong> El comando <code>python -m chuspacalc listar</code> solo muestra las carreras Ingeniería Civil, Ingeniería Eléctrica, Geometría, Matemáticas e Ingeniería de Sistemas e Informática. No aparecen Física, Mecánica ni Topografía.</li>
+<li><strong>El comando de la terminal no ejecuta herramientas.</strong> Por ejemplo, <code>python -m chuspacalc "Ley de Ohm"</code> responde: «La herramienta 'Ley de Ohm' aún está en construcción y no está disponible.». Por eso estos cálculos se usan desde Python, como en los ejemplos.</li>
+<li><strong>Las capturas son de la terminal</strong>, porque no existe una ventana para estas herramientas.</li>
+</ol>
+<h2 id="6-navegacion-del-manual">6. Navegación del manual</h2>
+<ul>
+<li><a href="../">Índice del manual</a></li>
+<li><a href="../15-modulo-sistemas/">Capítulo anterior: 15 — Módulo de Sistemas</a></li>
+<li><a href="../17-modulos-quimica-estadistica-io/">Capítulo siguiente: 17 — Módulos de Química, Estadística e I/O</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

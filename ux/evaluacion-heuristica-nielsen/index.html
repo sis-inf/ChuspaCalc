@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Evaluación heurística de Nielsen de la interfaz de ChuspaCalc - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#evaluacion-heuristica-de-nielsen-de-la-interfaz-de-chuspacalc" class="nav-link">Evaluación heurística de Nielsen de la interfaz de ChuspaCalc</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-alcance-y-metodo" class="nav-link">1. Alcance y método</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-resumen-ejecutivo" class="nav-link">2. Resumen ejecutivo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-evaluacion-por-heuristica" class="nav-link">3. Evaluación por heurística</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-proximos-pasos-sugeridos" class="nav-link">4. Próximos pasos sugeridos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="evaluacion-heuristica-de-nielsen-de-la-interfaz-de-chuspacalc">Evaluación heurística de Nielsen de la interfaz de ChuspaCalc</h1>
+<blockquote>
+<p><strong>Issue:</strong> #2412 · <strong>Alcance:</strong> <code>src/chuspacalc/ui/</code></p>
+</blockquote>
+<h2 id="1-alcance-y-metodo">1. Alcance y método</h2>
+<p><strong>Pantallas evaluadas</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ventana_principal.py</code></td>
+<td>Ventana principal: menús, área central, barra de estado y atajos</td>
+</tr>
+<tr>
+<td><code>widget_herramienta.py</code></td>
+<td>Clase base de todas las herramientas: encabezado, área de contenido y botón "Copiar resultado"</td>
+</tr>
+<tr>
+<td><code>panel_historial.py</code></td>
+<td>Lista del historial de cálculos con edición de notas</td>
+</tr>
+<tr>
+<td><code>dialogo_comparar_historial.py</code></td>
+<td>Comparación lado a lado de dos entradas del historial</td>
+</tr>
+<tr>
+<td><code>dialogo_preview_exportacion.py</code></td>
+<td>Vista previa antes de confirmar una exportación</td>
+</tr>
+</tbody>
+</table>
+<p>Como archivo de apoyo se revisó <code>mensajes.py</code>, que centraliza los mensajes de error que usan todas las pantallas anteriores.</p>
+<p><strong>Método.</strong> Inspección del código fuente: se evaluó lo que cada pantalla construye, muestra y permite hacer. No se ejecutó la aplicación con usuarios, y las severidades son una estimación de una sola persona evaluadora. Nielsen recomienda de 3 a 5 evaluadores, por lo que conviene contrastar este informe antes de rediseñar.</p>
+<p><strong>Limitaciones</strong></p>
+<ul>
+<li><code>panel_historial.py</code> está incompleto: contiene el comentario <code># ... resto del código previo ...</code> y no define <code>__init__</code>, la lista ni los botones. Solo se evaluó lo que existe en el archivo.</li>
+<li>Los menús <strong>Carrera</strong> y <strong>Herramientas</strong> se llenan en otro módulo, fuera del alcance de esta evaluación.</li>
+<li>Para saber si las pantallas se pueden abrir desde la aplicación se buscaron sus clases en <code>src/</code> y <code>tests/</code>.</li>
+</ul>
+<p><strong>Escala de severidad (Nielsen)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>No es un problema de usabilidad</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Cosmético: solo corregir si sobra tiempo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Menor: baja prioridad</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mayor: importante corregir, prioridad alta</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Catastrófico: imprescindible corregir antes de lanzar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-resumen-ejecutivo">2. Resumen ejecutivo</h2>
+<p>Se identificaron <strong>32 hallazgos</strong> en las 10 heurísticas: 1 de severidad 4, 4 de severidad 3 y el resto de severidad 1 o 2. La interfaz base es coherente y tiene buenas prácticas (encabezado uniforme, errores con sugerencias, vista previa antes de exportar). Los problemas principales son de <strong>descubribilidad</strong> y de <strong>retroalimentación</strong>.</p>
+<p><strong>Los 5 ajustes de mayor impacto UX</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ajuste</th>
+<th>Hallazgo</th>
+<th>Severidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dar un punto de entrada visible al historial, a la comparación y a la exportación desde la ventana principal</td>
+<td>6.1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Confirmar al usuario cuando copia un resultado y avisar cuando no hay nada que copiar</td>
+<td>1.1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Evitar que se pierdan los datos ingresados al cambiar de herramienta</td>
+<td>3.1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hacer visible en el historial la nota editada y confirmar que se guardó</td>
+<td>1.2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ampliar el menú Ayuda con guía rápida, atajos y ayuda contextual</td>
+<td>10.1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resumen por heurística</strong></p>
+<table>
+<thead>
+<tr>
+<th>Heurística</th>
+<th>Hallazgos</th>
+<th>Severidad máxima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1. Visibilidad del estado del sistema</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>H2. Coincidencia entre el sistema y el mundo real</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>H3. Control y libertad del usuario</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>H4. Consistencia y estándares</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>H5. Prevención de errores</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>H6. Reconocer en lugar de recordar</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>H7. Flexibilidad y eficiencia de uso</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>H8. Diseño estético y minimalista</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>H9. Ayudar a reconocer, diagnosticar y recuperarse de errores</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>H10. Ayuda y documentación</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-evaluacion-por-heuristica">3. Evaluación por heurística</h2>
+<h3 id="h1-visibilidad-del-estado-del-sistema">H1. Visibilidad del estado del sistema</h3>
+<p><strong>Aciertos:</strong> la barra de estado muestra "Lista para usar" y existe <code>mostrar_mensaje_estado</code> con tiempo de expiración (<code>ventana_principal.py</code>). Además, <code>ejecutar_con_progreso_ui</code> muestra un indicador si el cálculo tarda más de 0,5 s (<code>widget_herramienta.py</code>).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><code>widget_herramienta.py</code> · <code>copiar_al_portapapeles</code>, botón "Copiar resultado"</td>
+<td>Al copiar no hay ninguna confirmación. Si no hay resultado, el botón no hace nada y no explica por qué.</td>
+<td>3</td>
+<td>Cambiar el texto del botón a "Copiado" durante 2 s. Deshabilitar el botón hasta que exista un resultado, o mostrar "Aún no hay resultado para copiar".</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><code>panel_historial.py</code> · <code>_refrescar_lista</code></td>
+<td>Cada ítem se muestra como <code>herramienta - timestamp</code>. La nota editada no aparece en el texto, así que tras "Anotar entrada" no hay ningún cambio visible.</td>
+<td>3</td>
+<td>Incluir la nota (o una marca visual de que existe) en el ítem y mostrar "Nota guardada" en la barra de estado.</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><code>panel_historial.py</code> · <code>_editar_nota_seleccionada</code></td>
+<td>Si hay 0 o más de 1 ítem seleccionado, no ocurre nada y no se explica.</td>
+<td>2</td>
+<td>Deshabilitar la acción hasta que haya exactamente una selección, con tooltip "Seleccione una sola entrada".</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td><code>widget_herramienta.py</code> · <code>ejecutar_con_progreso_ui</code></td>
+<td>La espera usa <code>hilo.join()</code> en el hilo de la interfaz, lo que puede congelar la ventana. El indicador solo ayuda si <code>progress.py</code> se muestra sin depender del bucle de eventos (por verificar).</td>
+<td>2</td>
+<td>Ejecutar la tarea en <code>QThread</code> o <code>QRunnable</code> y reportar el progreso mediante señales.</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td><code>ventana_principal.py</code> · <code>setWindowTitle</code></td>
+<td>El título es siempre "ChuspaCalc"; no indica qué herramienta está activa.</td>
+<td>1</td>
+<td>Mostrar "Nombre de la herramienta - ChuspaCalc" al cambiar de herramienta.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h2-coincidencia-entre-el-sistema-y-el-mundo-real">H2. Coincidencia entre el sistema y el mundo real</h3>
+<p><strong>Aciertos:</strong> menús, botones y mensajes en español; cada herramienta muestra nombre y descripción corta en su encabezado.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td><code>dialogo_comparar_historial.py</code> · <code>_formatear_entrada</code></td>
+<td>Muestra las claves internas del diccionario tal cual (por ejemplo <code>expresion</code>) y todos los valores con el mismo peso.</td>
+<td>2</td>
+<td>Usar etiquetas legibles ("Expresión", "Fecha y hora", "Herramienta", "Nota") y un formato de fecha local.</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td><code>dialogo_comparar_historial.py</code> · <code>_crear_panel</code></td>
+<td>Los paneles se titulan "Entrada 1" y "Entrada 2", sin herramienta ni fecha.</td>
+<td>2</td>
+<td>Titular cada panel con herramienta y fecha, por ejemplo "Entrada 1: Ley de Ohm · 03/12/2026 10:15".</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td><code>dialogo_preview_exportacion.py</code> · <code>_actualizar_visor</code></td>
+<td>Los botones "Ver crudo" / "Ver preliminar" usan jerga, y el formato aparece como "[CSV]".</td>
+<td>1</td>
+<td>Renombrar a "Ver texto original" / "Ver tabla".</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h3-control-y-libertad-del-usuario">H3. Control y libertad del usuario</h3>
+<p><strong>Aciertos:</strong> la vista previa ofrece "Cancelar" y "Confirmar exportación" (<code>cancelar_exportacion</code>), y alternar entre vistas es reversible.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td><code>ventana_principal.py</code> · <code>mostrar_herramienta</code></td>
+<td>Al abrir otra herramienta se elimina la anterior (<code>removeWidget</code> + <code>deleteLater</code>). Los datos ingresados se pierden sin aviso y no hay forma de volver.</td>
+<td>3</td>
+<td>Conservar las herramientas abiertas (pestañas o caché por herramienta) o guardar y restaurar sus entradas. Como mínimo, avisar si hay datos sin guardar.</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td><code>panel_historial.py</code> · <code>_editar_nota_seleccionada</code></td>
+<td>La nota se sobrescribe sin opción de deshacer.</td>
+<td>1</td>
+<td>Ofrecer "Restaurar nota anterior" o pedir confirmación al dejar la nota vacía.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h4-consistencia-y-estandares">H4. Consistencia y estándares</h3>
+<p><strong>Aciertos:</strong> <code>WidgetHerramienta</code> da a todas las herramientas el mismo encabezado, separador y botón de copiar; <code>mensajes.py</code> centraliza los errores.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td><code>widget_herramienta.py</code> · estilo del encabezado</td>
+<td>Usa un fondo fijo (<code>#EAEAEA</code>) sin definir el color del texto. Con un tema oscuro del sistema el texto podría quedar con bajo contraste (por verificar).</td>
+<td>2</td>
+<td>Usar colores de la paleta de Qt o definir fondo y texto juntos.</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td><code>widget_herramienta.py</code> y <code>dialogo_preview_exportacion.py</code></td>
+<td>La misma acción se llama "Copiar resultado" en un sitio y "Copiar" en otro.</td>
+<td>1</td>
+<td>Unificar la etiqueta.</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td><code>dialogo_preview_exportacion.py</code> · <code>_mostrar_error</code></td>
+<td>Usa <code>QMessageBox.warning</code> directamente, mientras el resto de las pantallas usa las funciones de <code>mensajes.py</code>.</td>
+<td>1</td>
+<td>Reutilizar <code>mensajes.py</code> para que ícono y tono sean iguales.</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td><code>mensajes.py</code> · <code>mostrar_error_contextualizado</code></td>
+<td><code>ErrorParametros</code> se muestra como advertencia y <code>ErrorValidacion</code> como error crítico, aunque ambos son datos inválidos.</td>
+<td>1</td>
+<td>Definir y documentar un criterio único de severidad visual.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h5-prevencion-de-errores">H5. Prevención de errores</h3>
+<p><strong>Aciertos:</strong> la vista previa permite revisar antes de exportar; <code>_validar_entradas</code> comprueba los datos del diálogo de comparación; el panel consulta el historial antes de limpiar la lista.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td><code>dialogo_comparar_historial.py</code> · <code>__init__</code></td>
+<td>Ante entradas inválidas muestra un error y abre igualmente el diálogo con "No hay datos disponibles".</td>
+<td>2</td>
+<td>No abrir el diálogo si los datos no son válidos, y habilitar "Comparar" solo cuando haya exactamente 2 entradas seleccionadas.</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td><code>dialogo_preview_exportacion.py</code> · "Confirmar exportación"</td>
+<td>El diálogo no indica destino, nombre ni tamaño de lo que se va a exportar.</td>
+<td>2</td>
+<td>Añadir sobre el visor un resumen: formato, destino y número de filas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h6-reconocer-en-lugar-de-recordar">H6. Reconocer en lugar de recordar</h3>
+<p><strong>Aciertos:</strong> la vista previa muestra el contenido final antes de exportar; los menús agrupan las herramientas por carrera.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td><code>ventana_principal.py</code> · menús Archivo, Carrera, Herramientas y Ayuda</td>
+<td>La búsqueda en <code>src/</code> y <code>tests/</code> no encontró uso de <code>PanelHistorial</code>, <code>DialogoCompararHistorial</code> ni <code>DialogoPreviewExportacion</code> fuera de sus propios archivos y de los tests. Ningún menú de la ventana principal abre el historial, la comparación ni la exportación. Salvo carga dinámica por nombre (a confirmar con el equipo), son funciones sin punto de entrada visible.</td>
+<td>4</td>
+<td>Añadir un menú "Historial" (ver historial, comparar entradas) y la opción "Archivo → Exportar resultado…" que abra la vista previa.</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td><code>ventana_principal.py</code> · <code>_configurar_atajos_teclado</code></td>
+<td>Hay atajos Ctrl+1 a Ctrl+9 para herramientas recientes, pero en este archivo nada indica qué herramienta corresponde a cada número.</td>
+<td>2</td>
+<td>Mostrar un submenú "Recientes" con el atajo visible junto a cada herramienta.</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td><code>ventana_principal.py</code> · <code>_configurar_area_central</code></td>
+<td>Al iniciar, el área central está vacía y solo se lee "Lista para usar".</td>
+<td>2</td>
+<td>Pantalla de inicio con herramientas recientes y acceso al historial.</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td><code>panel_historial.py</code> · <code>_refrescar_lista</code></td>
+<td>Cada ítem solo dice herramienta y fecha, sin los datos del cálculo. Para saber de qué trataba hay que abrirlo.</td>
+<td>2</td>
+<td>Mostrar un resumen del cálculo (por ejemplo expresión y resultado) en el ítem o en un panel de detalle.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h7-flexibilidad-y-eficiencia-de-uso">H7. Flexibilidad y eficiencia de uso</h3>
+<p><strong>Aciertos:</strong> los atajos Ctrl+1 a Ctrl+9 permiten volver rápido a las herramientas recientes.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1</td>
+<td><code>widget_herramienta.py</code> · <code>btn_copiar</code></td>
+<td>El botón de copiar no tiene atajo de teclado.</td>
+<td>2</td>
+<td>Asignar un atajo (por ejemplo <code>Ctrl+Shift+C</code>) y mostrarlo en el tooltip.</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td><code>dialogo_preview_exportacion.py</code> · botones</td>
+<td>Ningún botón se marca como predeterminado. Es probable que Enter active "Ver crudo", el primer botón creado, en lugar de confirmar (por verificar).</td>
+<td>1</td>
+<td><code>_btn_confirmar.setDefault(True)</code> y atajos para copiar y alternar la vista.</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td><code>ventana_principal.py</code> · <code>accion_salir</code></td>
+<td>"Salir" no tiene el atajo estándar.</td>
+<td>1</td>
+<td><code>accion_salir.setShortcut(QKeySequence.StandardKey.Quit)</code>.</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td><code>ventana_principal.py</code> · menús</td>
+<td>Las herramientas solo se encuentran navegando los menús; no hay buscador.</td>
+<td>2</td>
+<td>Añadir un buscador de herramientas o una paleta de comandos (por ejemplo <code>Ctrl+K</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h8-diseno-estetico-y-minimalista">H8. Diseño estético y minimalista</h3>
+<p><strong>Aciertos:</strong> encabezado limpio con nombre y descripción; la vista previa usa fuente monoespaciada sin ajuste de línea, lo que mantiene las columnas alineadas.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8.1</td>
+<td><code>dialogo_comparar_historial.py</code> · <code>_formatear_entrada</code></td>
+<td>Muestra todos los campos (salvo <code>id</code>) con la misma jerarquía y no resalta qué cambia entre las dos entradas.</td>
+<td>2</td>
+<td>Resaltar los campos que difieren y ofrecer "Mostrar solo diferencias".</td>
+</tr>
+<tr>
+<td>8.2</td>
+<td><code>widget_herramienta.py</code> · encabezado</td>
+<td>La descripción en cursiva sobre fondo gris puede resultar poco legible.</td>
+<td>1</td>
+<td>Usar peso y tamaño normales con color de texto secundario.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h9-ayudar-a-reconocer-diagnosticar-y-recuperarse-de-errores">H9. Ayudar a reconocer, diagnosticar y recuperarse de errores</h3>
+<p><strong>Aciertos:</strong> los errores de cálculo y validación incluyen una indicación de qué hacer; el panel conserva la lista visible si falla la consulta; la vista previa vuelve al texto original si no puede procesarlo.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.1</td>
+<td><code>mensajes.py</code> · rama <code>ErrorValidacion</code></td>
+<td>Siempre añade "Verifique que los valores estén dentro del rango permitido", aunque el error no sea de rango (por ejemplo "La entrada 1 del historial no es válida").</td>
+<td>2</td>
+<td>Dejar que cada excepción aporte su sugerencia, o usar un texto neutro como "Revise los datos e intente de nuevo".</td>
+</tr>
+<tr>
+<td>9.2</td>
+<td><code>mensajes.py</code> · rama "Error inesperado"</td>
+<td>Muestra el texto crudo de la excepción, sin decir qué hacer ni cómo reportarlo.</td>
+<td>2</td>
+<td>Mensaje claro con acción sugerida y los detalles técnicos en "Mostrar detalles" (<code>setDetailedText</code>).</td>
+</tr>
+<tr>
+<td>9.3</td>
+<td><code>dialogo_preview_exportacion.py</code> · <code>_mostrar_error</code></td>
+<td>Inserta el texto técnico de la excepción en el cuerpo del mensaje.</td>
+<td>1</td>
+<td>Mover el detalle técnico a <code>setDetailedText</code>.</td>
+</tr>
+<tr>
+<td>9.4</td>
+<td><code>widget_herramienta.py</code> · <code>ejecutar_con_progreso_ui</code></td>
+<td>Al fallar muestra el error con <code>parent=None</code> y devuelve <code>None</code> sin avisar al llamador.</td>
+<td>1</td>
+<td>Pasar la ventana activa como <code>parent</code> y documentar el valor devuelto.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h10-ayuda-y-documentacion">H10. Ayuda y documentación</h3>
+<p><strong>Aciertos:</strong> existe el menú Ayuda con "Acerca de"; cada herramienta muestra una descripción corta.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Archivo / pantalla</th>
+<th>Hallazgo</th>
+<th>Sev.</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.1</td>
+<td><code>ventana_principal.py</code> · menú Ayuda</td>
+<td>Solo contiene "Acerca de": no hay guía de uso, lista de atajos ni ayuda por herramienta.</td>
+<td>3</td>
+<td>Añadir "Guía rápida" y "Atajos de teclado" (con Ctrl+1 a Ctrl+9) y un enlace a la documentación.</td>
+</tr>
+<tr>
+<td>10.2</td>
+<td><code>widget_herramienta.py</code>, <code>dialogo_preview_exportacion.py</code>, <code>panel_historial.py</code></td>
+<td>Ningún control define tooltips (<code>setToolTip</code>) en estos archivos.</td>
+<td>2</td>
+<td>Añadir tooltips a "Copiar resultado", "Ver crudo", "Confirmar exportación" y a la edición de notas.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-proximos-pasos-sugeridos">4. Próximos pasos sugeridos</h2>
+<ol>
+<li>Confirmar con el equipo si el historial, la comparación y la exportación se integran por otra vía (hallazgo 6.1).</li>
+<li>Verificar los hallazgos marcados "por verificar" (1.4, 4.1, 7.2) ejecutando la aplicación.</li>
+<li>Contrastar las severidades con 2 o 3 evaluadores más, o con una prueba corta con usuarios reales.</li>
+<li>Abrir issues separados para los 5 ajustes del resumen ejecutivo, priorizados por severidad.</li>
+</ol></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

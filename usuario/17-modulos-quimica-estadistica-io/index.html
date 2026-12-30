@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 17 — Módulos de Química, Estadística e Investigación Operativa - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-17-modulos-de-quimica-estadistica-e-investigacion-operativa" class="nav-link">Capítulo 17 — Módulos de Química, Estadística e Investigación Operativa</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas-en-este-capitulo" class="nav-link">1. Propósito y qué aprenderás en este capítulo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-detallada-paso-a-paso" class="nav-link">2. Explicación detallada paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-limitaciones-actuales" class="nav-link">5. Limitaciones actuales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-navegacion-del-manual" class="nav-link">6. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-17-modulos-de-quimica-estadistica-e-investigacion-operativa">Capítulo 17 — Módulos de Química, Estadística e Investigación Operativa</h1>
+<blockquote>
+<p><strong>Estado de este capítulo:</strong> las fórmulas de <strong>Química</strong> (11), <strong>Estadística</strong> (5 cálculos) y <strong>Punto de equilibrio</strong> ya existen en el código de ChuspaCalc, pero <strong>todavía no aparecen en la ventana principal ni en el comando <code>listar</code></strong>. Por eso este capítulo las usa desde <strong>Python</strong>, en la terminal, y las capturas son de esa terminal. Los detalles están en la sección <a href="#5-limitaciones-actuales">Limitaciones actuales</a>.</p>
+</blockquote>
+<h2 id="1-proposito-y-que-aprenderas-en-este-capitulo">1. Propósito y qué aprenderás en este capítulo</h2>
+<p>Este capítulo explica cálculos sencillos de química, estadística y economía. En él aprenderás a:</p>
+<ol>
+<li>Saber qué calcula cada fórmula, qué datos necesita, en qué orden, en qué unidades y qué restricciones tiene.</li>
+<li>Llamar a cada cálculo desde Python.</li>
+<li>Leer el resultado y reconocer los mensajes de error y cómo solucionarlos.</li>
+</ol>
+<p><strong>Requisitos previos</strong></p>
+<ul>
+<li>Tener ChuspaCalc instalado y funcionando (capítulo 01).</li>
+<li>Poder abrir una terminal en la carpeta del proyecto.</li>
+<li>Usar el Python donde está instalado ChuspaCalc. En los ejemplos aparece como <code>python</code>; si en tu equipo usas otra ruta, escríbela en su lugar.</li>
+</ul>
+<h2 id="2-explicacion-detallada-paso-a-paso">2. Explicación detallada paso a paso</h2>
+<h3 id="21-como-se-usa-cualquier-calculo">2.1 Cómo se usa cualquier cálculo</h3>
+<p>Cada cálculo es una función que recibe datos y devuelve un resultado. Se usa con un comando de esta forma:</p>
+<pre><code class="language-text">python -c &quot;from RUTA import FUNCION; print(FUNCION(dato1, dato2))&quot;
+</code></pre>
+<ul>
+<li>Usa el punto como separador decimal (<code>4.18</code>, no <code>4,18</code>).</li>
+<li>Los datos deben ser números, no texto entre comillas.</li>
+<li>En estadística, los datos se escriben entre corchetes y separados por comas: <code>[3, 1, 4, 1, 5]</code>.</li>
+<li>El programa <strong>no convierte unidades</strong>: usa las mismas unidades en todos los datos de un cálculo. Cuando el código fija una unidad, se indica en las tablas de abajo.</li>
+</ul>
+<h3 id="22-quimica">2.2 Química</h3>
+<p>Las rutas empiezan con <code>chuspacalc.modulos.quimica.</code> seguida del nombre del archivo.</p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Archivo → función</th>
+<th>Fórmula</th>
+<th>Datos, en orden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Molaridad</td>
+<td><code>molaridad</code> → <code>calcular_molaridad</code></td>
+<td>moles / volumen</td>
+<td>moles, volumen en litros</td>
+</tr>
+<tr>
+<td>Dilución</td>
+<td><code>dilucion</code> → <code>calcular_concentracion_diluida</code></td>
+<td>C2 = (C1 × V1) / V2</td>
+<td>concentración inicial, volumen inicial, volumen final</td>
+</tr>
+<tr>
+<td>Ley de Boyle</td>
+<td><code>ley_boyle</code> → <code>calcular_volumen_boyle</code></td>
+<td>volumen final a temperatura constante</td>
+<td>presión inicial, volumen inicial, presión final</td>
+</tr>
+<tr>
+<td>Ley de Charles</td>
+<td><code>ley_charles</code> → <code>calcular_volumen_charles</code></td>
+<td>volumen final a presión constante</td>
+<td>volumen inicial, temperatura inicial, temperatura final</td>
+</tr>
+<tr>
+<td>Calorimetría</td>
+<td><code>calorimetria</code> → <code>calcular_calor</code></td>
+<td>masa × calor específico × cambio de temperatura</td>
+<td>masa, calor específico, cambio de temperatura</td>
+</tr>
+<tr>
+<td>Calor específico</td>
+<td><code>calor_especifico</code> → <code>calcular_calor_especifico</code></td>
+<td>calor / (masa × cambio de temperatura)</td>
+<td>calor, masa, cambio de temperatura</td>
+</tr>
+<tr>
+<td>Concentración ppm</td>
+<td><code>concentracion_ppm</code> → <code>calcular_concentracion_ppm</code></td>
+<td>partes por millón</td>
+<td>masa del soluto, masa total</td>
+</tr>
+<tr>
+<td>Número de partículas</td>
+<td><code>numero_particulas</code> → <code>calcular_numero_particulas</code></td>
+<td>moles × número de Avogadro</td>
+<td>moles</td>
+</tr>
+<tr>
+<td>pOH</td>
+<td><code>poh</code> → <code>calcular_poh</code></td>
+<td>−log₁₀ de la concentración de OH</td>
+<td>concentración de OH</td>
+</tr>
+<tr>
+<td>Porcentaje en masa</td>
+<td><code>porcentaje_masa</code> → <code>calcular_porcentaje_masa</code></td>
+<td>(soluto / total) × 100</td>
+<td>masa del soluto, masa total</td>
+</tr>
+<tr>
+<td>Rendimiento porcentual</td>
+<td><code>rendimiento_porcentual</code> → <code>calcular_rendimiento_porcentual</code></td>
+<td>(real / teórico) × 100</td>
+<td>rendimiento real, rendimiento teórico</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unidades y restricciones de cada cálculo</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Unidades de entrada</th>
+<th>Unidad del resultado</th>
+<th>Restricciones de los datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Molaridad</td>
+<td>moles en mol, volumen en litros (L)</td>
+<td>mol/L</td>
+<td>moles no negativos; volumen mayor que 0</td>
+</tr>
+<tr>
+<td>Dilución</td>
+<td>las dos primeras como indiques; los dos volúmenes en la misma unidad</td>
+<td>concentración en la misma unidad que la inicial</td>
+<td>todos los valores positivos; el volumen final no puede ser menor que el inicial</td>
+</tr>
+<tr>
+<td>Ley de Boyle</td>
+<td>las dos presiones en la misma unidad; volumen en la unidad que prefieras</td>
+<td>volumen en la misma unidad que el volumen inicial</td>
+<td>presiones y volumen positivos</td>
+</tr>
+<tr>
+<td>Ley de Charles</td>
+<td>volumen en la unidad que prefieras; temperaturas en kelvin (K)</td>
+<td>volumen en la misma unidad que el volumen inicial</td>
+<td>volumen y temperaturas positivos</td>
+</tr>
+<tr>
+<td>Calorimetría</td>
+<td>masa, calor específico y cambio de temperatura en unidades compatibles</td>
+<td>calor (ver nota abajo)</td>
+<td>masa y calor específico positivos</td>
+</tr>
+<tr>
+<td>Calor específico</td>
+<td>calor en julios (J); masa y cambio de temperatura en unidades compatibles</td>
+<td>calor específico</td>
+<td>masa positiva; cambio de temperatura distinto de 0</td>
+</tr>
+<tr>
+<td>Concentración ppm</td>
+<td>las dos masas en la misma unidad</td>
+<td>ppm</td>
+<td>masa total positiva; masa del soluto no negativa y sin superar la masa total</td>
+</tr>
+<tr>
+<td>Número de partículas</td>
+<td>moles en mol</td>
+<td>número de partículas</td>
+<td>moles no negativos</td>
+</tr>
+<tr>
+<td>pOH</td>
+<td>concentración de OH en mol/L</td>
+<td>pOH (sin unidad)</td>
+<td>concentración positiva y mayor que 0</td>
+</tr>
+<tr>
+<td>Porcentaje en masa</td>
+<td>las dos masas en la misma unidad</td>
+<td>porcentaje, entre 0 y 100</td>
+<td>masas positivas; el soluto no puede superar la masa total</td>
+</tr>
+<tr>
+<td>Rendimiento porcentual</td>
+<td>real y teórico en la misma unidad</td>
+<td>porcentaje</td>
+<td>teórico mayor que 0; real no negativo</td>
+</tr>
+</tbody>
+</table>
+<p>Puntos importantes:</p>
+<ul>
+<li><strong>Unidades que fija el programa:</strong> litros en Molaridad, kelvin en Charles, mol/L en pOH, julios para el calor en Calor específico y mol en Número de partículas. En los demás cálculos el programa no fija una unidad: tú eliges, pero debes usar la misma en los datos que se comparan.</li>
+<li><strong>Calorimetría:</strong> el programa no fija unidades. En el Ejemplo 3, con masa 100, calor específico 4.18 y cambio de temperatura 20, el resultado es <code>8360.0</code>, que equivale a julios si usas el calor específico en J/(g·°C) y la masa en gramos.</li>
+<li><strong>Leyes de Boyle y Charles:</strong> usa la misma unidad para las dos presiones y para los volúmenes. En Charles, la temperatura va en kelvin.</li>
+<li><strong>Dilución:</strong> el volumen final no puede ser menor que el inicial.</li>
+<li><strong>Porcentaje en masa y ppm:</strong> las dos masas deben estar en la misma unidad y el soluto no puede superar la masa total. En porcentaje en masa las dos masas deben ser positivas; en ppm el soluto sí puede ser 0.</li>
+<li><strong>Número de partículas:</strong> el resultado sale en notación científica. <code>1.204428152e+24</code> significa 1.204428152 × 10²⁴.</li>
+</ul>
+<h3 id="23-estadistica">2.3 Estadística</h3>
+<p>Las rutas empiezan con <code>chuspacalc.modulos.estadistica.</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Archivo → función</th>
+<th>Qué calcula</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mediana</td>
+<td><code>mediana</code> → <code>calcular_mediana</code></td>
+<td>el valor central de los datos ordenados</td>
+<td>una lista</td>
+</tr>
+<tr>
+<td>Media ponderada</td>
+<td><code>media_ponderada</code> → <code>calcular_media_ponderada</code></td>
+<td>promedio donde cada valor tiene un peso</td>
+<td>lista de valores y lista de pesos</td>
+</tr>
+<tr>
+<td>Moda</td>
+<td><code>moda</code> → <code>calcular_moda</code></td>
+<td>el valor que más se repite</td>
+<td>una lista</td>
+</tr>
+<tr>
+<td>Rango</td>
+<td><code>rango</code> → <code>calcular_rango</code></td>
+<td>mayor valor menos menor valor</td>
+<td>una lista</td>
+</tr>
+<tr>
+<td>Varianza poblacional</td>
+<td><code>varianza_poblacional</code> → <code>calcular_varianza_poblacional</code></td>
+<td>qué tan dispersos están los datos</td>
+<td>una lista</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unidades y restricciones de cada cálculo</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Unidad del resultado</th>
+<th>Restricciones de los datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mediana</td>
+<td>la misma unidad de los datos</td>
+<td>lista o tupla no vacía, solo números finitos</td>
+</tr>
+<tr>
+<td>Media ponderada</td>
+<td>la misma unidad de los valores</td>
+<td>dos listas no vacías de igual largo; números finitos; pesos no negativos; la suma de los pesos debe ser mayor que 0</td>
+</tr>
+<tr>
+<td>Moda</td>
+<td>la misma unidad de los datos (devuelve una lista)</td>
+<td>lista o tupla no vacía, solo números finitos</td>
+</tr>
+<tr>
+<td>Rango</td>
+<td>la misma unidad de los datos</td>
+<td>lista o tupla no vacía, solo números finitos</td>
+</tr>
+<tr>
+<td>Varianza poblacional</td>
+<td>la unidad de los datos elevada al cuadrado</td>
+<td>lista o tupla no vacía, solo números finitos</td>
+</tr>
+</tbody>
+</table>
+<p>Puntos importantes:</p>
+<ul>
+<li><strong>La moda devuelve una lista.</strong> Con <code>[1, 2, 2, 3]</code> devuelve <code>[2]</code>. Si hay empate, como en <code>[1, 1, 2, 2]</code>, devuelve <code>[1, 2]</code>.</li>
+<li><strong>Media ponderada:</strong> las dos listas deben tener la misma longitud y los pesos no pueden ser negativos.</li>
+<li>Ninguna lista puede estar vacía.</li>
+</ul>
+<h3 id="24-punto-de-equilibrio">2.4 Punto de equilibrio</h3>
+<ul>
+<li>Se importa con <code>from chuspacalc.modulos.investigacion_operativa.punto_equilibrio import calcular_punto_equilibrio</code>.</li>
+<li>Datos, en orden: <strong>costos fijos, precio unitario, costo variable</strong>.</li>
+<li>Fórmula: costos fijos / (precio unitario − costo variable). El resultado son las unidades que hay que vender para no ganar ni perder.</li>
+</ul>
+<p><strong>Unidades y restricciones</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Unidad</th>
+<th>Restricción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Costos fijos</td>
+<td>dinero (la moneda que uses)</td>
+<td>0 o más; no puede ser negativo</td>
+</tr>
+<tr>
+<td>Precio unitario</td>
+<td>dinero por unidad, en la misma moneda</td>
+<td>número; debe ser mayor que el costo variable</td>
+</tr>
+<tr>
+<td>Costo variable</td>
+<td>dinero por unidad, en la misma moneda</td>
+<td>número; debe ser menor que el precio unitario</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td>unidades a vender</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-captura-1-tres-calculos-de-quimica">2.5 Captura 1: tres cálculos de química</h3>
+<p><img alt="Terminal con el comando que calcula molaridad, volumen por la ley de Boyle y pOH, y debajo tres resultados: 0.5, 5.0 y 3.0" src="captura-01-quimica.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>La terminal con el comando que importa tres funciones de Química y las ejecuta.</li>
+<li>Debajo, tres líneas de resultado:</li>
+<li><code>Molaridad: 0.5</code></li>
+<li><code>Volumen Boyle: 5.0</code></li>
+<li><code>pOH: 3.0</code></li>
+</ul>
+<h3 id="26-captura-2-estadistica-y-punto-de-equilibrio">2.6 Captura 2: estadística y punto de equilibrio</h3>
+<p><img alt="Terminal con el comando que calcula media ponderada, varianza y punto de equilibrio, y debajo tres resultados: 87.5, 4.0 y 100.0" src="captura-02-estadistica-equilibrio.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>La terminal con el comando que importa dos funciones de Estadística y la de Punto de equilibrio, y las ejecuta.</li>
+<li>Debajo, tres líneas de resultado:</li>
+<li><code>Media ponderada: 87.5</code></li>
+<li><code>Varianza: 4.0</code></li>
+<li><code>Punto de equilibrio: 100.0</code></li>
+</ul>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-molaridad-ley-de-boyle-y-poh">Ejemplo 1 — Molaridad, ley de Boyle y pOH</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Molaridad</td>
+<td>2 moles en 4 litros</td>
+</tr>
+<tr>
+<td>Ley de Boyle</td>
+<td>presión inicial = 2, volumen inicial = 10, presión final = 4</td>
+</tr>
+<tr>
+<td>pOH</td>
+<td>concentración de OH = 0.001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Abre una terminal en la carpeta del proyecto.</li>
+<li>Pega este comando y presiona Enter:</li>
+</ol>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.quimica.molaridad import calcular_molaridad as a; from chuspacalc.modulos.quimica.ley_boyle import calcular_volumen_boyle as c; from chuspacalc.modulos.quimica.poh import calcular_poh as f; print('Molaridad:', a(2, 4)); print('Volumen Boyle:', c(2, 10, 4)); print('pOH:', f(0.001))&quot;
+</code></pre>
+<ol>
+<li>Lee las tres líneas que aparecen (captura 1).</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Molaridad</td>
+<td><code>0.5</code> mol/L</td>
+</tr>
+<tr>
+<td>Volumen final (Boyle)</td>
+<td><code>5.0</code> (al duplicar la presión, el volumen baja a la mitad)</td>
+</tr>
+<tr>
+<td>pOH</td>
+<td><code>3.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplo-2-media-ponderada-varianza-y-punto-de-equilibrio">Ejemplo 2 — Media ponderada, varianza y punto de equilibrio</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media ponderada</td>
+<td>valores = [80, 90], pesos = [1, 3]</td>
+</tr>
+<tr>
+<td>Varianza poblacional</td>
+<td>datos = [2, 4, 4, 4, 5, 5, 7, 9]</td>
+</tr>
+<tr>
+<td>Punto de equilibrio</td>
+<td>costos fijos = 1000, precio unitario = 25, costo variable = 15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Pega este comando y presiona Enter:</li>
+</ol>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.estadistica.media_ponderada import calcular_media_ponderada as g; from chuspacalc.modulos.estadistica.varianza_poblacional import calcular_varianza_poblacional as j; from chuspacalc.modulos.investigacion_operativa.punto_equilibrio import calcular_punto_equilibrio as k; print('Media ponderada:', g([80, 90], [1, 3])); print('Varianza:', j([2, 4, 4, 4, 5, 5, 7, 9])); print('Punto de equilibrio:', k(1000, 25, 15))&quot;
+</code></pre>
+<ol>
+<li>Lee las tres líneas que aparecen (captura 2).</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media ponderada</td>
+<td><code>87.5</code></td>
+</tr>
+<tr>
+<td>Varianza poblacional</td>
+<td><code>4.0</code></td>
+</tr>
+<tr>
+<td>Punto de equilibrio</td>
+<td><code>100.0</code> unidades (margen de 10 por unidad: 1000 / 10)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplo-3-los-demas-calculos">Ejemplo 3 — Los demás cálculos</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dilución</td>
+<td>2, 100, 400</td>
+</tr>
+<tr>
+<td>Ley de Charles</td>
+<td>10, 300, 600</td>
+</tr>
+<tr>
+<td>Calorimetría</td>
+<td>100, 4.18, 20</td>
+</tr>
+<tr>
+<td>Calor específico</td>
+<td>8360, 100, 20</td>
+</tr>
+<tr>
+<td>Concentración ppm</td>
+<td>5, 1000000</td>
+</tr>
+<tr>
+<td>Número de partículas</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Porcentaje en masa</td>
+<td>20, 100</td>
+</tr>
+<tr>
+<td>Rendimiento porcentual</td>
+<td>8, 10</td>
+</tr>
+<tr>
+<td>Mediana</td>
+<td>[3, 1, 4, 1, 5]</td>
+</tr>
+<tr>
+<td>Moda</td>
+<td>[1, 2, 2, 3]</td>
+</tr>
+<tr>
+<td>Rango</td>
+<td>[4, 9, 1, 7]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Pega este comando de Química y presiona Enter:</li>
+</ol>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.quimica.dilucion import calcular_concentracion_diluida as a; from chuspacalc.modulos.quimica.ley_charles import calcular_volumen_charles as b; from chuspacalc.modulos.quimica.calorimetria import calcular_calor as c; from chuspacalc.modulos.quimica.calor_especifico import calcular_calor_especifico as d; from chuspacalc.modulos.quimica.concentracion_ppm import calcular_concentracion_ppm as e; from chuspacalc.modulos.quimica.numero_particulas import calcular_numero_particulas as f; from chuspacalc.modulos.quimica.porcentaje_masa import calcular_porcentaje_masa as g; from chuspacalc.modulos.quimica.rendimiento_porcentual import calcular_rendimiento_porcentual as h; print('Dilucion:', a(2, 100, 400)); print('Charles:', b(10, 300, 600)); print('Calorimetria:', c(100, 4.18, 20)); print('Calor especifico:', d(8360, 100, 20)); print('ppm:', e(5, 1000000)); print('Particulas:', f(2)); print('Porcentaje en masa:', g(20, 100)); print('Rendimiento:', h(8, 10))&quot;
+</code></pre>
+<ol>
+<li>Pega este comando de Estadística y presiona Enter:</li>
+</ol>
+<pre><code class="language-text">python -c &quot;from chuspacalc.modulos.estadistica.mediana import calcular_mediana as i; from chuspacalc.modulos.estadistica.moda import calcular_moda as j; from chuspacalc.modulos.estadistica.rango import calcular_rango as k; print('Mediana:', i([3, 1, 4, 1, 5])); print('Moda:', j([1, 2, 2, 3])); print('Rango:', k([4, 9, 1, 7]))&quot;
+</code></pre>
+<ol>
+<li>Lee las líneas que aparecen y compáralas con la tabla.</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Resultado exacto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dilución</td>
+<td><code>0.5</code></td>
+</tr>
+<tr>
+<td>Ley de Charles</td>
+<td><code>20.0</code></td>
+</tr>
+<tr>
+<td>Calorimetría</td>
+<td><code>8360.0</code></td>
+</tr>
+<tr>
+<td>Calor específico</td>
+<td><code>4.18</code></td>
+</tr>
+<tr>
+<td>Concentración ppm</td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td>Número de partículas</td>
+<td><code>1.204428152e+24</code></td>
+</tr>
+<tr>
+<td>Porcentaje en masa</td>
+<td><code>20.0</code></td>
+</tr>
+<tr>
+<td>Rendimiento porcentual</td>
+<td><code>80.0</code></td>
+</tr>
+<tr>
+<td>Mediana</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>Moda</td>
+<td><code>[2]</code></td>
+</tr>
+<tr>
+<td>Rango</td>
+<td><code>8</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<p>Si algún dato no es válido, Python muestra el nombre del error y un mensaje. Estos son los casos probados:</p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué haces</th>
+<th>Mensaje que sale</th>
+<th>Cómo solucionarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volumen igual a 0 en Molaridad</td>
+<td><code>calcular_molaridad(2, 0)</code></td>
+<td><code>ErrorValidacion</code>: El volumen debe ser mayor que cero.</td>
+<td>Escribe un volumen en litros mayor que 0.</td>
+</tr>
+<tr>
+<td>Volumen final menor que el inicial en Dilución</td>
+<td><code>calcular_concentracion_diluida(2, 400, 100)</code></td>
+<td><code>ValueError</code>: El volumen final no puede ser menor que el volumen inicial.</td>
+<td>Revisa el orden de los datos: concentración inicial, volumen inicial, volumen final. El volumen final debe ser igual o mayor que el inicial.</td>
+</tr>
+<tr>
+<td>Concentración 0 en pOH</td>
+<td><code>calcular_poh(0)</code></td>
+<td><code>ValueError</code>: La concentración debe ser positiva y mayor que cero.</td>
+<td>Escribe una concentración de OH mayor que 0, en mol/L.</td>
+</tr>
+<tr>
+<td>Lista vacía en Mediana</td>
+<td><code>calcular_mediana([])</code></td>
+<td><code>ValueError</code>: La lista de datos no puede estar vacía.</td>
+<td>Escribe al menos un número entre los corchetes.</td>
+</tr>
+<tr>
+<td>Lista vacía en Moda</td>
+<td><code>calcular_moda([])</code></td>
+<td><code>ValueError</code>: La lista de datos no puede estar vacía.</td>
+<td>Escribe al menos un número entre los corchetes.</td>
+</tr>
+<tr>
+<td>Listas de distinto largo en Media ponderada</td>
+<td><code>calcular_media_ponderada([80, 90], [1])</code></td>
+<td><code>ValueError</code>: Las listas deben tener la misma longitud.</td>
+<td>Escribe un peso por cada valor.</td>
+</tr>
+<tr>
+<td>Precio menor que el costo variable en Punto de equilibrio</td>
+<td><code>calcular_punto_equilibrio(1000, 10, 15)</code></td>
+<td><code>ErrorValidacion</code>: El precio unitario debe ser mayor que el costo variable.</td>
+<td>Revisa que el precio unitario sea mayor que el costo variable y que los pongas en ese orden: costos fijos, precio, costo variable.</td>
+</tr>
+<tr>
+<td>Costos fijos negativos en Punto de equilibrio</td>
+<td><code>calcular_punto_equilibrio(-1, 25, 15)</code></td>
+<td><code>ErrorValidacion</code>: El valor de 'costos_fijos' no puede ser menor que 0 (valor recibido: -1.0).</td>
+<td>Escribe costos fijos de 0 o más.</td>
+</tr>
+<tr>
+<td>Texto en vez de número en Punto de equilibrio</td>
+<td><code>calcular_punto_equilibrio(1000, 'a', 15)</code></td>
+<td><code>ErrorValidacion</code>: El valor de 'precio_unitario' debe ser un número entero o decimal.</td>
+<td>Escribe el dato como número, sin comillas.</td>
+</tr>
+<tr>
+<td>Masa total 0 en ppm</td>
+<td><code>calcular_concentracion_ppm(5, 0)</code></td>
+<td><code>ValueError</code>: La masa total debe ser positiva.</td>
+<td>Escribe una masa total mayor que 0.</td>
+</tr>
+<tr>
+<td>Soluto mayor que la masa total en ppm</td>
+<td><code>calcular_concentracion_ppm(10, 5)</code></td>
+<td><code>ValueError</code>: La masa del soluto no puede superar la masa total.</td>
+<td>Revisa el orden de los datos (primero el soluto, luego el total) y que las dos masas estén en la misma unidad.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Escribe los datos con punto decimal y sin comillas.</li>
+<li>Usa las mismas unidades en todos los datos de un cálculo.</li>
+<li>En estadística, escribe las listas entre corchetes y separa con comas.</li>
+<li>No todos los cálculos aceptan el 0: pOH y Dilución exigen valores mayores que 0, mientras que los costos fijos del punto de equilibrio sí pueden ser 0.</li>
+<li>Si ves <code>ModuleNotFoundError</code>, estás usando un Python que no tiene ChuspaCalc instalado: usa el mismo Python con el que abres el programa.</li>
+</ul>
+<h2 id="5-limitaciones-actuales">5. Limitaciones actuales</h2>
+<ol>
+<li><strong>No hay menú ni ventana para estas herramientas.</strong> El comando <code>python -m chuspacalc listar</code> solo muestra las carreras Ingeniería Civil, Ingeniería Eléctrica, Geometría, Matemáticas e Ingeniería de Sistemas e Informática. No aparecen Química, Estadística ni Investigación operativa.</li>
+<li><strong>El comando de la terminal no ejecuta herramientas.</strong> Por ejemplo, <code>python -m chuspacalc "Ley de Ohm"</code> responde: «La herramienta 'Ley de Ohm' aún está en construcción y no está disponible.». Por eso estos cálculos se usan desde Python, como en los ejemplos.</li>
+<li><strong>Hay dos archivos de rango</strong> (<code>rango.py</code> y <code>rango_estadistico.py</code>). Con los mismos datos dan el mismo resultado; este capítulo usa <code>rango.py</code>.</li>
+<li><strong>Las capturas son de la terminal</strong>, porque no existe una ventana para estas herramientas.</li>
+<li><strong>Varias unidades no están fijadas por el programa</strong> (masas, presiones, volúmenes en Boyle y Dilución, calor específico, cambio de temperatura). Tú eliges la unidad y debes mantenerla igual en los datos que se comparan.</li>
+</ol>
+<h2 id="6-navegacion-del-manual">6. Navegación del manual</h2>
+<ul>
+<li><a href="../">Índice del manual</a></li>
+<li><a href="../16-modulos-fisica-mecanica-topografia/">Capítulo anterior: 16 — Módulos de Física, Mecánica y Topografía</a></li>
+<li><a href="../18-solucion-de-problemas-y-faq/">Capítulo siguiente: 18 — Solución de problemas y preguntas frecuentes</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

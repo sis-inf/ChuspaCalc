@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 05 — Historial, comparación y estadísticas de uso - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-05-historial-comparacion-y-estadisticas-de-uso" class="nav-link">Capítulo 05 — Historial, comparación y estadísticas de uso</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas-en-este-capitulo" class="nav-link">1. Propósito y qué aprenderás en este capítulo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-detallada-paso-a-paso" class="nav-link">2. Explicación detallada paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-limitaciones-actuales" class="nav-link">5. Limitaciones actuales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-navegacion-del-manual" class="nav-link">6. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-05-historial-comparacion-y-estadisticas-de-uso">Capítulo 05 — Historial, comparación y estadísticas de uso</h1>
+<blockquote>
+<p><strong>Estado de este capítulo:</strong> el historial, el diálogo de comparación y el panel de estadísticas ya existen en el código de ChuspaCalc, pero <strong>todavía no están integrados en la ventana principal</strong>: ningún menú ni botón los abre. Para escribir este capítulo se ejecutó cada componente por separado, con un script de prueba externo, y las capturas son reales. Los detalles están en la sección <a href="#5-limitaciones-actuales">Limitaciones actuales</a>.</p>
+</blockquote>
+<h2 id="1-proposito-y-que-aprenderas-en-este-capitulo">1. Propósito y qué aprenderás en este capítulo</h2>
+<p>ChuspaCalc incluye tres componentes pensados para revisar tu trabajo:</p>
+<ul>
+<li><strong>Historial:</strong> guarda tus últimos cálculos con fecha y hora.</li>
+<li><strong>Comparación:</strong> muestra dos cálculos lado a lado.</li>
+<li><strong>Estadísticas de uso:</strong> cuenta cuántas veces usaste cada herramienta y cuántas veces terminó con error.</li>
+</ul>
+<p>En este capítulo aprenderás a:</p>
+<ol>
+<li>Entender qué guarda el historial y cuántos cálculos conserva.</li>
+<li>Leer la lista del historial y agregar una nota a una entrada.</li>
+<li>Comparar dos cálculos y ver cuánto difieren.</li>
+<li>Interpretar la tabla de estadísticas de uso.</li>
+<li>Saber cómo se vacía el historial.</li>
+</ol>
+<p><strong>Requisitos previos</strong></p>
+<ul>
+<li>Tener ChuspaCalc instalado y funcionando (capítulo 01).</li>
+<li>Conocer la ventana principal (capítulo 02).</li>
+<li>Haber usado alguna herramienta, como Ley de Ohm o Divisor de tensión.</li>
+</ul>
+<h2 id="2-explicacion-detallada-paso-a-paso">2. Explicación detallada paso a paso</h2>
+<h3 id="21-como-se-guarda-cada-calculo">2.1 Cómo se guarda cada cálculo</h3>
+<p>Cada cálculo del historial guarda estos datos:</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp</code></td>
+<td>Fecha y hora exactas del cálculo, por ejemplo <code>2026-12-06T01:23:02.330689</code>.</td>
+</tr>
+<tr>
+<td><code>herramienta</code></td>
+<td>Nombre de la herramienta usada, por ejemplo <code>Ley de Ohm</code>.</td>
+</tr>
+<tr>
+<td><code>parametros</code></td>
+<td>Los datos que ingresaste.</td>
+</tr>
+<tr>
+<td><code>resultado</code></td>
+<td>Lo que devolvió la herramienta.</td>
+</tr>
+<tr>
+<td><code>nota</code></td>
+<td>Un comentario tuyo. Solo existe si agregaste una.</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas del historial:</p>
+<ul>
+<li><strong>Conserva los últimos 20 cálculos.</strong> Al llegar al cálculo 21, se descarta el más antiguo.</li>
+<li><strong>Vive solo mientras la aplicación está abierta.</strong> Se guarda en la memoria del programa, por lo que al cerrar la aplicación se pierde.</li>
+<li><strong>Muestra primero el cálculo más reciente.</strong></li>
+</ul>
+<h3 id="22-leer-la-lista-del-historial-y-agregar-una-nota">2.2 Leer la lista del historial y agregar una nota</h3>
+<p>El panel de historial muestra una lista con una línea por cálculo, con el formato <code>Herramienta - fecha y hora</code>.</p>
+<p><img alt="Panel de historial con cinco cálculos: tres de Ley de Ohm y dos de Divisor de tensión, ordenados del más reciente al más antiguo" src="captura-01-panel-historial.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Una lista de cinco líneas dentro de un recuadro blanco.</li>
+<li>La primera línea (arriba) es el cálculo más reciente: <code>Divisor de tensión - 2026-12-06T01:23:02.331037</code>.</li>
+<li>La última línea (abajo) es el más antiguo: <code>Ley de Ohm - 2026-12-06T01:23:02.330689</code>.</li>
+<li>La fecha y la hora aparecen en formato técnico: año-mes-día, la letra <code>T</code>, y luego hora:minuto:segundo con fracciones.</li>
+<li>La lista no muestra los datos del cálculo ni las notas. Para ver el detalle hay que abrir la comparación (sección 2.3).</li>
+</ul>
+<p><strong>Para agregar una nota a una entrada (según el código):</strong></p>
+<ol>
+<li>La acción de anotar necesita que haya <strong>una sola</strong> entrada seleccionada en la lista.</li>
+<li>Entonces se abre un cuadro llamado <strong>Anotar entrada</strong>, con el campo <strong>Comentario:</strong>.</li>
+<li>Escribes tu nota y aceptas.</li>
+</ol>
+<p>Si hay dos entradas seleccionadas, o ninguna, no ocurre nada y no aparece ningún aviso. En el panel actual no hay ningún botón ni menú que ejecute esta acción (el panel está incompleto, ver sección 5), por lo que no se pudo probar el cuadro en pantalla: la nota de este capítulo se guardó con la función de edición del historial. La nota no se ve en la lista: aparece en el diálogo de comparación.</p>
+<h3 id="23-comparar-dos-calculos">2.3 Comparar dos cálculos</h3>
+<p>El diálogo <strong>Comparación de historial</strong> muestra dos entradas una junto a la otra.</p>
+<p><img alt="Diálogo de comparación con la Entrada 1 (Ley de Ohm, 12 V y 2 A) a la izquierda y la Entrada 2 (Ley de Ohm, 24 V y 8 Ω, con una nota) a la derecha" src="captura-02-comparacion.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Arriba, el título <strong>Comparación de entradas del historial</strong>.</li>
+<li>Dos columnas con los encabezados en negrita <strong>Entrada 1</strong> (izquierda) y <strong>Entrada 2</strong> (derecha).</li>
+<li>Debajo de cada encabezado, los campos de la entrada: <code>timestamp</code>, <code>herramienta</code>, <code>parametros</code> y <code>resultado</code>. Los nombres son los internos del programa, tal cual.</li>
+<li>La Entrada 1 es Ley de Ohm con voltaje 12 y corriente 2, y su resultado incluye <code>resistencia: 6.0</code> y <code>unidad_r: 'Ω'</code>.</li>
+<li>La Entrada 2 es Ley de Ohm con voltaje 24 y resistencia 8, y su resultado incluye <code>corriente: 3.0</code>. Esta entrada tiene además el campo <code>nota: Verificación de tarea</code>.</li>
+<li>Las dos columnas no quedan alineadas línea por línea, porque la Entrada 2 tiene una línea más (la nota).</li>
+<li>Abajo, el botón <strong>Cerrar</strong>, que ocupa todo el ancho de la ventana.</li>
+</ul>
+<p><strong>Qué no hace el diálogo:</strong> no calcula diferencias ni resalta los valores distintos. Tienes que compararlos tú. El programa sí incluye una función de cálculo de diferencias, que se muestra en el Ejemplo 1, pero este diálogo no la usa.</p>
+<h3 id="24-interpretar-las-estadisticas-de-uso">2.4 Interpretar las estadísticas de uso</h3>
+<p>El panel de estadísticas muestra una tabla de solo lectura, con una fila por herramienta.</p>
+<p><img alt="Tabla de estadísticas de uso con Ley de Ohm (3 exitosas, 1 con error, 4 en total) y Divisor de tensión (2 exitosas, 0 con error, 2 en total)" src="captura-03-estadisticas.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Módulo</strong></td>
+<td>La herramienta usada. En la captura, el nombre "Divisor de tensión" aparece cortado ("Divisor de ...") porque la columna es angosta.</td>
+</tr>
+<tr>
+<td><strong>Especialidad</strong></td>
+<td>La carrera de la herramienta. Hoy siempre dice <strong>Sin especialidad</strong>, porque el historial no guarda ese dato.</td>
+</tr>
+<tr>
+<td><strong>Exitosas</strong></td>
+<td>Cuántas veces la herramienta terminó bien.</td>
+</tr>
+<tr>
+<td><strong>Con error</strong></td>
+<td>Cuántas veces terminó con un error de validación.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>Exitosas + Con error.</td>
+</tr>
+</tbody>
+</table>
+<p>En la captura, Ley de Ohm tiene 3 exitosas, 1 con error y un total de 4; Divisor de tensión tiene 2 exitosas, 0 con error y un total de 2.</p>
+<h3 id="25-limpiar-el-historial">2.5 Limpiar el historial</h3>
+<p>El historial se vacía de dos maneras:</p>
+<ul>
+<li><strong>Al cerrar la aplicación:</strong> como vive en la memoria, cada vez que abres ChuspaCalc empiezas con el historial vacío.</li>
+<li><strong>Con la función <code>limpiar()</code> del programa:</strong> vacía todo el historial. Hoy no existe un botón ni un menú que la ejecute.</li>
+</ul>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<p>Los dos ejemplos usan cálculos reales de las herramientas <strong>Ley de Ohm</strong> y <strong>Divisor de tensión</strong>. Los resultados son exactamente los que devolvió el programa. Los cálculos se ejecutaron llamando directamente a las funciones de cálculo (<code>calcular_ohm</code> y <code>calcular_tension_salida</code>) desde un script externo, porque el historial todavía no se alimenta desde la ventana. Los pasos de ingreso de datos no se probaron en la interfaz.</p>
+<h3 id="ejemplo-1-comparar-dos-calculos-de-ley-de-ohm">Ejemplo 1 — Comparar dos cálculos de Ley de Ohm</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Datos que ingresas</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Voltaje = 12 V, Corriente = 2 A</td>
+<td>Resistencia = <strong>6.0 Ω</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Voltaje = 24 V, Resistencia = 8 Ω</td>
+<td>Corriente = <strong>3.0 A</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Calcula <strong>A</strong> en Ley de Ohm: voltaje 12 y corriente 2, dejando la resistencia sin valor. El resultado es una resistencia de 6.0 Ω.</li>
+<li>Calcula <strong>B</strong> en Ley de Ohm: voltaje 24 y resistencia 8, dejando la corriente sin valor. El resultado es una corriente de 3.0 A.</li>
+<li>Los dos cálculos quedan en el historial. En el panel (sección 2.2), la lista los muestra como dos líneas <code>Ley de Ohm - ...</code>.</li>
+<li>Abre el diálogo de comparación con esas dos entradas (sección 2.3; hoy solo es posible desde un script externo). Verás la Entrada 1 con el cálculo A y la Entrada 2 con el cálculo B.</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<p>La función de comparación del programa calcula, para cada valor numérico, la diferencia entre A y B:</p>
+<table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Valor en A</th>
+<th>Valor en B</th>
+<th>Diferencia absoluta</th>
+<th>Diferencia porcentual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltaje</td>
+<td>12</td>
+<td>24</td>
+<td>12</td>
+<td>100.0 %</td>
+</tr>
+<tr>
+<td>Corriente</td>
+<td>2</td>
+<td>3.0</td>
+<td>1.0</td>
+<td>50.0 %</td>
+</tr>
+<tr>
+<td>Resistencia</td>
+<td>6.0</td>
+<td>8</td>
+<td>2.0</td>
+<td>33.33333333333333 %</td>
+</tr>
+</tbody>
+</table>
+<p>Las unidades (<code>unidad_v</code>, <code>unidad_i</code>, <code>unidad_r</code>) coinciden en ambos cálculos, y no hay datos presentes en solo uno de ellos. La diferencia porcentual se calcula respecto del valor de A.</p>
+<h3 id="ejemplo-2-una-sesion-con-5-calculos-y-1-error">Ejemplo 2 — Una sesión con 5 cálculos y 1 error</h3>
+<p><strong>Datos de entrada</strong></p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Herramienta</th>
+<th>Datos</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ley de Ohm</td>
+<td>Voltaje = 12, Corriente = 2</td>
+<td>Resistencia = 6.0 Ω</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ley de Ohm</td>
+<td>Corriente = 0.5, Resistencia = 100</td>
+<td>Voltaje = 50.0 V</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Divisor de tensión</td>
+<td>Entrada = 12 V, R1 = 1000, R2 = 2000</td>
+<td>Salida = 8.0 V</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ley de Ohm</td>
+<td>Voltaje = 24, Resistencia = 8</td>
+<td>Corriente = 3.0 A</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Divisor de tensión</td>
+<td>Entrada = 5 V, R1 = 1000, R2 = 1000</td>
+<td>Salida = 2.5 V</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ley de Ohm</td>
+<td>Voltaje = 12, Resistencia = 0</td>
+<td>Error: "La resistencia no puede ser cero"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos</strong></p>
+<ol>
+<li>Realiza los cálculos 1 a 5 en orden.</li>
+<li>Intenta el cálculo 6. La función de cálculo rechaza la resistencia igual a cero con el error de validación «La resistencia no puede ser cero». No se comprobó cómo muestra ese error la ventana de la herramienta.</li>
+<li>Abre el panel de historial: tiene <strong>5 entradas</strong>, con el cálculo 5 arriba y el cálculo 1 abajo (captura 1). En este ejemplo solo se registraron los cinco cálculos exitosos; el cálculo con error no se agregó al historial.</li>
+<li>Agrega la nota <code>Verificación de tarea</code> al cálculo 4 (en la captura 2 aparece como Entrada 2).</li>
+<li>Abre el panel de estadísticas, al que se le informó de cada ejecución (6 en total: 5 exitosas y 1 con error).</li>
+</ol>
+<p><strong>Resultado exacto</strong></p>
+<p>La tabla de estadísticas muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Especialidad</th>
+<th>Exitosas</th>
+<th>Con error</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ley de Ohm</td>
+<td>Sin especialidad</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Divisor de tensión</td>
+<td>Sin especialidad</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>El resumen de uso por herramienta es: Ley de Ohm 3 y Divisor de tensión 2. El resumen por carrera sale vacío, porque el historial no guarda la carrera.</p>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No encuentro dónde abrir el historial, la comparación o las estadísticas.</td>
+<td>Todavía no están integrados en la ventana principal: ningún menú ni botón los abre.</td>
+<td>Es una limitación actual (sección 5). Revisa los menús <strong>Archivo, Carrera, Herramientas</strong> y <strong>Ayuda</strong>: ninguno tiene una entrada de historial.</td>
+</tr>
+<tr>
+<td>Cerré ChuspaCalc y el historial desapareció.</td>
+<td>El historial se guarda en la memoria, no en un archivo.</td>
+<td>Anota a mano los resultados que quieras conservar antes de cerrar.</td>
+</tr>
+<tr>
+<td>Quiero anotar una entrada y no encuentro cómo.</td>
+<td>El panel actual no tiene botón ni menú para anotar (sección 5). La acción existe en el código y solo funciona con <strong>una sola</strong> entrada seleccionada.</td>
+<td>Espera a que se integre el panel, o anota a mano lo que necesites.</td>
+</tr>
+<tr>
+<td>Escribí una nota, pero no la veo en la lista.</td>
+<td>La lista solo muestra herramienta y fecha.</td>
+<td>Abre el diálogo de comparación: la nota aparece como el campo <code>nota</code>.</td>
+</tr>
+<tr>
+<td>El historial ya no muestra mis primeros cálculos.</td>
+<td>El historial conserva solo los últimos 20 cálculos.</td>
+<td>Si necesitas un cálculo antiguo, anótalo antes de llegar al límite.</td>
+</tr>
+<tr>
+<td>La columna <strong>Especialidad</strong> siempre dice "Sin especialidad".</td>
+<td>El historial no guarda la carrera de cada cálculo.</td>
+<td>Es esperable hoy. No es un error tuyo.</td>
+</tr>
+<tr>
+<td>La comparación muestra "No hay datos disponibles".</td>
+<td>Alguna de las dos entradas no era válida. Se muestra antes el mensaje "La entrada 1 del historial no es válida." (o la 2).</td>
+<td>Cierra el diálogo y vuelve a elegir dos entradas del historial.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-limitaciones-actuales">5. Limitaciones actuales</h2>
+<p>Esta sección documenta lo que se comprobó en la rama <code>dev</code> al escribir el capítulo.</p>
+<ol>
+<li><strong>No hay punto de acceso desde la interfaz.</strong> Se ejecutó la aplicación con <code>python -m chuspacalc.app</code>. El menú <strong>Archivo</strong> solo tiene "Salir"; <strong>Ayuda</strong> solo tiene "Acerca de"; <strong>Herramientas</strong> solo lista las 21 herramientas; <strong>Carrera</strong> solo lista las cinco carreras. Ningún módulo de <code>src/chuspacalc/</code> crea ni abre <code>PanelHistorial</code>, <code>DialogoCompararHistorial</code> ni <code>PanelEstadisticasUso</code>: solo aparecen en sus propios archivos y en las pruebas.</li>
+<li><strong>El historial no se alimenta solo.</strong> Ningún módulo de la aplicación (ni <code>app.py</code>, ni la ventana principal, ni el CLI) usa la clase <code>Historial</code>. Los cálculos de este capítulo se registraron con un script de prueba externo.</li>
+<li><strong>El historial no es persistente.</strong> La documentación del panel de estadísticas habla de un "historial persistente", pero <code>core/historial.py</code> lo describe como historial en memoria de la sesión.</li>
+<li><strong><code>PanelHistorial</code> está incompleto.</strong> No define <code>__init__</code>, ni crea la lista, ni los botones. Si se crea sin preparar, falla con este error:</li>
+</ol>
+<p><code>text
+   AttributeError: 'PanelHistorial' object has no attribute 'historial'</code></p>
+<p>Para la captura 1 se le asignaron desde el script externo el historial (<code>historial</code>) y una lista (<code>lista_historial</code>). Por eso tampoco hay botones visibles para anotar, buscar ni limpiar.
+5. <strong>No existe búsqueda ni reutilización de entradas.</strong> El historial solo ofrece agregar, anotar, listar, obtener el último cálculo y limpiar. No hay una función de búsqueda, ni forma de volver a cargar un cálculo en una herramienta.
+6. <strong>La comparación no resalta diferencias.</strong> El diálogo no usa la función de comparación del núcleo (<code>core/comparar.py</code>): solo muestra las dos entradas.
+7. <strong>El CLI no ejecuta las herramientas.</strong> El comando <code>python -m chuspacalc "Ley de Ohm"</code> responde: "La herramienta 'Ley de Ohm' aún está en construcción y no está disponible."
+8. <strong>Las capturas.</strong> Se generaron con un script de prueba que abre cada componente por separado y guarda su imagen con <code>grab()</code>. El script no se incluye en el repositorio, para no modificar archivos fuera del alcance de este capítulo.</p>
+<h2 id="6-navegacion-del-manual">6. Navegación del manual</h2>
+<ul>
+<li><a href="../">Índice del manual</a></li>
+<li><a href="../04-modo-interactivo-repl/">Capítulo anterior: 04 — Modo interactivo (REPL)</a></li>
+<li><a href="../06-exportacion-y-vista-previa/">Capítulo siguiente: 06 — Exportación y vista previa</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

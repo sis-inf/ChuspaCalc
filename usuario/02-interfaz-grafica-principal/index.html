@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 02 — Recorrido por la interfaz gráfica - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-02-recorrido-por-la-interfaz-grafica" class="nav-link">Capítulo 02 — Recorrido por la interfaz gráfica</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas" class="nav-link">1. Propósito y qué aprenderás</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-paso-a-paso" class="nav-link">2. Explicación paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-navegacion-del-manual" class="nav-link">5. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-02-recorrido-por-la-interfaz-grafica">Capítulo 02 — Recorrido por la interfaz gráfica</h1>
+<h2 id="1-proposito-y-que-aprenderas">1. Propósito y qué aprenderás</h2>
+<p>En este capítulo recorrerás la ventana principal de ChuspaCalc: dónde está cada menú, cómo elegir una herramienta, cómo ingresar datos y cómo leer el resultado.</p>
+<p><strong>Al terminar sabrás:</strong></p>
+<ul>
+<li>Reconocer las partes de la ventana principal.</li>
+<li>Encontrar una herramienta por carrera o en la lista general.</li>
+<li>Ingresar valores, calcular y leer el resultado.</li>
+<li>Cambiar el tamaño del texto de la aplicación.</li>
+<li>Abrir y entender el diálogo «Acerca de».</li>
+</ul>
+<p><strong>Requisitos previos:</strong></p>
+<ul>
+<li>Haber completado el <a href="../01-instalacion-y-primer-inicio/">Capítulo 01</a> (ChuspaCalc instalado y entorno virtual activo).</li>
+</ul>
+<h2 id="2-explicacion-paso-a-paso">2. Explicación paso a paso</h2>
+<h3 id="21-abrir-la-aplicacion">2.1 Abrir la aplicación</h3>
+<p>Con el entorno virtual activo, ejecuta:</p>
+<pre><code class="language-bash">python -m chuspacalc.app
+</code></pre>
+<h3 id="22-anatomia-de-la-ventana-principal">2.2 Anatomía de la ventana principal</h3>
+<p>La ventana se llama <strong>ChuspaCalc</strong> y se abre con un tamaño de 1000 × 700 píxeles.</p>
+<p><img alt="Ventana principal de ChuspaCalc recién abierta, con la barra de menús arriba, el área central vacía y la barra de estado abajo" src="captura-01-ventana-principal.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li><strong>Barra de título:</strong> muestra el ícono y el nombre «ChuspaCalc», y a la derecha los botones de minimizar, maximizar y cerrar del sistema.</li>
+<li><strong>Barra de menús:</strong> cuatro menús, de izquierda a derecha: <strong>Archivo</strong>, <strong>Carrera</strong>, <strong>Herramientas</strong> y <strong>Ayuda</strong>.</li>
+<li><strong>Área central:</strong> de color gris claro y vacía. Es lo normal al abrir la aplicación: aquí aparece la herramienta que elijas.</li>
+<li><strong>Barra de estado</strong> (borde inferior izquierdo): muestra el mensaje «Lista para usar».</li>
+</ul>
+<h3 id="23-el-menu-organizado-por-carreras">2.3 El menú organizado por carreras</h3>
+<p>Abre el menú <strong>Carrera</strong>. Cada carrera es un submenú que contiene sus herramientas.</p>
+<p><img alt="Menú Carrera desplegado, con el submenú de Ingeniería Eléctrica abierto y sus herramientas" src="captura-02-menu-carreras.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>El menú <strong>Carrera</strong> desplegado con cinco carreras, en este orden: <strong>Ingeniería Civil</strong>, <strong>Ingeniería Eléctrica</strong>, <strong>Geometría</strong>, <strong>Matemáticas</strong> e <strong>Ingeniería de Sistemas e Informática</strong>.</li>
+<li>Cada carrera tiene una flecha (▸) a su derecha: indica que abre un submenú.</li>
+<li>Detrás de los menús se alcanza a ver el formulario de una herramienta ya abierta (en este caso Ley de Ohm). Si abres el menú recién iniciada la aplicación, el área de atrás estará vacía.</li>
+<li>El submenú de <strong>Ingeniería Eléctrica</strong> está abierto a la derecha, con cuatro herramientas: <strong>Conversión de unidades eléctricas</strong> (resaltada porque el cursor está encima), <strong>Divisor de tensión</strong>, <strong>Ley de Ohm</strong> y <strong>Potencia Trifásica</strong>.</li>
+</ul>
+<p>Las carreras disponibles son:</p>
+<table>
+<thead>
+<tr>
+<th>Carrera</th>
+<th>Herramientas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingeniería Civil</td>
+<td>Carga Crítica de Euler, Combinación de cargas, Diseño Vial</td>
+</tr>
+<tr>
+<td>Ingeniería Eléctrica</td>
+<td>Conversión de unidades eléctricas, Divisor de tensión, Ley de Ohm, Potencia Trifásica</td>
+</tr>
+<tr>
+<td>Geometría</td>
+<td>Cálculo de áreas, Figuras Compuestas, Resolución de triángulos, Transformaciones Geométricas</td>
+</tr>
+<tr>
+<td>Matemáticas</td>
+<td>Calculadora científica, Conversión de unidades, Matemática financiera, Números complejos, Sistemas de ecuaciones lineales</td>
+</tr>
+<tr>
+<td>Ingeniería de Sistemas e Informática</td>
+<td>Complemento a 2, Conversión de bases, Mapas de Karnaugh, Tabla ASCII, Tablas de verdad</td>
+</tr>
+</tbody>
+</table>
+<p>El menú <strong>Herramientas</strong> contiene las mismas herramientas en una sola lista, sin agrupar por carrera. Úsalo si ya sabes el nombre de la herramienta.</p>
+<h3 id="24-elegir-y-cambiar-de-herramienta">2.4 Elegir y cambiar de herramienta</h3>
+<ol>
+<li>Abre <strong>Carrera → (una carrera) → (una herramienta)</strong>, o bien <strong>Herramientas → (una herramienta)</strong>.</li>
+<li>La herramienta aparece en el área central y la barra de estado cambia a «Herramienta activa: » seguido del nombre de la herramienta. Por ejemplo, al elegir Ley de Ohm, la barra de estado muestra «Herramienta activa: HerramientaLeyOhm» (es el nombre interno de la herramienta, no el texto del menú).</li>
+<li>Para cambiar de herramienta, elige otra en cualquiera de los dos menús. La nueva herramienta reemplaza a la anterior, y <strong>los datos que habías escrito en la anterior se pierden</strong>.</li>
+</ol>
+<h3 id="25-ingresar-parametros-y-unidades">2.5 Ingresar parámetros y unidades</h3>
+<p><img alt="Formulario de la herramienta Ley de Ohm con los campos de voltaje, corriente y resistencia, los botones Calcular y Limpiar y el campo de potencia con el resultado calculado" src="captura-03-formulario-resultado.png" /></p>
+<p><strong>Qué ves en la captura:</strong></p>
+<ul>
+<li>Arriba, un texto de ayuda: «Ingresa dos valores y deja vacío el tercero para calcularlo.»</li>
+<li>Tres campos con su unidad entre paréntesis: <strong>Voltaje (V)</strong> con <code>12.0</code>, <strong>Corriente (A)</strong> con <code>3.0</code> y <strong>Resistencia (Ω)</strong> con <code>4.0</code>.</li>
+<li>Dos botones que ocupan todo el ancho, uno al lado del otro: <strong>Calcular</strong> y <strong>Limpiar</strong>.</li>
+<li>Debajo de los botones, el campo <strong>Potencia (W)</strong> con el resultado: <code>36.0</code>. Mientras no hay resultado, este campo muestra «—».</li>
+<li>En la barra de estado, abajo a la izquierda: «Herramienta activa: HerramientaLeyOhm».</li>
+</ul>
+<p>Cada campo indica su unidad entre paréntesis en su etiqueta: <strong>Voltaje (V)</strong>, <strong>Corriente (A)</strong>, <strong>Resistencia (Ω)</strong>. En Ley de Ohm se escriben dos valores y se deja vacío el tercero.</p>
+<p>Los decimales se escriben con <strong>punto</strong> (por ejemplo, <code>2.5</code>), no con coma.</p>
+<p>El botón <strong>Limpiar</strong> vacía todos los campos de la herramienta, incluido el resultado, para que puedas empezar un cálculo nuevo.</p>
+<h3 id="26-leer-el-resultado">2.6 Leer el resultado</h3>
+<p>Al pulsar <strong>Calcular</strong>, el valor que faltaba se escribe en su campo y se calcula la potencia. En el ejemplo de la captura, con 12 V y 4 Ω, aparecen <strong>Corriente (A) = 3.0</strong> y <strong>Potencia (W) = 36.0</strong>. En Ley de Ohm, la <strong>Potencia (W)</strong> se muestra debajo de los botones.</p>
+<p>Para llevar el resultado a otro programa, haz clic en el campo del resultado (por ejemplo, <strong>Potencia (W)</strong>), selecciona el valor y cópialo con <code>Ctrl+C</code>. Luego pégalo con <code>Ctrl+V</code> donde lo necesites.</p>
+<h3 id="27-ajustar-el-tamano-del-texto">2.7 Ajustar el tamaño del texto</h3>
+<p>ChuspaCalc puede mostrar todo el texto más grande. Se configura en un archivo de texto, con uno de estos valores:</p>
+<table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.0</code></td>
+<td>Tamaño normal (valor por defecto)</td>
+</tr>
+<tr>
+<td><code>1.25</code></td>
+<td>Texto 25 % más grande</td>
+</tr>
+<tr>
+<td><code>1.5</code></td>
+<td>Texto 50 % más grande</td>
+</tr>
+</tbody>
+</table>
+<p>Pasos:</p>
+<ol>
+<li><strong>Cierra</strong> ChuspaCalc.</li>
+<li>Abre (o crea) el archivo <code>config.yaml</code> dentro de la carpeta <code>.config/chuspacalc</code> de tu carpeta personal:</li>
+<li>Windows: <code>C:\Users\TU-USUARIO\.config\chuspacalc\config.yaml</code></li>
+<li>Linux / macOS: <code>~/.config/chuspacalc/config.yaml</code></li>
+<li>Escribe esta línea y guarda el archivo:</li>
+</ol>
+<pre><code class="language-yaml">font_scale: 1.25
+</code></pre>
+<p>Si el archivo ya tiene otras líneas, conserva esas líneas y agrega o cambia solo <code>font_scale</code>.
+4. Abre ChuspaCalc de nuevo. El cambio se aplica al iniciar.</p>
+<p>Para volver al tamaño normal, escribe <code>font_scale: 1.0</code> o borra el archivo. Si el valor no es 1.0, 1.25 o 1.5, o el archivo está mal escrito, ChuspaCalc usa el tamaño normal.</p>
+<h3 id="28-el-dialogo-acerca-de">2.8 El diálogo «Acerca de»</h3>
+<p>Abre el menú <strong>Ayuda</strong> y elige <strong>Acerca de</strong>.</p>
+<p><img alt="Diálogo Acerca de ChuspaCalc con la versión, las especialidades, la licencia, los créditos y el enlace a la documentación" src="captura-04-acerca-de.png" /></p>
+<p><strong>Qué ves en la captura:</strong> un diálogo titulado «Acerca de ChuspaCalc», con un ícono de información (una «i» blanca sobre un círculo azul) y estos datos:</p>
+<ul>
+<li><strong>ChuspaCalc</strong> y su versión (<code>0.1.0</code>).</li>
+<li>Una descripción: suite de herramientas de cálculo para distintas carreras de ingeniería.</li>
+<li><strong>Especialidades soportadas:</strong> una lista con las cinco carreras, en este orden: Ingeniería de Sistemas e Informática, Matemáticas, Ingeniería Eléctrica, Ingeniería Civil y Geometría. (Es un orden distinto al del menú <strong>Carrera</strong>.)</li>
+<li><strong>Licencia:</strong> MIT.</li>
+<li><strong>Créditos:</strong> Carrera de Ingeniería de Sistemas e Informática, Facultad Nacional de Ingeniería, Universidad Técnica de Oruro.</li>
+<li>Un enlace <strong>Documentación técnica</strong>, que se abre en tu navegador.</li>
+<li>Un botón <strong>Cerrar</strong> (abajo a la derecha).</li>
+</ul>
+<p>El diálogo bloquea la ventana principal hasta que lo cierres, con el botón <strong>Cerrar</strong> o con la tecla <code>Esc</code>.</p>
+<h3 id="29-atajos-basicos">2.9 Atajos básicos</h3>
+<ul>
+<li><strong>Archivo → Salir:</strong> cierra la aplicación.</li>
+<li><code>Esc</code>: cierra el diálogo «Acerca de».</li>
+</ul>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-calcular-con-la-herramienta-ley-de-ohm">Ejemplo 1 — Calcular con la herramienta «Ley de Ohm»</h3>
+<p><strong>Datos de entrada:</strong> voltaje de 12 V y resistencia de 4 Ω; la corriente se deja vacía.</p>
+<ol>
+<li>Ejecuta <code>python -m chuspacalc.app</code>.</li>
+<li>Abre <strong>Carrera → Ingeniería Eléctrica → Ley de Ohm</strong>.</li>
+<li>Escribe <code>12</code> en <strong>Voltaje (V)</strong> y <code>4</code> en <strong>Resistencia (Ω)</strong>. Deja <strong>Corriente (A)</strong> vacío.</li>
+<li>Pulsa <strong>Calcular</strong>.</li>
+</ol>
+<p><strong>Resultado obtenido:</strong> <strong>Corriente (A) = 3.0</strong> y <strong>Potencia (W) = 36.0</strong>, como se ve en la captura de la sección 2.5.</p>
+<h3 id="ejemplo-2-consultar-acerca-de">Ejemplo 2 — Consultar «Acerca de»</h3>
+<p><strong>Datos de entrada:</strong> ninguno.</p>
+<ol>
+<li>Con la aplicación abierta, abre <strong>Ayuda → Acerca de</strong>.</li>
+<li>Lee la versión (<code>0.1.0</code>), la lista de especialidades, la licencia (MIT) y los créditos.</li>
+<li>Cierra el diálogo con <strong>Cerrar</strong>.</li>
+</ol>
+<p><strong>Resultado obtenido:</strong> el diálogo «Acerca de ChuspaCalc» muestra la versión <code>0.1.0</code>, la licencia MIT y los créditos de la Carrera de Ingeniería de Sistemas e Informática de la Facultad Nacional de Ingeniería (UTO). Al cerrarlo, vuelves a la ventana principal.</p>
+<h3 id="ejemplo-3-agrandar-el-texto-un-25">Ejemplo 3 — Agrandar el texto un 25 %</h3>
+<p><strong>Datos de entrada:</strong> <code>font_scale: 1.25</code>.</p>
+<ol>
+<li>Cierra ChuspaCalc.</li>
+<li>Crea o edita <code>config.yaml</code> en <code>.config/chuspacalc</code> (ruta de la sección 2.7).</li>
+<li>Escribe <code>font_scale: 1.25</code> y guarda.</li>
+<li>Ejecuta <code>python -m chuspacalc.app</code>.</li>
+</ol>
+<p><strong>Resultado obtenido:</strong> los menús, las etiquetas, los campos y la barra de estado se ven un 25 % más grandes que antes. Para volver al tamaño normal, cambia el valor a <code>1.0</code>.</p>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa probable</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La ventana abre y el área central está vacía</td>
+<td>Es lo normal al iniciar: aún no elegiste ninguna herramienta</td>
+<td>Elige una herramienta en <strong>Carrera</strong> o en <strong>Herramientas</strong>.</td>
+</tr>
+<tr>
+<td>No encuentro una herramienta</td>
+<td>Está dentro del submenú de otra carrera</td>
+<td>Búscala en <strong>Herramientas</strong>, que lista todas juntas.</td>
+</tr>
+<tr>
+<td>El menú <strong>Herramientas</strong> solo muestra «Sin herramientas disponibles» (deshabilitado)</td>
+<td>La aplicación no encontró herramientas</td>
+<td>Cierra, revisa que la instalación terminó sin errores (Capítulo 01) y vuelve a abrir.</td>
+</tr>
+<tr>
+<td>Aparece «Error fatal: La aplicación no pudo iniciarse»</td>
+<td>Falló el arranque</td>
+<td>Lee el mensaje, revisa la instalación y reporta el error en los Issues del proyecto.</td>
+</tr>
+<tr>
+<td>Aparece el diálogo «Error al cargar herramienta» y el centro muestra «No se pudo cargar la herramienta: …»</td>
+<td>Esa herramienta falló al abrirse</td>
+<td>Cierra el diálogo, elige otra herramienta y reporta el mensaje en los Issues del proyecto.</td>
+</tr>
+<tr>
+<td>El texto se ve muy pequeño</td>
+<td>Escala de fuente en 1.0</td>
+<td>Configura <code>font_scale: 1.25</code> o <code>1.5</code> (sección 2.7).</td>
+</tr>
+<tr>
+<td>Cambié <code>font_scale</code> y no pasa nada</td>
+<td>La aplicación seguía abierta, o el valor no es válido</td>
+<td>Cierra y vuelve a abrir. Usa solo <code>1.0</code>, <code>1.25</code> o <code>1.5</code> y revisa que el archivo esté bien escrito.</td>
+</tr>
+<tr>
+<td>El enlace «Documentación técnica» no se abre</td>
+<td>El sistema no pudo abrir el navegador</td>
+<td>Aparece el aviso «No se pudo abrir el enlace»; copia la dirección y ábrela a mano.</td>
+</tr>
+<tr>
+<td>Aparece el mensaje «Error: «abc» no es número válido» (con el texto que escribiste)</td>
+<td>Escribiste letras u otro texto en un campo numérico, o usaste coma como decimal</td>
+<td>Escribe solo números y usa punto para los decimales (<code>2.5</code>, no <code>2,5</code>). Pulsa <strong>Limpiar</strong> y vuelve a intentar.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Si cambias de herramienta, los datos de la anterior se pierden: copia el resultado con <code>Ctrl+C</code> o anótalo antes de cambiar.</li>
+<li>Para saber qué hace una herramienta antes de abrirla, consulta <code>python -m chuspacalc listar</code> (Capítulo 01).</li>
+</ul>
+<h2 id="5-navegacion-del-manual">5. Navegación del manual</h2>
+<ul>
+<li>Índice del manual: <a href="../">../README.md</a></li>
+<li>Capítulo anterior: <a href="../01-instalacion-y-primer-inicio/">01 — Instalación y primer inicio</a></li>
+<li>Capítulo siguiente: <a href="../03-modo-cli-y-comandos/">03 — Modo CLI y comandos</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

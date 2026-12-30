@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Capítulo 04 — Modo interactivo (REPL) - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#capitulo-04-modo-interactivo-repl" class="nav-link">Capítulo 04 — Modo interactivo (REPL)</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-proposito-y-que-aprenderas" class="nav-link">1. Propósito y qué aprenderás</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-explicacion-paso-a-paso" class="nav-link">2. Explicación paso a paso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-ejemplos-completos-de-principio-a-fin" class="nav-link">3. Ejemplos completos de principio a fin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-errores-frecuentes-y-consejos-practicos" class="nav-link">4. Errores frecuentes y consejos prácticos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-navegacion-del-manual" class="nav-link">5. Navegación del manual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="capitulo-04-modo-interactivo-repl">Capítulo 04 — Modo interactivo (REPL)</h1>
+<h2 id="1-proposito-y-que-aprenderas">1. Propósito y qué aprenderás</h2>
+<p>El modo interactivo te guía paso a paso desde la terminal. En lugar de escribir un comando largo con todas sus opciones, ChuspaCalc te muestra un menú, tú eliges una herramienta y el programa te pide cada dato por separado. Al terminar un cálculo vuelve al menú, así puedes hacer varios seguidos sin reiniciar nada.</p>
+<p><strong>Al terminar sabrás:</strong></p>
+<ul>
+<li>Iniciar el modo interactivo y leer su menú.</li>
+<li>Elegir una herramienta e ingresar sus datos.</li>
+<li>Corregir una entrada inválida sin salir del programa.</li>
+<li>Encadenar varios cálculos en una misma sesión.</li>
+<li>Salir de forma limpia.</li>
+</ul>
+<p><strong>Requisitos previos:</strong></p>
+<ul>
+<li>Haber completado el <a href="../01-instalacion-y-primer-inicio/">Capítulo 01</a>: ChuspaCalc instalado y entorno virtual activo.</li>
+<li>Conocer lo básico de la terminal, que se explica en el <a href="../03-modo-cli-y-comandos/">Capítulo 03</a>.</li>
+<li>Tener una terminal abierta en la carpeta del proyecto.</li>
+</ul>
+<blockquote>
+<p><strong>Nota:</strong> en Windows PowerShell, si ves letras raras en lugar de tildes, escribe <code>$env:PYTHONIOENCODING = "utf-8"</code> antes de iniciar. Vale solo para esa ventana.</p>
+<p><strong>Nota:</strong> en Git Bash de Windows puede que no se vean las líneas que escribes. Usa PowerShell o la terminal integrada de VS Code.</p>
+</blockquote>
+<h2 id="2-explicacion-paso-a-paso">2. Explicación paso a paso</h2>
+<h3 id="21-iniciar-el-modo-interactivo">2.1 Iniciar el modo interactivo</h3>
+<pre><code class="language-text">python -m chuspacalc interactivo
+</code></pre>
+<p>Aparece el título <strong>ChuspaCalc MODO INTERACTIVO</strong>, una lista numerada de herramientas, la opción <code>0. Salir</code> y el mensaje <code>Selecciona una herramienta:</code>.</p>
+<p><img alt="Terminal con el menú inicial del modo interactivo: lista numerada de 21 herramientas, la opción 0 para salir y el mensaje Selecciona una herramienta" src="captura-01-menu-inicial.png" /></p>
+<p><em>Captura 1: el menú inicial del modo interactivo.</em></p>
+<p><strong>Qué ves en pantalla:</strong></p>
+<ul>
+<li>El comando que escribiste, <code>python -m chuspacalc interactivo</code>.</li>
+<li>El título <code>=== ChuspaCalc MODO INTERACTIVO ===</code>.</li>
+<li>Una lista de herramientas numerada desde <code>1</code>. Hoy hay 21, desde <code>1. Carga Crítica de Euler</code> hasta <code>21. Tablas de verdad</code>.</li>
+<li>La última línea, <code>0. Salir</code>.</li>
+<li>El cursor parpadeando después de <code>Selecciona una herramienta:</code>, esperando que escribas un número.</li>
+</ul>
+<blockquote>
+<p><strong>Nota:</strong> el menú es <strong>una sola lista</strong> con las herramientas de todas las carreras. No hay submenús. Para ver las herramientas agrupadas por carrera usa <code>python -m chuspacalc listar</code> (Capítulo 03).</p>
+<p><strong>Advertencia:</strong> los números del menú pueden cambiar cuando se agregan herramientas. Usa siempre el número que veas junto al nombre en tu pantalla.</p>
+</blockquote>
+<h3 id="22-elegir-una-herramienta">2.2 Elegir una herramienta</h3>
+<p>Escribe el número de la herramienta y pulsa Enter. Hay dos casos:</p>
+<ul>
+<li><strong>Herramientas que calculan aquí.</strong> Hoy es <strong>Figuras Compuestas</strong> (número <code>9</code>). El programa muestra el nombre de la herramienta y te pide sus datos.</li>
+<li><strong>Herramientas que solo están en la ventana gráfica.</strong> Las demás, por ejemplo <strong>Ley de Ohm</strong> (número <code>6</code>), responden:</li>
+</ul>
+<p><code>text
+  'Ley de Ohm' está disponible en la interfaz gráfica.</code></p>
+<p>No pide ningún dato y vuelve al menú. Para usarlas, abre la ventana gráfica (Capítulo 02) o usa el modo CLI (Capítulo 03).</p>
+<h3 id="23-ingresar-los-datos-uno-por-uno">2.3 Ingresar los datos uno por uno</h3>
+<p>Cada dato se pide en una línea que empieza con <code>Ingrese</code>. Figuras Compuestas pide un solo dato:</p>
+<pre><code class="language-text">Ingrese figuras (JSON):
+</code></pre>
+<p>La indicación <code>(JSON)</code> significa que debes escribir una lista de figuras con este formato, en una sola línea:</p>
+<pre><code class="language-text">[{&quot;tipo&quot;:&quot;rectangulo&quot;,&quot;parametros&quot;:{&quot;base&quot;:5,&quot;altura&quot;:3}}]
+</code></pre>
+<ul>
+<li>Cada figura lleva su <code>tipo</code> (por ejemplo <code>rectangulo</code> o <code>circulo</code>) y sus <code>parametros</code>.</li>
+<li>Por omisión, cada figura se <strong>suma</strong>. Para restarla, añade <code>"operacion":"restar"</code>.</li>
+<li>Puedes pegar el texto con clic derecho o Ctrl+V.</li>
+</ul>
+<h3 id="24-ver-el-resultado">2.4 Ver el resultado</h3>
+<p>Tras un dato válido aparece el bloque <code>=== RESULTADO ===</code> con el valor, y después el menú otra vez.</p>
+<p><img alt="Terminal con el cálculo de Figuras Compuestas: se escribe 9, luego la lista de figuras y aparece el resultado 15" src="captura-02-calculo-exitoso.png" /></p>
+<p><em>Captura 2: un cálculo exitoso con Figuras Compuestas.</em></p>
+<p><strong>Qué ves en pantalla:</strong></p>
+<ul>
+<li>El número <code>9</code> que escribiste junto a <code>Selecciona una herramienta:</code>.</li>
+<li>El encabezado <code>--- Figuras Compuestas ---</code>.</li>
+<li>El mensaje <code>Ingrese figuras (JSON):</code> con la lista de figuras que pegaste.</li>
+<li>El encabezado <code>=== RESULTADO ===</code> y debajo el valor <code>15</code>.</li>
+</ul>
+<h3 id="25-corregir-una-entrada-invalida-sin-salir">2.5 Corregir una entrada inválida sin salir</h3>
+<p>Si te equivocas, el programa no se cierra: te avisa con una línea que empieza con <code>❌</code> y vuelve a pedir el mismo dato.</p>
+<table>
+<thead>
+<tr>
+<th>Qué escribiste</th>
+<th>Qué responde el programa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>En el menú, letras o un decimal (<code>abc</code>, <code>1.5</code>) o nada</td>
+<td><code>❌ Debes ingresar un número</code> y vuelve a mostrar el menú.</td>
+</tr>
+<tr>
+<td>En el menú, un número que no existe (<code>999</code>, <code>-1</code>)</td>
+<td><code>❌ Opción inválida</code> y vuelve a mostrar el menú.</td>
+</tr>
+<tr>
+<td>En un dato JSON, texto que no es JSON (<code>abc</code>) o nada</td>
+<td><code>❌ Debe ser JSON válido</code> y vuelve a pedir el mismo dato.</td>
+</tr>
+<tr>
+<td>JSON válido pero con datos que la herramienta rechaza</td>
+<td>Una línea con <code>❌</code> y la causa. Vuelve al menú.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Terminal donde se escribe abc como dato, aparece el mensaje Debe ser JSON válido, se vuelve a pedir el dato y se obtiene el resultado 15" src="captura-03-entrada-invalida.png" /></p>
+<p><em>Captura 3: recuperación ante una entrada inválida.</em></p>
+<p><strong>Qué ves en pantalla:</strong></p>
+<ul>
+<li>Tras elegir Figuras Compuestas, escribiste <code>abc</code> en <code>Ingrese figuras (JSON):</code>.</li>
+<li>Aparece la línea <code>❌ Debe ser JSON válido</code>.</li>
+<li>El programa vuelve a pedir <code>Ingrese figuras (JSON):</code>, sin regresar al menú.</li>
+<li>Con la lista de figuras correcta aparece <code>=== RESULTADO ===</code> y el valor <code>15</code>.</li>
+</ul>
+<h3 id="26-encadenar-calculos">2.6 Encadenar cálculos</h3>
+<p>Al terminar un cálculo, el menú reaparece solo. Elige otra vez una herramienta y repite. No necesitas reiniciar el modo interactivo.</p>
+<h3 id="27-salir-limpiamente">2.7 Salir limpiamente</h3>
+<p>En el menú escribe <code>0</code> y pulsa Enter. El programa imprime <code>Saliendo...</code> y termina.</p>
+<p>También puedes cancelar con <code>Ctrl+C</code>. El programa muestra <code>Operación cancelada por el usuario.</code> y termina con código de salida <code>130</code> (Capítulo 03).</p>
+<blockquote>
+<p><strong>Advertencia:</strong> no cierres la sesión con <code>Ctrl+D</code> ni con <code>Ctrl+Z</code> y Enter. Puede aparecer un error técnico en lugar de una salida limpia. Usa siempre <code>0</code>.</p>
+</blockquote>
+<h2 id="3-ejemplos-completos-de-principio-a-fin">3. Ejemplos completos de principio a fin</h2>
+<h3 id="ejemplo-1-el-area-de-un-rectangulo">Ejemplo 1: el área de un rectángulo</h3>
+<p><strong>Datos:</strong> un rectángulo de base <code>5</code> y altura <code>3</code>.</p>
+<ol>
+<li>Inicia el modo interactivo:</li>
+</ol>
+<p><code>text
+   python -m chuspacalc interactivo</code></p>
+<ol>
+<li>En <code>Selecciona una herramienta:</code> escribe <code>9</code> y pulsa Enter.</li>
+<li>En <code>Ingrese figuras (JSON):</code> escribe:</li>
+</ol>
+<p><code>text
+   [{"tipo":"rectangulo","parametros":{"base":5,"altura":3}}]</code></p>
+<ol>
+<li>Pulsa Enter.</li>
+<li>Cuando vuelva el menú, escribe <code>0</code> para salir.</li>
+</ol>
+<p><strong>Resultado exacto:</strong></p>
+<pre><code class="language-text">--- Figuras Compuestas ---
+
+Ingrese figuras (JSON): [{&quot;tipo&quot;:&quot;rectangulo&quot;,&quot;parametros&quot;:{&quot;base&quot;:5,&quot;altura&quot;:3}}]
+
+=== RESULTADO ===
+
+15
+</code></pre>
+<p>El área es <code>15</code>. Es lo que muestra la Captura 2.</p>
+<h3 id="ejemplo-2-encadenar-tres-calculos">Ejemplo 2: encadenar tres cálculos</h3>
+<p><strong>Datos:</strong> un rectángulo de 5 × 3, un rectángulo de 10 × 2 que se <strong>resta</strong>, y un círculo de radio 1.</p>
+<ol>
+<li>Inicia <code>python -m chuspacalc interactivo</code>.</li>
+<li>Escribe <code>9</code>, y en el dato escribe:</li>
+</ol>
+<p><code>text
+   [{"tipo":"rectangulo","parametros":{"base":5,"altura":3}}]</code></p>
+<ol>
+<li>Cuando vuelva el menú, escribe <code>9</code> otra vez y en el dato escribe:</li>
+</ol>
+<p><code>text
+   [{"tipo":"rectangulo","parametros":{"base":10,"altura":2},"operacion":"restar"}]</code></p>
+<ol>
+<li>En el menú, escribe <code>9</code> una tercera vez y en el dato escribe:</li>
+</ol>
+<p><code>text
+   [{"tipo":"circulo","parametros":{"radio":1}}]</code></p>
+<ol>
+<li>Escribe <code>0</code> para salir.</li>
+</ol>
+<p><strong>Resultados exactos, en este orden:</strong></p>
+<pre><code class="language-text">15
+-20
+3.1416
+</code></pre>
+<p>Cada cálculo termina con su bloque <code>=== RESULTADO ===</code> y el menú reaparece. El segundo resultado es negativo porque esa figura se resta. En el tercero, la herramienta usa π ≈ 3.1416.</p>
+<h3 id="ejemplo-3-corregir-dos-errores-sin-salir">Ejemplo 3: corregir dos errores sin salir</h3>
+<p><strong>Datos:</strong> primero un dato mal escrito y luego una operación que no existe.</p>
+<ol>
+<li>Inicia <code>python -m chuspacalc interactivo</code>.</li>
+<li>Escribe <code>9</code>.</li>
+<li>En <code>Ingrese figuras (JSON):</code> escribe <code>abc</code>. Recibes:</li>
+</ol>
+<p><code>text
+   ❌ Debe ser JSON válido</code></p>
+<p>El programa vuelve a pedir el dato.
+4. Escribe una figura con una operación inexistente:</p>
+<p><code>text
+   [{"tipo":"rectangulo","parametros":{"base":1,"altura":1},"operacion":"x"}]</code></p>
+<p>Recibes:</p>
+<p><code>text
+   ❌ Figura 0: operación no válida 'x'. Use una de: sumar, restar.</code></p>
+<p>Esta vez el JSON era válido, pero la herramienta rechazó el dato. El programa vuelve al menú.
+5. Escribe <code>9</code> y, en el dato, la lista correcta:</p>
+<p><code>text
+   [{"tipo":"rectangulo","parametros":{"base":5,"altura":3}}]</code></p>
+<p>Aparece el resultado <code>15</code>.
+6. Escribe <code>0</code> para salir.</p>
+<p><strong>Cómo corregirlo:</strong> cambia <code>"operacion":"x"</code> por <code>"sumar"</code> o <code>"restar"</code>, o quita esa clave para sumar.</p>
+<h2 id="4-errores-frecuentes-y-consejos-practicos">4. Errores frecuentes y consejos prácticos</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>❌ Debes ingresar un número</code></td>
+<td>En el menú escribiste letras, un decimal o nada.</td>
+<td>Escribe solo el número entero de la herramienta.</td>
+</tr>
+<tr>
+<td><code>❌ Opción inválida</code></td>
+<td>El número no está en el menú.</td>
+<td>Escribe un número de la lista, o <code>0</code> para salir.</td>
+</tr>
+<tr>
+<td><code>'Ley de Ohm' está disponible en la interfaz gráfica.</code></td>
+<td>Esa herramienta no calcula desde el modo interactivo.</td>
+<td>Usa la ventana gráfica (Capítulo 02) o el modo CLI (Capítulo 03).</td>
+</tr>
+<tr>
+<td><code>❌ Debe ser JSON válido</code></td>
+<td>El dato no tiene formato JSON, por ejemplo faltan comillas o llaves.</td>
+<td>Usa comillas dobles, como en <code>{"tipo":"rectangulo",...}</code>. Puedes copiar el ejemplo.</td>
+</tr>
+<tr>
+<td><code>❌ Figura 0: operación no válida 'x'. Use una de: sumar, restar.</code></td>
+<td>La operación de la figura no existe.</td>
+<td>Usa <code>sumar</code> o <code>restar</code>, o quita la clave <code>operacion</code>.</td>
+</tr>
+<tr>
+<td>No se ven las líneas que escribes</td>
+<td>Estás en Git Bash de Windows.</td>
+<td>Usa PowerShell o la terminal de VS Code.</td>
+</tr>
+<tr>
+<td>Aparecen letras raras en lugar de tildes</td>
+<td>La terminal de Windows no usa UTF-8.</td>
+<td>Escribe <code>$env:PYTHONIOENCODING = "utf-8"</code> y vuelve a iniciar.</td>
+</tr>
+<tr>
+<td>Un error técnico al cerrar con <code>Ctrl+D</code> o <code>Ctrl+Z</code></td>
+<td>Esa forma de cerrar no está prevista.</td>
+<td>Sal siempre escribiendo <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>python</code> no se reconoce o falta <code>chuspacalc</code></td>
+<td>El entorno virtual no está activo.</td>
+<td>Actívalo como se explica en el Capítulo 01.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consejos:</strong></p>
+<ul>
+<li>Después de un <code>❌</code> no hace falta reiniciar: solo escribe el dato otra vez.</li>
+<li>Si pegas JSON largo, comprueba que esté en <strong>una sola línea</strong>.</li>
+<li>Si no recuerdas el número de una herramienta, mira el menú: se muestra cada vez que termina un cálculo.</li>
+</ul>
+<h2 id="5-navegacion-del-manual">5. Navegación del manual</h2>
+<ul>
+<li>Índice del manual: <a href="../">../README.md</a></li>
+<li>Capítulo anterior: <a href="../03-modo-cli-y-comandos/">03 — Modo CLI y comandos</a></li>
+<li>Capítulo siguiente: <a href="../05-historial-comparacion-y-estadisticas/">05 — Historial, comparación y estadísticas</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

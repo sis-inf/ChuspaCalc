@@ -111,6 +111,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#cobertura-de-la-interfaz-qt" class="nav-link">Cobertura de la interfaz Qt</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#estructura-de-un-test-unitario" class="nav-link">Estructura de un test unitario</a>
               <ul class="nav flex-column">
               </ul>
@@ -187,11 +191,98 @@ pip install -r requirements-dev.txt
 <pre><code class="language-bash">pytest tests/unit/test_calculadora.py::test_sumar_dos_numeros
 </code></pre>
 <h3 id="ejecutar-con-cobertura">Ejecutar con cobertura</h3>
-<pre><code class="language-bash">pytest --cov=src
+<pre><code class="language-bash">python -m pytest -m &quot;not slow&quot; --cov=chuspacalc --cov-report=term-missing
 </code></pre>
 <h3 id="generar-reporte-html-de-cobertura">Generar reporte HTML de cobertura</h3>
-<pre><code class="language-bash">pytest --cov=src --cov-report=html
+<pre><code class="language-bash">python -m pytest -m &quot;not slow&quot; --cov=chuspacalc --cov-report=html
 </code></pre>
+<hr />
+<h2 id="cobertura-de-la-interfaz-qt">Cobertura de la interfaz Qt</h2>
+<p>El informe incluye el paquete canónico <code>chuspacalc.ui</code>. La configuración de
+coverage solo omite <code>*/main.py</code>; los archivos de interfaz ya no se excluyen.
+Incluirlos cambia el conjunto de líneas medidas y puede reducir el porcentaje
+total sin que cambie la cantidad de pruebas o su resultado.</p>
+<h3 id="dependencias-y-ejecucion-sin-pantalla">Dependencias y ejecución sin pantalla</h3>
+<p>Desde la raíz del repositorio, instala el paquete y sus dependencias de desarrollo:</p>
+<pre><code class="language-bash">python -m pip install -e .
+python -m pip install -r requirements-dev.txt
+</code></pre>
+<p>Esto incluye PySide6 (Qt), pytest, pytest-qt y pytest-cov. Usa el mismo entorno
+virtual e intérprete antes y después de medir. No se usa PyQt6. En Ubuntu, Qt
+también necesita las bibliotecas del sistema <code>libegl1</code> y <code>libgl1</code>, como indica
+<code>.github/workflows/ci.yml</code>.</p>
+<p>Configura <code>QT_QPA_PLATFORM=offscreen</code> antes de iniciar pytest para crear los
+widgets sin una pantalla. CI ya configura esta variable; no es necesario
+modificar sus workflows.</p>
+<p><strong>Windows PowerShell:</strong></p>
+<pre><code class="language-powershell">$python = &quot;.\.venv\Scripts\python.exe&quot;
+$env:QT_QPA_PLATFORM = &quot;offscreen&quot;
+&amp; $python -m pytest -m &quot;not slow&quot; --cov=chuspacalc --cov-report=term-missing
+</code></pre>
+<p><strong>Linux/macOS (Bash):</strong></p>
+<pre><code class="language-bash">export QT_QPA_PLATFORM=offscreen
+.venv/bin/python -m pytest -m &quot;not slow&quot; --cov=chuspacalc --cov-report=term-missing
+</code></pre>
+<p>Si pytest no puede escribir en la carpeta temporal de Windows, añade
+<code>--basetemp=.pytest_cache/tmp</code> a ambos comandos de la comparación. Esa carpeta
+queda reservada a pytest, que elimina su contenido antes de cada ejecución.</p>
+<h3 id="comparar-el-porcentaje-antes-y-despues">Comparar el porcentaje antes y después</h3>
+<ol>
+<li>Registra el commit de partida con <code>git rev-parse HEAD</code> y mide con la exclusión
+   <code>*/ui/*</code> todavía presente en <code>[tool.coverage.run].omit</code>.</li>
+<li>Guarda el resultado completo, el porcentaje total y el número de pruebas.</li>
+<li>Retira únicamente esa exclusión y repite exactamente el mismo comando, con
+   el mismo intérprete y código funcional, sin cambiar tests, marcadores,
+   workflows ni umbrales.</li>
+<li>Comprueba que el segundo informe enumera archivos de <code>src/chuspacalc/ui/</code>
+   y registra ambos porcentajes. No uses <code>--cov-append</code>, para que los datos
+   previos no se acumulen en la nueva medición.</li>
+</ol>
+<p>Las cantidades de pruebas varían con la revisión vigente. Las cifras históricas
+de 1224 pruebas aprobadas y 2 xfailed no son requisitos ni resultados esperados
+fijos. La configuración no define <code>fail_under</code>: esta comparación no agrega,
+reduce ni sustituye ningún umbral de cobertura.</p>
+<h3 id="medicion-de-referencia-del-30-de-noviembre-de-2026">Medición de referencia del 30 de noviembre de 2026</h3>
+<p>Se midió sobre el código funcional del commit
+<code>24ad94d58d35e6dd0cd2d8d49b3eee2a1e051eda</code>, con Python 3.12.14,
+PySide6 6.12.0, pytest 9.2.0 y pytest-cov 7.1.0 en Windows. Entre ambas
+ejecuciones solo cambió la exclusión de UI; no se incorporaron otros cambios
+de código ni pruebas. En ambas se usó <code>QT_QPA_PLATFORM=offscreen</code> y:</p>
+<pre><code class="language-powershell">&amp; $python -m pytest -m &quot;not slow&quot; --cov=chuspacalc --cov-report=term-missing --basetemp=.pytest_cache/tmp
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th style="text-align: right;">Líneas medidas</th>
+<th style="text-align: right;">Líneas sin ejecutar</th>
+<th style="text-align: right;">Total mostrado</th>
+<th>Resultado de pytest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antes, excluyendo UI</td>
+<td style="text-align: right;">5170</td>
+<td style="text-align: right;">1374</td>
+<td style="text-align: right;">73%</td>
+<td>2599 passed, 5 skipped, 2 xfailed</td>
+</tr>
+<tr>
+<td>Después, incluyendo UI</td>
+<td style="text-align: right;">5773</td>
+<td style="text-align: right;">1518</td>
+<td style="text-align: right;">74%</td>
+<td>2599 passed, 5 skipped, 2 xfailed</td>
+</tr>
+</tbody>
+</table>
+<p>El segundo reporte incluye 12 archivos de <code>src/chuspacalc/ui/</code>, con 603 líneas
+medidas y 144 sin ejecutar (76% mostrado para UI). Los porcentajes de la tabla
+están redondeados por coverage: calculados desde las líneas, el total pasa
+de 73.42% a 73.71%, aproximadamente +0.29 puntos porcentuales.
+Estas cifras describen esta revisión y no fijan un objetivo para revisiones
+posteriores.</p>
 <hr />
 <h2 id="estructura-de-un-test-unitario">Estructura de un test unitario</h2>
 <p>Se recomienda utilizar el patrón Given / When / Then.</p>

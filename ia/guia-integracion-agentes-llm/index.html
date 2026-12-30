@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Guía de integración de ChuspaCalc con agentes LLM y MCP - ChuspaCalc</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">ChuspaCalc</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../instalacion/" class="nav-link">Instalación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../configuracion/" class="nav-link">Configuración</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../arquitectura/" class="nav-link">Arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../desarrollo-local/" class="nav-link">Desarrollo Local</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../flujo-de-trabajo/" class="nav-link">Flujo de Trabajo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../casos-de-uso/" class="nav-link">Casos de Uso</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../testing/" class="nav-link">Testing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../seguridad/" class="nav-link">Seguridad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../preguntas-frecuentes/" class="nav-link">Preguntas Frecuentes</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#guia-de-integracion-de-chuspacalc-con-agentes-llm-y-mcp" class="nav-link">Guía de integración de ChuspaCalc con agentes LLM y MCP</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-que-se-puede-usar-hoy" class="nav-link">1. Qué se puede usar hoy</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-arquitectura-de-delegacion-segura" class="nav-link">2. Arquitectura de delegación segura</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-que-esquema-entregar-al-modelo" class="nav-link">3. Qué esquema entregar al modelo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-la-salida-json-de-la-cli" class="nav-link">4. La salida --json de la CLI</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-adaptador-de-ejemplo" class="nav-link">5. Adaptador de ejemplo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#6-guardrails" class="nav-link">6. Guardrails</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#7-errores-de-validacion" class="nav-link">7. Errores de validación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#8-integracion-mediante-mcp" class="nav-link">8. Integración mediante MCP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#9-lista-de-comprobacion" class="nav-link">9. Lista de comprobación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#referencias" class="nav-link">Referencias</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="guia-de-integracion-de-chuspacalc-con-agentes-llm-y-mcp">Guía de integración de ChuspaCalc con agentes LLM y MCP</h1>
+<p>Un modelo de lenguaje (LLM) entiende bien un enunciado, pero puede equivocarse al operar con números. ChuspaCalc hace lo contrario: no interpreta texto libre, pero con los mismos datos siempre devuelve el mismo resultado. Esta guía explica cómo combinarlos para que <strong>el modelo nunca haga la cuenta</strong>.</p>
+<p><strong>Requisitos:</strong> Python 3.10 o superior, ChuspaCalc instalado y una terminal en la raíz del repositorio. Los ejemplos solo usan la librería estándar y no necesitan una cuenta en ningún proveedor.</p>
+<h2 id="1-que-se-puede-usar-hoy">1. Qué se puede usar hoy</h2>
+<table>
+<thead>
+<tr>
+<th>Vía</th>
+<th>Estado</th>
+<th>Uso recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI con <code>--json</code></td>
+<td>Calcula con tres herramientas: <code>Ley de Ohm</code>, <code>Conversión de bases</code> y <code>Calculadora científica</code></td>
+<td><strong>Vía recomendada</strong> en esta guía</td>
+</tr>
+<tr>
+<td>API local (<code>src/chuspacalc/api/servidor_local.py</code>)</td>
+<td>Recibe los parámetros, pero aún no calcula: <code>resultado</code> siempre es <code>null</code></td>
+<td>No usarla todavía para obtener resultados</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>El repositorio no incluye un servidor MCP</td>
+<td>Se puede construir sobre la CLI (sección 8)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Importante:</strong> con las demás herramientas, la CLI devuelve <code>"resultado": null</code> y código de salida <code>0</code>. Un agente debe tratar ese caso como un error, no como un cálculo correcto.</p>
+</blockquote>
+<h2 id="2-arquitectura-de-delegacion-segura">2. Arquitectura de delegación segura</h2>
+<pre><code class="language-mermaid">sequenceDiagram
+    actor U as Usuario
+    participant M as LLM
+    participant A as Adaptador
+    participant C as ChuspaCalc (CLI)
+    U-&gt;&gt;M: Pregunta en lenguaje natural
+    M-&gt;&gt;A: Herramienta y parámetros
+    A-&gt;&gt;A: Valida nombre, tipos y dominio
+    A-&gt;&gt;C: chuspacalc --json ...
+    C--&gt;&gt;A: JSON o error
+    A--&gt;&gt;M: Resultado o motivo del rechazo
+    M--&gt;&gt;U: Explicación con el valor calculado
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Qué no debe hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>Elige la herramienta, extrae los parámetros y explica el resultado</td>
+<td>Calcular, completar datos que faltan o corregir el resultado</td>
+</tr>
+<tr>
+<td>Adaptador</td>
+<td>Valida la petición, ejecuta la CLI e interpreta la respuesta</td>
+<td>Confiar en lo que envía el modelo</td>
+</tr>
+<tr>
+<td>ChuspaCalc</td>
+<td>Valida los datos y calcula</td>
+<td>Interpretar lenguaje natural</td>
+</tr>
+</tbody>
+</table>
+<p>El adaptador es código propio de la integración. Es la pieza que hace segura la delegación, porque sus controles se cumplen aunque el modelo ignore las instrucciones.</p>
+<h2 id="3-que-esquema-entregar-al-modelo">3. Qué esquema entregar al modelo</h2>
+<p>Para usar <em>tool calling</em>, el modelo necesita una lista de herramientas con sus parámetros. ChuspaCalc ofrece dos fuentes, con los mismos 21 nombres:</p>
+<table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Contenido</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../esquema-tool-calling-llm.json"><code>esquema-tool-calling-llm.json</code></a></td>
+<td>Parámetros de cálculo con unidades, rangos y valores admitidos</td>
+<td>Definir las herramientas que ve el modelo</td>
+</tr>
+<tr>
+<td><code>src/chuspacalc/core/esquema_llm.py</code></td>
+<td>Esquema generado a partir de los métodos públicos de cada clase</td>
+<td>Saber qué herramientas existen en la versión instalada</td>
+</tr>
+</tbody>
+</table>
+<p>El esquema generado describe métodos, no magnitudes: en <code>ley_de_ohm</code> no aparecen <code>voltaje</code>, <code>corriente</code> ni <code>resistencia</code>. Por eso conviene entregar al modelo el catálogo JSON y usar <code>esquema_llm.py</code> para comprobar que ambos siguen coincidiendo:</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+
+from chuspacalc.core.esquema_llm import exportar_esquema_llm
+
+catalogo = json.loads(
+    Path(&quot;docs/ia/esquema-tool-calling-llm.json&quot;).read_text(encoding=&quot;utf-8&quot;)
+)
+en_catalogo = {herramienta[&quot;name&quot;] for herramienta in catalogo}
+instaladas = {herramienta[&quot;name&quot;] for herramienta in exportar_esquema_llm()}
+
+print(&quot;Herramientas instaladas:&quot;, len(instaladas))
+print(&quot;Diferencias:&quot;, sorted(en_catalogo ^ instaladas))
+</code></pre>
+<pre><code class="language-text">Herramientas instaladas: 21
+Diferencias: []
+</code></pre>
+<p>Al registrar las herramientas en un proveedor, ten en cuenta que:</p>
+<ul>
+<li>El nombre del campo del esquema cambia: algunos usan <code>parameters</code> y otros <code>input_schema</code>. El contenido es el mismo.</li>
+<li>El catálogo incluye la clave <code>unit</code> y, en algunas herramientas, <code>anyOf</code>, <code>allOf</code> o <code>not</code>. Si el proveedor no las acepta, quítalas de la copia que envías y mantén esas reglas en el adaptador.</li>
+</ul>
+<h2 id="4-la-salida-json-de-la-cli">4. La salida <code>--json</code> de la CLI</h2>
+<p>La opción <code>--json</code> es global y va <strong>antes</strong> del nombre de la herramienta:</p>
+<pre><code class="language-bash">python -m chuspacalc --json &quot;Ley de Ohm&quot; --voltaje=12 --resistencia=4
+</code></pre>
+<pre><code class="language-json">{
+  &quot;herramienta&quot;: &quot;Ley de Ohm&quot;,
+  &quot;parametros&quot;: {
+    &quot;voltaje&quot;: 12.0,
+    &quot;resistencia&quot;: 4.0
+  },
+  &quot;resultado&quot;: {
+    &quot;voltaje&quot;: 12.0,
+    &quot;unidad_v&quot;: &quot;V&quot;,
+    &quot;corriente&quot;: 3.0,
+    &quot;unidad_i&quot;: &quot;A&quot;,
+    &quot;resistencia&quot;: 4.0,
+    &quot;unidad_r&quot;: &quot;Ω&quot;
+  }
+}
+</code></pre>
+<p><code>Ω</code> es el símbolo <code>Ω</code>; cualquier lector de JSON lo convierte. Usa la forma <code>--opcion=valor</code> para que los valores negativos no se confundan con otra opción.</p>
+<table>
+<thead>
+<tr>
+<th>Código de salida</th>
+<th>Significado</th>
+<th>Dónde está el detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Terminó sin errores. Comprueba que <code>resultado</code> no sea <code>null</code></td>
+<td><code>stdout</code>, en JSON</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Los datos no son válidos para el cálculo</td>
+<td><code>stderr</code>, en texto</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Opciones mal escritas, incompletas o de tipo incorrecto</td>
+<td><code>stderr</code>, en texto</td>
+</tr>
+</tbody>
+</table>
+<p>Los errores <strong>no</strong> se devuelven en JSON, incluso con <code>--json</code>. Revisa el código de salida antes de leer <code>stdout</code>.</p>
+<h2 id="5-adaptador-de-ejemplo">5. Adaptador de ejemplo</h2>
+<p>Guarda este código como <code>adaptador_chuspacalc.py</code> en la raíz del repositorio. Es un ejemplo para adaptar a tu integración y no forma parte de ChuspaCalc.</p>
+<pre><code class="language-python">import json
+import math
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+CATALOGO = Path(&quot;docs/ia/esquema-tool-calling-llm.json&quot;)
+
+# Solo las herramientas que la CLI puede calcular.
+PERMITIDAS = {
+    &quot;ley_de_ohm&quot;: &quot;Ley de Ohm&quot;,
+    &quot;conversion_de_bases&quot;: &quot;Conversión de bases&quot;,
+    &quot;calculadora_cientifica&quot;: &quot;Calculadora científica&quot;,
+}
+
+# La CLI convierte a todas las bases a la vez y no acepta una base de destino.
+NO_DISPONIBLES_EN_CLI = {&quot;conversion_de_bases&quot;: {&quot;base_destino&quot;}}
+
+TIPOS = {&quot;number&quot;: (int, float), &quot;integer&quot;: int, &quot;string&quot;: str}
+
+
+def cargar_herramientas():
+    &quot;&quot;&quot;Devuelve las definiciones del catálogo que se entregan al modelo.&quot;&quot;&quot;
+    herramientas = {}
+    for definicion in json.loads(CATALOGO.read_text(encoding=&quot;utf-8&quot;)):
+        nombre = definicion[&quot;name&quot;]
+        if nombre not in PERMITIDAS:
+            continue
+        esquema = definicion[&quot;parameters&quot;]
+        for sobrante in NO_DISPONIBLES_EN_CLI.get(nombre, ()):
+            esquema[&quot;properties&quot;].pop(sobrante)
+            esquema[&quot;required&quot;].remove(sobrante)
+        herramientas[nombre] = definicion
+    return herramientas
+
+
+def validar(nombre, argumentos, herramientas):
+    &quot;&quot;&quot;Devuelve el motivo del rechazo, o None si la petición es aceptable.&quot;&quot;&quot;
+    if nombre not in herramientas:
+        return f&quot;Herramienta no permitida: {nombre}&quot;
+    if not isinstance(argumentos, dict):
+        return &quot;Los argumentos deben ser un objeto JSON.&quot;
+
+    esquema = herramientas[nombre][&quot;parameters&quot;]
+    faltantes = [p for p in esquema[&quot;required&quot;] if p not in argumentos]
+    if faltantes:
+        return f&quot;Faltan parámetros: {', '.join(faltantes)}&quot;
+
+    for parametro, valor in argumentos.items():
+        regla = esquema[&quot;properties&quot;].get(parametro)
+        if regla is None:
+            return f&quot;Parámetro desconocido: {parametro}&quot;
+        if isinstance(valor, bool) or not isinstance(valor, TIPOS[regla[&quot;type&quot;]]):
+            return f&quot;'{parametro}' debe ser de tipo {regla['type']}.&quot;
+        if isinstance(valor, float) and not math.isfinite(valor):
+            return f&quot;'{parametro}' debe ser un número finito.&quot;
+        if &quot;enum&quot; in regla and valor not in regla[&quot;enum&quot;]:
+            return f&quot;'{parametro}' debe ser uno de {regla['enum']}.&quot;
+        if len(str(valor)) &gt; regla.get(&quot;maxLength&quot;, 512):
+            return f&quot;'{parametro}' es demasiado largo.&quot;
+
+    # Regla propia de la integración: ChuspaCalc acepta resistencias negativas.
+    if nombre == &quot;ley_de_ohm&quot; and argumentos.get(&quot;resistencia&quot;, 1) &lt;= 0:
+        return &quot;La resistencia debe ser mayor que cero.&quot;
+
+    return None
+
+
+def ejecutar(nombre, argumentos, herramientas):
+    &quot;&quot;&quot;Valida la petición del modelo y la calcula con la CLI.&quot;&quot;&quot;
+    motivo = validar(nombre, argumentos, herramientas)
+    if motivo:
+        return {&quot;ok&quot;: False, &quot;error&quot;: motivo}
+
+    comando = [sys.executable, &quot;-m&quot;, &quot;chuspacalc&quot;, &quot;--json&quot;, PERMITIDAS[nombre]]
+    for parametro, valor in argumentos.items():
+        comando.append(f&quot;--{parametro.replace('_', '-')}={valor}&quot;)
+
+    try:
+        proceso = subprocess.run(
+            comando,
+            capture_output=True,
+            encoding=&quot;utf-8&quot;,
+            env={**os.environ, &quot;PYTHONIOENCODING&quot;: &quot;utf-8&quot;},
+            timeout=30,
+        )
+    except subprocess.TimeoutExpired:
+        return {&quot;ok&quot;: False, &quot;error&quot;: &quot;El cálculo superó el tiempo máximo.&quot;}
+
+    if proceso.returncode != 0:
+        lineas = proceso.stderr.strip().splitlines() or [&quot;Error desconocido.&quot;]
+        return {&quot;ok&quot;: False, &quot;error&quot;: lineas[-1]}
+
+    resultado = json.loads(proceso.stdout)[&quot;resultado&quot;]
+    if resultado is None:
+        return {&quot;ok&quot;: False, &quot;error&quot;: &quot;La herramienta no devolvió un resultado.&quot;}
+    return {&quot;ok&quot;: True, &quot;resultado&quot;: resultado}
+
+
+def numeros_sin_origen(argumentos, mensaje):
+    &quot;&quot;&quot;Devuelve los parámetros numéricos que no aparecen en el mensaje.&quot;&quot;&quot;
+    encontrados = re.findall(r&quot;-?\d+(?:[.,]\d+)?&quot;, mensaje)
+    citados = {float(numero.replace(&quot;,&quot;, &quot;.&quot;)) for numero in encontrados}
+    return [
+        parametro
+        for parametro, valor in argumentos.items()
+        if isinstance(valor, (int, float)) and float(valor) not in citados
+    ]
+
+
+if __name__ == &quot;__main__&quot;:
+    herramientas = cargar_herramientas()
+    peticiones = [
+        (&quot;ley_de_ohm&quot;, {&quot;voltaje&quot;: 12, &quot;resistencia&quot;: 4}),
+        (&quot;conversion_de_bases&quot;, {&quot;numero&quot;: &quot;FF&quot;, &quot;base_origen&quot;: 16}),
+        (&quot;calculadora_cientifica&quot;, {&quot;expresion&quot;: &quot;sqrt(2)*3&quot;}),
+        (&quot;ley_de_ohm&quot;, {&quot;voltaje&quot;: 12}),
+        (&quot;ley_de_ohm&quot;, {&quot;voltaje&quot;: &quot;doce&quot;, &quot;resistencia&quot;: 4}),
+        (&quot;ley_de_ohm&quot;, {&quot;voltaje&quot;: 12, &quot;resistencia&quot;: -4}),
+        (&quot;ley_de_ohm&quot;, {&quot;voltaje&quot;: 12, &quot;potencia&quot;: 36}),
+        (&quot;conversion_de_bases&quot;, {&quot;numero&quot;: &quot;9&quot;, &quot;base_origen&quot;: 7}),
+        (&quot;calculadora_cientifica&quot;, {&quot;expresion&quot;: &quot;1/0&quot;}),
+        (&quot;potencia_trifasica&quot;, {&quot;voltaje_linea&quot;: 400}),
+    ]
+    for nombre, argumentos in peticiones:
+        print(nombre, argumentos)
+        respuesta = ejecutar(nombre, argumentos, herramientas)
+        print(&quot;  -&gt;&quot;, json.dumps(respuesta, ensure_ascii=False))
+
+    mensaje = &quot;¿Qué corriente circula con 12 V?&quot;
+    print(numeros_sin_origen({&quot;voltaje&quot;: 12, &quot;resistencia&quot;: 4}, mensaje))
+</code></pre>
+<p>Ejecútalo con <code>python adaptador_chuspacalc.py</code>:</p>
+<pre><code class="language-text">ley_de_ohm {'voltaje': 12, 'resistencia': 4}
+  -&gt; {&quot;ok&quot;: true, &quot;resultado&quot;: {&quot;voltaje&quot;: 12.0, &quot;unidad_v&quot;: &quot;V&quot;, &quot;corriente&quot;: 3.0, &quot;unidad_i&quot;: &quot;A&quot;, &quot;resistencia&quot;: 4.0, &quot;unidad_r&quot;: &quot;Ω&quot;}}
+conversion_de_bases {'numero': 'FF', 'base_origen': 16}
+  -&gt; {&quot;ok&quot;: true, &quot;resultado&quot;: {&quot;decimal&quot;: &quot;255&quot;, &quot;binario&quot;: &quot;11111111&quot;, &quot;octal&quot;: &quot;377&quot;, &quot;hexadecimal&quot;: &quot;FF&quot;}}
+calculadora_cientifica {'expresion': 'sqrt(2)*3'}
+  -&gt; {&quot;ok&quot;: true, &quot;resultado&quot;: 4.242640687119286}
+ley_de_ohm {'voltaje': 12}
+  -&gt; {&quot;ok&quot;: false, &quot;error&quot;: &quot;Error en Ley de Ohm: Debe proporcionar exactamente dos parámetros&quot;}
+ley_de_ohm {'voltaje': 'doce', 'resistencia': 4}
+  -&gt; {&quot;ok&quot;: false, &quot;error&quot;: &quot;'voltaje' debe ser de tipo number.&quot;}
+ley_de_ohm {'voltaje': 12, 'resistencia': -4}
+  -&gt; {&quot;ok&quot;: false, &quot;error&quot;: &quot;La resistencia debe ser mayor que cero.&quot;}
+ley_de_ohm {'voltaje': 12, 'potencia': 36}
+  -&gt; {&quot;ok&quot;: false, &quot;error&quot;: &quot;Parámetro desconocido: potencia&quot;}
+conversion_de_bases {'numero': '9', 'base_origen': 7}
+  -&gt; {&quot;ok&quot;: false, &quot;error&quot;: &quot;'base_origen' debe ser uno de [2, 8, 10, 16].&quot;}
+calculadora_cientifica {'expresion': '1/0'}
+  -&gt; {&quot;ok&quot;: false, &quot;error&quot;: &quot;Error en Calculadora científica: Error: División por cero.&quot;}
+potencia_trifasica {'voltaje_linea': 400}
+  -&gt; {&quot;ok&quot;: false, &quot;error&quot;: &quot;Herramienta no permitida: potencia_trifasica&quot;}
+['resistencia']
+</code></pre>
+<h3 id="recorrido-completo">Recorrido completo</h3>
+<p>Los textos del modelo son ilustrativos, porque cambian según el proveedor. Los valores son los que devuelve ChuspaCalc.</p>
+<ol>
+<li><strong>Usuario:</strong> «Tengo una fuente de 12 V y una resistencia de 4 Ω. ¿Qué corriente circula?»</li>
+<li><strong>El modelo extrae:</strong> <code>ley_de_ohm</code> con <code>{"voltaje": 12, "resistencia": 4}</code>.</li>
+<li><strong>El adaptador valida y ChuspaCalc calcula:</strong> <code>"corriente": 3.0</code>, <code>"unidad_i": "A"</code>.</li>
+<li><strong>El modelo explica:</strong> «Circula una corriente de 3 A, calculada con I = V / R».</li>
+</ol>
+<h2 id="6-guardrails">6. Guardrails</h2>
+<h3 id="61-parametros-inventados">6.1 Parámetros inventados</h3>
+<p>Si falta un dato, un modelo puede suponerlo. Un valor inventado pero válido pasa todas las validaciones de tipo, así que hacen falta controles específicos:</p>
+<ul>
+<li><strong>Comparar con el mensaje.</strong> <code>numeros_sin_origen</code> señala los números que el usuario no escribió. En el ejemplo, detecta que la resistencia no estaba en la pregunta.</li>
+<li><strong>Pedir confirmación, no rechazar.</strong> Un valor puede faltar por un motivo legítimo: «4 kΩ» se envía como <code>4000</code>. Muestra el dato al usuario y calcula solo si lo confirma.</li>
+<li><strong>No completar valores por defecto en silencio.</strong> Si el catálogo define un <code>default</code>, como <code>modo_angular</code> en la calculadora científica, indica en la respuesta cuál se usó.</li>
+</ul>
+<p>Esta comparación solo mira números. No detecta un valor asignado a la magnitud equivocada, por lo que conviene mostrar siempre los parámetros usados junto al resultado.</p>
+<h3 id="62-datos-fuera-de-dominio">6.2 Datos fuera de dominio</h3>
+<ul>
+<li><strong>Lista cerrada de herramientas.</strong> El adaptador solo acepta las de <code>PERMITIDAS</code>, aunque el modelo pida otra.</li>
+<li><strong>Reglas físicas propias.</strong> ChuspaCalc rechaza una resistencia igual a cero, pero acepta una negativa. Si tu caso de uso no la admite, añade la regla al adaptador, como en el ejemplo.</li>
+<li><strong>Unidades.</strong> La CLI no convierte: espera voltios, amperios y ohmios. Indica la unidad en la descripción de cada parámetro, como hace el catálogo.</li>
+</ul>
+<h3 id="63-ejecucion-segura">6.3 Ejecución segura</h3>
+<ul>
+<li>Pasa los argumentos como lista y nunca uses <code>shell=True</code>: el texto del modelo no debe llegar a una terminal.</li>
+<li>Define un tiempo máximo y un tamaño máximo para los textos.</li>
+<li>No expongas la API local fuera de <code>localhost</code>. Sus riesgos conocidos están en la <a href="../../security/revisiones/api-local.md">revisión de seguridad</a>.</li>
+</ul>
+<h3 id="64-instrucciones-para-el-modelo">6.4 Instrucciones para el modelo</h3>
+<p>Completan los controles anteriores, pero no los sustituyen:</p>
+<pre><code class="language-text">Usa las herramientas de ChuspaCalc para cualquier cálculo. No calcules por tu cuenta.
+Usa solo datos que haya dado el usuario. Si falta alguno, pregúntalo.
+Si la herramienta devuelve un error, explícalo y no propongas un resultado.
+Presenta el valor y la unidad tal como los devuelve la herramienta.
+</code></pre>
+<h2 id="7-errores-de-validacion">7. Errores de validación</h2>
+<p>Devuelve el error al modelo como resultado de la herramienta, para que pueda corregirse o preguntar:</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Quién la detecta</th>
+<th>Qué debe hacer el agente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Herramienta no permitida</td>
+<td>Adaptador</td>
+<td>Decir que ese cálculo no está disponible</td>
+</tr>
+<tr>
+<td>Parámetro desconocido o tipo incorrecto</td>
+<td>Adaptador</td>
+<td>Corregir la llamada y reintentar</td>
+</tr>
+<tr>
+<td>Falta una magnitud</td>
+<td>Adaptador o ChuspaCalc</td>
+<td>Pedir el dato al usuario</td>
+</tr>
+<tr>
+<td>Valor fuera de dominio</td>
+<td>Adaptador o ChuspaCalc</td>
+<td>Explicar el motivo y pedir otro valor</td>
+</tr>
+<tr>
+<td><code>resultado</code> es <code>null</code></td>
+<td>Adaptador</td>
+<td>Informar de que no hubo cálculo</td>
+</tr>
+<tr>
+<td>Tiempo agotado</td>
+<td>Adaptador</td>
+<td>Informar del fallo sin estimar un resultado</td>
+</tr>
+</tbody>
+</table>
+<p>Limita los reintentos, por ejemplo a dos. Si el error continúa, muéstralo al usuario. <strong>Nunca permitas que el modelo responda con un número propio cuando la herramienta falla.</strong></p>
+<h2 id="8-integracion-mediante-mcp">8. Integración mediante MCP</h2>
+<p>El <em>Model Context Protocol</em> (MCP) es un protocolo abierto para que una aplicación con LLM descubra y llame herramientas externas. ChuspaCalc no incluye un servidor MCP, pero las funciones del adaptador cubren lo que necesitaría:</p>
+<table>
+<thead>
+<tr>
+<th>Operación MCP</th>
+<th>Función del adaptador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/list</code></td>
+<td><code>cargar_herramientas()</code>, con cada esquema en el campo <code>inputSchema</code></td>
+</tr>
+<tr>
+<td><code>tools/call</code></td>
+<td><code>ejecutar(nombre, argumentos, herramientas)</code></td>
+</tr>
+<tr>
+<td>Error de la herramienta</td>
+<td>Respuesta con <code>isError: true</code> y el texto de <code>error</code></td>
+</tr>
+</tbody>
+</table>
+<p>Al construirlo, mantén los controles de la sección 6 dentro del servidor: distintos clientes pueden conectarse a él y no todos aplicarán los suyos. Si usas el transporte por <code>stdio</code>, no escribas mensajes propios en <code>stdout</code>, porque ese canal está reservado para el protocolo.</p>
+<h2 id="9-lista-de-comprobacion">9. Lista de comprobación</h2>
+<ul>
+<li>[ ] El modelo recibe solo las herramientas que la CLI puede calcular.</li>
+<li>[ ] Cada petición se valida fuera del modelo.</li>
+<li>[ ] Los datos que no aparecen en el mensaje se confirman con el usuario.</li>
+<li>[ ] Se revisan el código de salida y que <code>resultado</code> no sea <code>null</code>.</li>
+<li>[ ] Ante un error no se muestra ningún número estimado.</li>
+<li>[ ] La respuesta final incluye los parámetros, el valor y la unidad.</li>
+</ul>
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li><a href="../esquema-tool-calling-llm.json">Catálogo JSON Schema de herramientas</a></li>
+<li><a href="../../usuario/03-modo-cli-y-comandos/">Modo CLI y comandos</a></li>
+<li><a href="../../api/openapi-servidor-local.yaml">Especificación de la API local</a></li>
+<li><code>src/chuspacalc/core/esquema_llm.py</code>: generación del esquema desde el registro de herramientas.</li>
+<li><code>src/chuspacalc/cli.py</code>: herramientas y opciones que admite la CLI.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
