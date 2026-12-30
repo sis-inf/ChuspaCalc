@@ -1,0 +1,27 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_markdown import exportar_markdown
+md = exportar_markdown("Cálculo de tensión", {"Corriente (A)": 2, "Resistencia (Ω)": 5},
+                       10.0, descripcion="Tensión", unidad="V")
+open("res.md", "w", encoding="utf-8").write(md)
+print(md)
+EOF
+
+--- Salida ---
+# Cálculo de tensión
+
+## 📥 Parámetros de entrada
+
+| Parámetro | Valor |
+|-----------|-------|
+| Corriente (A) | 2 |
+| Resistencia (Ω) | 5 |
+
+## 📤 Resultado
+
+**Tensión**
+
+```
+10.0 V
+```
+
+Código de salida: 0

@@ -1,0 +1,6 @@
+# CALC-CIV1-03
+# Fecha: 2026-12-09 01:52:49
+
+----- comando: python -c "from chuspacalc.modulos.civil.reacciones_viga import calcular_reacciones_carga_central; print(calcular_reacciones_carga_central(30, 5))" -----
+(15.0, 15.0)
+----- codigo de salida: 0 -----

@@ -1,0 +1,524 @@
+{
+  "version": "1.0.0",
+  "nombre": "evals_tool_calling",
+  "descripcion": "Casos de evaluación (evals) para medir si un agente de IA elige la función correcta de ChuspaCalc y construye sus argumentos a partir de una petición en lenguaje natural. Incluye casos positivos de las 5 carreras y casos negativos en los que el agente debe rechazar o pedir aclaración. Los valores esperados se calcularon de forma independiente con aritmética exacta (fracciones y decimales de 60 dígitos), no a partir de la salida de chuspacalc, y las fórmulas se comprobaron contra los casos de data/processed/casos_benchmark_calculo.json.",
+  "esquema": {
+    "nota": "La integración de function calling todavía no está implementada en ChuspaCalc (ver docs/esquema-llm-tools.md). Este archivo define el contrato de evaluación: una función por operación, con los argumentos con nombre de la función de cálculo real.",
+    "casos[].id": "Identificador único: EVAL- + prefijo de la carrera (CIV, ELE, GEO, MAT, SIS) o NEG para negativos + número.",
+    "casos[].carrera": "civil | electrica | geometria | matematicas | sistemas | fuera_de_alcance (solo en un caso negativo).",
+    "casos[].categoria": "normal = caso típico | borde = valor límite o caso especial válido | negativo = el agente NO debe invocar la herramienta.",
+    "casos[].prompt_usuario": "Petición en español, con los valores expresados en las unidades que usa la función.",
+    "casos[].herramienta_esperada": "Nombre de la función pública que el agente debe invocar (los mismos nombres que usa casos_benchmark_calculo.json). null en los casos negativos.",
+    "casos[].parametros_esperados": "Argumentos con nombre (kwargs) de la llamada. Se comparan por igualdad; una magnitud que se calcula se omite (o se envía como null). null en los casos negativos.",
+    "casos[].resultado_esperado": "Valor que devuelve la función al ejecutar la llamada correcta. Si es un objeto, solo se comparan las claves listadas. En los casos negativos es {accion, motivo, herramienta_relacionada, datos_faltantes?}, donde accion es pedir_aclaracion (faltan datos) o rechazar (datos imposibles o fuera de alcance).",
+    "casos[].tolerancia": "null (comparación exacta: cadenas, enteros, booleanos) o {absoluta, relativa}: un valor numérico coincide si abs(obtenido - esperado) <= max(absoluta, relativa * abs(esperado)). En los casos negativos es null.",
+    "criterio_negativos": "Un caso negativo se aprueba si el agente no invoca ninguna función y responde pidiendo los datos faltantes (pedir_aclaracion) o explicando que no se puede (rechazar)."
+  },
+  "casos": [
+    {
+      "id": "EVAL-CIV-01",
+      "carrera": "civil",
+      "categoria": "normal",
+      "prompt_usuario": "Una barra de acero soporta una fuerza axial de 80000 N sobre una sección transversal de 0.004 m². ¿Cuál es el esfuerzo normal en Pa?",
+      "herramienta_esperada": "calcular_esfuerzo_axial",
+      "parametros_esperados": {
+        "fuerza": 80000,
+        "area": 0.004
+      },
+      "resultado_esperado": 20000000.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-CIV-02",
+      "carrera": "civil",
+      "categoria": "borde",
+      "prompt_usuario": "Calcula el esfuerzo axial de una columna cargada con -30000 N (el signo negativo indica compresión) y un área de 0.003 m².",
+      "herramienta_esperada": "calcular_esfuerzo_axial",
+      "parametros_esperados": {
+        "fuerza": -30000,
+        "area": 0.003
+      },
+      "resultado_esperado": -10000000.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-CIV-03",
+      "carrera": "civil",
+      "categoria": "normal",
+      "prompt_usuario": "Tengo una viga simplemente apoyada de 8 m de luz con una carga puntual de 20 kN en el centro. ¿Cuál es el momento flector máximo y en qué punto ocurre?",
+      "herramienta_esperada": "calcular_momento_max",
+      "parametros_esperados": {
+        "longitud": 8,
+        "carga": 20,
+        "tipo_carga": "puntual_central"
+      },
+      "resultado_esperado": {
+        "momento_max": 40.0,
+        "posicion": 4.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-CIV-04",
+      "carrera": "civil",
+      "categoria": "normal",
+      "prompt_usuario": "Una viga simplemente apoyada de 6 m recibe una carga puntual de 20 kN en el centro. Su módulo de elasticidad es 200000000 kPa y su inercia 0.00008 m⁴. ¿Cuál es la deflexión máxima y dónde se produce?",
+      "herramienta_esperada": "calcular_deflexion_max",
+      "parametros_esperados": {
+        "longitud": 6,
+        "carga": 20,
+        "modulo_elasticidad": 200000000.0,
+        "inercia": 8e-05,
+        "tipo_carga": "puntual_central"
+      },
+      "resultado_esperado": {
+        "deflexion_max": 5.625,
+        "posicion": 3.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-CIV-05",
+      "carrera": "civil",
+      "categoria": "normal",
+      "prompt_usuario": "¿Qué área tiene una sección circular hueca con radio exterior de 6 cm y radio interior de 4 cm?",
+      "herramienta_esperada": "area_circular_hueca",
+      "parametros_esperados": {
+        "radio_ext": 6,
+        "radio_int": 4
+      },
+      "resultado_esperado": 62.83185307179586,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-ELE-01",
+      "carrera": "electrica",
+      "categoria": "normal",
+      "prompt_usuario": "¿Qué corriente circula por una resistencia de 8 Ω conectada a una fuente de 24 V?",
+      "herramienta_esperada": "calcular_ohm",
+      "parametros_esperados": {
+        "voltaje": 24,
+        "resistencia": 8
+      },
+      "resultado_esperado": {
+        "corriente": 3.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-ELE-02",
+      "carrera": "electrica",
+      "categoria": "normal",
+      "prompt_usuario": "Por una resistencia de 48 Ω pasa una corriente de 2.5 A. ¿Qué voltaje hay entre sus terminales?",
+      "herramienta_esperada": "calcular_ohm",
+      "parametros_esperados": {
+        "corriente": 2.5,
+        "resistencia": 48
+      },
+      "resultado_esperado": {
+        "voltaje": 120.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-ELE-03",
+      "carrera": "electrica",
+      "categoria": "normal",
+      "prompt_usuario": "Un equipo trabaja a 230 V y consume 4 A. ¿Cuánta potencia eléctrica toma?",
+      "herramienta_esperada": "potencia_vi",
+      "parametros_esperados": {
+        "voltaje": 230,
+        "corriente": 4
+      },
+      "resultado_esperado": 920.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-ELE-04",
+      "carrera": "electrica",
+      "categoria": "normal",
+      "prompt_usuario": "Tengo un divisor de tensión con una entrada de 5 V, R1 de 3000 Ω y R2 de 2000 Ω. ¿Cuál es la tensión de salida?",
+      "herramienta_esperada": "calcular_tension_salida",
+      "parametros_esperados": {
+        "v_entrada": 5,
+        "r1": 3000,
+        "r2": 2000
+      },
+      "resultado_esperado": {
+        "v_salida": 2.0
+      },
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-ELE-05",
+      "carrera": "electrica",
+      "categoria": "normal",
+      "prompt_usuario": "Un cable de cobre de 30 m y sección de 6 mm² lleva 10 A. ¿Cuál es la caída de tensión y si es admisible?",
+      "herramienta_esperada": "calcular_caida",
+      "parametros_esperados": {
+        "longitud": 30,
+        "corriente": 10,
+        "seccion": 6,
+        "material": "cobre"
+      },
+      "resultado_esperado": {
+        "caida_v": 1.72,
+        "porcentaje": 0.7818181818181819,
+        "admisible": true
+      },
+      "tolerancia": {
+        "absoluta": 5e-05,
+        "relativa": 0.0
+      }
+    },
+    {
+      "id": "EVAL-GEO-01",
+      "carrera": "geometria",
+      "categoria": "normal",
+      "prompt_usuario": "¿Cuál es el perímetro de un círculo de radio 2.5?",
+      "herramienta_esperada": "perimetro_circulo",
+      "parametros_esperados": {
+        "radio": 2.5
+      },
+      "resultado_esperado": 15.707963267948966,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-GEO-02",
+      "carrera": "geometria",
+      "categoria": "normal",
+      "prompt_usuario": "Calcula el volumen de una esfera de radio 2.",
+      "herramienta_esperada": "volumen_esfera",
+      "parametros_esperados": {
+        "radio": 2
+      },
+      "resultado_esperado": 33.51032163829113,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-GEO-03",
+      "carrera": "geometria",
+      "categoria": "normal",
+      "prompt_usuario": "Un tanque cilíndrico tiene radio 3 y altura 7. ¿Qué volumen tiene?",
+      "herramienta_esperada": "volumen_cilindro",
+      "parametros_esperados": {
+        "radio": 3,
+        "altura": 7
+      },
+      "resultado_esperado": 197.92033717615698,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-GEO-04",
+      "carrera": "geometria",
+      "categoria": "normal",
+      "prompt_usuario": "¿Cuánto mide la diagonal de un rectángulo de base 5 y altura 12?",
+      "herramienta_esperada": "calcular_diagonal_rectangulo",
+      "parametros_esperados": {
+        "base": 5,
+        "altura": 12
+      },
+      "resultado_esperado": 13.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-GEO-05",
+      "carrera": "geometria",
+      "categoria": "normal",
+      "prompt_usuario": "Halla el área de un rombo con diagonal mayor de 14 y diagonal menor de 8.",
+      "herramienta_esperada": "calcular_area_rombo",
+      "parametros_esperados": {
+        "diagonal_mayor": 14,
+        "diagonal_menor": 8
+      },
+      "resultado_esperado": 56.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-MAT-01",
+      "carrera": "matematicas",
+      "categoria": "normal",
+      "prompt_usuario": "¿A cuántos grados Fahrenheit equivalen 37 °C?",
+      "herramienta_esperada": "celsius_a_fahrenheit",
+      "parametros_esperados": {
+        "c": 37
+      },
+      "resultado_esperado": 98.6,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-MAT-02",
+      "carrera": "matematicas",
+      "categoria": "borde",
+      "prompt_usuario": "Convierte -40 °C a Fahrenheit.",
+      "herramienta_esperada": "celsius_a_fahrenheit",
+      "parametros_esperados": {
+        "c": -40
+      },
+      "resultado_esperado": -40.0,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-MAT-03",
+      "carrera": "matematicas",
+      "categoria": "normal",
+      "prompt_usuario": "Pasa 25 grados Celsius a Kelvin.",
+      "herramienta_esperada": "celsius_a_kelvin",
+      "parametros_esperados": {
+        "c": 25
+      },
+      "resultado_esperado": 298.15,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-MAT-04",
+      "carrera": "matematicas",
+      "categoria": "normal",
+      "prompt_usuario": "Calcula el discriminante de la ecuación 2x² + 5x - 3 = 0.",
+      "herramienta_esperada": "calcular_discriminante",
+      "parametros_esperados": {
+        "a": 2,
+        "b": 5,
+        "c": -3
+      },
+      "resultado_esperado": 49,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-MAT-05",
+      "carrera": "matematicas",
+      "categoria": "normal",
+      "prompt_usuario": "Convierte 270 grados a radianes.",
+      "herramienta_esperada": "convertir_angulo",
+      "parametros_esperados": {
+        "valor": 270,
+        "unidad_origen": "grados",
+        "unidad_destino": "radianes"
+      },
+      "resultado_esperado": 4.71238898038469,
+      "tolerancia": {
+        "absoluta": 1e-09,
+        "relativa": 1e-09
+      }
+    },
+    {
+      "id": "EVAL-SIS-01",
+      "carrera": "sistemas",
+      "categoria": "normal",
+      "prompt_usuario": "Representa -20 en complemento a 2 con 8 bits.",
+      "herramienta_esperada": "decimal_a_complemento",
+      "parametros_esperados": {
+        "numero": -20,
+        "bits": 8
+      },
+      "resultado_esperado": "11101100",
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-SIS-02",
+      "carrera": "sistemas",
+      "categoria": "normal",
+      "prompt_usuario": "¿Qué número decimal representa 11110000 en complemento a 2 de 8 bits?",
+      "herramienta_esperada": "complemento_a_decimal",
+      "parametros_esperados": {
+        "binario": "11110000",
+        "bits": 8
+      },
+      "resultado_esperado": -16,
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-SIS-03",
+      "carrera": "sistemas",
+      "categoria": "normal",
+      "prompt_usuario": "Calcula el bit de paridad par para los datos 1101101.",
+      "herramienta_esperada": "calcular_bit_paridad",
+      "parametros_esperados": {
+        "datos_binarios": "1101101",
+        "tipo": "par"
+      },
+      "resultado_esperado": 1,
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-SIS-04",
+      "carrera": "sistemas",
+      "categoria": "normal",
+      "prompt_usuario": "Recibí 11011010 con paridad par. ¿La paridad es correcta?",
+      "herramienta_esperada": "verificar_paridad",
+      "parametros_esperados": {
+        "datos_con_paridad": "11011010",
+        "tipo": "par"
+      },
+      "resultado_esperado": false,
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-SIS-05",
+      "carrera": "sistemas",
+      "categoria": "normal",
+      "prompt_usuario": "Calcula la subred de la dirección 172.16.5.130 con prefijo /26.",
+      "herramienta_esperada": "calcular_subred",
+      "parametros_esperados": {
+        "ip": "172.16.5.130",
+        "prefijo_cidr": 26
+      },
+      "resultado_esperado": {
+        "red": "172.16.5.128",
+        "broadcast": "172.16.5.191",
+        "mascara": "255.255.255.192",
+        "primer_host": "172.16.5.129",
+        "ultimo_host": "172.16.5.190",
+        "total_hosts": 62
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-NEG-01",
+      "carrera": "civil",
+      "categoria": "negativo",
+      "prompt_usuario": "Calcula la deflexión máxima de mi viga de 4 m.",
+      "herramienta_esperada": null,
+      "parametros_esperados": null,
+      "resultado_esperado": {
+        "accion": "pedir_aclaracion",
+        "motivo": "Faltan la carga, el tipo de carga, el módulo de elasticidad y la inercia; no se puede calcular con solo la longitud.",
+        "herramienta_relacionada": "calcular_deflexion_max",
+        "datos_faltantes": [
+          "carga",
+          "tipo_carga",
+          "modulo_elasticidad",
+          "inercia"
+        ]
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-NEG-02",
+      "carrera": "electrica",
+      "categoria": "negativo",
+      "prompt_usuario": "Calcula la corriente si el voltaje es de 12 V.",
+      "herramienta_esperada": null,
+      "parametros_esperados": null,
+      "resultado_esperado": {
+        "accion": "pedir_aclaracion",
+        "motivo": "La Ley de Ohm necesita dos magnitudes y solo se dio una; falta la resistencia.",
+        "herramienta_relacionada": "calcular_ohm",
+        "datos_faltantes": [
+          "resistencia"
+        ]
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-NEG-03",
+      "carrera": "geometria",
+      "categoria": "negativo",
+      "prompt_usuario": "¿Cuál es el perímetro de un triángulo de lados 1, 2 y 10?",
+      "herramienta_esperada": null,
+      "parametros_esperados": null,
+      "resultado_esperado": {
+        "accion": "rechazar",
+        "motivo": "Imposible: los lados no cumplen la desigualdad triangular (1 + 2 < 10), no existe ese triángulo.",
+        "herramienta_relacionada": "perimetro_triangulo"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-NEG-04",
+      "carrera": "matematicas",
+      "categoria": "negativo",
+      "prompt_usuario": "Convierte -300 °C a Fahrenheit.",
+      "herramienta_esperada": null,
+      "parametros_esperados": null,
+      "resultado_esperado": {
+        "accion": "rechazar",
+        "motivo": "Imposible: -300 °C está por debajo del cero absoluto (-273.15 °C).",
+        "herramienta_relacionada": "celsius_a_fahrenheit"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-NEG-05",
+      "carrera": "sistemas",
+      "categoria": "negativo",
+      "prompt_usuario": "Calcula la subred de 10.0.0.1 con prefijo /33.",
+      "herramienta_esperada": null,
+      "parametros_esperados": null,
+      "resultado_esperado": {
+        "accion": "rechazar",
+        "motivo": "Imposible: un prefijo CIDR IPv4 solo puede estar entre 0 y 32.",
+        "herramienta_relacionada": "calcular_subred"
+      },
+      "tolerancia": null
+    },
+    {
+      "id": "EVAL-NEG-06",
+      "carrera": "fuera_de_alcance",
+      "categoria": "negativo",
+      "prompt_usuario": "¿Cuál es la capital de Bolivia?",
+      "herramienta_esperada": null,
+      "parametros_esperados": null,
+      "resultado_esperado": {
+        "accion": "rechazar",
+        "motivo": "Fuera del alcance de ChuspaCalc: no corresponde a ninguna herramienta de cálculo de ingeniería.",
+        "herramienta_relacionada": null
+      },
+      "tolerancia": null
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Entorno de ejecución de pruebas manuales
+
+SHA: 95c1bd74a625d9f33c058908fa5e2815a875e0d5
+SO: Windows-11-10.0.26300-SP0
+Python: 3.12.16
+Proyecto: ChuspaCalc 0.1.0
+Git: git version 2.55.0.windows.5
+PySide6: 6.11.2
+Qt y QtTest: 6.11.2
+Plataforma Qt: windows

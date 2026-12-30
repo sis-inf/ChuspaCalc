@@ -1,0 +1,49 @@
+$ ss -ltn 'sport = :8000'
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*          
+
+[código de salida: 0]
+
+$ curl -sS -i http://127.0.0.1:8000/calcular/prueba
+HTTP/1.0 501 Unsupported method ('GET')
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 28 Dec 2026 10:08:57 GMT
+Connection: close
+Content-Type: text/html;charset=utf-8
+Content-Length: 356
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Error response</title>
+    </head>
+    <body>
+        <h1>Error response</h1>
+        <p>Error code: 501</p>
+        <p>Message: Unsupported method ('GET').</p>
+        <p>Error code explanation: 501 - Server does not support this operation.</p>
+    </body>
+</html>
+
+[código de salida: 0]
+
+$ curl -sS -i -X POST http://127.0.0.1:8000/calcular/prueba -H 'Content-Type: application/json' -d '{}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 28 Dec 2026 10:08:57 GMT
+Content-Type: application/json
+
+{"herramienta": "prueba", "parametros": {}, "resultado": null}
+[código de salida: 0]
+
+Desde el propio equipo, por la IP privada:
+$ curl -sS -i --max-time 5 http://<IP-LAN>:8000/calcular/prueba
+curl: (7) Failed to connect to <IP-LAN> port 8000 after 0 ms: Couldn't connect to server
+
+[código de salida: 7]
+
+--- Consola del servidor ---
+127.0.0.1 - - [28/Dec/2026 06:08:57] code 501, message Unsupported method ('GET')
+127.0.0.1 - - [28/Dec/2026 06:08:57] "GET /calcular/prueba HTTP/1.1" 501 -
+127.0.0.1 - - [28/Dec/2026 06:08:57] "POST /calcular/prueba HTTP/1.1" 200 -

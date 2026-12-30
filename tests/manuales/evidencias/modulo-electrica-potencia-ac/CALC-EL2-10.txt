@@ -1,0 +1,3 @@
+$ python -c "from chuspacalc.modulos.electrica.circuitos_rc_rl import analisis_transitorio; print(analisis_transitorio('RL', 10, 0.5, 20))"
+{'tau': 0.05, 'energia_joules': 1.0, 'tiempo_estable': 0.25}
+Código de salida: 0

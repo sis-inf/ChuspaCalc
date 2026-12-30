@@ -1,0 +1,21 @@
+CALC-MAT-19
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas.minimo_comun_multiplo import calcular_mcm as m
+try: print(m(12, 18))
+except Exception as e: print(type(e).__name__, e)
+try: print(m(-4, 6))
+except Exception as e: print(type(e).__name__, e)
+try: print(m(0, 5))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+36
+12
+0
+
+
+STDERR
+(sin salida)

@@ -1,0 +1,18 @@
+CALC-MAT-13
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas.herramienta_calculadora_cientifica import HerramientaCalculadoraCientifica as H
+try: print(H().evaluar_expresion('sin(pi/2)'))
+except Exception as e: print(type(e).__name__, e)
+try: print(H().evaluar_expresion('sin(90)', 'Grados'))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+1.0
+1.0
+
+
+STDERR
+(sin salida)

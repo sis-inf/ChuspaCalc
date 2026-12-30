@@ -1,0 +1,15 @@
+$ python -c "from chuspacalc.config.loader import save_font_scale; save_font_scale(2.0)"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\MAGALY\Documents\ChuspaCalc\src\chuspacalc\config\loader.py", line 99, in save_font_scale
+    raise ValueError(
+ValueError: Escala inválida: 2.0. Opciones válidas: [1.0, 1.25, 1.5]
+Código de salida: 1
+
+$ printf "font_scale: 2.0\n" > "$CFG"; cat "$CFG"
+font_scale: 2.0
+Código de salida: 0
+
+$ python -c "from chuspacalc.config.loader import load_font_scale; print(load_font_scale())"
+1.0
+Código de salida: 0

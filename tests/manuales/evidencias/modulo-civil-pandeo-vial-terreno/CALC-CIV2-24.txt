@@ -1,0 +1,13 @@
+# CALC-CIV2-24
+# Fecha: 2026-12-11 01:22:59
+
+----- comando: python -c "from chuspacalc.modulos.civil.combinacion_cargas import combinar_cargas_lrfd; print(combinar_cargas_lrfd(-1, 50))" -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\combinacion_cargas.py", line 95, in combinar_cargas_lrfd
+    muerta, viva = _validar_cargas(carga_muerta, carga_viva)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\combinacion_cargas.py", line 37, in _validar_cargas
+    raise ErrorValidacion(
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El valor de 'carga_muerta' no puede ser negativo (valor recibido: -1.0).
+----- codigo de salida: 1 -----

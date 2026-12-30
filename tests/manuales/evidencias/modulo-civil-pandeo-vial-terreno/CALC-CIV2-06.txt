@@ -1,0 +1,6 @@
+# CALC-CIV2-06
+# Fecha: 2026-12-11 01:22:51
+
+----- comando: python -c "from chuspacalc.modulos.civil.combinacion_cargas import combinar_cargas_asd; print(combinar_cargas_asd(100, 50))" -----
+150.0
+----- codigo de salida: 0 -----

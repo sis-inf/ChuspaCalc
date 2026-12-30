@@ -1,0 +1,209 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resultado de cálculo de ChuspaCalc",
+  "description": "Contrato de resultados CLI, exportaciones estructuradas y errores de cálculo.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/resultado_cli"
+    },
+    {
+      "$ref": "#/$defs/resultado_calculo"
+    },
+    {
+      "$ref": "#/$defs/resultado_error"
+    },
+    {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resultado_cli"
+      }
+    }
+  ],
+  "$defs": {
+    "unidad": {
+      "description": "Unidad de medida principal, cuando corresponda.",
+      "type": ["string", "null"]
+    },
+    "pasos": {
+      "description": "Pasos opcionales del procedimiento de cálculo.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resultado_cli": {
+      "description": "Formato utilizado actualmente por la CLI y las entradas del historial.",
+      "type": "object",
+      "required": [
+        "herramienta",
+        "parametros",
+        "resultado"
+      ],
+      "properties": {
+        "herramienta": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parametros": {
+          "type": "object"
+        },
+        "resultado": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "array",
+            "boolean",
+            "null"
+          ]
+        },
+        "unidad": {
+          "$ref": "#/$defs/unidad"
+        },
+        "pasos": {
+          "$ref": "#/$defs/pasos"
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nota": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resultado_calculo": {
+      "description": "Contrato uniforme ResultadoCalculo propuesto en la documentación.",
+      "type": "object",
+      "required": [
+        "valores",
+        "unidad",
+        "valido",
+        "metadatos"
+      ],
+      "properties": {
+        "valores": {
+          "type": "object"
+        },
+        "unidad": {
+          "$ref": "#/$defs/unidad"
+        },
+        "valido": {
+          "type": "boolean"
+        },
+        "mensaje": {
+          "type": ["string", "null"]
+        },
+        "metadatos": {
+          "type": "object"
+        },
+        "pasos": {
+          "$ref": "#/$defs/pasos"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resultado_error": {
+      "description": "Contrato propuesto para representar errores en formato JSON.",
+      "type": "object",
+      "required": [
+        "herramienta",
+        "parametros",
+        "error"
+      ],
+      "properties": {
+        "herramienta": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parametros": {
+          "type": "object"
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "tipo",
+            "mensaje"
+          ],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mensaje": {
+              "type": "string",
+              "minLength": 1
+            },
+            "codigo": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "examples": [
+    {
+      "herramienta": "Calculadora científica",
+      "parametros": {
+        "expresion": "2+3"
+      },
+      "resultado": 5
+    },
+    {
+      "herramienta": "Ley de Ohm",
+      "parametros": {
+        "corriente": 2,
+        "resistencia": 5
+      },
+      "resultado": {
+        "voltaje": 10,
+        "unidad_v": "V",
+        "corriente": 2,
+        "unidad_i": "A",
+        "resistencia": 5,
+        "unidad_r": "Ω"
+      }
+    },
+    {
+      "herramienta": "Ley de Ohm",
+      "parametros": {},
+      "resultado": null
+    },
+    {
+      "valores": {
+        "Ra": 5,
+        "Rb": 5
+      },
+      "unidad": "kN",
+      "valido": true,
+      "mensaje": null,
+      "metadatos": {
+        "modulo": "civil.viga",
+        "longitud": 4,
+        "carga": 10
+      },
+      "pasos": [
+        "Calcular la reacción en cada apoyo.",
+        "Verificar el equilibrio de fuerzas."
+      ]
+    },
+    {
+      "herramienta": "Ley de Ohm",
+      "parametros": {
+        "voltaje": 10,
+        "resistencia": 0
+      },
+      "error": {
+        "tipo": "ErrorValidacion",
+        "mensaje": "La resistencia no puede ser cero"
+      }
+    }
+  ]
+}

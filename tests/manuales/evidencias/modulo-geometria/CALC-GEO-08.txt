@@ -1,0 +1,30 @@
+Caso: CALC-GEO-08
+Comando: python -c "from chuspacalc.modulos.geometria.perimetro import perimetro_triangulo; print(perimetro_triangulo(1, 2, 10))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\perimetro.py", line 51, in perimetro_triangulo
+    raise ValueError("El triángulo no cumple la desigualdad triangular")
+ValueError: El triángulo no cumple la desigualdad triangular
+---- codigo de salida: 1 ----
+
+Caso: CALC-GEO-08
+Comando: python -c "from chuspacalc.modulos.geometria.perimetro import perimetro_poligono_regular; print(perimetro_poligono_regular(2, 2))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\perimetro.py", line 70, in perimetro_poligono_regular
+    raise ValueError("El polígono debe tener al menos 3 lados")
+ValueError: El polígono debe tener al menos 3 lados
+---- codigo de salida: 1 ----
+
+Caso: CALC-GEO-08
+Comando: python -c "from chuspacalc.modulos.geometria.perimetro import perimetro_cuadrado; print(perimetro_cuadrado(0))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\perimetro.py", line 27, in perimetro_cuadrado
+    raise ValueError("El lado debe ser mayor que cero")
+ValueError: El lado debe ser mayor que cero
+---- codigo de salida: 1 ----
+

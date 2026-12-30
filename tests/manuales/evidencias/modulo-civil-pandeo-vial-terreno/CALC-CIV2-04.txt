@@ -1,0 +1,6 @@
+# CALC-CIV2-04
+# Fecha: 2026-12-11 01:22:50
+
+----- comando: python -c "from chuspacalc.modulos.civil.columna_pandeo import calcular_carga_critica_euler; print(calcular_carga_critica_euler(200e9, 1e-4, 4, 'empotrada-articulada'))" -----
+25177562.24767694
+----- codigo de salida: 0 -----

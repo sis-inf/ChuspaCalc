@@ -1,0 +1,3 @@
+$ python -c "from chuspacalc.modulos.electrica.transformadores import calcular_transformador_monofasico; print(calcular_transformador_monofasico(220, 220, 1000))"
+{'relacion_transformacion': 1.0, 'corriente_primaria': 4.545454545454546, 'corriente_secundaria': 4.545454545454546, 'unidad_corriente': 'A'}
+Código de salida: 0

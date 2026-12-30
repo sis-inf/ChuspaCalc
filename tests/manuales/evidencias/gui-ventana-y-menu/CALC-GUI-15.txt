@@ -1,0 +1,7 @@
+--- Cierre con Archivo > Salir ---
+$ python -m chuspacalc.app
+Código de salida: 0
+
+--- Cierre con el botón X de la ventana ---
+$ python -m chuspacalc.app
+Código de salida: 0

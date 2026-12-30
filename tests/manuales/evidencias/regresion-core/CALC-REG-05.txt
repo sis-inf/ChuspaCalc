@@ -1,0 +1,2 @@
+No se encontraron herramientas para la carrera 'xyz'.
+Carreras disponibles: civil, electrica, geometria, matematicas, sistemas

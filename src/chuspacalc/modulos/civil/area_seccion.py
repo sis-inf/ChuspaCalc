@@ -1,110 +1,136 @@
 import math
 
+from chuspacalc.modulos.matematicas.error_validacion import (
+    ErrorValidacion,
+    validar_numero,
+)
 
-def area_rectangular(base, altura):
+
+def _validar_positivo(valor: object, nombre: str) -> float:
+    """Valida que un parámetro sea numérico, finito y positivo."""
+    numero = validar_numero(valor, nombre)
+
+    if numero <= 0:
+        raise ErrorValidacion(f"El valor de '{nombre}' debe ser mayor que 0")
+
+    return numero
+
+
+def _validar_resultado(resultado: float) -> float:
+    """Valida que el resultado del cálculo sea finito."""
+    return validar_numero(resultado, "resultado")
+
+
+def _potencia(base: float, exponente: int) -> float:
+    """Calcula una potencia controlando desbordamientos."""
+    try:
+        return _validar_resultado(base**exponente)
+    except OverflowError as exc:
+        raise ErrorValidacion("El cálculo supera el rango numérico permitido") from exc
+
+
+def area_rectangular(base: float, altura: float) -> float:
     """Calcula el área de una sección rectangular."""
-    if base <= 0 or altura <= 0:
-        raise ValueError("Las dimensiones deben ser mayores que 0")
+    base = _validar_positivo(base, "base")
+    altura = _validar_positivo(altura, "altura")
 
-    return base * altura
+    return _validar_resultado(base * altura)
 
 
-def area_circular(radio):
+def area_circular(radio: float) -> float:
     """Calcula el área de una sección circular maciza."""
-    if radio <= 0:
-        raise ValueError("El radio debe ser mayor que 0")
+    radio = _validar_positivo(radio, "radio")
 
-    return math.pi * radio**2
+    return _validar_resultado(math.pi * _potencia(radio, 2))
 
 
-def area_circular_hueca(radio_ext, radio_int):
+def area_circular_hueca(
+    radio_ext: float,
+    radio_int: float,
+) -> float:
     """Calcula el área de una sección circular hueca."""
-    if radio_ext <= 0 or radio_int <= 0:
-        raise ValueError("Los radios deben ser mayores que 0")
+    radio_ext = _validar_positivo(radio_ext, "radio_ext")
+    radio_int = _validar_positivo(radio_int, "radio_int")
 
     if radio_int >= radio_ext:
-        raise ValueError("El radio interior debe ser menor que el radio exterior")
+        raise ErrorValidacion("El radio interior debe ser menor que el radio exterior")
 
-    return math.pi * (radio_ext**2 - radio_int**2)
+    return _validar_resultado(
+        math.pi * (_potencia(radio_ext, 2) - _potencia(radio_int, 2))
+    )
 
 
 def area_perfil_i(
-    ancho_ala,
-    espesor_ala,
-    altura_alma,
-    espesor_alma,
-):
+    ancho_ala: float,
+    espesor_ala: float,
+    altura_alma: float,
+    espesor_alma: float,
+) -> float:
     """Calcula el área de una sección tipo I."""
-    dimensiones = [
-        ancho_ala,
-        espesor_ala,
-        altura_alma,
-        espesor_alma,
-    ]
+    ancho_ala = _validar_positivo(ancho_ala, "ancho_ala")
+    espesor_ala = _validar_positivo(espesor_ala, "espesor_ala")
+    altura_alma = _validar_positivo(altura_alma, "altura_alma")
+    espesor_alma = _validar_positivo(espesor_alma, "espesor_alma")
 
-    if any(d <= 0 for d in dimensiones):
-        raise ValueError("Las dimensiones deben ser mayores que 0")
-
-    return 2 * ancho_ala * espesor_ala + altura_alma * espesor_alma
+    return _validar_resultado(2 * ancho_ala * espesor_ala + altura_alma * espesor_alma)
 
 
 def area_perfil_t(
-    ancho_ala,
-    espesor_ala,
-    altura_alma,
-    espesor_alma,
-):
+    ancho_ala: float,
+    espesor_ala: float,
+    altura_alma: float,
+    espesor_alma: float,
+) -> float:
     """Calcula el área de una sección tipo T."""
-    dimensiones = [
-        ancho_ala,
-        espesor_ala,
-        altura_alma,
-        espesor_alma,
-    ]
+    ancho_ala = _validar_positivo(ancho_ala, "ancho_ala")
+    espesor_ala = _validar_positivo(espesor_ala, "espesor_ala")
+    altura_alma = _validar_positivo(altura_alma, "altura_alma")
+    espesor_alma = _validar_positivo(espesor_alma, "espesor_alma")
 
-    if any(d <= 0 for d in dimensiones):
-        raise ValueError("Las dimensiones deben ser mayores que 0")
-
-    return ancho_ala * espesor_ala + altura_alma * espesor_alma
+    return _validar_resultado(ancho_ala * espesor_ala + altura_alma * espesor_alma)
 
 
-def _validar_positivos(*valores):
-    """Lanza ValueError si algún valor no es finito o no es mayor que 0."""
-    if any(not math.isfinite(v) or v <= 0 for v in valores):
-        raise ValueError("Los valores deben ser finitos y mayores que 0")
-
-
-def momento_inercia_rectangular(base, altura):
+def momento_inercia_rectangular(
+    base: float,
+    altura: float,
+) -> float:
     """Calcula la inercia centroidal respecto al eje horizontal de un rectángulo."""
-    _validar_positivos(base, altura)
+    base = _validar_positivo(base, "base")
+    altura = _validar_positivo(altura, "altura")
 
-    return base * altura**3 / 12
+    return _validar_resultado(base * _potencia(altura, 3) / 12)
 
 
 def momento_inercia_perfil_i(
-    ancho_ala,
-    espesor_ala,
-    altura_alma,
-    espesor_alma,
-):
+    ancho_ala: float,
+    espesor_ala: float,
+    altura_alma: float,
+    espesor_alma: float,
+) -> float:
     """Calcula la inercia centroidal respecto al eje horizontal de un perfil I.
 
     La altura del alma es la distancia libre entre las alas. A la inercia
     propia de cada ala se le suma el término de ejes paralelos A * d**2,
     donde d es la distancia del centroide del ala al eje neutro.
     """
-    _validar_positivos(ancho_ala, espesor_ala, altura_alma, espesor_alma)
+    ancho_ala = _validar_positivo(ancho_ala, "ancho_ala")
+    espesor_ala = _validar_positivo(espesor_ala, "espesor_ala")
+    altura_alma = _validar_positivo(altura_alma, "altura_alma")
+    espesor_alma = _validar_positivo(espesor_alma, "espesor_alma")
 
-    inercia_alma = espesor_alma * altura_alma**3 / 12
-    inercia_propia_ala = ancho_ala * espesor_ala**3 / 12
+    inercia_alma = espesor_alma * _potencia(altura_alma, 3) / 12
+    inercia_propia_ala = ancho_ala * _potencia(espesor_ala, 3) / 12
     area_ala = ancho_ala * espesor_ala
     distancia_ala = (altura_alma + espesor_ala) / 2
 
-    return inercia_alma + 2 * (inercia_propia_ala + area_ala * distancia_ala**2)
+    return _validar_resultado(
+        inercia_alma + 2 * (inercia_propia_ala + area_ala * _potencia(distancia_ala, 2))
+    )
 
 
-def radio_giro(inercia, area):
+def radio_giro(inercia: float, area: float) -> float:
     """Calcula el radio de giro como sqrt(I / A)."""
-    _validar_positivos(inercia, area)
+    inercia = _validar_positivo(inercia, "inercia")
+    area = _validar_positivo(area, "area")
 
-    return math.sqrt(inercia / area)
+    return _validar_resultado(math.sqrt(inercia / area))

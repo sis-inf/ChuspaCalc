@@ -1,0 +1,7 @@
+$ python -c "from chuspacalc.modulos.electrica.correccion_fp import calcular_capacitancia_correccion; print(calcular_capacitancia_correccion(10000, 0.9, 0.8, 220))"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\MAGALY\Documents\ChuspaCalc\src\chuspacalc\modulos\electrica\correccion_fp.py", line 72, in calcular_capacitancia_correccion
+    raise ErrorValidacion("El factor de potencia deseado debe ser mayor al actual")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El factor de potencia deseado debe ser mayor al actual
+Código de salida: 1

@@ -1,0 +1,3 @@
+﻿[] ErrorValidacion('La lista de resistencias no puede estar vacía.')
+[0, 5] ErrorValidacion('Las resistencias deben ser mayores que cero.')
+(1, 2) ErrorValidacion('Las resistencias deben proporcionarse en una lista.')

@@ -1,0 +1,2 @@
+21
+{'civil': 3, 'electrica': 4, 'geometria': 4, 'matematicas': 5, 'sistemas': 5}

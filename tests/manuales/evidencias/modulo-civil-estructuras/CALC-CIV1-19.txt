@@ -1,0 +1,10 @@
+# CALC-CIV1-19
+# Fecha: 2026-12-09 01:52:59
+
+----- comando: python -c "from chuspacalc.modulos.civil.rigidez_axial import calcular_rigidez_axial; print(calcular_rigidez_axial(0, 0.002, 4))" -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\civil\rigidez_axial.py", line 29, in calcular_rigidez_axial
+    raise ErrorValidacion(f"{nombre} debe ser positivo y finito.")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: elasticidad debe ser positivo y finito.
+----- codigo de salida: 1 -----

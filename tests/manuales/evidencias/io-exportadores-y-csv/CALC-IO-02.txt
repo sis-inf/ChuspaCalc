@@ -1,0 +1,11 @@
+$ cd ~/calc-io && python - <<'EOF'
+import json
+from chuspacalc.io.exportador_json import exportar_lista
+exportar_lista([{"id": 1}, {"id": 2}], "nueva/sub/lista.json", sobreescribir=True)
+print(json.load(open("nueva/sub/lista.json", encoding="utf-8")))
+EOF
+
+--- Salida ---
+[{'id': 1}, {'id': 2}]
+
+Código de salida: 0

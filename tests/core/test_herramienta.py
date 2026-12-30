@@ -85,3 +85,96 @@ def test_metadatos_llamable_en_clase():
     assert meta["nombre"] == "Herramienta de prueba"
     assert meta["carrera"] == Carrera.SISTEMAS
     assert meta["descripcion"] == "Descripción de prueba."
+
+
+# --- Contrato de atributos obligatorios: ausente frente a None ---
+
+
+def test_nombre_ausente_lanza_error_con_mensaje():
+    with pytest.raises(
+        ValueError, match="La subclase debe definir el atributo 'nombre'."
+    ):
+
+        class SinNombreAusente(Herramienta):
+            carrera = Carrera.SISTEMAS
+            descripcion = "Descripción."
+
+            def crear_widget(self) -> QWidget:
+                return QLabel("x")
+
+
+def test_nombre_none_no_lanza_error_comportamiento_actual():
+    # Hallazgo: produccion solo compara contra "", por lo que None se acepta.
+    class NombreNone(Herramienta):
+        nombre = None  # type: ignore[assignment]
+        carrera = Carrera.SISTEMAS
+        descripcion = "Descripción."
+
+        def crear_widget(self) -> QWidget:
+            return QLabel("x")
+
+    assert NombreNone.metadatos()["nombre"] is None
+
+
+def test_carrera_ausente_lanza_error_con_mensaje():
+    with pytest.raises(
+        ValueError, match="La subclase debe definir el atributo 'carrera'."
+    ):
+
+        class SinCarreraAusente(Herramienta):
+            nombre = "Sin carrera"
+            descripcion = "Descripción."
+
+            def crear_widget(self) -> QWidget:
+                return QLabel("x")
+
+
+def test_carrera_none_lanza_error_con_mensaje():
+    with pytest.raises(
+        ValueError, match="La subclase debe definir el atributo 'carrera'."
+    ):
+
+        class CarreraNone(Herramienta):
+            nombre = "Carrera None"
+            carrera = None
+            descripcion = "Descripción."
+
+            def crear_widget(self) -> QWidget:
+                return QLabel("x")
+
+
+def test_descripcion_ausente_lanza_error_con_mensaje():
+    with pytest.raises(
+        ValueError, match="La subclase debe definir el atributo 'descripcion'."
+    ):
+
+        class SinDescripcionAusente(Herramienta):
+            nombre = "Sin descripcion"
+            carrera = Carrera.SISTEMAS
+
+            def crear_widget(self) -> QWidget:
+                return QLabel("x")
+
+
+def test_descripcion_none_no_lanza_error_comportamiento_actual():
+    # Hallazgo: produccion solo compara contra "", por lo que None se acepta.
+    class DescripcionNone(Herramienta):
+        nombre = "Descripcion None"
+        carrera = Carrera.SISTEMAS
+        descripcion = None  # type: ignore[assignment]
+
+        def crear_widget(self) -> QWidget:
+            return QLabel("x")
+
+    assert DescripcionNone.metadatos()["descripcion"] is None
+
+
+def test_subclase_valida_conserva_metadatos_y_widget(qapp):
+    assert HerramientaDummy.metadatos() == {
+        "nombre": "Herramienta de prueba",
+        "carrera": Carrera.SISTEMAS,
+        "descripcion": "Descripción de prueba.",
+    }
+    widget = HerramientaDummy().crear_widget()
+    assert isinstance(widget, QLabel)
+    assert widget.text() == "Dummy"

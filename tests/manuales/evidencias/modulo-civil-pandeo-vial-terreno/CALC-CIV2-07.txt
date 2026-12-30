@@ -1,0 +1,6 @@
+# CALC-CIV2-07
+# Fecha: 2026-12-11 01:22:51
+
+----- comando: python -c "from chuspacalc.modulos.civil.combinacion_cargas import combinacion_servicio; print(combinacion_servicio(100, 50, 20))" -----
+{'basica': 150.0, 'viento_presion': 170.0, 'viento_succion': 130.0, 'critica': 170.0}
+----- codigo de salida: 0 -----

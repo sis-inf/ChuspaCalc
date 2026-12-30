@@ -1,0 +1,15 @@
+# CALC-CIV2-21
+# Fecha: 2026-12-11 01:22:55
+
+----- comando: python -m chuspacalc Diseño Vial -----
+Diseño Vial: Calcula pendiente y peralte de curva para diseño vial.
+----- codigo de salida: 0 -----
+
+----- comando: python -m chuspacalc listar --carrera civil -----
+
+Ingeniería Civil
+────────────────
+  Carga Crítica de Euler         Calcula la carga crítica de pandeo para columnas a compresión.
+  Combinación de cargas          Calcula una combinación simplificada de cargas vivas y muertas.
+  Diseño Vial                    Calcula pendiente y peralte de curva para diseño vial.
+----- codigo de salida: 0 -----

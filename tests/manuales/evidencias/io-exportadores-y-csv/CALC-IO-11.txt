@@ -1,0 +1,17 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.plantilla_exportacion import PlantillaExportacion
+p = PlantillaExportacion("latex", True, ["resultado"])
+print(PlantillaExportacion.cargar(p.guardar()).guardar())
+try:
+    p.actualizar(formato="pdf")
+except Exception as e:
+    print(type(e).__name__, "-", e)
+print(p.formato)
+EOF
+
+--- Salida ---
+{'formato': 'latex', 'incluir_pasos': True, 'campos': ['resultado']}
+ErrorValidacion - Formato inválido: pdf
+latex
+
+Código de salida: 0

@@ -1,0 +1,7 @@
+Fecha: 2026-12-03 23:45:16 -0400
+SO: MINGW64_NT-10.0-19045 DESKTOP-BB9G8M0 3.6.10-710e5275.x86_64 2026-07-28 09:32 UTC x86_64 Msys
+Commit SHA: 547d6f06c7f5d46e8359a1673ea6a4af53c72c5e
+Rama: test/ejecucion-checklist-cli-api
+Python 3.11.2
+PySide6 6.12.0
+pip 22.3.1 from C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\site-packages\pip (python 3.11)

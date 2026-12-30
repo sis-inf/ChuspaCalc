@@ -1,0 +1,15 @@
+CALC-MAT-14
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import trigonometria as t
+try: print(t.tangente(90))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+ErrorValidacion Tangente indefinida para este ángulo
+
+
+STDERR
+(sin salida)

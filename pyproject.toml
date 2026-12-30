@@ -94,8 +94,7 @@ markers = [
 [tool.coverage.run]
 source = ["src/chuspacalc"]
 omit = [
-    "*/main.py",
-    "*/ui/*"
+    "*/main.py"
 ]
 
 [tool.mypy]

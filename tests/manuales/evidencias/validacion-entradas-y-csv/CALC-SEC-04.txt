@@ -1,0 +1,21 @@
+$ pwd
+<repo>
+
+[código de salida: 0]
+
+$ ls ../../../../configuracion-robada.json
+ls: no se puede acceder a '../../../../configuracion-robada.json': No existe el archivo o el directorio
+
+[código de salida: 2]
+
+$ python -c "from chuspacalc.io.exportador_json import exportar_resultado; exportar_resultado({'valor':'prueba'}, '../../../../configuracion-robada.json', True)"
+
+[código de salida: 0]
+
+$ realpath ../../../../configuracion-robada.json; cat ../../../../configuracion-robada.json
+<carpeta-superior>/configuracion-robada.json
+{
+  "valor": "prueba"
+}
+[código de salida: 0]
+

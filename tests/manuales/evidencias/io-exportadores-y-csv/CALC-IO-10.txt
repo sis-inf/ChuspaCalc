@@ -1,0 +1,17 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_latex import escapar_latex, exportar_tabla
+for f in [lambda: escapar_latex(None), lambda: escapar_latex(True),
+          lambda: escapar_latex(float("nan")), lambda: exportar_tabla([1, 2], 3)]:
+    try:
+        print(f())
+    except Exception as e:
+        print(type(e).__name__, "-", e)
+EOF
+
+--- Salida ---
+ErrorValidacion - El texto que se desea escapar no puede ser None.
+ErrorValidacion - El texto que se desea escapar no puede ser booleano.
+ErrorValidacion - El valor numérico que se desea escapar debe ser finito.
+ErrorValidacion - Los parámetros deben proporcionarse como un diccionario o una estructura de tipo Mapping.
+
+Código de salida: 0

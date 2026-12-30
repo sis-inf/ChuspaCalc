@@ -1,0 +1,6 @@
+# CALC-CIV2-18
+# Fecha: 2026-12-11 01:22:54
+
+----- comando: python -c "from chuspacalc.modulos.civil.diseno_vial import calcular_peralte_curva; print(calcular_peralte_curva(30, 120))" -----
+-0.0910087967682259
+----- codigo de salida: 0 -----

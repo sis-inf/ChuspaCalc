@@ -16,6 +16,7 @@ from chuspacalc.modulos.civil.area_seccion import (
     momento_inercia_rectangular,
     radio_giro,
 )
+from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 
 
 def test_area_rectangular_formula_base_por_altura():
@@ -149,3 +150,71 @@ def test_inercia_perfil_i_rechaza_dimensiones_invalidas(dimensiones):
 def test_radio_giro_rechaza_valores_invalidos(inercia, area):
     with pytest.raises(ValueError):
         radio_giro(inercia, area)
+
+
+@pytest.mark.parametrize(
+    "valor",
+    [0, -1, "10", True, None, math.nan, math.inf, -math.inf],
+)
+@pytest.mark.parametrize(
+    "funcion, argumentos",
+    [
+        (area_rectangular, (2, 3)),
+        (area_circular, (2,)),
+        (area_circular_hueca, (2, 1)),
+        (area_perfil_i, (2, 1, 3, 1)),
+        (area_perfil_t, (2, 1, 3, 1)),
+        (momento_inercia_rectangular, (2, 3)),
+        (momento_inercia_perfil_i, (2, 1, 3, 1)),
+        (radio_giro, (2, 1)),
+    ],
+)
+def test_funciones_rechazan_parametros_invalidos(funcion, argumentos, valor):
+    for posicion in range(len(argumentos)):
+        datos = list(argumentos)
+        datos[posicion] = valor
+
+        with pytest.raises(ErrorValidacion):
+            funcion(*datos)
+
+
+@pytest.mark.parametrize(
+    "radio_ext, radio_int",
+    [(1, 1), (1, 2)],
+)
+def test_radio_interior_fuera_de_dominio(radio_ext, radio_int):
+    with pytest.raises(ErrorValidacion, match="radio interior"):
+        area_circular_hueca(radio_ext, radio_int)
+
+
+def test_error_validacion_identifica_parametro():
+    with pytest.raises(ErrorValidacion, match="altura"):
+        area_rectangular(2, math.nan)
+
+
+def test_radio_giro_rechaza_division_por_cero():
+    with pytest.raises(ErrorValidacion, match="area"):
+        radio_giro(10, 0)
+
+
+def test_area_rechaza_entero_fuera_de_rango():
+    with pytest.raises(ErrorValidacion, match="base"):
+        area_rectangular(10**1000, 2)
+
+
+@pytest.mark.parametrize(
+    "funcion, argumentos",
+    [
+        (area_rectangular, (1e308, 2)),
+        (area_circular, (1e308,)),
+        (area_circular_hueca, (1e308, 1)),
+        (area_perfil_i, (1e308, 2, 3, 1)),
+        (area_perfil_t, (1e308, 2, 3, 1)),
+        (momento_inercia_rectangular, (1, 1e308)),
+        (momento_inercia_perfil_i, (2, 1, 1e308, 1)),
+        (radio_giro, (1e308, 1e-308)),
+    ],
+)
+def test_funciones_rechazan_desbordamientos(funcion, argumentos):
+    with pytest.raises(ErrorValidacion):
+        funcion(*argumentos)

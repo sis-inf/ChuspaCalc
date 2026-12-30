@@ -1,0 +1,9 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.exportador_latex import escapar_latex
+print(escapar_latex("Año & 50% $x #1 a_b Ω"))
+EOF
+
+--- Salida ---
+Año \& 50\% \$x \#1 a\_b Ω
+
+Código de salida: 0

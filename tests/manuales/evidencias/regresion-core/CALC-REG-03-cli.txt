@@ -1,0 +1,7 @@
+
+Ingeniería Eléctrica
+────────────────────
+  Conversión de unidades eléctricas Convierte entre unidades de potencia (W, kW, HP)y unidades de energía (Wh, kWh, J).
+  Divisor de tensión             Calcula el voltaje de salida o las resistencias necesarias en un divisor de tensión.
+  Ley de Ohm                     Calcula voltaje, corriente o resistencia a partir de las otras dos magnitudes.
+  Potencia Trifásica             Calcula la potencia activa, reactiva y aparente en sistemas trifásicos.

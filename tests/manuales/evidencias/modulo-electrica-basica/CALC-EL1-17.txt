@@ -1,0 +1,13 @@
+﻿python : Traceback (most recent call last):
+En línea: 10 Carácter: 1
++ python -c "from chuspacalc.modulos.electrica.ley_ohm import calcular_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    from chuspacalc.modulos.electrica.ley_ohm import calcular_ohm as c; c(voltaje=12, corriente=0)
+                                                                        ~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\I.Am.Deylit\Documents\ChuspaCalc\src\chuspacalc\modulos\electrica\ley_ohm.py", line 87, in calcular_ohm
+    raise ErrorValidacion("La corriente no puede ser cero")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: La corriente no puede ser cero

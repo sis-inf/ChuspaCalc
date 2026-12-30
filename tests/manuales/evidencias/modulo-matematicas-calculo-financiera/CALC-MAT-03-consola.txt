@@ -1,0 +1,15 @@
+CALC-MAT-03
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import financiera as f
+try: print(round(f.calcular_cuota_prestamo(10000, 0.01, 12), 2))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+888.49
+
+
+STDERR
+(sin salida)

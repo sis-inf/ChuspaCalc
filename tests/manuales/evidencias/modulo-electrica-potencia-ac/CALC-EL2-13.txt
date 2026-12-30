@@ -1,0 +1,3 @@
+$ python -c "from chuspacalc.modulos.electrica.herramienta_conversion_electrica import convertir_unidad; print(convertir_unidad(1, 'kWh', 'J', 'Energía'))"
+3600000.0
+Código de salida: 0

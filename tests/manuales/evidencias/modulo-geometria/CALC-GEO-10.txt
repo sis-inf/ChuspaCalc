@@ -1,0 +1,28 @@
+Caso: CALC-GEO-10
+Comando: python -c "from chuspacalc.modulos.geometria.volumen import volumen_cubo; print(volumen_cubo(-1))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\volumen.py", line 26, in volumen_cubo
+    raise ErrorValidacion("La dimensión debe ser mayor que 0")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: La dimensión debe ser mayor que 0
+---- codigo de salida: 1 ----
+
+Caso: CALC-GEO-10
+Comando: python -c "from chuspacalc.modulos.geometria.volumen import volumen_cubo; print(volumen_cubo(1e200))"
+---- salida ----
+Traceback (most recent call last):
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\volumen.py", line 29, in volumen_cubo
+    resultado = float(lado**3)
+                      ~~~~^^~
+OverflowError: (34, 'Result too large')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\volumen.py", line 31, in volumen_cubo
+    raise ErrorValidacion("El volumen excede el rango numérico") from error
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El volumen excede el rango numérico
+---- codigo de salida: 1 ----
+

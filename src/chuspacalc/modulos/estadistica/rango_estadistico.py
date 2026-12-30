@@ -1,36 +1,49 @@
+"""
+Calculadora del rango estadístico de un conjunto de datos numéricos.
+"""
+
 import math
 
+from chuspacalc.modulos.matematicas.error_validacion import (
+    ErrorValidacion,
+    validar_numero,
+)
 
-def calcular_rango(datos):
+
+def calcular_rango(datos: list[float]) -> float:
     """
     Calcula el rango estadístico de una lista de datos numéricos.
 
     Args:
-        datos: Lista de números reales.
+        datos: Lista de números reales finitos.
 
     Returns:
         Diferencia entre el valor máximo y el mínimo.
 
     Raises:
-        TypeError: Si los datos no son una lista o contienen
-                   elementos que no son números reales.
-        ValueError: Si la lista está vacía o contiene valores
-                    no finitos.
+        ErrorValidacion: Si los datos no son una lista, si la lista está
+            vacía, si algún elemento no es un número real finito (se
+            rechazan ``bool``, tipos no numéricos, NaN, infinitos y
+            enteros fuera del rango representable) o si el resultado
+            excede el rango numérico.
     """
     if not isinstance(datos, list):
-        raise TypeError("Los datos deben proporcionarse en una lista.")
+        raise ErrorValidacion("Los datos deben proporcionarse en una lista.")
 
     if not datos:
-        raise ValueError("La lista de datos no puede estar vacía.")
+        raise ErrorValidacion("La lista de datos no puede estar vacía.")
 
-    for valor in datos:
-        if isinstance(valor, bool) or not isinstance(valor, (int, float)):
-            raise TypeError("Todos los elementos deben ser números reales.")
+    for indice, valor in enumerate(datos):
+        validar_numero(valor, f"datos[{indice}]")
 
-        if not math.isfinite(valor):
-            raise ValueError("Todos los valores deben ser finitos.")
+    rango = max(datos) - min(datos)
 
-    valor_maximo = max(datos)
-    valor_minimo = min(datos)
+    try:
+        es_finito = math.isfinite(rango)
+    except OverflowError:
+        es_finito = False
 
-    return valor_maximo - valor_minimo
+    if not es_finito:
+        raise ErrorValidacion("El resultado excede el rango numérico.")
+
+    return rango

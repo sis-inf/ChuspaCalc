@@ -1,0 +1,6 @@
+# CALC-CIV1-12
+# Fecha: 2026-12-09 01:52:55
+
+----- comando: python -c "from chuspacalc.modulos.civil.rigidez_axial import calcular_rigidez_axial; print(calcular_rigidez_axial(200e9, 0.002, 4))" -----
+100000000.0
+----- codigo de salida: 0 -----

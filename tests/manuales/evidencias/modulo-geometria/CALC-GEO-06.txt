@@ -1,0 +1,13 @@
+Caso: CALC-GEO-06
+Comando: python -c "from chuspacalc.modulos.geometria.calculo_area import area_rectangulo; print(area_rectangulo(1e200, 1e200))"
+---- salida ----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\calculo_area.py", line 62, in area_rectangulo
+    return _calcular_area(lambda: base * altura)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\geometria\calculo_area.py", line 31, in _calcular_area
+    raise ErrorValidacion("El area excede el rango numerico")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El area excede el rango numerico
+---- codigo de salida: 1 ----
+

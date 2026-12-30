@@ -1,0 +1,13 @@
+# CALC-VAL-07 - R1=0 (parte consola)
+# Fecha: 2026-12-07 15:32:23
+
+----- comando: python -c from chuspacalc.modulos.electrica.divisor_tension import calcular_tension_salida as f; print(f(10.0, 0.0, 100.0)) -----
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\electrica\divisor_tension.py", line 39, in calcular_tension_salida
+    r1 = _validar_positivo(r1, "r1")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DOCUMENTOS\actualizacion tecnologica\PROYECTOS\ChuspaCalc\src\chuspacalc\modulos\electrica\divisor_tension.py", line 15, in _validar_positivo
+    raise ErrorValidacion(f"{nombre} debe ser positivo")
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: r1 debe ser positivo
+----- codigo de salida: 1 -----

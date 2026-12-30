@@ -1,0 +1,179 @@
+openapi: 3.1.0
+info:
+  title: ChuspaCalc - Servidor HTTP local
+  version: 0.1.0
+  summary: API HTTP local para invocar herramientas de ChuspaCalc.
+  description: |
+    Especificación del servidor definido en
+    `src/chuspacalc/api/servidor_local.py`.
+
+    El servidor está desactivado por defecto y debe iniciarse de forma
+    explícita (`iniciar_servidor()`). Escucha solo en `localhost`, puerto
+    `8000` por defecto.
+
+    **Estado actual de la implementación:** el servidor recibe el cuerpo
+    JSON y responde con el nombre de la herramienta y los parámetros
+    recibidos, pero todavía no ejecuta ningún cálculo, por lo que el campo
+    `resultado` siempre es `null`.
+  license:
+    name: Licencia del proyecto ChuspaCalc
+    url: https://github.com/sis-inf/ChuspaCalc/blob/main/LICENSE
+servers:
+  - url: http://localhost:8000
+    description: Servidor local (host y puerto por defecto de `iniciar_servidor`).
+tags:
+  - name: calculo
+    description: Invocación de herramientas de cálculo.
+paths:
+  /calcular/{herramienta}:
+    post:
+      tags: [calculo]
+      operationId: calcularHerramienta
+      summary: Invoca una herramienta con los parámetros enviados en JSON.
+      description: |
+        Lee el cuerpo según el encabezado `Content-Length`, lo interpreta
+        como JSON en UTF-8 y responde con la herramienta (el resto de la
+        ruta tras `/calcular/`), los parámetros recibidos y el resultado.
+
+        El servidor no valida el nombre de la herramienta ni la forma de
+        los parámetros: cualquier JSON válido produce una respuesta `200`.
+      parameters:
+        - name: herramienta
+          in: path
+          required: true
+          description: >-
+            Identificador de la herramienta, en minúsculas y separado por
+            guiones (por ejemplo `ley-ohm` o `conversion-bases`).
+          schema:
+            type: string
+            minLength: 1
+          examples:
+            ohm:
+              summary: Ley de Ohm
+              value: ley-ohm
+            bases:
+              summary: Conversión de bases
+              value: conversion-bases
+      requestBody:
+        required: true
+        description: Parámetros de la herramienta como JSON codificado en UTF-8.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParametrosHerramienta"
+            examples:
+              leyOhm:
+                summary: Ley de Ohm (voltaje y resistencia)
+                value:
+                  voltaje: 12
+                  resistencia: 4
+              conversionBases:
+                summary: Conversión de decimal a binario
+                value:
+                  valor: "255"
+                  base_origen: 10
+                  base_destino: 2
+              conversionLongitud:
+                summary: Conversión de metros a kilómetros
+                value:
+                  valor: 1000
+                  unidad_origen: m
+                  unidad_destino: km
+              jsonMalformado:
+                summary: Cuerpo que no es JSON válido (provoca 400)
+                description: >-
+                  Se envía como texto crudo; no corresponde a un objeto JSON.
+                value: "{json-malformado"
+      responses:
+        "200":
+          description: El cuerpo es JSON válido; se devuelve la herramienta y los parámetros.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RespuestaCalculo"
+              examples:
+                leyOhm:
+                  summary: Respuesta para ley-ohm
+                  value:
+                    herramienta: ley-ohm
+                    parametros:
+                      voltaje: 12
+                      resistencia: 4
+                    resultado: null
+                conversionBases:
+                  summary: Respuesta para conversion-bases
+                  value:
+                    herramienta: conversion-bases
+                    parametros:
+                      valor: "255"
+                      base_origen: 10
+                      base_destino: 2
+                    resultado: null
+                conversionLongitud:
+                  summary: Respuesta para conversion-longitud
+                  value:
+                    herramienta: conversion-longitud
+                    parametros:
+                      valor: 1000
+                      unidad_origen: m
+                      unidad_destino: km
+                    resultado: null
+        "400":
+          description: >-
+            El cuerpo no es un JSON válido. La respuesta no incluye cuerpo.
+            Un cuerpo vacío también es JSON inválido y produce este código.
+          content: {}
+          x-ejemplo-solicitud: "POST /calcular/suma con el cuerpo `{json-malformado`"
+        "404":
+          description: >-
+            La ruta no comienza con `/calcular/`. La respuesta no incluye
+            cuerpo.
+          content: {}
+          x-ejemplo-solicitud: "POST /ruta-inexistente"
+        "413":
+          description: >-
+            Cuerpo demasiado grande. **Reservado:** la implementación actual
+            de `servidor_local.py` no impone un límite de tamaño y por ahora
+            no emite este código; se documenta como contrato previsto para
+            clientes e integraciones.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorGenerico"
+              examples:
+                cuerpoGrande:
+                  summary: Cuerpo que excede el límite previsto
+                  value:
+                    error: Cuerpo de la solicitud demasiado grande
+components:
+  schemas:
+    ParametrosHerramienta:
+      description: >-
+        Parámetros de la herramienta. Los nombres de campo dependen de cada
+        herramienta; el servidor los devuelve sin modificarlos.
+      type: object
+      additionalProperties: true
+    RespuestaCalculo:
+      type: object
+      required: [herramienta, parametros, resultado]
+      properties:
+        herramienta:
+          type: string
+          description: Resto de la ruta tras `/calcular/`.
+          examples: [ley-ohm]
+        parametros:
+          description: Parámetros recibidos, devueltos tal cual.
+          type: object
+          additionalProperties: true
+        resultado:
+          description: >-
+            Resultado del cálculo. Actualmente siempre es `null` porque el
+            servidor aún no ejecuta las herramientas.
+          type: "null"
+    ErrorGenerico:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: Mensaje descriptivo del error.

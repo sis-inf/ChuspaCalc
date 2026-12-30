@@ -1,0 +1,12 @@
+$ cd ~/calc-io && python - <<'EOF'
+from chuspacalc.io.csv_parser import parse_csv
+try:
+    print(parse_csv("malformado.csv"))
+except Exception as e:
+    print(type(e).__name__, "-", e)
+EOF
+
+--- Salida ---
+ValueError - Fila 3: se esperaban 3 campos y se encontraron 2
+
+Código de salida: 0

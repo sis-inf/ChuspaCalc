@@ -1,0 +1,17 @@
+--- Contenido 1: YAML roto ---
+$ printf "[esto no es un mapa\n" > "$CFG"; cat "$CFG"
+[esto no es un mapa
+Código de salida: 0
+
+$ python -c "from chuspacalc.config.loader import load_font_scale; print(load_font_scale())"
+1.0
+Código de salida: 0
+
+--- Contenido 2: el archivo no es un mapa ---
+$ printf "solo una linea\n" > "$CFG"; cat "$CFG"
+solo una linea
+Código de salida: 0
+
+$ python -c "from chuspacalc.config.loader import load_font_scale; print(load_font_scale())"
+1.0
+Código de salida: 0

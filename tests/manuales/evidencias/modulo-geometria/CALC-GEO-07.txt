@@ -1,0 +1,6 @@
+Caso: CALC-GEO-07
+Comando: python -c "from chuspacalc.modulos.geometria.perimetro import perimetro_rectangulo, perimetro_triangulo, perimetro_circulo, perimetro_poligono_regular; print(perimetro_rectangulo(5, 3), perimetro_triangulo(3, 4, 5), perimetro_circulo(1), perimetro_poligono_regular(5, 2))"
+---- salida ----
+16 12 6.283185307179586 10
+---- codigo de salida: 0 ----
+

@@ -1,0 +1,14 @@
+# CALC-SMK-10 - CLI en JSON
+# Fecha: 2026-12-09 01:00:53
+
+----- comando: python -m chuspacalc --json Ley de Ohm -----
+{
+  "herramienta": "Ley de Ohm",
+  "parametros": {},
+  "resultado": null
+}
+----- codigo de salida: 0 -----
+
+----- parseo de la salida como JSON -----
+JSON VALIDO, claves: ['herramienta', 'parametros', 'resultado']
+----- codigo del parseo: 0 -----

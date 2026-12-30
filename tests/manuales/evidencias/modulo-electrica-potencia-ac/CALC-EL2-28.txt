@@ -1,0 +1,7 @@
+$ python -c "from chuspacalc.modulos.electrica.transformadores import calcular_transformador_monofasico; print(calcular_transformador_monofasico(220, 0, 1000))"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\MAGALY\Documents\ChuspaCalc\src\chuspacalc\modulos\electrica\transformadores.py", line 58, in calcular_transformador_monofasico
+    raise ErrorValidacion(
+chuspacalc.modulos.matematicas.error_validacion.ErrorValidacion: El valor de 'v_secundario' debe ser mayor que cero (valor recibido: 0.0).
+Código de salida: 1

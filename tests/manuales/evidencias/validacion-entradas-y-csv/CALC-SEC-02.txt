@@ -1,0 +1,10 @@
+$ curl -sS -i -X POST http://localhost:8000/calcular/suma -H "Content-Type: application/json" --data-binary "{\"a\":2,\"b\":"
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 28 Dec 2026 10:08:56 GMT
+
+
+[código de salida: 0]
+
+--- Consola del servidor ---
+127.0.0.1 - - [28/Dec/2026 06:08:56] "POST /calcular/suma HTTP/1.1" 400 -

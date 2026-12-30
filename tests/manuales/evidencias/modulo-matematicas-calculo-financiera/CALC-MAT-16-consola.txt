@@ -1,0 +1,18 @@
+CALC-MAT-16
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import potencias_raices as p
+try: print(round(p.raiz_n(-27, 3), 6))
+except Exception as e: print(type(e).__name__, e)
+try: print(p.raiz_n(-16, 2))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+-3.0
+ErrorValidacion No existe raíz par real de un número negativo
+
+
+STDERR
+(sin salida)

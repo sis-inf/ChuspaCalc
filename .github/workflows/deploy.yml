@@ -32,7 +32,7 @@ jobs:
 
       - name: Build executable with PyInstaller
         run: |
-          pyinstaller --onefile --name chuspacalc src/chuspacalc/app.py
+          pyinstaller chuspacalc.spec
 
       - name: Generate SHA256 checksum
         run: |

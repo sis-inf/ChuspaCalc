@@ -3,6 +3,11 @@ Servidor HTTP local para exponer herramientas de ChuspaCalc.
 
 El servidor está desactivado por defecto y debe iniciarse
 explícitamente para permitir integraciones externas.
+
+Rutas disponibles:
+    POST /calcular/<herramienta>: recibe un cuerpo JSON con los
+        parámetros y responde con un JSON que contiene la herramienta,
+        los parámetros recibidos y el resultado (por ahora ``None``).
 """
 
 import json
@@ -10,10 +15,32 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
 class ServidorChuspaCalc(BaseHTTPRequestHandler):
-    """Manejador HTTP local de ChuspaCalc."""
+    """Manejador HTTP local de ChuspaCalc.
 
-    def do_POST(self):
-        """Procesa solicitudes POST."""
+    Atiende únicamente solicitudes POST dirigidas a rutas que comienzan
+    con ``/calcular/``. Cualquier otra ruta responde con código 404.
+    """
+
+    def do_POST(self) -> None:
+        """Procesa solicitudes POST.
+
+        Lee el cuerpo de la solicitud según el encabezado
+        ``Content-Length``, lo interpreta como JSON en UTF-8 y responde
+        con un JSON que incluye el nombre de la herramienta (el resto de
+        la ruta tras ``/calcular/``), los parámetros y el resultado.
+
+        Códigos de respuesta:
+            200: el cuerpo es JSON válido; se envía la respuesta en JSON.
+            400: el cuerpo no es un JSON válido.
+            404: la ruta no comienza con ``/calcular/``.
+
+        Returns:
+            None: la respuesta se escribe directamente en el socket.
+
+        Raises:
+            ValueError: si ``Content-Length`` no es un entero válido o el
+                cuerpo no es UTF-8 válido; estos casos no se capturan.
+        """
 
         if not self.path.startswith("/calcular/"):
             self.send_response(404)
@@ -44,11 +71,18 @@ class ServidorChuspaCalc(BaseHTTPRequestHandler):
             self.end_headers()
 
 
-def iniciar_servidor(host="localhost", puerto=8000):
-    """
-    Inicia el servidor HTTP local.
+def iniciar_servidor(host: str = "localhost", puerto: int = 8000) -> None:
+    """Inicia el servidor HTTP local.
 
-    Solo escucha en localhost por seguridad.
+    Por defecto solo escucha en localhost por seguridad. La función
+    bloquea el hilo actual hasta que el proceso se interrumpe.
+
+    Args:
+        host: Dirección en la que escucha el servidor.
+        puerto: Puerto TCP en el que escucha el servidor.
+
+    Returns:
+        None: no retorna mientras el servidor esté en ejecución.
     """
 
     servidor = HTTPServer((host, puerto), ServidorChuspaCalc)

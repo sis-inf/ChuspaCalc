@@ -1,0 +1,21 @@
+CALC-MAT-12
+
+Comando del plan
+python -c "from chuspacalc.modulos.matematicas import trigonometria as t
+try: print(round(t.seno(30), 6))
+except Exception as e: print(type(e).__name__, e)
+try: print(round(t.coseno(60), 6))
+except Exception as e: print(type(e).__name__, e)
+try: print(round(t.tangente(45), 6))
+except Exception as e: print(type(e).__name__, e)"
+
+Código de salida: 0
+
+STDOUT
+0.5
+0.5
+1.0
+
+
+STDERR
+(sin salida)

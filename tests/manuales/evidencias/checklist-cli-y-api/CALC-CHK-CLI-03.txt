@@ -1,0 +1,9 @@
+# CALC-CHK-CLI-03 - version
+# Comando: python -m chuspacalc version
+# Fecha: 2026-12-03 23:45:22
+----- salida -----
+ChuspaCalc:      0.1.0
+Python:        3.11.2
+PySide6:       6.12.0
+Plataforma:    Windows-10-10.0.19045-SP0
+----- codigo de salida: 0 -----

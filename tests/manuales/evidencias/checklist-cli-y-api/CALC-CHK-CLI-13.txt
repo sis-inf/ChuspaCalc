@@ -1,0 +1,8 @@
+# CALC-CHK-CLI-13 - ruta inexistente
+# POST http://localhost:8000/ruta-inexistente  cuerpo: {}
+----- respuesta -----
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.11.2
+Date: Fri, 04 Dec 2026 03:45:40 GMT
+
+

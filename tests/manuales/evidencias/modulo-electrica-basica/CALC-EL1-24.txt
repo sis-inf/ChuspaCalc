@@ -1,0 +1,18 @@
+﻿python : Traceback (most recent call last):
+En línea: 19 Carácter: 1
++ python -c "from chuspacalc.modulos.electrica.caida_tension import cal ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    from chuspacalc.modulos.electrica.caida_tension import calcular_caida as c; 
+c(longitud=100,corriente=15,seccion=4,material='oro')
+                                                                                
+~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\I.Am.Deylit\Documents\ChuspaCalc\src\chuspacalc\modulos\electrica\caida_tension.py", line 74, in 
+calcular_caida
+    raise ValueError(
+        f"Material '{material}' no reconocido. Valores aceptados: {materiales_validos}."
+    )
+ValueError: Material 'oro' no reconocido. Valores aceptados: 'cobre', 'aluminio'.
