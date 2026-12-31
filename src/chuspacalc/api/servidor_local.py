@@ -31,15 +31,15 @@ class ServidorChuspaCalc(BaseHTTPRequestHandler):
 
         Códigos de respuesta:
             200: el cuerpo es JSON válido; se envía la respuesta en JSON.
-            400: el cuerpo no es un JSON válido.
+            400: el cuerpo no es UTF-8 válido o no es un JSON válido.
             404: la ruta no comienza con ``/calcular/``.
 
         Returns:
             None: la respuesta se escribe directamente en el socket.
 
         Raises:
-            ValueError: si ``Content-Length`` no es un entero válido o el
-                cuerpo no es UTF-8 válido; estos casos no se capturan.
+            ValueError: si ``Content-Length`` no es un entero válido; este
+                caso no se captura.
         """
 
         if not self.path.startswith("/calcular/"):
@@ -66,7 +66,7 @@ class ServidorChuspaCalc(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(contenido)
 
-        except json.JSONDecodeError:
+        except (UnicodeDecodeError, json.JSONDecodeError):
             self.send_response(400)
             self.end_headers()
 

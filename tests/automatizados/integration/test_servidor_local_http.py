@@ -85,3 +85,18 @@ def test_post_json_malformado_responde_400(servidor_http):
         urlopen(solicitud)
 
     assert error.value.code == 400
+
+
+def test_post_cuerpo_no_utf8_responde_400(servidor_http):
+    """Verifica que un cuerpo que no es UTF-8 válido devuelva 400."""
+    solicitud = Request(
+        f"{servidor_http}/calcular/conversion-bases",
+        data=b"\xff\xfe",
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+
+    with pytest.raises(HTTPError) as error:
+        urlopen(solicitud)
+
+    assert error.value.code == 400
