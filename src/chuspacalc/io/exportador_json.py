@@ -35,7 +35,7 @@ def _validar_ruta(ruta_archivo: object) -> str:
     """
     if not isinstance(ruta_archivo, str):
         raise ErrorTipoExportacion(
-            f"La ruta debe ser texto, se recibió {type(ruta_archivo)._name_}"
+            f"La ruta debe ser texto, se recibió {type(ruta_archivo).__name__}"
         )
 
     if not ruta_archivo.strip():
@@ -104,7 +104,7 @@ def exportar_resultado(
     """
     if not isinstance(resultado, dict):
         raise ErrorTipoExportacion(
-            f"Se esperaba un dict, se recibió {type(resultado)._name_}"
+            f"Se esperaba un dict, se recibió {type(resultado).__name__}"
         )
 
     ruta = _validar_ruta(ruta_archivo)
@@ -128,7 +128,7 @@ def exportar_lista(
     """
     if not isinstance(resultados, list):
         raise ErrorTipoExportacion(
-            f"Se esperaba una list, se recibió {type(resultados)._name_}"
+            f"Se esperaba una list, se recibió {type(resultados).__name__}"
         )
 
     ruta = _validar_ruta(ruta_archivo)
