@@ -30,6 +30,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 - fix(tabla_ascii): mensajes de validación descriptivos para códigos vacíos, no enteros o fuera del rango 0 a 127
 - fix(cli): restaurar el menú interactivo mediante el registro de herramientas vigente (#2479).
 - fix(empaquetado): el ejecutable atiende los comandos de la CLI como `--version` y `listar`, y sin argumentos abre la interfaz gráfica; el despliegue compila con `chuspacalc.spec` (#2499).
+- fix(exportador_json): restringir las rutas de exportación a ubicaciones permitidas y rechazar rutas inseguras (#2674).
 
 ### Added
 - feat(conversor_longitud): agregado módulo de conversión de longitud
