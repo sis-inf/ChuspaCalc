@@ -13,7 +13,8 @@ from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 pytestmark = pytest.mark.integration
 
 
-def test_json_resultado_utf8(tmp_path: Path) -> None:
+def test_json_resultado_utf8(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     datos = {
         "herramienta": "Cálculo de tensión",
         "parametros": {"corriente": 3, "resistencia": 4},
@@ -23,7 +24,7 @@ def test_json_resultado_utf8(tmp_path: Path) -> None:
     }
     ruta = tmp_path / "resultados" / "resultado.json"
 
-    exportador_json.exportar_resultado(datos, str(ruta))
+    exportador_json.exportar_resultado(datos, ruta.name)
 
     assert ruta.is_file()
     contenido = ruta.read_text(encoding="utf-8")
@@ -32,78 +33,84 @@ def test_json_resultado_utf8(tmp_path: Path) -> None:
     assert "Ω" in contenido
 
 
-def test_json_lista_resultados(tmp_path: Path) -> None:
+def test_json_lista_resultados(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     datos = [
         {"nombre": "Área", "resultado": 25},
         {"nombre": "Perímetro", "resultado": 20},
     ]
     ruta = tmp_path / "lista.json"
 
-    exportador_json.exportar_lista(datos, str(ruta))
+    exportador_json.exportar_lista(datos, ruta.name)
 
     assert json.loads(ruta.read_text(encoding="utf-8")) == datos
 
 
 @pytest.mark.parametrize("datos", [{}, []])
-def test_json_datos_vacios(tmp_path: Path, datos: object) -> None:
+def test_json_datos_vacios(tmp_path: Path, datos: object, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "vacio.json"
 
     if isinstance(datos, dict):
-        exportador_json.exportar_resultado(datos, str(ruta))
+        exportador_json.exportar_resultado(datos, ruta.name)
     else:
-        exportador_json.exportar_lista(datos, str(ruta))
+        exportador_json.exportar_lista(datos, ruta.name)
 
     assert json.loads(ruta.read_text(encoding="utf-8")) == datos
 
 
-def test_json_sobrescritura(tmp_path: Path) -> None:
+def test_json_sobrescritura(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "resultado.json"
     original = {"resultado": 10}
     nuevo = {"resultado": 20}
 
-    exportador_json.exportar_resultado(original, str(ruta))
+    exportador_json.exportar_resultado(original, ruta.name)
 
     with pytest.raises(FileExistsError):
-        exportador_json.exportar_resultado(nuevo, str(ruta))
+        exportador_json.exportar_resultado(nuevo, ruta.name)
 
     assert json.loads(ruta.read_text(encoding="utf-8")) == original
 
     exportador_json.exportar_resultado(
-        nuevo, str(ruta), sobreescribir=True
+        nuevo, ruta.name, sobreescribir=True
     )
 
     assert json.loads(ruta.read_text(encoding="utf-8")) == nuevo
 
 
-def test_json_datos_no_serializables(tmp_path: Path) -> None:
+def test_json_datos_no_serializables(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "invalido.json"
 
     with pytest.raises(ErrorValidacion):
         exportador_json.exportar_resultado(
-            {"resultado": {1, 2, 3}}, str(ruta)
+            {"resultado": {1, 2, 3}}, ruta.name
         )
 
     assert not ruta.exists()
 
 
-def test_json_tipo_invalido(tmp_path: Path) -> None:
+def test_json_tipo_invalido(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "invalido.json"
 
     with pytest.raises(ErrorValidacion):
-        exportador_json.exportar_resultado([], str(ruta))
+        exportador_json.exportar_resultado([], ruta.name)
 
     assert not ruta.exists()
 
 
-def test_json_conserva_archivo_ante_error(tmp_path: Path) -> None:
+def test_json_conserva_archivo_ante_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "resultado.json"
     datos = {"resultado": 15}
 
-    exportador_json.exportar_resultado(datos, str(ruta))
+    exportador_json.exportar_resultado(datos, ruta.name)
 
     with pytest.raises(ErrorValidacion):
         exportador_json.exportar_resultado(
-            {"resultado": object()}, str(ruta), sobreescribir=True
+            {"resultado": object()}, ruta.name, sobreescribir=True
         )
 
     assert json.loads(ruta.read_text(encoding="utf-8")) == datos
@@ -269,7 +276,8 @@ def test_markdown_titulo_vacio(tmp_path: Path) -> None:
 @pytest.mark.parametrize("formato", ["json", "latex", "markdown"])
 def test_plantilla_guardar_y_cargar(
     tmp_path: Path, formato: str
-) -> None:
+, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "plantilla.json"
     plantilla = PlantillaExportacion(
         formato=formato,
@@ -278,7 +286,7 @@ def test_plantilla_guardar_y_cargar(
     )
 
     exportador_json.exportar_resultado(
-        plantilla.guardar(), str(ruta)
+        plantilla.guardar(), ruta.name
     )
     datos = json.loads(ruta.read_text(encoding="utf-8"))
     recuperada = PlantillaExportacion.cargar(datos)
@@ -289,7 +297,8 @@ def test_plantilla_guardar_y_cargar(
     assert recuperada.guardar() == plantilla.guardar()
 
 
-def test_plantilla_actualizar_y_copiar(tmp_path: Path) -> None:
+def test_plantilla_actualizar_y_copiar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "plantilla.json"
     original = PlantillaExportacion(campos=["Área"])
     copia = original.copiar()
@@ -300,7 +309,7 @@ def test_plantilla_actualizar_y_copiar(tmp_path: Path) -> None:
         campos=["Área", "Perímetro"],
     )
 
-    exportador_json.exportar_resultado(copia.guardar(), str(ruta))
+    exportador_json.exportar_resultado(copia.guardar(), ruta.name)
     recuperada = PlantillaExportacion.cargar(
         json.loads(ruta.read_text(encoding="utf-8"))
     )
@@ -333,9 +342,10 @@ def test_plantilla_datos_vacios(tmp_path: Path) -> None:
         {"incluir_pasos": "si"},
     ],
 )
-def test_plantilla_invalida(tmp_path: Path, datos: dict) -> None:
+def test_plantilla_invalida(tmp_path: Path, datos: dict, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "invalida.json"
-    exportador_json.exportar_resultado(datos, str(ruta))
+    exportador_json.exportar_resultado(datos, ruta.name)
 
     with pytest.raises(ErrorValidacion):
         PlantillaExportacion.cargar(
@@ -428,7 +438,8 @@ def test_csv_archivo_inexistente(tmp_path: Path) -> None:
         parse_csv(ruta)
 
 
-def test_integracion_csv_a_exportadores(tmp_path: Path) -> None:
+def test_integracion_csv_a_exportadores(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
     ruta_csv = tmp_path / "entrada.csv"
     ruta_json = tmp_path / "salida.json"
     ruta_latex = tmp_path / "salida.tex"
@@ -448,7 +459,7 @@ def test_integracion_csv_a_exportadores(tmp_path: Path) -> None:
 
     exportador_json.exportar_resultado(
         {"parametros": parametros, "resultado": resultado},
-        str(ruta_json),
+        ruta_json.name,
     )
     ruta_latex.write_text(
         exportador_latex.exportar_tabla(parametros, resultado),
