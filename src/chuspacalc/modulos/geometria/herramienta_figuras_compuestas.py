@@ -134,6 +134,13 @@ def _calcular_validado(funcion: Callable[[Figuras], float], figuras: Figuras) ->
     return resultado
 
 
+def _formatear_resultado(valor: float) -> str:
+    """Devuelve `valor` como texto, sin parte decimal cuando es entero."""
+    if valor.is_integer():
+        return str(int(valor))
+    return str(valor)
+
+
 class HerramientaFigurasCompuestas(Herramienta):
     nombre = "Figuras Compuestas"
     carrera = Carrera.GEOMETRIA
@@ -201,10 +208,10 @@ class HerramientaFigurasCompuestas(Herramienta):
 
             if tipo == "area":
                 res = self.ejecutar(figuras)
-                self._resultado.setText(f"ÁREA: {res}")
+                self._resultado.setText(f"ÁREA: {_formatear_resultado(res)}")
             else:
                 res = calcular_volumen(figuras)
-                self._resultado.setText(f"VOLUMEN: {res}")
+                self._resultado.setText(f"VOLUMEN: {_formatear_resultado(res)}")
         except ValueError as e:  # incluye ErrorValidacion
             self._error.setText(f"Error: {e}")
 
