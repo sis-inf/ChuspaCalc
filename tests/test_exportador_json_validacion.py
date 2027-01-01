@@ -1,4 +1,4 @@
-"""Pruebas de validación de entradas y casos borde de exportador_json."""
+"""Pruebas de validación de entradas y seguridad de exportador_json."""
 
 import json
 
@@ -8,15 +8,21 @@ from chuspacalc.io.exportador_json import exportar_lista, exportar_resultado
 from chuspacalc.modulos.matematicas.error_validacion import ErrorValidacion
 
 
-def test_exportar_resultado_valido_escribe_json(tmp_path):
+def test_exportar_resultado_valido_escribe_json(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "sub" / "salida.json"
-    exportar_resultado({"a": 1, "b": "ñ"}, str(ruta))
+
+    exportar_resultado({"a": 1, "b": "ñ"}, "sub/salida.json")
+
     assert json.loads(ruta.read_text(encoding="utf-8")) == {"a": 1, "b": "ñ"}
 
 
-def test_exportar_lista_valida_escribe_json(tmp_path):
+def test_exportar_lista_valida_escribe_json(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "lista.json"
-    exportar_lista([1, 2, 3], str(ruta))
+
+    exportar_lista([1, 2, 3], "lista.json")
+
     assert json.loads(ruta.read_text(encoding="utf-8")) == [1, 2, 3]
 
 
@@ -52,24 +58,75 @@ def test_ruta_vacia_lanza_error_validacion(ruta):
         exportar_lista([1], ruta)
 
 
-def test_datos_no_serializables_no_dejan_archivo(tmp_path):
+@pytest.mark.parametrize(
+    "exportador,datos",
+    [
+        (exportar_resultado, {"valor": "prueba"}),
+        (exportar_lista, ["prueba"]),
+    ],
+)
+def test_ruta_con_traversal_es_rechazada_y_no_crea_archivo(
+    tmp_path, monkeypatch, exportador, datos
+):
+    monkeypatch.chdir(tmp_path)
+    ruta_externa = tmp_path.parent / "configuracion-robada.json"
+    ruta_externa.unlink(missing_ok=True)
+
+    with pytest.raises(ErrorValidacion):
+        exportador(datos, "../configuracion-robada.json", sobreescribir=True)
+
+    assert not ruta_externa.exists()
+
+
+@pytest.mark.parametrize(
+    "exportador,datos",
+    [
+        (exportar_resultado, {"valor": 1}),
+        (exportar_lista, [1]),
+    ],
+)
+def test_ruta_absoluta_externa_es_rechazada_y_no_crea_archivo(
+    tmp_path, monkeypatch, exportador, datos
+):
+    monkeypatch.chdir(tmp_path)
+    ruta_externa = tmp_path.parent / "chuspacalc-fuera.json"
+    ruta_externa.unlink(missing_ok=True)
+
+    with pytest.raises(ErrorValidacion):
+        exportador(datos, str(ruta_externa), sobreescribir=True)
+
+    assert not ruta_externa.exists()
+
+
+def test_datos_no_serializables_no_dejan_archivo(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "malo.json"
+
     with pytest.raises(ErrorValidacion, match="no se pueden serializar"):
-        exportar_resultado({"a": {1, 2}}, str(ruta))
+        exportar_resultado({"a": {1, 2}}, "malo.json")
+
     assert not ruta.exists()
 
 
-def test_referencia_circular_lanza_error_validacion(tmp_path):
+def test_referencia_circular_lanza_error_validacion(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     circular = {}
     circular["self"] = circular
+
     with pytest.raises(ErrorValidacion, match="no se pueden serializar"):
-        exportar_resultado(circular, str(tmp_path / "c.json"))
+        exportar_resultado(circular, "c.json")
 
 
-def test_archivo_existente_sin_sobreescribir_lanza_file_exists(tmp_path):
+def test_archivo_existente_sin_sobreescribir_lanza_file_exists(
+    tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
     ruta = tmp_path / "x.json"
-    exportar_resultado({"a": 1}, str(ruta))
+
+    exportar_resultado({"a": 1}, "x.json")
     with pytest.raises(FileExistsError):
-        exportar_resultado({"a": 2}, str(ruta))
-    exportar_resultado({"a": 2}, str(ruta), sobreescribir=True)
+        exportar_resultado({"a": 2}, "x.json")
+
+    exportar_resultado({"a": 2}, "x.json", sobreescribir=True)
+
     assert json.loads(ruta.read_text(encoding="utf-8")) == {"a": 2}
