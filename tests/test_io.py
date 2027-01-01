@@ -110,16 +110,17 @@ class TestCSVParser:
 class TestExportadorJSON:
     """Pruebas para el módulo exportador_json.py"""
 
-    def test_exportar_resultado(self):
+    def test_exportar_resultado(self, monkeypatch):
         """Verifica la exportación de un resultado a JSON"""
         datos = {"nombre": "Juan", "edad": 25, "ciudad": "La Paz"}
 
         # Usar un archivo temporal que no exista
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "test.json")
+        monkeypatch.chdir(temp_dir)
 
         try:
-            exportar_resultado(datos, temp_path)
+            exportar_resultado(datos, "test.json")
 
             with open(temp_path, "r") as f:
                 contenido = json.load(f)
@@ -131,12 +132,13 @@ class TestExportadorJSON:
                 os.unlink(temp_path)
             os.rmdir(temp_dir)
 
-    def test_exportar_resultado_no_sobrescribe(self):
+    def test_exportar_resultado_no_sobrescribe(self, monkeypatch):
         """Verifica que no sobrescribe archivo existente por defecto"""
         datos = {"nombre": "Juan"}
 
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "test.json")
+        monkeypatch.chdir(temp_dir)
 
         # Crear archivo existente
         with open(temp_path, "w") as f:
@@ -144,24 +146,25 @@ class TestExportadorJSON:
 
         try:
             with pytest.raises(FileExistsError):
-                exportar_resultado(datos, temp_path)
+                exportar_resultado(datos, "test.json")
         finally:
             if os.path.exists(temp_path):
                 os.unlink(temp_path)
             os.rmdir(temp_dir)
 
-    def test_exportar_resultado_sobrescribe(self):
+    def test_exportar_resultado_sobrescribe(self, monkeypatch):
         """Verifica que sobrescribe archivo existente con sobreescribir=True"""
         datos = {"nombre": "Juan"}
 
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "test.json")
+        monkeypatch.chdir(temp_dir)
 
         with open(temp_path, "w") as f:
             json.dump({"otro": "dato"}, f)
 
         try:
-            exportar_resultado(datos, temp_path, sobreescribir=True)
+            exportar_resultado(datos, "test.json", sobreescribir=True)
 
             with open(temp_path, "r") as f:
                 contenido = json.load(f)
@@ -171,31 +174,33 @@ class TestExportadorJSON:
                 os.unlink(temp_path)
             os.rmdir(temp_dir)
 
-    def test_exportar_resultado_tipo_incorrecto(self):
+    def test_exportar_resultado_tipo_incorrecto(self, monkeypatch):
         """Verifica que lanza error si no es un dict"""
         datos = ["lista", "no", "dict"]
 
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "test.json")
+        monkeypatch.chdir(temp_dir)
 
         try:
             with pytest.raises(TypeError) as excinfo:
-                exportar_resultado(datos, temp_path)
+                exportar_resultado(datos, "test.json")
             assert "dict" in str(excinfo.value)
         finally:
             if os.path.exists(temp_path):
                 os.unlink(temp_path)
             os.rmdir(temp_dir)
 
-    def test_exportar_lista(self):
+    def test_exportar_lista(self, monkeypatch):
         """Verifica la exportación de una lista a JSON"""
         datos = [{"nombre": "Juan", "edad": 25}, {"nombre": "Maria", "edad": 30}]
 
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "test.json")
+        monkeypatch.chdir(temp_dir)
 
         try:
-            exportar_lista(datos, temp_path)
+            exportar_lista(datos, "test.json")
 
             with open(temp_path, "r") as f:
                 contenido = json.load(f)
@@ -207,30 +212,32 @@ class TestExportadorJSON:
                 os.unlink(temp_path)
             os.rmdir(temp_dir)
 
-    def test_exportar_lista_tipo_incorrecto(self):
+    def test_exportar_lista_tipo_incorrecto(self, monkeypatch):
         """Verifica que lanza error si no es una lista"""
         datos = {"nombre": "Juan"}
 
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "test.json")
+        monkeypatch.chdir(temp_dir)
 
         try:
             with pytest.raises(TypeError) as excinfo:
-                exportar_lista(datos, temp_path)
+                exportar_lista(datos, "test.json")
             assert "list" in str(excinfo.value)
         finally:
             if os.path.exists(temp_path):
                 os.unlink(temp_path)
             os.rmdir(temp_dir)
 
-    def test_exportar_crea_directorio(self):
+    def test_exportar_crea_directorio(self, monkeypatch):
         """Verifica que crea el directorio si no existe"""
         datos = {"nombre": "Juan"}
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "subdir", "test.json")
+        monkeypatch.chdir(temp_dir)
 
         try:
-            exportar_resultado(datos, temp_path)
+            exportar_resultado(datos, os.path.join("subdir", "test.json"))
             assert os.path.exists(temp_path)
             with open(temp_path, "r") as f:
                 contenido = json.load(f)
@@ -240,15 +247,16 @@ class TestExportadorJSON:
 
             shutil.rmtree(temp_dir)
 
-    def test_exportar_con_unicode(self):
+    def test_exportar_con_unicode(self, monkeypatch):
         """Verifica la exportación con caracteres Unicode"""
         datos = {"nombre": "José", "ciudad": "Cochabamba"}
 
         temp_dir = tempfile.mkdtemp()
         temp_path = os.path.join(temp_dir, "test.json")
+        monkeypatch.chdir(temp_dir)
 
         try:
-            exportar_resultado(datos, temp_path)
+            exportar_resultado(datos, "test.json")
 
             with open(temp_path, "r", encoding="utf-8") as f:
                 contenido = json.load(f)
