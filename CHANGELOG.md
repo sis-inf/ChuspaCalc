@@ -20,6 +20,7 @@ El script genera las entradas del changelog a partir de los commits desde el úl
 ## [Unreleased]
 
 ### Fixed
+- fix(mecanica): `calcular_densidad` rechaza con `ErrorValidacion` la masa cero (#2676)
 - fix(civil): `combinar_cargas_lrfd` rechaza con `ErrorValidacion` los factores de carga negativos (#2596)
 - fix(geometria): «Figuras Compuestas» acepta el ejemplo de su texto de ayuda también en formato plano (`{"tipo": "rectangulo", "base": 5, "altura": 3}`), además del formato con `"parametros"` (#2571)
 - fix(gui): «Calculadora científica» y «Números complejos» muestran su pantalla con campos, botones, resultado y mensajes de error en lugar de un área vacía (#2599)

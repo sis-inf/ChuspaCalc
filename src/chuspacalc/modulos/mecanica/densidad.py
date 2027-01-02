@@ -9,7 +9,7 @@ def calcular_densidad(masa: float, volumen: float) -> float:
     Calcula la densidad de un cuerpo a partir de su masa y volumen.
 
     Args:
-        masa: Masa del cuerpo, valor no negativo.
+        masa: Masa del cuerpo, valor positivo.
         volumen: Volumen del cuerpo, valor positivo.
 
     Returns:
@@ -17,7 +17,7 @@ def calcular_densidad(masa: float, volumen: float) -> float:
 
     Raises:
         ErrorValidacion: Si algún argumento no es numérico o no es finito,
-            si la masa es negativa, si el volumen no es positivo o si el
+            si la masa o el volumen no son positivos o si el
             resultado no es finito.
     """
     valores = (masa, volumen)
@@ -36,6 +36,9 @@ def calcular_densidad(masa: float, volumen: float) -> float:
 
     if masa < 0:
         raise ErrorValidacion("La masa no puede ser negativa.")
+
+    if masa == 0:
+        raise ErrorValidacion("La masa debe ser positiva.")
 
     if volumen <= 0:
         raise ErrorValidacion("El volumen debe ser positivo.")
